@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprawdź swój kod · Frontend Skills</title>
+<meta name="description" content="Wklej komponent, stronę albo arkusz stylów i zobacz, które reguły front-endu łamie: linia, powód i poprawka. Działa w Twojej przeglądarce, niczego nie wysyła.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e8d8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#351d49" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="canonical" href="https://skills.dawidolko.pl/pl/check/">
+<link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/check/">
+<link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/check/">
+<link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/check/">
+<link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/sofiasans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=9da4ca54ff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frontend Skills">
+<meta property="og:title" content="Sprawdź swój kod">
+<meta property="og:description" content="Wklej komponent, stronę albo arkusz stylów i zobacz, które reguły front-endu łamie: linia, powód i poprawka. Działa w Twojej przeglądarce, niczego nie wysyła.">
+<meta property="og:url" content="https://skills.dawidolko.pl/pl/check/">
+<meta property="og:image" content="https://skills.dawidolko.pl/og-pl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frontend Skills: jedno polecenie, które dopasowuje skille front-endowe do Twojego projektu i każdego agenta, którego używasz.">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Dawid Olko">
+
+<script src="/assets/site.js?v=19930612ef" defer></script>
+<script src="/assets/check.js?v=ae3aa1567b" defer></script>
+<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
+<script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
+<script src="/pwa.js?v=45dedaf083" defer></script>
+<script src="/support/support-button.js?v=481d4a68e0" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+<div class="wrap-wide header-inner">
+<a class="brand" href="/pl/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<nav class="main-nav" aria-label="Główna"><ul><li><a href="/pl/check/" aria-current="page">Sprawdź kod</a></li><li><a href="/pl/how-it-works/">Jak to działa</a></li><li><a href="/pl/rules/">Reguły</a></li><li><a href="/pl/skills/">Skille</a></li><li><a href="/pl/commands/">Polecenia</a></li><li><a href="/pl/faq/">Pytania</a></li></ul></nav>
+<div class="header-tools">
+<div class="nsup" data-nsup>
+<button type="button" class="nsup__btn" aria-expanded="false" aria-controls="nsup-panel" title="Wesprzyj"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="nsup__label">Wesprzyj</span></button>
+<div class="nsup__panel" id="nsup-panel" hidden>
+<p class="nsup__lead">Podoba Ci się? Wesprzyj rozwój</p>
+<a class="nsup__opt" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span><strong>GitHub Sponsors</strong><small>co miesiąc lub jednorazowo</small></span><span class="nsup__sr">(otwiera się w nowej karcie)</span></a>
+<a class="nsup__opt" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span><strong>Buy Coffee</strong><small>jednorazowo, BLIK lub kartą</small></span><span class="nsup__sr">(otwiera się w nowej karcie)</span></a>
+</div>
+</div>
+<div class="theme-switch" role="group" aria-label="Motyw kolorów" hidden><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Jasny motyw" title="Jasny motyw"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Motyw systemu" title="Motyw systemu"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#system"/></svg></button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Ciemny motyw" title="Ciemny motyw"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg></button></div>
+<a class="lang-switch" href="/check/" hreflang="en" lang="en" title="This page in English">English</a>
+<a class="gh-link" href="https://github.com/dawidolko/frontend-skills" aria-label="Kod źródłowy na GitHubie"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#github"/></svg></a>
+</div>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="section"><div class="wrap-wide">
+<h1>Sprawdź swój kod</h1>
+<p class="section-lead">Wklej jeden plik. Audyt działa tutaj, w Twojej przeglądarce, według tych samych reguł co polecenie, i zaznacza każdą linię do poprawy.</p>
+<noscript><p class="callout">Ta strona potrzebuje JavaScriptu, bo audyt działa w Twojej przeglądarce. To samo bez niego robi polecenie: <code>npx github:dawidolko/frontend-skills audit</code>.</p></noscript>
+<div class="check-grid" data-check data-worker="/assets/check-worker.js?v=ca7f55fa12" hidden>
+<section aria-labelledby="check-code">
+<h2 id="check-code" class="visually-hidden">Twój kod</h2>
+<div class="check-tools">
+<label>Rodzaj pliku<select name="kind"><option value="jsx">React (JSX, TSX)</option><option value="html">HTML</option><option value="css">CSS</option><option value="scss">SCSS</option><option value="less">Less</option><option value="vue">Vue</option><option value="svelte">Svelte</option><option value="astro">Astro</option><option value="angular">Angular</option></select></label>
+<button type="button" class="button button-ghost button-small" data-sample="jsx">Przykład React</button><button type="button" class="button button-ghost button-small" data-sample="html">Przykład HTML</button><button type="button" class="button button-ghost button-small" data-sample="css">Przykład CSS</button>
+<button type="button" class="button button-ghost button-small" data-clear>Wyczyść</button>
+</div>
+<div class="editor"><div class="editor-gutter" aria-hidden="true"><ol class="editor-lines"></ol></div><textarea aria-label="Kod do sprawdzenia" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off">export const Cart = ({ items }) =&gt; (
+  &lt;section&gt;
+    &lt;img src={sale} /&gt;
+    &lt;div onClick={toCart}&gt;Cart&lt;/div&gt;
+    &lt;input placeholder=&quot;Code&quot; /&gt;
+    &lt;ul&gt;
+      {items.map((p, i) =&gt; (
+        &lt;li key={i}&gt;{p.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+    &lt;button popoverTarget=&quot;terms&quot;&gt;
+      Terms
+    &lt;/button&gt;
+    &lt;p id=&quot;terms&quot;&gt;Free returns&lt;/p&gt;
+  &lt;/section&gt;
+)</textarea></div>
+<p class="note">Kod zostaje na tym urządzeniu: strona niczego nie wysyła i niczego nie zapisuje.</p>
+</section>
+<section aria-labelledby="check-results">
+<h2 id="check-results" class="visually-hidden">Znaleziska</h2>
+<p class="check-sum">Wczytuję reguły…</p>
+<p class="check-ran note"></p>
+<button type="button" class="button button-small" data-copy-findings hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Skopiuj dla agenta</span></button>
+<ul class="findings" hidden></ul>
+</section>
+</div>
+<script type="application/json" id="check-strings">{"problems":{"one":"{n} problem","few":"{n} problemy","many":"{n} problemów","other":"{n} problemu"},"clean":"W tym pliku nie ma problemów","ran":"Reguły sprawdzone na tym pliku: {ran}. Kolejne ({project}) potrzebują całego projektu i działają tylko w poleceniu. Czysty wynik nie znaczy, że strona jest dostępna: to musi sprawdzić człowiek. Opisy reguł są po angielsku.","line":"linia {n}","fix":"Poprawka:","copy":"Skopiuj dla agenta","empty":"Wklej kod, żeby go sprawdzić","large":"Ten plik jest za duży dla strony; użyj polecenia","failed":"Sprawdzanie się nie skończyło. Spróbuj z mniejszym plikiem albo użyj polecenia.","severity":{"critical":"krytyczna","serious":"poważna","moderate":"umiarkowana","minor":"drobna"},"rules":"/pl/rules/","copied":"Skopiowano do schowka.","copyFailed":"Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie.","samples":{"jsx":{"kind":"jsx","code":"export const Cart = ({ items }) => (\n  \u003csection>\n    \u003cimg src={sale} />\n    \u003cdiv onClick={toCart}>Cart\u003c/div>\n    \u003cinput placeholder=\"Code\" />\n    \u003cul>\n      {items.map((p, i) => (\n        \u003cli key={i}>{p.name}\u003c/li>\n      ))}\n    \u003c/ul>\n    \u003cbutton popoverTarget=\"terms\">\n      Terms\n    \u003c/button>\n    \u003cp id=\"terms\">Free returns\u003c/p>\n  \u003c/section>\n)"},"html":{"kind":"html","code":"\u003c!doctype html>\n\u003chtml>\n\u003chead>\n  \u003cmeta name=\"viewport\" content=\"width=device-width, maximum-scale=1\">\n  \u003cscript src=\"/app.js\">\u003c/script>\n\u003c/head>\n\u003cbody>\n  \u003ca href=\"/news\">\u003cimg src=\"arrow.svg\">\u003c/a>\n  \u003cinput type=\"email\" placeholder=\"E-mail\">\n  \u003cbutton commandfor=\"menu\" command=\"show-popover\">Menu\u003c/button>\n  \u003cdiv id=\"menu\">\n    \u003ca href=\"#\" onclick=\"openHelp()\">Help\u003c/a>\n  \u003c/div>\n\u003c/body>\n\u003c/html>"},"css":{"kind":"css","code":".button:focus {\n  outline: none;\n}\n\n.hero {\n  height: 100vh;\n  transition: all 0.3s;\n}\n\n.card:has(.media:has(img)) {\n  padding: 0;\n}\n\ndialog {\n  opacity: 0;\n  display: grid;\n  transition: opacity 0.2s;\n}"}}}</script>
+</div></div>
+<section class="cta-band" aria-labelledby="cta-title">
+<div class="wrap cta-inner">
+<div><h2 id="cta-title">Sprawdź cały projekt</h2><p>Jeden plik pokazuje tylko część obrazu. Polecenie czyta projekt, zna jego stack i narzędzia i umie sprawdzić tylko zmienione linie.</p></div>
+<div class="command"><pre class="command-text"><code id="cmd-1">npx github:<wbr>dawidolko/<wbr>frontend-skills audit</code></pre><button type="button" class="copy-button" data-copy="cmd-1" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." aria-label="Skopiuj polecenie" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Skopiuj</span></button></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-brand-col">
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p>Skille i słownik reguł dla agentów AI, które piszą kod front-endu.</p>
+<p>Darmowy i otwarty, na licencji MIT. Autor: <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
+</div>
+<nav class="footer-nav" aria-label="Więcej">
+<div class="footer-col"><h2>Przewodnik</h2><ul><li><a href="/pl/">Start</a></li><li><a href="/pl/check/">Sprawdź kod</a></li><li><a href="/pl/how-it-works/">Jak to działa</a></li><li><a href="/pl/commands/">Polecenia</a></li><li><a href="/pl/faq/">Pytania</a></li></ul></div>
+<div class="footer-col"><h2>Słownik</h2><ul><li><a href="/pl/rules/">Wszystkie reguły</a></li><li><a href="/pl/rules/#area-a11y">Dostępność</a></li><li><a href="/pl/rules/#area-perf">Wydajność</a></li><li><a href="/pl/rules/#area-html">HTML</a></li><li><a href="/pl/rules/#area-css">CSS</a></li><li><a href="/pl/rules/#area-responsive">Responsywność</a></li><li><a href="/pl/rules/#area-js">JavaScript</a></li></ul></div>
+<div class="footer-col"><h2>Skille</h2><ul><li><a href="/pl/skills/">Wszystkie skille</a></li><li><a href="/pl/skills/#sa-foundations">Podstawy</a></li><li><a href="/pl/skills/#sa-styling">Style</a></li><li><a href="/pl/skills/#sa-frameworks">Frameworki</a></li><li><a href="/pl/skills/#sa-accessibility">Dostępność</a></li><li><a href="/pl/skills/#sa-performance">Wydajność</a></li><li><a href="/pl/skills/#sa-quality">Jakość</a></li></ul></div>
+<div class="footer-col"><h2>Projekt</h2><ul><li><a href="https://github.com/dawidolko/frontend-skills">GitHub</a></li><li><a href="https://github.com/dawidolko/frontend-skills/issues">Zgłoś problem</a></li><li><a href="/pl/about/#licence">Licencja MIT</a></li><li><a href="/pl/about/">O projekcie</a></li><li><a href="https://dawidolko.pl">dawidolko.pl</a></li></ul></div>
+</nav>
+</div>
+<div class="wrap footer-support">
+<section class="sk-support" aria-labelledby="sk-support-lead">
+<p class="sk-support__lead" id="sk-support-lead">Podoba Ci się? Wesprzyj rozwój</p>
+<div class="sk-support__actions">
+<a class="sk-btn" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub Sponsors</span><svg class="sk-heart" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="sk-sr">(otwiera się w nowej karcie)</span></a>
+<a class="sk-btn" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span>Buy Coffee</span><span class="sk-sr">(otwiera się w nowej karcie)</span></a>
+<button type="button" class="sk-btn sk-install" data-pwa-install aria-controls="sk-support-hint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Zainstaluj aplikację</span></button>
+</div>
+<p class="sk-hint" id="sk-support-hint" data-pwa-hint hidden>Na iPhonie lub iPadzie stuknij Udostępnij, a potem „Do ekranu początkowego”.</p>
+</section>
+</div>
+<div class="wrap footer-legal">
+<p>Budowana z WCAG 2.2 AA jako celem. Automatyczne testy wykrywają tylko część problemów.</p>
+<p>Bez ciasteczek, bez analityki, bez zapytań do innych serwisów. Przycisk dostępności zapisuje ustawienia tylko na Twoim urządzeniu.</p>
+</div>
+</footer>
+<p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -7,6 +7,7 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 ## Docs
 
 - [How it works](https://skills.dawidolko.pl/how-it-works/): How Frontend Skills learns a project, writes files for each coding agent, scopes rules to file types, keeps token cost low and records lessons.
+- [Check your code](https://skills.dawidolko.pl/check/): Paste a component, a page or a stylesheet and see which front-end rules it breaks, with the line, the reason and the fix. Runs in your browser; nothing is sent.
 - [Commands](https://skills.dawidolko.pl/commands/): Every command of Frontend Skills: init, audit, learn, list, explain, doctor, update, uninstall and tokens, with their options.
 - [Skills](https://skills.dawidolko.pl/skills/): Every Frontend Skills skill with the stack it is installed for, the rules it teaches, the agents it is written for and its measured token cost.
 - [Questions and answers](https://skills.dawidolko.pl/faq/): Answers about Frontend Skills: cost, privacy, supported agents, WCAG, your own instruction files, removing it, token use and contributing.
@@ -48,7 +49,9 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [fe-motion](https://skills.dawidolko.pl/skills/fe-motion/): Motion and animation
 - [fe-nextjs](https://skills.dawidolko.pl/skills/fe-nextjs/): Next.js App Router
 - [fe-nuxt](https://skills.dawidolko.pl/skills/fe-nuxt/): Nuxt apps
+- [fe-page-transitions](https://skills.dawidolko.pl/skills/fe-page-transitions/): Page transitions and prerendering
 - [fe-perf-delivery](https://skills.dawidolko.pl/skills/fe-perf-delivery/): JavaScript, CSS and asset delivery
+- [fe-popovers](https://skills.dawidolko.pl/skills/fe-popovers/): Popovers and overlays
 - [fe-react](https://skills.dawidolko.pl/skills/fe-react/): React components
 - [fe-responsive](https://skills.dawidolko.pl/skills/fe-responsive/): Responsive design
 - [fe-review](https://skills.dawidolko.pl/skills/fe-review/): Review a change
@@ -111,6 +114,7 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [a11y/positive-tabindex](https://skills.dawidolko.pl/rules/a11y/positive-tabindex/): No element has a tabindex greater than 0; focus order follows the source order.
 - [a11y/prefer-native-element](https://skills.dawidolko.pl/rules/a11y/prefer-native-element/): Use the native element instead of a role it already provides (button, a href, input, h1–h6, nav, main, ul, li).
 - [a11y/reflow](https://skills.dawidolko.pl/rules/a11y/reflow/): At 320 CSS pixels wide (400% zoom) content reflows into one column with no horizontal scrolling, except tables, maps and similar.
+- [a11y/scroll-padding-sticky](https://skills.dawidolko.pl/rules/a11y/scroll-padding-sticky/): A project with a sticky or fixed page header sets scroll-padding or scroll-margin, so the header never covers the focused element.
 - [a11y/scrollable-region-focusable](https://skills.dawidolko.pl/rules/a11y/scrollable-region-focusable/): A scrolling region with no focusable content inside can itself take focus (tabindex="0") and has a name.
 - [a11y/skip-link](https://skills.dawidolko.pl/rules/a11y/skip-link/): Pages with repeated header or navigation start with a "Skip to main content" link whose target exists and takes focus.
 - [a11y/state-exposed](https://skills.dawidolko.pl/rules/a11y/state-exposed/): Custom toggles, disclosures and selections expose their state (aria-expanded, aria-pressed, aria-checked, aria-selected).
@@ -138,6 +142,7 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [perf/gif-to-video](https://skills.dawidolko.pl/rules/perf/gif-to-video/): Animations longer than a small icon are shipped as a muted, looping MP4 or WebM video, not as a GIF over 100 KiB.
 - [perf/img-dimensions](https://skills.dawidolko.pl/rules/perf/img-dimensions/): Every img has width and height attributes (or a CSS aspect ratio) so the browser reserves its space.
 - [perf/img-modern-format](https://skills.dawidolko.pl/rules/perf/img-modern-format/): Photos and large raster images are served as AVIF or WebP at the size they are shown, not as large JPEG or PNG files.
+- [perf/inp-not-fid](https://skills.dawidolko.pl/rules/perf/inp-not-fid/): Responsiveness is measured with INP (onINP); First Input Delay is retired and web-vitals 5 no longer exports onFID.
 - [perf/large-image](https://skills.dawidolko.pl/rules/perf/large-image/): An image file in the source stays under the image budget (250 KB by default); larger ones are resized or re-encoded.
 - [perf/layout-shift](https://skills.dawidolko.pl/rules/perf/layout-shift/): Nothing moves after it appears - space is reserved for images, embeds, ads and late content (CLS 0.1 or less).
 - [perf/lcp-image](https://skills.dawidolko.pl/rules/perf/lcp-image/): The LCP image is in the initial HTML, not lazy, and has fetchpriority="high"; a CSS background LCP image is preloaded.
@@ -147,6 +152,8 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [perf/no-legacy-javascript](https://skills.dawidolko.pl/rules/perf/no-legacy-javascript/): Do not ship polyfills and down-level transforms for features your target browsers already support; declare targets once.
 - [perf/no-whole-library-import](https://skills.dawidolko.pl/rules/perf/no-whole-library-import/): Client code does not import all of lodash or moment; use lodash-es, per-method imports, Intl or the platform.
 - [perf/render-blocking-script](https://skills.dawidolko.pl/rules/perf/render-blocking-script/): A script in the head loads with defer, async or type="module", never as a plain blocking script.
+- [perf/speculation-rules-unsafe-url](https://skills.dawidolko.pl/rules/perf/speculation-rules-unsafe-url/): Speculation rules leave out links that change something when they are fetched, such as sign out or add to cart.
+- [perf/speculation-rules-valid](https://skills.dawidolko.pl/rules/perf/speculation-rules-valid/): A speculationrules script holds valid JSON, each rule names its URLs or a where condition, and eagerness is a real value.
 - [perf/srcset-sizes](https://skills.dawidolko.pl/rules/perf/srcset-sizes/): A srcset with width descriptors (400w, 800w) comes with a sizes attribute that matches the image's displayed width.
 - [perf/third-party-async](https://skills.dawidolko.pl/rules/perf/third-party-async/): Third-party scripts load with async or defer (or a framework strategy such as lazyOnload), never as parser-blocking tags.
 - [perf/third-party-cost](https://skills.dawidolko.pl/rules/perf/third-party-cost/): Each third-party script earns its place, loads late, and heavy embeds (video, maps, chat) start as a lightweight facade.
@@ -157,20 +164,26 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [html/form-submit](https://skills.dawidolko.pl/rules/html/form-submit/): Fields sit in a form that is handled on its submit event with a submit button, so Enter, autofill and native validation work.
 - [html/icon-from-set](https://skills.dawidolko.pl/rules/html/icon-from-set/): When the project has an icon set (sprite, icon classes or an Icon component), markup uses it, never a hard-coded path to an icon file.
 - [html/input-type](https://skills.dawidolko.pl/rules/html/input-type/): An input for an email address, phone number or URL uses type email, tel or url, not text.
+- [html/invoker-target](https://skills.dawidolko.pl/rules/html/invoker-target/): popovertarget and commandfor sit on a button, name an element that exists, and ask for something that element can do.
 - [html/no-number-for-codes](https://skills.dawidolko.pl/rules/html/no-number-for-codes/): Codes made of digits (postal codes, card numbers, one-time codes, PINs) use type text with inputmode numeric, not type number.
 - [html/password-autocomplete](https://skills.dawidolko.pl/rules/html/password-autocomplete/): Password fields say current-password (sign-in) or new-password (sign-up, change) in autocomplete, and never use autocomplete off.
 - [html/picture-img](https://skills.dawidolko.pl/rules/html/picture-img/): Every picture element ends with an img that has src, alt, width and height; source elements alone render nothing.
 - [html/project-icons](https://skills.dawidolko.pl/rules/html/project-icons/): Icons use the project's generated icon classes (its icon classes), not separate SVG image files.
 - [html/required-select-placeholder](https://skills.dawidolko.pl/rules/html/required-select-placeholder/): A required single-choice select starts with an empty placeholder option (value=""), so the required check can fail.
 - [css/animate-composited](https://skills.dawidolko.pl/rules/css/animate-composited/): Animations and transitions change transform and opacity, not layout properties such as width, height, top, left or margin.
+- [css/animation-timeline-order](https://skills.dawidolko.pl/rules/css/animation-timeline-order/): animation-timeline and animation-range come after the animation shorthand, which resets them.
 - [css/asset-url](https://skills.dawidolko.pl/rules/css/asset-url/): In a bundled project, url() to images and fonts is a relative path or alias the bundler resolves, not a hard-coded root or public/ path.
 - [css/baseline-check](https://skills.dawidolko.pl/rules/css/baseline-check/): Before using a newer CSS feature, check its Baseline status against the project's browser targets and plan the fallback.
+- [css/closed-overlay-display](https://skills.dawidolko.pl/rules/css/closed-overlay-display/): display is never set on a dialog or a popover itself, only on its open state ([open], :popover-open), so a closed one stays hidden.
+- [css/container-query-container](https://skills.dawidolko.pl/rules/css/container-query-container/): Every @container size query has an ancestor with container-type to measure, and the container name it asks for is declared.
 - [css/container-type-size](https://skills.dawidolko.pl/rules/css/container-type-size/): Query containers use container-type inline-size; size is only for elements that get their height from elsewhere.
 - [css/design-tokens](https://skills.dawidolko.pl/rules/css/design-tokens/): Colours and spacing come from the project's tokens (custom properties or variables); a literal that has a token, or repeats, is a finding.
+- [css/discrete-transition](https://skills.dawidolko.pl/rules/css/discrete-transition/): A transition of display, overlay or content-visibility says allow-discrete, or the element vanishes before its exit animation.
 - [css/gap-over-margins](https://skills.dawidolko.pl/rules/css/gap-over-margins/): Space the children of a flex or grid container with gap, not with margins on the children and last-child exceptions.
+- [css/has-argument](https://skills.dawidolko.pl/rules/css/has-argument/): Never put another :has() or a pseudo-element inside :has(); the browser drops the whole rule.
 - [css/icon-from-set](https://skills.dawidolko.pl/rules/css/icon-from-set/): With a generated icon set, CSS uses its icon classes or mixin, never a url() hard-coded to an icon file.
 - [css/light-dark-color-scheme](https://skills.dawidolko.pl/rules/css/light-dark-color-scheme/): A project that uses light-dark() declares color-scheme (light dark) on :root or in a meta tag, or the dark values never apply.
-- [css/limited-needs-supports](https://skills.dawidolko.pl/rules/css/limited-needs-supports/): CSS that is not Baseline yet (anchor positioning) or only just became Baseline (scroll-driven animations) sits in @supports with a fallback.
+- [css/limited-needs-supports](https://skills.dawidolko.pl/rules/css/limited-needs-supports/): CSS that only just became Baseline (anchor positioning, scroll-driven animations) sits in @supports with a working fallback.
 - [css/logical-properties](https://skills.dawidolko.pl/rules/css/logical-properties/): Sites that run or may run right to left use logical properties (margin-inline-start, inset-inline-end), not left and right.
 - [css/nesting-no-concat](https://skills.dawidolko.pl/rules/css/nesting-no-concat/): In native CSS nesting, never build class names from "&" plus a suffix (&__title); write the full selector.
 - [css/no-fixed-height-text](https://skills.dawidolko.pl/rules/css/no-fixed-height-text/): Boxes that hold text do not combine a fixed height with hidden overflow; use min-height so enlarged or spaced text is not clipped.
@@ -180,10 +193,13 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [css/no-magic-numbers](https://skills.dawidolko.pl/rules/css/no-magic-numbers/): Offsets and spacing use the project's spacing scale or come from layout; hand-tuned one-off values such as top -7px are a finding.
 - [css/no-stale-prefixes](https://skills.dawidolko.pl/rules/css/no-stale-prefixes/): No hand-written vendor prefixes for features browsers support unprefixed (border-radius, transitions, transforms, flexbox, gradients).
 - [css/pause-auto-motion](https://skills.dawidolko.pl/rules/css/pause-auto-motion/): Anything that moves, blinks or scrolls on its own for more than five seconds (carousels, marquees, background video) can be paused.
+- [css/property-descriptors](https://skills.dawidolko.pl/rules/css/property-descriptors/): An @property rule has syntax, inherits and (unless the syntax is "") initial-value; without them it is ignored as a whole.
 - [css/reduced-motion](https://skills.dawidolko.pl/rules/css/reduced-motion/): Non-essential motion (entrance animations, parallax, smooth scrolling) respects prefers-reduced-motion.
 - [css/rem-helper](https://skills.dawidolko.pl/rules/css/rem-helper/): Font sizes and spacing use the project's px-to-rem helper (its rem function), not raw px.
 - [css/rem-units](https://skills.dawidolko.pl/rules/css/rem-units/): Font sizes are written in rem (or em), never px, in projects without a rem helper; with one, css/rem-helper applies.
+- [css/starting-style-order](https://skills.dawidolko.pl/rules/css/starting-style-order/): Put @starting-style after the rule it belongs to, or last inside it; placed before, it is overridden and nothing animates.
 - [css/unitless-line-height](https://skills.dawidolko.pl/rules/css/unitless-line-height/): line-height is a unitless number (for example 1.5), never px, em or a percentage, so it scales with each element's font size.
+- [css/view-transition-name-unique](https://skills.dawidolko.pl/rules/css/view-transition-name-unique/): Items of a rendered list never share one fixed view-transition-name; two visible elements with the same name cancel the transition.
 - [css/z-index-scale](https://skills.dawidolko.pl/rules/css/z-index-scale/): z-index values come from a named scale (custom properties or Sass variables), not ad hoc numbers such as 999 or 9999.
 - [responsive/dynamic-viewport-units](https://skills.dawidolko.pl/rules/responsive/dynamic-viewport-units/): A full-height layout uses 100dvh (or svh) instead of 100vh, which is taller than the visible area on mobile.
 - [responsive/no-fixed-wide-width](https://skills.dawidolko.pl/rules/responsive/no-fixed-wide-width/): No layout box gets a fixed width wider than 320 CSS px; cap it with max-width or min(100%, …) so the page reflows on narrow screens.
