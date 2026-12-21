@@ -10,7 +10,7 @@ metadata:
   requires: vue nuxt
   globs: "**/*.vue src/composables/**/*.ts src/composables/**/*.js"
   rules: "vue/require-v-for-key vue/no-index-key vue/no-v-if-with-v-for vue/no-mutating-props vue/ref-value-in-script vue/no-reactivity-loss vue/computed-pure vue/detailed-props vue/multi-word-names vue/link-for-navigation a11y/no-click-on-static a11y/input-label"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Vue components

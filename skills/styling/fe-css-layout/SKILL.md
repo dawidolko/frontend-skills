@@ -9,8 +9,8 @@ metadata:
   lane: A
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.vue **/*.svelte **/*.astro"
-  rules: "css/no-float-layout css/no-fixed-height-text css/container-type-size css/gap-over-margins css/logical-properties css/no-magic-numbers"
-  version: 0.1.0
+  rules: "css/no-float-layout css/no-fixed-height-text css/container-type-size css/container-query-container css/gap-over-margins css/logical-properties css/no-magic-numbers"
+  version: 0.2.0
 ---
 
 # CSS layout
@@ -23,7 +23,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 - Space items with `gap` on the container, not margins on children with `:last-child` resets (css/gap-over-margins).
 - Let content set heights: `min-height`, never a fixed `height` with `overflow: hidden` on text (css/no-fixed-height-text).
 - Prefer intrinsic grids, `repeat(auto-fit, minmax(min(18rem, 100%), 1fr))`, over breakpoint steps.
-- Components that live in slots of different widths respond with `@container`; use `container-type: inline-size` (css/container-type-size).
+- Components that live in slots of different widths respond with `@container`; the parent is the container, with `container-type: inline-size` and the name the query uses (css/container-type-size, css/container-query-container).
 - Align with `align-items`, `justify-content` and `place-items`, not with nudged offsets or negative margins (css/no-magic-numbers).
 - Line up nested parts across siblings (card titles, footers) with `subgrid`, not fixed heights.
 - Use logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) in new code, always in sites with right-to-left text (css/logical-properties).
@@ -40,7 +40,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Check
 
-- `npx github:dawidolko/frontend-skills audit --changed` reports float columns and clearfixes, fixed heights on text, size containers without a height and offsets off the spacing scale.
+- `npx github:dawidolko/frontend-skills audit --changed` reports float columns and clearfixes, fixed heights on text, size containers without a height, container queries with no container and offsets off the spacing scale.
 - By hand: resize from 320 px to a wide screen and zoom to 400%: nothing overlaps, nothing scrolls sideways except data tables and code; check the reading order with Tab.
 
 ## References

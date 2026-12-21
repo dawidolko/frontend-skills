@@ -10,7 +10,7 @@ metadata:
   requires: sass
   globs: "**/*.scss **/*.sass **/*.vue **/*.svelte **/*.astro"
   rules: "sass/no-import sass/no-global-builtins sass/no-legacy-color-functions sass/math-div sass/rem-helper css/rem-helper sass/no-extend-class sass/no-node-sass sass/custom-properties-for-themes"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Sass (SCSS)

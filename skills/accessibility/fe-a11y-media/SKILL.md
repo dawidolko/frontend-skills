@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html **/*.css **/*.scss"
   rules: "a11y/video-captions a11y/media-alternative a11y/no-autoplay-audio a11y/pause-auto-motion a11y/no-flash"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Media, motion and flashing

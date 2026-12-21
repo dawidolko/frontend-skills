@@ -1,0 +1,2 @@
+@property --angle { syntax: "<angle>"; }
+@property --tone { syntax: "<color>"; inherits: false; initial-value: var(--brand); }

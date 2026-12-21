@@ -13,12 +13,14 @@ The command must run with no dependencies and no network, and Claude's tokenizer
 - Fit: least squares over the five counts, no intercept, by `node tools/calibrate-tokens.mjs`.
 - Check: `node tools/calibrate-tokens.mjs --check` is part of `npm run check` and fails when the total error is above 10% or any file of 200 tokens or more is off by more than 25%.
 
-## Measured on 2026-11-11
+## Measured on 2026-11-11, version 0.1.0
 
 | Corpus | Files | o200k tokens | Estimated | Total error | Mean error per file | Worst file |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Markdown (fitted on) | 33 | 27,051 | 27,176 | +0.5% | 3.0% | −6.9% |
 | JavaScript under `cli/` (not fitted on) | | | | +2.4% | 3.2% | |
+
+For 0.2.0 (421 files, 2026-12-22) `node tools/calibrate-tokens.mjs --check` gives a total error of 3.9% and a worst file of 20.9%, inside the limits above.
 
 Commands: `node tools/calibrate-tokens.mjs`, and for the second row a one-off script that ran the same estimator on `cli/**/*.mjs`.
 
@@ -44,4 +46,4 @@ From `node cli/index.mjs tokens --all` on 2026-11-11:
 | `fe-html` | ~76 | ~869 | `document.md` ~1,289 |
 | `fe-react` | ~83 | ~794 | `react.md` ~1,070 |
 
-On the React fixture project with Claude Code and Cursor (41 matching skills on 2026-11-11), each agent always loads about 3,655 tokens (41 skill listings ~3,520 and the instruction block ~135); a glob rule file adds about 460 when a matching file is open (`tokens` on `fixtures/projects/react-vite` after `init`). The listings of all 50 skills come to ~4,219 (`tokens --all`).
+On the React fixture project with Claude Code and Cursor (43 matching skills on 2026-12-22), each agent always loads about 3,817 tokens (43 skill listings ~3,682 and the instruction block ~135); a glob rule file adds about 460 when a matching file is open (`tokens` on `fixtures/projects/react-vite` after `init`). The listings of all 52 skills come to ~4,381 (`tokens --all`).

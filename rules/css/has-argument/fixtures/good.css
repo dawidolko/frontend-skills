@@ -1,0 +1,4 @@
+.card:has(.media img) { display: grid; }
+.card:has(.media):has(img) { display: grid; }
+.link:has(.icon)::after { content: none; }
+.field:has(input:not(:placeholder-shown), [data-x="::before"]) { color: inherit; }

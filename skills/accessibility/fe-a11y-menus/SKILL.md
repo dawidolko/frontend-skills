@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/menu-not-for-site-nav a11y/popup-button-expanded a11y/menu-keyboard a11y/state-exposed a11y/link-is-link"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Navigation, disclosures and menus

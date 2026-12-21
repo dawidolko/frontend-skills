@@ -2,6 +2,29 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-22
+
+### Added
+
+- **Check code in the browser**: [skills.dawidolko.pl/check](https://skills.dawidolko.pl/check/) runs the audit engine of this repository on pasted HTML, JSX, Vue, Svelte, Astro, Angular, CSS, SCSS or Less, in the page, with nothing sent anywhere. `tools/bundle-engine.mjs` bundles `engine/core.mjs` and every check into one script, and a test proves it reports what the command reports on every fixture.
+- **`audit --lines`**: only the findings on lines added or edited since `--base`, for pull requests and for agents that should fix what they wrote.
+- **A baseline**: `audit --update-baseline` records today's findings in `.frontend-skills/baseline.json`; later audits report and fail only on new ones. Findings are remembered by the text of their line, so moved code stays quiet. `--no-baseline` shows everything.
+- **`audit --sarif <file>`**: the findings as SARIF 2.1.0 for GitHub code scanning and editor viewers.
+- 13 rules for newer platform features, each with a source, a check and fixtures: `css/closed-overlay-display`, `html/invoker-target`, `css/container-query-container`, `css/has-argument`, `css/starting-style-order`, `css/discrete-transition`, `css/property-descriptors`, `css/animation-timeline-order`, `css/view-transition-name-unique`, `perf/speculation-rules-valid`, `perf/speculation-rules-unsafe-url`, `perf/inp-not-fid` and `a11y/scroll-padding-sticky` (288 rules in all).
+- Two skills: `fe-popovers` (popover, dialog, invoker buttons, anchor positioning, entry and exit animation) and `fe-page-transitions` (speculation rules, view transitions, the back/forward cache), 52 in all.
+
+### Changed
+
+- `--changed` and `--lines` compare with the point where the branch left `--base`, so work that landed on the base since then is not counted as yours.
+- Baseline support data refreshed on 2026-12-22 (web-features 3.51.0): anchor positioning and cross-document view transitions are now Newly available, `light-dark()` is Widely available. `css/limited-needs-supports` keeps its meaning and says so.
+- `fe-review` runs `audit --lines`; `fe-fix` never updates the baseline to make an audit pass.
+- `init` mentions the baseline after a first audit with findings.
+
+### Fixed
+
+- Rules that look at the whole project (for example `css/light-dark-color-scheme`) saw only the changed files with `--changed` or a path and reported things defined elsewhere; they now see every file and report only inside the part you asked for.
+- Closing the output early (`| head`) no longer prints an error.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

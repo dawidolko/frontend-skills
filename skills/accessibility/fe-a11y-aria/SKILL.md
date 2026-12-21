@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/control-name a11y/prefer-native-element a11y/aria-valid a11y/aria-hidden-focusable a11y/aria-label-generic a11y/aria-ref-exists a11y/state-exposed a11y/status-message-live"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # ARIA, names and live regions

@@ -10,13 +10,14 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-8a00ad" alt="Licencja: MIT"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-8a00ad" alt="Node.js 20 lub nowszy">
   <img src="https://img.shields.io/badge/zale%C5%BCno%C5%9Bci-0-8a00ad" alt="Zależności w działaniu: 0">
-  <a href="https://skills.dawidolko.pl/pl/skills/"><img src="https://img.shields.io/badge/skille-50-2a1733" alt="50 skilli"></a>
-  <a href="https://skills.dawidolko.pl/pl/rules/"><img src="https://img.shields.io/badge/regu%C5%82y-275-2a1733" alt="275 reguł"></a>
+  <a href="https://skills.dawidolko.pl/pl/skills/"><img src="https://img.shields.io/badge/skille-52-2a1733" alt="52 skille"></a>
+  <a href="https://skills.dawidolko.pl/pl/rules/"><img src="https://img.shields.io/badge/regu%C5%82y-288-2a1733" alt="288 reguł"></a>
   <a href="#obsługiwani-agenci"><img src="https://img.shields.io/badge/agenci-17-2a1733" alt="17 agentów kodujących"></a>
 </p>
 
 <p align="center">
   <a href="https://skills.dawidolko.pl/pl/"><b>Strona</b></a> ·
+  <a href="https://skills.dawidolko.pl/pl/check/"><b>Sprawdź kod w przeglądarce</b></a> ·
   <a href="https://skills.dawidolko.pl/pl/rules/"><b>Słownik reguł</b></a> ·
   <a href="https://skills.dawidolko.pl/pl/how-it-works/">Jak to działa</a> ·
   <a href="README.md">English</a>
@@ -38,6 +39,7 @@ Skille i reguły są po angielsku, bo czytają je agenci; wszystko wokół nich 
 - [Przykładowy raport](#przykładowy-raport)
 - [Obsługiwani agenci](#obsługiwani-agenci)
 - [Słownik i jak reguły dopasowują się do projektu](#słownik-i-jak-reguły-dopasowują-się-do-projektu)
+- [Projekt, który już istnieje](#projekt-który-już-istnieje)
 - [Komendy](#komendy)
 - [Koszt w tokenach](#koszt-w-tokenach)
 - [Czego automatyczne testy nie zrobią](#czego-automatyczne-testy-nie-zrobią)
@@ -67,11 +69,11 @@ Od tej chwili agent czyta profil i skille, zanim napisze kod front-endu, urucham
 
 Prawdziwe sesje na [`fixtures/projects/react-vite`](fixtures/projects/react-vite), małym projekcie React, TypeScript i Tailwind z kilkoma typowymi błędami. Nagrane skryptem [`tools/record.mjs`](tools/record.mjs), który uruchamia komendę, zachowuje jej prawdziwy wynik i czas, i rysuje go jako animowany SVG (przy ograniczonym ruchu widać od razu ostatni ekran).
 
-**`init`**: wykrywa React 19, TypeScript i Tailwind, znajduje Claude Code i Cursora, instaluje 41 z 50 skilli w jednym folderze, który czytają oba, i uruchamia pierwszy audyt.
+**`init`**: wykrywa React 19, TypeScript i Tailwind, znajduje Claude Code i Cursora, instaluje 43 z 52 skilli w jednym folderze, który czytają oba, i uruchamia pierwszy audyt.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://skills.dawidolko.pl/media/init.png">
-  <img src="https://skills.dawidolko.pl/media/init.svg" alt="Terminal: frontend-skills init wykrywa react 19.3.1, typescript 7.0.2, tailwind, vitest i testing-library, instaluje 41 skilli dla Claude Code i Cursora w .claude/skills, zapisuje 165 plików, aktualizuje CLAUDE.md i uruchamia pierwszy audyt: 2 krytyczne, 3 poważne, 4 umiarkowane i 5 drobnych znalezisk." width="100%">
+  <img src="https://skills.dawidolko.pl/media/init.svg" alt="Terminal: frontend-skills init wykrywa react 19.3.1, typescript 7.0.2, tailwind, vitest i testing-library, instaluje 43 skille dla Claude Code i Cursora w .claude/skills, zapisuje 173 pliki, aktualizuje CLAUDE.md i uruchamia pierwszy audyt: 2 krytyczne, 3 poważne, 4 umiarkowane i 5 drobnych znalezisk." width="100%">
 </picture>
 
 **`audit`**: liczby według wagi, najczęstsze reguły, gdzie jest raport. Kod wyjścia to 1, bo coś ma wagę `serious` lub wyższą, więc CI może się na tym zatrzymać.
@@ -165,7 +167,7 @@ Gdy kilku agentów czyta ten sam folder, jedna kopia służy wszystkim; gdy dupl
 
 Każda reguła ma identyfikator, na przykład `a11y/img-alt`, `css/rem-helper` albo `perf/lcp-image-priority`, jedno zdanie, wagę (`critical`, `serious`, `moderate`, `minor`, ta sama skala co w axe-core) i co najmniej jedno źródło: WCAG 2.2 z numerem kryterium sukcesu, WAI-ARIA Authoring Practices, specyfikacje WHATWG i W3C, MDN, web.dev, dokumentację frameworka albo przewodniki stylu W3Schools. Tekst jest nasz własny; źródło jest podlinkowane. Ten sam identyfikator pojawia się w skillach, znaleziskach, `explain`, code review i w [słowniku na stronie](https://skills.dawidolko.pl/pl/rules/), więc człowiek i agent zawsze mówią o tym samym.
 
-Dziś: **275 reguł** w 23 obszarach (195 sprawdzanych w kodzie, 19 w przeglądarce, 61 do przejrzenia przez człowieka albo agenta) i **50 skilli**: dostępność (podstawy, ARIA, klawiatura, formularze, okna dialogowe, menu, zakładki i akordeony, comboboxy, tabele, multimedia, karuzele i powiadomienia, warstwa wizualna), podstawy (HTML, formularze, JavaScript, TypeScript, układy responsywne), stylowanie (architektura CSS, layout, nowoczesny CSS, Sass, Tailwind, ikony, animacje), wydajność (Core Web Vitals, Lighthouse, dostarczanie, fonty, obrazy), jakość (bezpieczeństwo, metadane SEO, internacjonalizacja, testy, narzędzia), frameworki (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, web components, pobieranie danych, stan) i praca (audyt, poprawki, review, nauka projektu, komponenty).
+Dziś: **288 reguł** w 23 obszarach (208 sprawdzanych w kodzie, 19 w przeglądarce, 61 do przejrzenia przez człowieka albo agenta) i **52 skille**: dostępność (podstawy, ARIA, klawiatura, formularze, okna dialogowe, menu, zakładki i akordeony, comboboxy, tabele, multimedia, karuzele i powiadomienia, warstwa wizualna), podstawy (HTML, formularze, popovery i nakładki, JavaScript, TypeScript, układy responsywne), stylowanie (architektura CSS, layout, nowoczesny CSS, Sass, Tailwind, ikony, animacje), wydajność (Core Web Vitals, Lighthouse, dostarczanie, fonty, obrazy, przejścia między stronami i prerendering), jakość (bezpieczeństwo, metadane SEO, internacjonalizacja, testy, narzędzia), frameworki (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, web components, pobieranie danych, stan) i praca (audyt, poprawki, review, nauka projektu, komponenty).
 
 **Reguły używają narzędzi Twojego projektu.** `init` zapisuje znalezione helpery, a reguły, które od nich zależą, podają je w poprawce. Na [`fixtures/projects/scss-helpers`](fixtures/projects/scss-helpers), gdzie jest funkcja Sass `rem-calc()` i font z ikonami z Fantasticona z prefiksem `ico-`, blok wczytywany przez każdego agenta dostaje:
 
@@ -186,6 +188,18 @@ minor  html/project-icons  index.html:9             This icon is an image file; 
 
 Wykrywane helpery: funkcja px na rem (`rem-calc`, `rem`, `to-rem`, `px-to-rem`…), krok budowania zamieniający px na rem, font z ikonami albo sprite SVG, pliki design tokenów i custom properties. Jeśli któregoś brakuje albo jest błędny, popraw `profile.helpers` i ustaw `"source": "person"`; Twój wpis przetrwa kolejne uruchomienia. Lekcje, które potwierdzisz (`learn --lesson "…"`), trafiają do `.frontend-skills/lessons.md`, który każdy skill czyta jako pierwszy.
 
+## Projekt, który już istnieje
+
+Projekt, który nigdy nie miał audytu, zaczyna od długiej listy, a nikt nie poprawi 300 znalezisk w jedno popołudnie. Trzy opcje sprawiają, że audyt przydaje się od pierwszego dnia:
+
+```sh
+npx github:dawidolko/frontend-skills audit --lines --base main     # tylko to, co ta gałąź dodała albo zmieniła
+npx github:dawidolko/frontend-skills audit --update-baseline       # przyjmij dzisiejsze znaleziska, błąd tylko przy nowych
+npx github:dawidolko/frontend-skills audit --sarif frontend.sarif  # dla GitHub code scanning i edytorów
+```
+
+Punkt odniesienia to jeden plik, `.frontend-skills/baseline.json`, który commitujesz. Pamięta każde znalezisko po treści jego linii, więc przeniesienie kodu nie przywraca starych znalezisk, a zmiana linii już tak. `--no-baseline` pokazuje znowu wszystko. Jeden plik sprawdzisz bez instalowania czegokolwiek: wklej go na [skills.dawidolko.pl/pl/check](https://skills.dawidolko.pl/pl/check/). Ten sam silnik działa w Twojej przeglądarce i kod z niej nie wychodzi.
+
 ## Komendy
 
 Każda komenda przyjmuje `--cwd <katalog>` i `--help`; wynik jest domyślnie krótki, a `--json` daje wynik dla maszyn tam, gdzie ma to sens.
@@ -193,7 +207,7 @@ Każda komenda przyjmuje `--cwd <katalog>` i `--help`; wynik jest domyślnie kr�
 | Komenda | Co robi |
 | --- | --- |
 | `init` | Wykrywa stos i agentów, zapisuje profil, pokazuje plan, instaluje, uruchamia pierwszy audyt. `--agents a,b`, `--format skills\|rules\|both`, `--dry-run`, `--yes`. |
-| `audit [ścieżka]` | Sprawdza kod i zapisuje `frontend-report.md`. `--changed` (tylko pliki zmienione względem `--base`), `--json`, `--fail-on <waga>`, `--url <adres>` dla Lighthouse i axe-core na działającej stronie (pobierane dopiero po Twojej zgodzie). |
+| `audit [ścieżka]` | Sprawdza kod i zapisuje `frontend-report.md`. `--changed` (tylko pliki zmienione względem `--base`), `--lines` (tylko znaleziska w liniach, które dodałeś albo zmieniłeś), `--update-baseline`, `--sarif <plik>`, `--json`, `--fail-on <waga>`, `--url <adres>` dla Lighthouse i axe-core na działającej stronie (pobierane dopiero po Twojej zgodzie). |
 | `explain <id reguły>` | Reguła: powód, poprawka, przykłady, źródła i skill, który jej uczy. |
 | `list` | Skille pasujące do projektu z kosztem w tokenach; `--all` dla wszystkich, `--rules` dla słownika. |
 | `learn` | Wykrywa stos ponownie po zmianie albo zapisuje potwierdzoną lekcję przez `--lesson`. |
@@ -208,17 +222,17 @@ Kody wyjścia `audit`: `0` nic na poziomie `--fail-on` lub wyżej (domyślnie `s
 
 Agent zawsze płaci za listę nazw i opisów skilli oraz blok instrukcji; treść skilla jest wczytywana dopiero, gdy agent go używa, a plik referencyjny dopiero, gdy potrzebuje go konkretny krok. Budżety pilnuje `npm run check`: najwyżej 400 znaków na opis, 1800 tokenów na `SKILL.md`, 250 tokenów na blok instrukcji.
 
-Zmierzone 11 listopada 2026 na `fixtures/projects/react-vite` po `init` (Claude Code i Cursor, 41 skilli) komendą `npx github:dawidolko/frontend-skills tokens`:
+Zmierzone 22 grudnia 2026 na `fixtures/projects/react-vite` po `init` (Claude Code i Cursor, 43 skille) komendą `npx github:dawidolko/frontend-skills tokens`:
 
 | Co | Kiedy jest wczytywane | Tokeny |
 | --- | --- | ---: |
-| 41 opisów skilli + blok instrukcji | zawsze, w każdym agencie | ~3655 (~3520 + ~135) |
+| 43 opisy skilli + blok instrukcji | zawsze, w każdym agencie | ~3817 (~3682 + ~135) |
 | jeden plik reguł ograniczony do plików | gdy otwarty jest pasujący plik | ~460 |
-| treść jednego skilla | gdy agent używa skilla | od ~670 do ~1127 |
+| treść jednego skilla | gdy agent używa skilla | od ~689 do ~1157 |
 | jeden plik referencyjny | gdy potrzebuje go krok | od ~731 do ~2711 |
-| opisy wszystkich 50 skilli | gdyby zainstalować wszystkie | ~4219 |
+| opisy wszystkich 52 skilli | gdyby zainstalować wszystkie | ~4381 |
 
-Liczby pochodzą z estymatora samej komendy, skalibrowanego na tokenizerze o200k (łączny błąd +0,5% na Markdownie tego repozytorium; metoda w [`docs/tokens.md`](docs/tokens.md)). Tokenizery innych modeli liczą trochę inaczej, więc służą do porównań, nie do przewidywania rachunku. `tokens --all` wypisuje koszt każdego skilla w pakiecie; `--format skills` to najtańsza instalacja.
+Liczby pochodzą z estymatora samej komendy, skalibrowanego na tokenizerze o200k (łączny błąd 3,9% na Markdownie tego repozytorium; metoda w [`docs/tokens.md`](docs/tokens.md)). Tokenizery innych modeli liczą trochę inaczej, więc służą do porównań, nie do przewidywania rachunku. `tokens --all` wypisuje koszt każdego skilla w pakiecie; `--format skills` to najtańsza instalacja.
 
 ## Czego automatyczne testy nie zrobią
 

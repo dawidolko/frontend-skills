@@ -1,6 +1,6 @@
 {
   "name": "frontend-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skills and a rule dictionary for AI coding agents that write front-end code, fitted to your project's stack and checked by a static audit.",
   "type": "module",
   "license": "MIT",

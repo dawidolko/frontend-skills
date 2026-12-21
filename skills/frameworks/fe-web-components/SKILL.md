@@ -10,7 +10,7 @@ metadata:
   requires: lit webc
   globs: "**/*.js **/*.ts **/*.css **/*.html"
   rules: "webc/valid-name webc/constructor-no-attributes webc/host-hidden webc/lit-class-fields webc/lit-immutable-updates webc/lit-unsafe-html webc/no-customized-builtins webc/form-associated webc/aria-idrefs-same-tree"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Web components and Lit

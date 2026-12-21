@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "perf/font-display perf/font-woff2 perf/font-preload-crossorigin perf/font-preconnect perf/font-fallback-metrics css/asset-url"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Web fonts

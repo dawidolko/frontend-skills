@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/carousel-controls a11y/pause-auto-motion a11y/toast-timing a11y/status-message-live a11y/control-name"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Carousels and toasts

@@ -1,0 +1,9 @@
+/* Layout only in the open state, or on something inside. */
+dialog { flex-direction: column; }
+dialog[open] { display: flex; }
+.menu[popover]:popover-open { display: grid; }
+dialog .body { display: grid; }
+dialog::backdrop { display: block; }
+dialog-shell { display: block; }
+.sheet { & dialog[open] { display: grid; } }
+@media print { dialog { display: none; } }

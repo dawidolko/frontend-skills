@@ -10,13 +10,14 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-8a00ad" alt="Licence: MIT"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-8a00ad" alt="Node.js 20 or newer">
   <img src="https://img.shields.io/badge/runtime%20deps-0-8a00ad" alt="Runtime dependencies: 0">
-  <a href="https://skills.dawidolko.pl/skills/"><img src="https://img.shields.io/badge/skills-50-2a1733" alt="50 skills"></a>
-  <a href="https://skills.dawidolko.pl/rules/"><img src="https://img.shields.io/badge/rules-275-2a1733" alt="275 rules"></a>
+  <a href="https://skills.dawidolko.pl/skills/"><img src="https://img.shields.io/badge/skills-52-2a1733" alt="52 skills"></a>
+  <a href="https://skills.dawidolko.pl/rules/"><img src="https://img.shields.io/badge/rules-288-2a1733" alt="288 rules"></a>
   <a href="#supported-agents"><img src="https://img.shields.io/badge/agents-17-2a1733" alt="17 coding agents"></a>
 </p>
 
 <p align="center">
   <a href="https://skills.dawidolko.pl"><b>Website</b></a> ·
+  <a href="https://skills.dawidolko.pl/check/"><b>Check code in the browser</b></a> ·
   <a href="https://skills.dawidolko.pl/rules/"><b>Rule dictionary</b></a> ·
   <a href="https://skills.dawidolko.pl/how-it-works/">How it works</a> ·
   <a href="README.pl.md">Polski</a>
@@ -36,6 +37,7 @@ It helps you work towards WCAG 2.2 AA, good Lighthouse results and layouts that 
 - [An example report](#an-example-report)
 - [Supported agents](#supported-agents)
 - [The dictionary, and how rules adapt to your project](#the-dictionary-and-how-rules-adapt-to-your-project)
+- [An existing project](#an-existing-project)
 - [Commands](#commands)
 - [Token cost](#token-cost)
 - [What automated checks cannot do](#what-automated-checks-cannot-do)
@@ -65,11 +67,11 @@ From then on your agent reads the profile and the skills before it writes front-
 
 Real sessions on [`fixtures/projects/react-vite`](fixtures/projects/react-vite), a small React, TypeScript and Tailwind project with a few typical mistakes. Recorded with [`tools/record.mjs`](tools/record.mjs), which runs the command, keeps its real output and timing, and draws it as an animated SVG (with reduced motion, the final screen is shown).
 
-**`init`**: detects React 19, TypeScript and Tailwind, finds Claude Code and Cursor, installs 41 of the 50 skills into one folder both read, and runs the first audit.
+**`init`**: detects React 19, TypeScript and Tailwind, finds Claude Code and Cursor, installs 43 of the 52 skills into one folder both read, and runs the first audit.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://skills.dawidolko.pl/media/init.png">
-  <img src="https://skills.dawidolko.pl/media/init.svg" alt="Terminal: frontend-skills init detects react 19.3.1, typescript 7.0.2, tailwind, vitest and testing-library, installs 41 skills for Claude Code and Cursor into .claude/skills, writes 165 files, updates CLAUDE.md and runs the first audit: 2 critical, 3 serious, 4 moderate, 5 minor findings." width="100%">
+  <img src="https://skills.dawidolko.pl/media/init.svg" alt="Terminal: frontend-skills init detects react 19.3.1, typescript 7.0.2, tailwind, vitest and testing-library, installs 43 skills for Claude Code and Cursor into .claude/skills, writes 173 files, updates CLAUDE.md and runs the first audit: 2 critical, 3 serious, 4 moderate, 5 minor findings." width="100%">
 </picture>
 
 **`audit`**: counts by severity, the rules found most, where the report is. The exit code is 1 because something is at `serious` or above, so CI can stop on it.
@@ -163,7 +165,7 @@ When several agents read the same folder, one copy serves them all; when a dupli
 
 Every rule has an id such as `a11y/img-alt`, `css/rem-helper` or `perf/lcp-image-priority`, one sentence, a severity (`critical`, `serious`, `moderate`, `minor`, the scale axe-core uses) and at least one source: WCAG 2.2 with the success criterion, WAI-ARIA Authoring Practices, the WHATWG and W3C specifications, MDN, web.dev, the framework's own docs or the W3Schools style guides. The prose is our own; the source is linked. The same id is used in skills, findings, `explain`, reviews and the [website's dictionary](https://skills.dawidolko.pl/rules/), so a person and an agent always talk about the same thing.
 
-Today: **275 rules** in 23 areas (195 checked in the source, 19 in the browser, 61 reviewed by a person or the agent) and **50 skills**: accessibility (core, ARIA, keyboard, forms, dialogs, menus, tabs and accordions, comboboxes, tables, media, carousels and toasts, visual design), foundations (HTML, forms, JavaScript, TypeScript, responsive layout), styling (CSS architecture, layout, modern CSS, Sass, Tailwind, icons, motion), performance (Core Web Vitals, Lighthouse, delivery, fonts, images), quality (security, SEO metadata, internationalisation, testing, tooling), frameworks (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, web components, data fetching, state) and workflow (audit, fix, review, learn, component).
+Today: **288 rules** in 23 areas (208 checked in the source, 19 in the browser, 61 reviewed by a person or the agent) and **52 skills**: accessibility (core, ARIA, keyboard, forms, dialogs, menus, tabs and accordions, comboboxes, tables, media, carousels and toasts, visual design), foundations (HTML, forms, popovers and overlays, JavaScript, TypeScript, responsive layout), styling (CSS architecture, layout, modern CSS, Sass, Tailwind, icons, motion), performance (Core Web Vitals, Lighthouse, delivery, fonts, images, page transitions and prerendering), quality (security, SEO metadata, internationalisation, testing, tooling), frameworks (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, web components, data fetching, state) and workflow (audit, fix, review, learn, component).
 
 **Rules follow your project's own tools.** `init` records helpers it finds, and the rules that depend on one name it in their fix. On [`fixtures/projects/scss-helpers`](fixtures/projects/scss-helpers), which has a `rem-calc()` Sass function and a Fantasticon icon font with the prefix `ico-`, the always-on block every agent reads gets:
 
@@ -184,6 +186,18 @@ minor  html/project-icons  index.html:9             This icon is an image file; 
 
 Detected helpers: a px-to-rem function (`rem-calc`, `rem`, `to-rem`, `px-to-rem`…), a px-to-rem build step, an icon font or SVG sprite build, design token files and custom properties. If one was missed or is wrong, edit `profile.helpers` and set `"source": "person"`; your entry survives later runs. Lessons you confirm (`learn --lesson "…"`) go to `.frontend-skills/lessons.md`, which every skill reads first.
 
+## An existing project
+
+A project that never had an audit starts with a long list, and nobody fixes 300 findings in one afternoon. Three options keep the audit useful from the first day:
+
+```sh
+npx github:dawidolko/frontend-skills audit --lines --base main     # only what this branch added or edited
+npx github:dawidolko/frontend-skills audit --update-baseline       # accept today's findings, fail only on new ones
+npx github:dawidolko/frontend-skills audit --sarif frontend.sarif  # for GitHub code scanning and editor viewers
+```
+
+The baseline is one file, `.frontend-skills/baseline.json`, that you commit. It remembers each finding by the text of its line, so moving code around keeps old findings quiet and editing the line brings them back. `--no-baseline` shows everything again. To check one file with nothing installed, paste it on [skills.dawidolko.pl/check](https://skills.dawidolko.pl/check/): the same engine runs in your browser and the code stays there.
+
 ## Commands
 
 All commands take `--cwd <dir>` and `--help`; output is short by default and `--json` gives machine output where it makes sense.
@@ -191,7 +205,7 @@ All commands take `--cwd <dir>` and `--help`; output is short by default and `--
 | Command | What it does |
 | --- | --- |
 | `init` | Detect the stack and the agents, write the profile, show the plan, install, run the first audit. `--agents a,b`, `--format skills\|rules\|both`, `--dry-run`, `--yes`. |
-| `audit [path]` | Check the source and write `frontend-report.md`. `--changed` (only files changed against `--base`), `--json`, `--fail-on <level>`, `--url <address>` for Lighthouse and axe-core on a running page (fetched only after you agree). |
+| `audit [path]` | Check the source and write `frontend-report.md`. `--changed` (only files changed against `--base`), `--lines` (only findings on lines you added or edited), `--update-baseline`, `--sarif <file>`, `--json`, `--fail-on <level>`, `--url <address>` for Lighthouse and axe-core on a running page (fetched only after you agree). |
 | `explain <rule id>` | The rule: why, fix, examples, sources and the skill that teaches it. |
 | `list` | The skills that fit this project with their token cost; `--all` for every skill, `--rules` for the dictionary. |
 | `learn` | Re-detect the stack after it changed, or record a confirmed lesson with `--lesson`. |
@@ -206,17 +220,17 @@ Exit codes of `audit`: `0` nothing at or above `--fail-on` (default `serious`), 
 
 What an agent always pays for is the list of skill names and descriptions plus the instruction block; a skill's body is loaded only when the agent uses it, and its reference file only when a step needs it. The budgets are enforced by `npm run check`: at most 400 characters per description, 1,800 tokens per `SKILL.md`, 250 tokens for the instruction block.
 
-Measured on 2026-11-11 on `fixtures/projects/react-vite` after `init` (Claude Code and Cursor, 41 skills), with `npx github:dawidolko/frontend-skills tokens`:
+Measured on 2026-12-22 on `fixtures/projects/react-vite` after `init` (Claude Code and Cursor, 43 skills), with `npx github:dawidolko/frontend-skills tokens`:
 
 | What | When it is loaded | Tokens |
 | --- | --- | ---: |
-| 41 skill listings + instruction block | always, per agent | ~3,655 (~3,520 + ~135) |
+| 43 skill listings + instruction block | always, per agent | ~3,817 (~3,682 + ~135) |
 | one glob-scoped rule file | while a matching file is open | ~460 |
-| one skill body | when the agent uses the skill | ~670 to ~1,127 |
+| one skill body | when the agent uses the skill | ~689 to ~1,157 |
 | one reference file | when a step needs it | ~731 to ~2,711 |
-| all 50 skill listings | if every skill were installed | ~4,219 |
+| all 52 skill listings | if every skill were installed | ~4,381 |
 
-The numbers come from the command's own estimator, calibrated on the o200k tokenizer (total error +0.5% on this repository's Markdown; method in [`docs/tokens.md`](docs/tokens.md)). Other models' tokenizers count somewhat differently, so use them to compare, not to predict a bill. `tokens --all` prints the cost of every skill in the package; `--format skills` is the cheapest install.
+The numbers come from the command's own estimator, calibrated on the o200k tokenizer (total error 3.9% on this repository's Markdown; method in [`docs/tokens.md`](docs/tokens.md)). Other models' tokenizers count somewhat differently, so use them to compare, not to predict a bill. `tokens --all` prints the cost of every skill in the package; `--format skills` is the cheapest install.
 
 ## What automated checks cannot do
 

@@ -10,7 +10,7 @@ metadata:
   requires: tailwind
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css"
   rules: "tailwind/no-dynamic-class tailwind/conflicting-utilities tailwind/theme-tokens tailwind/sr-only-label tailwind/hover-only-reveal tailwind/motion-safe tailwind/v4-entry tailwind/no-preprocessor tailwind/components-over-apply a11y/focus-visible"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Tailwind CSS

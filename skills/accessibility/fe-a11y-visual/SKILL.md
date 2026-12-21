@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "a11y/color-contrast a11y/non-text-contrast a11y/no-color-only a11y/target-size a11y/reflow a11y/text-spacing a11y/font-size-relative a11y/hover-content-dismissible"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Contrast, colour, size and reflow

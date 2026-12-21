@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/input-label a11y/autocomplete-valid a11y/form-errors html/button-type"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Accessible forms

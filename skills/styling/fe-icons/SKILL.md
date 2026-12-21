@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html **/icons/*.svg"
   rules: "html/icon-from-set html/project-icons js/asset-import a11y/img-alt"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Icons

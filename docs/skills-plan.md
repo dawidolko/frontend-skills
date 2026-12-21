@@ -17,6 +17,7 @@ Status: ✅ written (reference examples), ⬜ to write. Every skill follows `doc
 | ✅ `fe-images` | performance | web | Formats (AVIF, WebP), `srcset`/`sizes`, `<picture>`, lazy loading, the LCP image, SVG. Owns `perf/img-dimensions`, `perf/large-image`, `perf/lcp-image-priority`, `perf/srcset-sizes`, `perf/img-modern-format`, `perf/gif-to-video`, `html/picture-img`. |
 | ✅ `fe-fonts` | performance | web | Self-hosting, `font-display`, preload, subsetting, variable fonts, fallback metrics. Owns `perf/font-display`. |
 | ✅ `fe-motion` | styling | web | Animating compositor properties, `prefers-reduced-motion`, View Transitions, scroll-driven animations. |
+| ✅ `fe-popovers` | foundations | web | Overlays on the platform: `popover`, `<dialog>`, invoker buttons, anchor positioning, entry and exit animation. Added in 0.2.0. |
 
 ## Lane B: JavaScript, TypeScript, frameworks, styling tools, state and data
 
@@ -80,6 +81,7 @@ An icon component helper (`<Icon name>` over a sprite or `unplugin-icons`) is no
 | ✅ `fe-core-web-vitals` | performance | web | LCP (≤ 2.5 s), INP (≤ 200 ms), CLS (≤ 0.1) at the 75th percentile: causes and fixes per framework. |
 | ✅ `fe-lighthouse` | performance | web | Running Lighthouse 13 locally and in CI, reading the score (weights: TBT 30, LCP 25, CLS 25, FCP 10, SI 10), budgets. |
 | ✅ `fe-perf-delivery` | performance | web | JavaScript and CSS delivery, code splitting, hydration cost, third-party scripts, caching and resource hints; cites `perf/render-blocking-script` (owned by `fe-html`). |
+| ✅ `fe-page-transitions` | performance | web | Speculation rules, view transitions between and inside pages, the back/forward cache, kept safe for sign-out links and analytics. Added in 0.2.0. |
 | ✅ `fe-seo-metadata` | quality | web | Titles, descriptions, canonical, Open Graph, structured data, sitemap and robots, per framework. |
 | ✅ `fe-i18n` | quality | web | `lang` and `dir`, `Intl` formatting, message formats, RTL with logical properties, framework i18n libraries. |
 | ✅ `fe-security` | quality | web | XSS sinks (`innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html}`), CSP, Trusted Types, SRI, third-party code. |

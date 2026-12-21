@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.js **/*.mjs **/*.cjs **/*.jsx **/*.ts **/*.tsx"
   rules: "js/strict-equality js/no-var js/no-eval js/document-write js/feature-detect js/throw-error-objects js/fetch-check-ok js/no-empty-catch js/no-floating-promises js/no-inline-handlers js/passive-listeners js/listener-cleanup js/asset-import"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # JavaScript in the browser

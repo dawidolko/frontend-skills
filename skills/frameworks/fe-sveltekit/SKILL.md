@@ -10,7 +10,7 @@ metadata:
   requires: sveltekit
   globs: "src/routes/**/* src/hooks*.* src/app.html src/lib/**/* vite.config.* svelte.config.*"
   rules: "svelte/kit-shared-server-state svelte/kit-form-actions svelte/kit-page-title svelte/kit-app-state svelte/kit-load-waterfall js/asset-import js/fetch-check-ok"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # SvelteKit apps

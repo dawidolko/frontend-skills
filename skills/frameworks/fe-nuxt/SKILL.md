@@ -10,7 +10,7 @@ metadata:
   requires: nuxt
   globs: "**/*.vue app/**/*.ts app/**/*.js server/**/*.ts **/nuxt.config.ts **/nuxt.config.js **/nuxt.config.mjs"
   rules: "nuxt/no-bare-fetch-in-setup nuxt/fetch-composable-in-handler nuxt/async-data-key nuxt/no-module-scope-state nuxt/no-browser-api-in-setup nuxt/runtime-config-not-process-env nuxt/public-runtime-config nuxt/route-announcer vue/link-for-navigation js/asset-import"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Nuxt apps

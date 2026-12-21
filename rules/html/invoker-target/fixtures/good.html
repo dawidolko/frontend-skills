@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><title>Invokers</title></head>
+<body>
+<button type="button" popovertarget="menu" popovertargetaction="toggle">Menu</button>
+<input type="button" value="Menu" popovertarget="menu">
+<button type="button" commandfor="menu" command="toggle-popover">Menu</button>
+<button type="button" commandfor="cart" command="show-modal">Cart</button>
+<button type="button" commandfor="photo" command="--rotate-left">Rotate</button>
+<div id="menu" popover>…</div>
+<dialog id="cart" aria-label="Cart"><button type="button" commandfor="cart" command="request-close">Close</button></dialog>
+<img id="photo" src="photo.jpg" alt="A fern" width="400" height="300">
+</body>
+</html>

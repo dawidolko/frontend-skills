@@ -1,6 +1,6 @@
 /*
- * css/limited-needs-supports: reports the first declaration in a rule that uses anchor positioning (not Baseline
- * on 2026-11-11) or scroll-driven animation timelines (Baseline only since 2026-10-27) when the rule is not inside
+ * css/limited-needs-supports: reports the first declaration in a rule that uses anchor positioning (Baseline
+ * only since 2026-12-08) or scroll-driven animation timelines (since 2026-10-27) when the rule is not inside
  * an @supports block. Without support these declarations are dropped, so the element needs a working fallback.
  */
 const PROP =

@@ -9,8 +9,8 @@ metadata:
   lane: C
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html **/*.css **/*.scss"
-  rules: "a11y/no-click-on-static a11y/link-is-link a11y/positive-tabindex a11y/focus-visible a11y/focus-not-obscured a11y/skip-link a11y/no-keyboard-trap a11y/focus-route-change a11y/scrollable-region-focusable"
-  version: 0.1.0
+  rules: "a11y/no-click-on-static a11y/link-is-link a11y/positive-tabindex a11y/focus-visible a11y/focus-not-obscured a11y/scroll-padding-sticky a11y/skip-link a11y/no-keyboard-trap a11y/focus-route-change a11y/scrollable-region-focusable"
+  version: 0.2.0
 ---
 
 # Keyboard access and focus
@@ -23,7 +23,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 - Never `<a>` without `href`, with `href="#"` or `javascript:` as a button (a11y/link-is-link).
 - Never `tabindex` above 0; fix the order in the DOM, and keep CSS `order` and `*-reverse` from scrambling it (a11y/positive-tabindex).
 - Never remove the outline without a visible `:focus-visible` style of at least 3:1 contrast (a11y/focus-visible).
-- Sticky headers, footers and banners never cover the focused element: set `scroll-padding` (a11y/focus-not-obscured).
+- Sticky headers, footers and banners never cover the focused element: set `scroll-padding` (a11y/focus-not-obscured, a11y/scroll-padding-sticky).
 - Layouts with repeated navigation start with a working "Skip to main content" link (a11y/skip-link).
 - Focus can always leave a component with Tab or Escape; only an open modal traps it (a11y/no-keyboard-trap).
 - After a client-side route change, move focus to the new heading or `<main>` (a11y/focus-route-change).
@@ -42,7 +42,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Check
 
-- `npx github:dawidolko/frontend-skills audit --changed` finds clickable `div`s, fake links, positive `tabindex` and removed outlines.
+- `npx github:dawidolko/frontend-skills audit --changed` finds clickable `div`s, fake links, positive `tabindex`, removed outlines and sticky headers with no `scroll-padding`.
 - `audit --url <page>` adds axe-core results (skip link, scrollable regions).
 - By hand, for every change: unplug the mouse, Tab and Shift+Tab through the page; every control is reachable, visible when focused, works with Enter or Space, and Escape closes what it opened.
 

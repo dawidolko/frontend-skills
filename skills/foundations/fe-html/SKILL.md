@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.htm **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "html/doctype html/button-type a11y/html-lang a11y/page-title a11y/img-alt perf/render-blocking-script"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # HTML documents and semantics

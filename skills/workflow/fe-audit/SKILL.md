@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/frontend-report.md **/.frontend-skills/**"
   rules: "a11y/control-name a11y/input-label a11y/img-alt a11y/color-contrast perf/lcp-image"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Audit the project
@@ -31,8 +31,9 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Do this
 
-1. `npx github:dawidolko/frontend-skills audit --json` (add `--changed` for only the changed files). Exit code 1 means something is at or above `failOn`; 2 is a usage error; 3 means a requested tool is missing.
-2. Read `counts`, then each entry of `rules`: severity `s`, `fix`, locations `at` (`file:line`).
+1. `npx github:dawidolko/frontend-skills audit --json` (add `--changed` for only the changed files, `--lines` for only the changed lines). Exit code 1 means something is at or above `failOn`; 2 is a usage error; 3 means a requested tool is missing.
+2. Read `counts`, then each entry of `rules`: severity `s`, `fix`, locations `at` (`file:line`). A `baseline` key means older findings are left out; say how many.
+   An old project with hundreds of findings: offer `audit --update-baseline`, so later runs fail only on new ones.
 3. If a dev or preview server is running and the person agrees: `audit --url http://localhost:5173/ --json` for contrast, rendered names, Lighthouse scores and lab metrics.
 4. Write a short summary: counts by severity, the five rules that matter most with their fix and count, the shared components to fix first, the manual checklist.
 5. Point to `frontend-report.md` for the full list with sources, and to `explain <id>` for any rule.

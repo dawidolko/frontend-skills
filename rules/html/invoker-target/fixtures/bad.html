@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><title>Invokers</title></head>
+<body>
+<a href="#menu" popovertarget="menu">Menu</a>
+<button type="button" popovertarget="mneu">Menu</button>
+<button type="button" popovertarget="panel">Panel</button>
+<button type="button" commandfor="panel" command="show-modal">Open</button>
+<button type="button" commandfor="cart" command="open">Cart</button>
+<button type="button" command="close">Close</button>
+<div id="menu" popover>…</div>
+<div id="panel">…</div>
+<dialog id="cart" aria-label="Cart">…</dialog>
+</body>
+</html>

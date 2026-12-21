@@ -9,8 +9,8 @@ metadata:
   lane: A
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
-  rules: "css/animate-composited css/reduced-motion css/pause-auto-motion css/limited-needs-supports"
-  version: 0.1.0
+  rules: "css/animate-composited css/reduced-motion css/pause-auto-motion css/limited-needs-supports css/animation-timeline-order"
+  version: 0.2.0
 ---
 
 # Motion and animation
@@ -22,8 +22,8 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 - Animate `transform` (`translate`, `scale`, `rotate`) and `opacity`, never `width`, `height`, `top`, `left` or `margin` (css/animate-composited).
 - Non-essential motion runs only under `@media (prefers-reduced-motion: no-preference)` or is toned down under `reduce` (css/reduced-motion).
 - Anything that moves on its own for more than five seconds has a pause control and stops on focus and hover (css/pause-auto-motion).
-- Scroll-driven animations and anchor-positioned effects sit in `@supports` with a still fallback (css/limited-needs-supports).
-- Call `document.startViewTransition` only after checking it exists; cross-document view transitions are an enhancement.
+- Scroll-driven animations and anchor-positioned effects sit in `@supports` with a still fallback (css/limited-needs-supports); `animation-timeline` comes after the `animation` shorthand (css/animation-timeline-order).
+- Call `document.startViewTransition` only after checking it exists; for page-to-page transitions see `fe-page-transitions`.
 - Keep UI transitions short (about 150–300 ms) and purposeful; never animate for its own sake.
 - Entry effects use `@starting-style`, exit effects `transition-behavior: allow-discrete`, not timers.
 - `will-change` only to fix a measured problem, never on many elements.

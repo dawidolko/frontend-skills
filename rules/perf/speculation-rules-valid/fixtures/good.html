@@ -1,0 +1,6 @@
+<p>Rules a browser reads.</p>
+<script type="speculationrules">
+{ "prefetch": [{ "urls": ["/next"], "eagerness": "immediate" }],
+  "prerender": [{ "where": { "and": [{ "href_matches": "/blog/*" }, { "not": { "selector_matches": ".no-prerender" } }] }, "eagerness": "moderate" }] }
+</script>
+<script type="speculationrules">{{ rules | json }}</script>

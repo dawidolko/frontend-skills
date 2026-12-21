@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/robots.txt **/sitemap*.xml"
   rules: "seo/title-unique seo/meta-description seo/canonical-valid seo/indexable seo/http-status seo/hreflang-valid seo/jsonld-valid seo/jsonld-type-supported seo/og-absolute-url a11y/link-is-link"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # SEO and metadata

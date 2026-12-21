@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/dialog-native a11y/dialog-name a11y/dialog-focus a11y/aria-hidden-focusable a11y/no-keyboard-trap"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Dialogs and modals
@@ -35,7 +35,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 3. Set initial focus with `autofocus` on the right element inside the dialog: the first field, or the least destructive button.
 4. Keep the trigger in a variable and focus it in the `close` event if the browser did not.
 5. Style the overlay with `::backdrop`; stop background scroll with `body:has(dialog[open]) { overflow: hidden; }`.
-6. For a side drawer or full-screen menu, use the same `<dialog>`; for a small popup next to its trigger without blocking the page, use `popover`.
+6. For a side drawer or full-screen menu, use the same `<dialog>`; for a small popup next to its trigger without blocking the page, use `popover` (`fe-popovers`).
 
 ## Check
 

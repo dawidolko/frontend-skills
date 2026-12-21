@@ -10,7 +10,7 @@ metadata:
   requires: "vitest jest playwright cypress testing-library"
   globs: "**/*.test.* **/*.spec.* **/__tests__/** **/e2e/** **/tests/** **/cypress/** **/playwright.config.* **/vitest.config.*"
   rules: "test/no-focused-tests test/no-fixed-wait test/web-first-assertions test/query-by-role test/axe-in-e2e"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Front-end testing

@@ -1,0 +1,11 @@
+@starting-style {
+  .toast { opacity: 0; }
+}
+.toast { opacity: 1; transition: opacity 0.2s; }
+
+.menu {
+  @starting-style {
+    opacity: 0;
+  }
+  opacity: 1;
+}

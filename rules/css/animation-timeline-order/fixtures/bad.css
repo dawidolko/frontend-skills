@@ -1,0 +1,3 @@
+@supports (animation-timeline: scroll()) {
+  .bar { animation-timeline: scroll(); animation: grow linear both; }
+}

@@ -1,0 +1,3 @@
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --anything { syntax: "*"; inherits: true; }
+.box { --angle: 20deg; }

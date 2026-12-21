@@ -1,6 +1,6 @@
 ---
 id: css/limited-needs-supports
-title: CSS that is not Baseline yet (anchor positioning) or only just became Baseline (scroll-driven animations) sits in @supports with a fallback.
+title: CSS that only just became Baseline (anchor positioning, scroll-driven animations) sits in @supports with a working fallback.
 severity: moderate
 check: static
 applies:
@@ -26,7 +26,7 @@ sources:
 
 ## Why
 
-A browser drops declarations it does not understand. A menu placed only with `position-anchor` and `anchor()` ends up at the corner of the page in a browser without anchor positioning, and an animation bound only to a scroll timeline runs once on load where scroll timelines are missing. On 2026-11-11 anchor positioning was not Baseline and scroll-driven animations had been Baseline for two weeks, so many visitors still lack them.
+A browser drops declarations it does not understand. A menu placed only with `position-anchor` and `anchor()` ends up at the corner of the page in a browser without anchor positioning, and an animation bound only to a scroll timeline runs once on load where scroll timelines are missing. Scroll-driven animations have been Baseline only since 2026-10-27 and anchor positioning since 2026-12-08, so many visitors still use a browser without them.
 
 ## Fix
 

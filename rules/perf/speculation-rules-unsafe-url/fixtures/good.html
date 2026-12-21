@@ -1,0 +1,11 @@
+<nav>
+  <a href="/about">About</a> <a href="/logout">Sign out</a> <a href="/shop?add-to-cart=12">Add</a> <a href="/logout-help">Help</a>
+</nav>
+<script type="speculationrules">
+{ "prefetch": [{ "where": { "and": [
+    { "href_matches": "/*" },
+    { "not": { "href_matches": "/logout" } },
+    { "not": { "href_matches": "/*\\?*(^|&)add-to-cart=*" } }
+  ] }, "eagerness": "moderate" }],
+  "prerender": [{ "urls": ["/about"] }, { "where": { "selector_matches": ".prerender" } }] }
+</script>

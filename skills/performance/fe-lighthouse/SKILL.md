@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/lighthouserc* **/.lighthouserc* **/*.html"
   rules: "perf/lighthouse-ci perf/field-data-p75 tooling/console-clean perf/lcp-image perf/layout-shift perf/code-split"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Lighthouse and PageSpeed

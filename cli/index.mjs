@@ -31,6 +31,12 @@ Run "frontend-skills <command> --help" for the options of one command.
 Docs: https://github.com/dawidolko/frontend-skills/blob/main/docs/architecture.md
 `
 
+/* A reader that stops early (| head) closes the pipe; that is not an error of this command. */
+process.stdout.on('error', (err) => {
+  if (err.code === 'EPIPE') process.exit(0)
+  throw err
+})
+
 async function main(argv) {
   const [name, ...rest] = argv
   if (!name || name === '--help' || name === '-h' || name === 'help') {

@@ -74,7 +74,7 @@ function navigate(update) {
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation: none; } }
 ```
 
-- Same-document view transitions: Baseline Newly available (2025-10-14). Cross-document (`@view-transition { navigation: auto; }`): not Baseline; it is a harmless enhancement where unsupported.
+- Same-document view transitions: Baseline Newly available (2025-10-14). Cross-document (`@view-transition { navigation: auto; }`): Newly available since 2026-12-08, harmless where unsupported (`fe-page-transitions`).
 - `view-transition-name` must be unique on the page at the moment of the transition.
 - Frameworks: Astro `<ClientRouter />`, Next.js and SvelteKit expose hooks around navigation; check their docs for the current API.
 
@@ -89,7 +89,7 @@ function navigate(update) {
 @keyframes grow { from { scale: 0 1; } to { scale: 1 1; } }
 ```
 
-Baseline Newly available only since 2026-10-27: keep them in `@supports` [css/limited-needs-supports]. Without support the element must look right standing still.
+Baseline Newly available only since 2026-10-27: keep them in `@supports` [css/limited-needs-supports], and write the shorthand first: `animation` resets `animation-timeline` [css/animation-timeline-order]. Without support the element must look right standing still.
 
 ## will-change
 

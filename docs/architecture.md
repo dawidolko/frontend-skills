@@ -24,7 +24,8 @@ adapters/
   <agent>.mjs            one file per coding agent: where files go and how they look
   index.mjs              the agent table and the folder cover
 engine/
-  index.mjs              the audit runner
+  core.mjs               the audit itself, with no file system: files, a read function and checks in, findings out
+  index.mjs              the runner of the command: reads the project from disk and calls core.mjs
   files.mjs              which files are read and their kind
   helpers.mjs            shared helpers for checks
   parse/markup.mjs       elements and attributes of HTML, JSX, Vue, Svelte, Astro, Angular templates
@@ -110,6 +111,8 @@ export default {
 
 File checks receive `ctx.file`, `ctx.kind`, `ctx.helpers` (the profile's helpers), `ctx.text` (LF line endings), `ctx.elements(name?)` (native elements: `{ name, attrs: Map, spread, ancestors, parent, line, index, end, component }`; attribute names normalised to HTML: `className` → `class`, `onClick` → `onclick`, `:alt` → `alt`, `(click)` → `onclick`), `ctx.doctype`, `ctx.css()` (blocks: `{ prelude, parents, decls: [{ prop, value, important, line }], line, atRule }`), `ctx.lineOf(index)`, `ctx.profile` and `ctx.report(elementOrLine, message?)`. Project checks (`applies: [project]`) receive `ctx.files` (`{ path, kind, size }`), `ctx.read(path)` and `ctx.report({ file, line }, message?)`.
 
+A check imports nothing from Node.js: the same modules run in the browser on skills.dawidolko.pl/check, bundled with `engine/core.mjs`. A project check always sees every file, also with `--changed` or a path, because a token or a container may be defined in a file that did not change; its findings are then kept only inside the part that was asked for.
+
 Rules of a check: report only what the source proves (skip elements with a spread, bound values you cannot read, components that may render the thing); a false positive costs more trust than a missed finding. One finding per problem, at the line a person must change.
 
 Suppression: `fs-ignore <rule id>` in a comment on the line or the line above (any comment syntax), or `audit.ignore` / `audit.exclude` in the profile.
@@ -121,7 +124,7 @@ Suppression: `fs-ignore <rule id>` in a comment on the line or the line above (a
 ```json
 {
   "version": 1,
-  "tool": "frontend-skills 0.1.0",
+  "tool": "frontend-skills 0.2.0",
   "updated": "2026-11-11",
   "packageManager": "pnpm",
   "monorepo": { "tool": "pnpm", "packages": ["apps/web", "packages/ui"] },
@@ -189,6 +192,10 @@ The kinds are `convention`, `command` and `pitfall`. A lesson is one line of at 
 
 `.frontend-skills/install.json` lists every file and block the command wrote, with its SHA-256 at write time. `uninstall` removes a file only when its hash still matches (otherwise it keeps the file and says so), removes our marked blocks from shared files, and removes folders it created that are now empty. `update` rewrites only recorded files whose hash still matches.
 
+### Baseline
+
+`.frontend-skills/baseline.json`, written by `audit --update-baseline` and committed with the project: the findings that were there when the project adopted the audit. Later audits leave them out and fail only on new ones; `--no-baseline` shows everything. A finding is stored as rule, file and a hash of the text of its line (white space collapsed) with a count, never as a line number, so moved code stays known, an edited line is judged again and a second copy of a known line is new. The baseline is written only from a whole-project run, never by `init`, `learn` or `update`, and a file that cannot be read stops the audit instead of counting as empty. Findings of a running page (`--url`) are never part of it.
+
 ### Report
 
 `audit` writes three outputs:
@@ -202,6 +209,8 @@ The kinds are `convention`, `command` and `pitfall`. A lesson is one line of at 
  "rules":{"a11y/img-alt":{"s":"critical","fix":"Describe the image in alt, or alt=\"\" if decorative.","at":["src/App.tsx:12"]}}}
 ```
 
+`--sarif <file>` also writes the same findings as SARIF 2.1.0 for GitHub code scanning and editor viewers (critical and serious as `error`, moderate as `warning`, minor as `note`; page findings have no file and are left out).
+
 Exit code: `0` when nothing is at or above `--fail-on` (default `serious`, or `audit.failOn` in the profile), `1` when something is, `2` for a usage error, `3` when a requested tool is not available (for example `--url` without Chrome).
 
 ## Commands
@@ -209,7 +218,7 @@ Exit code: `0` when nothing is at or above `--fail-on` (default `serious`, or `a
 | Command | What it does |
 | --- | --- |
 | `init [--agents a,b] [--format skills\|rules\|both] [--yes] [--dry-run]` | Detects the stack and the agents, writes the profile, plans the files per agent, shows the plan, asks (unless `--yes`), writes, records, runs the first audit. With no agent found and no `--agents`, asks which (in a script: exits 2 and names the flag). |
-| `audit [path] [--url <address>] [--json] [--changed] [--base <ref>] [--fail-on <level>] [--report <file>] [--no-report]` | Static checks on the source; with `--url`, the browser checks too. |
+| `audit [path] [--url <address>] [--json] [--changed] [--lines] [--base <ref>] [--fail-on <level>] [--report <file>] [--no-report] [--sarif <file>] [--update-baseline] [--no-baseline]` | Static checks on the source; with `--url`, the browser checks too. `--changed` reads the changed files, `--lines` keeps only findings on added or edited lines; both count from where the branch left `--base`. |
 | `learn [--lesson "<text>" --kind convention\|command\|pitfall] [--yes]` | Re-detects the stack, shows the difference, updates the profile and the installed skills; with `--lesson`, records a confirmed lesson. |
 | `list [--rules] [--all]` | Skills that match this project (or all), with their token cost; with `--rules`, the dictionary. |
 | `explain <rule id>` | The rule: title, severity, why, fix, examples, sources, the skill that teaches it. |

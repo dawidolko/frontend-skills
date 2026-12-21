@@ -10,7 +10,7 @@ metadata:
   requires: svelte
   globs: "**/*.svelte **/*.svelte.js **/*.svelte.ts"
   rules: "svelte/no-legacy-syntax svelte/derived-not-effect svelte/props-derived svelte/each-key svelte/window-events a11y/no-click-on-static a11y/img-alt js/listener-cleanup"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Svelte components
