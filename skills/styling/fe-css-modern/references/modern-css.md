@@ -1,8 +1,8 @@
 # Modern CSS reference
 
-Depth for the `fe-css-modern` skill. Rule ids in brackets: `frontend-skills explain <id>`. Baseline status from the web-features package 3.45.0, read on 2026-11-11 (`docs/sources/css.md`); it changes every few weeks, so recheck before you drop a fallback [css/baseline-check].
+Depth for the `fe-css-modern` skill. Rule ids in brackets: `frontend-skills explain <id>`. Baseline status from the web-features package 3.51.0, read on 2026-12-22; it changes every few weeks, so recheck before you drop a fallback [css/baseline-check].
 
-## Baseline status (2026-11-11)
+## Baseline status (2026-12-22)
 
 | Feature | Status | Since |
 | --- | --- | --- |
@@ -14,8 +14,8 @@ Depth for the `fe-css-modern` skill. Rule ids in brackets: `frontend-skills expl
 | Container size queries | Widely available | 2025-08-14 |
 | Subgrid | Widely available | 2026-03-15 |
 | `:focus-visible` | Widely available | 2024-09-14 |
+| `light-dark()` | Widely available | 2026-11-13 |
 | `@property` | Newly available | 2024-07-09 |
-| `light-dark()` | Newly available | 2024-05-13 |
 | Relative colour syntax | Newly available | 2024-09-16 |
 | `@starting-style`, `transition-behavior` | Newly available | 2024-08-06 |
 | `text-wrap: balance` | Newly available | 2024-05-13 |
@@ -24,12 +24,12 @@ Depth for the `fe-css-modern` skill. Rule ids in brackets: `frontend-skills expl
 | `field-sizing` | Newly available | 2026-06-16 |
 | Container style queries | Newly available | 2026-05-19 |
 | Scroll-driven animations | Newly available | 2026-10-27 |
+| Anchor positioning | Newly available | 2026-12-08 |
+| Cross-document view transitions | Newly available | 2026-12-08 |
 | `text-wrap: pretty` | Not Baseline | – |
-| Anchor positioning | Not Baseline | – |
-| Cross-document view transitions | Not Baseline | – |
 | `interpolate-size`, `calc-size()`, `if()` | Not Baseline | – |
 
-Widely available: use freely. Newly available: use when the targets allow, or as enhancement. Not Baseline: `@supports` and a fallback [css/limited-needs-supports].
+Widely available: use freely. Newly available: use when the targets allow, or as enhancement; the ones of the last months go in `@supports` [css/limited-needs-supports]. Not Baseline: `@supports` and a fallback.
 
 ## Nesting
 
@@ -103,7 +103,7 @@ Put motion inside `prefers-reduced-motion: no-preference` (see `fe-motion`).
 }
 ```
 
-The `popover` attribute gives light dismiss, top layer and Escape without JavaScript; anchor positioning only places it.
+The `popover` attribute gives light dismiss, top layer and Escape without JavaScript; anchor positioning only places it. The whole job, with buttons and exit animation, is in `fe-popovers`.
 
 ## Sources
 

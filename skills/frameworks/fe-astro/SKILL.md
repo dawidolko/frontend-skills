@@ -10,7 +10,7 @@ metadata:
   requires: astro
   globs: "**/*.astro astro.config.* src/content.config.* src/pages/** src/layouts/** src/components/**"
   rules: "astro/static-by-default astro/client-only-framework astro/directive-on-framework-component astro/server-defer-fallback astro/script-processed astro/public-env-secret js/asset-import"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Astro sites and islands

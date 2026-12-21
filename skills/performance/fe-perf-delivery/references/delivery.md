@@ -45,7 +45,7 @@ Depth for the `fe-perf-delivery` skill. Rule ids in brackets: `frontend-skills e
 | `<link rel="preload" as="image" fetchpriority="high">` | LCP image found late (CSS background) |
 | `<link rel="preload" as="font" type="font/woff2" crossorigin>` | One or two above-the-fold fonts |
 | `<link rel="modulepreload">` | Critical module dependencies (bundlers often add it) |
-| Speculation Rules (`<script type="speculationrules">`) | Multi-page sites: prefetch or prerender likely next pages with `moderate` eagerness; exclude logout and cart actions |
+| Speculation Rules (`<script type="speculationrules">`) | Multi-page sites: prefetch or prerender likely next pages with `moderate` eagerness; exclude logout and cart actions; the full recipe is in `fe-page-transitions` |
 
 A preload that is not used within a few seconds is wasted bandwidth and shows a console warning.
 

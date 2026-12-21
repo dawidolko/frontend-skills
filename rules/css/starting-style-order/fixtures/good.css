@@ -1,0 +1,15 @@
+.toast { opacity: 1; transition: opacity 0.2s; }
+@starting-style {
+  .toast { opacity: 0; }
+}
+.menu {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+}
+@starting-style {
+  .sheet { translate: 0 1rem; }
+}
+.sheet { color: inherit; }
+@media (width > 40rem) { .sheet { translate: none; } }

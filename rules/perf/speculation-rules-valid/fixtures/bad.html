@@ -1,0 +1,10 @@
+<p>Rules nobody runs.</p>
+<script type="speculationrules">
+{ "prefetch": [{ "urls": ["/next"], }] }
+</script>
+<script type="speculationrules">
+{ "prerender": { "where": { "href_matches": "/blog/*" } } }
+</script>
+<script type="speculationrules">
+{ "prerender": [{ "where": { "href_matches": "/blog/*" }, "eagerness": "high" }] }
+</script>

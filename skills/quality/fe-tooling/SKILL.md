@@ -10,7 +10,7 @@ metadata:
   requires: "vite eslint prettier biome"
   globs: "**/package.json **/eslint.config.* **/vite.config.* **/tsconfig*.json **/biome.json **/.prettierrc* **/stylelint.config.* **/.browserslistrc"
   rules: "tooling/use-project-scripts tooling/one-lockfile tooling/eslint-flat-config tooling/typecheck-separately tooling/a11y-lint perf/no-legacy-javascript"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Build, lint and format tooling

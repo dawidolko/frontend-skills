@@ -1,0 +1,3 @@
+/* The file hides the closed state itself. */
+dialog { display: grid; }
+dialog:not([open]) { display: none; }

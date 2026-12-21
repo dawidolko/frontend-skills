@@ -86,7 +86,7 @@ export default async function init(argv) {
   if (args.audit === false) return 0
   out('\nFirst audit:')
   const a = await runProjectAudit(root, {})
-  const stats = { files: a.files, rules: a.rulesRun, changedOnly: null }
+  const stats = { files: a.files, rules: a.rulesRun, changedOnly: null, baseline: a.baseline }
   writeFileSync(
     path.join(root, 'frontend-report.md'),
     toMarkdown({
@@ -102,5 +102,6 @@ export default async function init(argv) {
     })
   )
   out(toSummary({ findings: a.findings, failOn: a.failOn, reportPath: 'frontend-report.md', stats }))
+  if (a.findings.length && !a.baseline) out('An existing project? audit --update-baseline records these findings, and later audits report only new ones.')
   return 0
 }

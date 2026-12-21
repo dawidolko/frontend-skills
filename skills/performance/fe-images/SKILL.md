@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "perf/img-dimensions perf/lcp-image-priority perf/srcset-sizes html/picture-img perf/img-modern-format perf/large-image perf/gif-to-video html/project-icons a11y/img-alt"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Images and media delivery

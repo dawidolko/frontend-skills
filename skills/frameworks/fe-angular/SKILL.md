@@ -10,7 +10,7 @@ metadata:
   requires: angular
   globs: "**/*.component.ts **/*.component.html **/*.service.ts **/app.config.ts **/*.routes.ts"
   rules: "angular/control-flow angular/for-track-id angular/ng-optimized-image angular/router-aria-current angular/table-tbody angular/banana-in-box angular/computed-not-effect angular/ssr-browser-globals angular/no-bypass-security-trust"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Angular components

@@ -45,6 +45,13 @@ export function toJson({ findings, rules, failOn, helpers = {}, extra = {} }) {
   return { ...out, ...extra }
 }
 
+/* What the project's baseline left out, in one sentence; empty without a baseline. */
+function baselineNote(b) {
+  if (!b) return ''
+  const gone = b.gone ? ` ${b.gone} recorded finding(s) are fixed: run audit --update-baseline to drop them.` : ''
+  return `Baseline: ${b.known} known finding(s) left out (--no-baseline shows them).${gone}`
+}
+
 /** The Markdown report. */
 export function toMarkdown({ findings, rules, failOn, root, date, stats, manual = [], browser = null, build = null, helpers = {} }) {
   const byId = new Map(rules.map((r) => [r.id, r]))
@@ -52,7 +59,7 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
   const L = []
   L.push('# Front-end report', '')
   L.push(
-    `Project: \`${root}\` · ${date} · ${stats.files} files read, ${stats.rules} static rules run${stats.changedOnly !== null ? ` (changed files only)` : ''}${browser ? ` · page: ${browser.url}` : ''}.`,
+    `Project: \`${root}\` · ${date} · ${stats.files} files read, ${stats.rules} static rules run${stats.changedOnly === null ? '' : stats.linesOnly ? ' (changed lines only)' : ' (changed files only)'}${browser ? ` · page: ${browser.url}` : ''}.`,
     ''
   )
   L.push(
@@ -62,6 +69,8 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
     ''
   )
   L.push(failed ? `**Result: findings at \`${failOn}\` or above.**` : `Result: nothing at \`${failOn}\` or above.`, '')
+  const known = baselineNote(stats.baseline)
+  if (known) L.push(known, '')
   L.push('Automated checks find only part of the problems; the checklist at the end needs a person.', '')
   if (browser?.scores) {
     L.push(
@@ -122,6 +131,7 @@ export function toSummary({ findings, failOn, reportPath, stats }) {
   ]
   const top = groupByRule(findings).slice(0, 5)
   for (const g of top) L.push(`  ${g.severity.padEnd(8)} ${g.id}  ${g.items.length}× (first: ${loc(g.items[0])})`)
+  if (stats.baseline) L.push(baselineNote(stats.baseline))
   if (reportPath) L.push(`Report: ${reportPath}`)
   if (top.length) L.push(`Explain a rule: frontend-skills explain ${top[0].id}`)
   L.push(failOn === 'none' ? 'No threshold (--fail-on none).' : failed ? `Failed: findings at ${failOn} or above.` : `Passed: nothing at ${failOn} or above.`)

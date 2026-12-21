@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/frontend-report.md **/.frontend-skills/**"
   rules: "tooling/ignore-with-reason tooling/use-project-scripts"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Fix findings
@@ -25,7 +25,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 - Use the project's helpers and components (`profile.helpers`, lessons) in the fix.
 - After each fix, run `audit --changed` and the project's lint and tests (tooling/use-project-scripts).
 - Never suppress to pass: an `fs-ignore` names the rule id and a reason, or the finding stays (tooling/ignore-with-reason).
-- Never weaken `audit.failOn`, budgets or a rule to make the audit pass.
+- Never weaken `audit.failOn`, budgets or a rule, and never run `--update-baseline`, to make the audit pass; the baseline is the person's decision.
 - A static fix that needs judgement (alt text wording, error message text, labels) gets a short note for the person to confirm.
 - Fixing one finding must not create another: check the rule ids of the skill for that area.
 

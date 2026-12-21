@@ -53,7 +53,7 @@ async function processAll(items) {
 }
 ```
 
-`scheduler.yield()` is not Baseline on 2026-11-11; keep the fallback.
+`scheduler.yield()` is not Baseline on 2026-12-22; keep the fallback.
 
 ## Field measurement
 

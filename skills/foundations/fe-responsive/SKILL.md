@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.css **/*.scss **/*.less **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "responsive/viewport-meta a11y/zoom-not-blocked responsive/dynamic-viewport-units responsive/no-viewport-font-size responsive/no-fixed-wide-width responsive/no-hover-only responsive/reflow responsive/orientation css/rem-units"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Responsive design

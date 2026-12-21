@@ -9,8 +9,8 @@ metadata:
   lane: C
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.js **/*.vue **/*.svelte **/*.astro **/*.component.html **/*.css **/*.scss"
-  rules: "perf/lcp-image perf/lcp-image-not-lazy perf/layout-shift perf/yield-long-tasks perf/bfcache-no-unload perf/img-dimensions perf/render-blocking-script perf/font-display"
-  version: 0.1.0
+  rules: "perf/lcp-image perf/lcp-image-not-lazy perf/layout-shift perf/yield-long-tasks perf/inp-not-fid perf/bfcache-no-unload perf/img-dimensions perf/render-blocking-script perf/font-display"
+  version: 0.2.0
 ---
 
 # Core Web Vitals
@@ -28,7 +28,7 @@ Read `.frontend-skills/profile.json` (framework and its version) and `.frontend-
 - Never listen to `unload`; use `pagehide` or `visibilitychange` (perf/bfcache-no-unload).
 - Insert late content (banners, toasts, cookie bars) over the page, never above existing content.
 - Use the framework's image, font and script components before hand-written tags.
-- Judge vitals on field data; a lab run (Lighthouse) only explains the causes.
+- Judge vitals on field data; a lab run (Lighthouse) only explains the causes. Measure INP with `onINP`; `onFID` is gone (perf/inp-not-fid).
 
 ## Do this
 

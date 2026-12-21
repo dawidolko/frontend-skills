@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.js **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss **/locales/** **/messages/** **/i18n/**"
   rules: "a11y/html-lang a11y/lang-valid i18n/dir-rtl i18n/no-string-concat i18n/plural-rules i18n/intl-format i18n/explicit-locale i18n/same-keys i18n/logical-properties"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Internationalisation

@@ -1,0 +1,5 @@
+.card-slot { container-type: inline-size; }
+.sidebar { container: sidebar / inline-size; }
+@container (width > 30rem) { .card { grid-template-columns: 10rem 1fr; } }
+@container sidebar (min-width: 20rem) { .nav { display: flex; } }
+@container style(--tone: loud) { .card { font-weight: 700; } }

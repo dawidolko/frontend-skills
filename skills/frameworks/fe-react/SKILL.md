@@ -10,7 +10,7 @@ metadata:
   requires: react
   globs: "**/*.jsx **/*.tsx"
   rules: "react/no-array-index-key react/no-derived-state-effect react/no-nested-component a11y/no-click-on-static a11y/img-alt"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # React components

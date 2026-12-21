@@ -10,7 +10,7 @@ metadata:
   requires: next
   globs: "**/*.tsx **/*.jsx app/**/*.js app/**/*.ts src/app/**/*.js src/app/**/*.ts next.config.* proxy.* middleware.*"
   rules: "next/use-client-at-leaves next/no-async-client-component next/async-params next/redirect-outside-try next/server-action-checks next/public-env-secret next/use-next-image next/image-fill-sizes next/use-next-font"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Next.js App Router

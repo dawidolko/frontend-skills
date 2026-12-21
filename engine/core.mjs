@@ -1,0 +1,141 @@
+/*
+ * The part of the audit engine that needs no file system: given files, a read function and loaded checks, it parses
+ * each file at most once (markup, embedded and standalone CSS), runs every rule whose `applies` kinds, `stack` and
+ * helpers match, and returns the findings. engine/index.mjs feeds it from disk for the command; the page at
+ * skills.dawidolko.pl/check feeds it pasted code in the browser. It must import nothing from Node.js. A finding is
+ * dropped when its line or the line above carries "fs-ignore <rule id>", or when the profile ignores the rule.
+ */
+import { parseCss } from './parse/css.mjs'
+import { lineIndex, parseMarkup } from './parse/markup.mjs'
+
+export const MARKUP_KINDS = ['html', 'angular', 'vue', 'svelte', 'astro', 'jsx']
+export const STYLE_KINDS = ['css', 'scss', 'less']
+
+const IGNORE = /fs-ignore(?![\w-])([^\n]*)/
+
+const ORDER = ['critical', 'serious', 'moderate', 'minor']
+
+/** Sorts findings by severity, then rule id, then file and line (in place). */
+export function sortFindings(findings) {
+  const order = (s) => ORDER.indexOf(s)
+  return findings.sort(
+    (a, b) =>
+      order(a.severity) - order(b.severity) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) || (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line)
+  )
+}
+
+function makeFileContext(file, text, profile) {
+  let markup = null
+  let css = null
+  const parse = () => {
+    if (!markup) markup = MARKUP_KINDS.includes(file.kind) ? parseMarkup(text, file.kind) : { elements: [], styles: [], doctype: false, line: lineIndex(text) }
+    return markup
+  }
+  return {
+    file: file.path,
+    kind: file.kind,
+    text,
+    profile,
+    elements(name) {
+      const all = parse().elements
+      if (!name) return all
+      const names = Array.isArray(name) ? name : [name]
+      return all.filter((e) => !e.component && names.includes(e.name))
+    },
+    get doctype() {
+      return parse().doctype
+    },
+    lineOf(index) {
+      return parse().line(index)
+    },
+    css() {
+      if (css) return css
+      if (STYLE_KINDS.includes(file.kind)) {
+        css = parseCss(text, { scss: file.kind !== 'css', lineOf: lineIndex(text) }).blocks
+      } else {
+        const m = parse()
+        css = []
+        for (const st of m.styles) {
+          if (!/^(css|scss|postcss|less)$/i.test(st.lang)) continue
+          css.push(...parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks)
+        }
+      }
+      return css
+    }
+  }
+}
+
+function ignoredAt(lines, line, id) {
+  for (const l of [line, line - 1]) {
+    const m = IGNORE.exec(lines[l - 1] || '')
+    if (!m) continue
+    const ids = m[1]
+      .replace(/-->|\*\/|\}/g, ' ')
+      .split(/[\s,]+/)
+      .filter((x) => /^[a-z][a-z0-9]*\/[a-z0-9-]+$/.test(x))
+    if (ids.length === 0 || ids.includes(id)) return true
+  }
+  return false
+}
+
+/** The checks that apply to this project: not ignored, stack matches, every required helper recorded. */
+export function activeChecks(checks, { profile = null, stack = new Set() } = {}) {
+  const ignore = new Set(profile?.audit?.ignore || [])
+  const helpers = profile?.helpers || {}
+  return checks.filter(
+    ({ rule }) => !ignore.has(rule.id) && (rule.stack.length === 0 || rule.stack.some((s) => stack.has(s))) && rule.requires.every((h) => helpers[h])
+  )
+}
+
+/**
+ * Runs loaded checks ([{ rule, impl, project }]) over files ([{ path, kind, size }]) read through read(path), which
+ * returns text with LF line endings. only(path), when given, limits the audit to part of the project: file checks run
+ * on those files, while project checks still see every file (a token or a container may be defined elsewhere) and
+ * report only inside the part. Returns the sorted findings [{ id, severity, file, line, message }].
+ */
+export function runChecks({ files, read, checks, only = null, profile = null, root = '.' }) {
+  const helpers = profile?.helpers || {}
+  const findings = []
+  const push = (rule, file, line, message, lines) => {
+    if (only && !only(file)) return
+    if (lines && ignoredAt(lines, line, rule.id)) return
+    findings.push({ id: rule.id, severity: rule.severity, file, line, message: message || rule.title })
+  }
+
+  for (const file of files) {
+    if (only && !only(file.path)) continue
+    const fileChecks = checks.filter(({ rule, project }) => !project && rule.applies.includes(file.kind))
+    if (fileChecks.length === 0) continue
+    if (file.size > 2 * 1024 * 1024) continue
+    const text = read(file.path)
+    const lines = text.split('\n')
+    const ctx = makeFileContext(file, text, profile)
+    ctx.helpers = helpers
+    for (const { rule, impl } of fileChecks) {
+      ctx.report = (at, message) => {
+        const line = typeof at === 'number' ? at : at?.line || 1
+        push(rule, file.path, line, message, lines)
+      }
+      try {
+        impl.check(ctx)
+      } catch (err) {
+        findings.push({ id: 'tooling/check-error', severity: 'minor', file: file.path, line: 1, message: `${rule.id} failed: ${err.message}` })
+      }
+    }
+  }
+
+  for (const { rule, impl } of checks.filter((c) => c.project)) {
+    const pctx = {
+      root,
+      files,
+      profile,
+      helpers,
+      read,
+      report(at, message) {
+        push(rule, at.file || '.', at.line || 1, message, at.file ? read(at.file).split('\n') : null)
+      }
+    }
+    impl.check(pctx)
+  }
+  return sortFindings(findings)
+}

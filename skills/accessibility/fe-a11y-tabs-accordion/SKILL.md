@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/tabs-selected a11y/tabs-keyboard a11y/accordion-header a11y/state-exposed a11y/no-click-on-static"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Tabs and accordions

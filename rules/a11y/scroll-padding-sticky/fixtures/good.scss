@@ -1,0 +1,5 @@
+/* None of these is a page header. */
+.table__header { position: sticky; top: 0; }
+.sidebar-header { position: sticky; top: 0; }
+.site-header { position: relative; }
+.overlay { position: fixed; inset: 0; }

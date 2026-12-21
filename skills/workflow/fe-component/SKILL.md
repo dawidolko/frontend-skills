@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/components/** **/ui/** **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.ts **/*.component.html"
   rules: "a11y/prefer-native-element a11y/control-name a11y/no-click-on-static a11y/focus-visible a11y/state-exposed html/button-type test/query-by-role"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Build a component

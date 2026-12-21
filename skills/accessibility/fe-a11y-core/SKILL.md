@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/lang-valid a11y/no-meta-refresh a11y/iframe-title a11y/landmarks a11y/html-lang a11y/page-title a11y/img-alt a11y/control-name a11y/input-label a11y/no-click-on-static a11y/focus-visible a11y/color-contrast"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Accessibility, WCAG 2.2 map

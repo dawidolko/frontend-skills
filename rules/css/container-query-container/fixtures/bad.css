@@ -1,0 +1,5 @@
+/* No container anywhere. */
+.card { display: grid; }
+@container (width > 30rem) {
+  .card { grid-template-columns: 10rem 1fr; }
+}

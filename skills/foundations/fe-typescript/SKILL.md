@@ -10,7 +10,7 @@ metadata:
   requires: typescript
   globs: "**/*.ts **/*.tsx **/*.mts **/*.cts **/tsconfig*.json"
   rules: "ts/strict ts/no-deprecated-options ts/isolated-modules ts/no-explicit-any ts/validate-untrusted ts/no-ts-ignore"
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # TypeScript
