@@ -1,6 +1,6 @@
 # Frontend Skills
 
-> One command learns your project's stack, installs the matching front-end skills for Claude Code, Codex, Cursor, Copilot and other agents, and reports what to fix with the rule, the line and the source. Free, MIT.
+> One command learns your stack, installs matching front-end skills for Claude Code, Codex, Cursor and Copilot, and reports what to fix. Free, MIT.
 
 Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node.js 20 or newer). Free and open source under the MIT licence; source: https://github.com/dawidolko/frontend-skills. Every rule has a stable id; `npx github:dawidolko/frontend-skills explain <id>` prints it. Automated checks find only part of the accessibility problems.
 
