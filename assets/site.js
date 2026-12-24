@@ -33,12 +33,6 @@
     } catch (e) {
       /* Without storage the choice lasts for this page only. */
     }
-    /* The browser's own bar takes the colour of the header. */
-    var bars = document.querySelectorAll('meta[name="theme-color"]');
-    if (bars.length === 2) {
-      bars[0].content = mode === "dark" ? "#351d49" : "#e8d8f1";
-      bars[1].content = mode === "light" ? "#e8d8f1" : "#351d49";
-    }
     if (mode === "system") root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", mode);
     document.querySelectorAll("[data-theme-set]").forEach(function (button) {

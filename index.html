@@ -8,16 +8,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e8d8f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#351d49" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d0d0f">
 <script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="canonical" href="https://skills.dawidolko.pl/">
 <link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/">
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/">
 <link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/sofiasans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=9da4ca54ff">
+<link rel="stylesheet" href="/assets/styles.css?v=c24c8a4e75">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -35,8 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Frontend Skills","description":"One command learns your project's stack, installs the matching front-end skills for Claude Code, Codex, Cursor, Copilot and other agents, and reports what to fix with the rule, the line and the source. Free, MIT.","url":"https://skills.dawidolko.pl/","inLanguage":"en","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.2.0","softwareRequirements":"Node.js 20 or newer","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"sameAs":"https://github.com/dawidolko/frontend-skills","author":{"@type":"Person","name":"Dawid Olko","url":"https://dawidolko.pl"}}</script>
-<script src="/assets/site.js?v=19930612ef" defer></script>
-<script src="/assets/hero.js?v=4c9c896d5b" defer></script>
+<script src="/assets/site.js?v=a61464ec90" defer></script>
 <script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
@@ -46,7 +43,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap-wide header-inner">
-<a class="brand" href="/" aria-current="page"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<a class="brand" href="/" aria-current="page"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
 <nav class="main-nav" aria-label="Main"><ul><li><a href="/check/">Check your code</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/rules/">Rules</a></li><li><a href="/skills/">Skills</a></li><li><a href="/commands/">Commands</a></li><li><a href="/faq/">FAQ</a></li></ul></nav>
 <div class="header-tools">
 <div class="nsup" data-nsup>
@@ -65,68 +62,32 @@
 </header>
 <main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
+<div class="wrap hero-grid">
 <div class="hero-text">
-<h1 id="hero-title">Rules that keep your agent's <span class="nowrap">front-end</span> code straight</h1>
-<p class="lead">One command learns your project's stack, gives Claude Code, Codex, Cursor and other agents the front-end skills that fit it, and checks the code they write: the rule, the line, the reason and the fix.</p>
-<p class="start-label">Free and open source. Run it in your project's folder (Node.js 20 or newer):</p>
+<p class="eyebrow"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gift"/></svg>Free and open source · MIT</p>
+<h1 id="hero-title">Front-end skills for every AI coding agent</h1>
+<p class="lead">One command learns your project's stack, installs only the skills that fit it for each coding agent you use, and reports what to fix in your HTML, CSS, JavaScript and framework code: the rule, the line, why it matters and the source.</p>
+<p class="start-label">Run it in your project's folder (Node.js 20 or newer):</p>
 <div class="command"><pre class="command-text"><code id="cmd-1">npx github:<wbr>dawidolko/<wbr>frontend-skills init</code></pre><button type="button" class="copy-button" data-copy="cmd-1" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
-<p class="cta"><a class="button" href="/check/">Check your code<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></a><a class="button button-ghost" href="/how-it-works/">How it works</a></p>
+<p class="cta"><a class="button lift" href="/how-it-works/">How it works<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></a><a class="button button-ghost lift" href="/skills/#install">Install for your agent</a></p>
 </div>
-<div class="rd" data-hero data-counts="[&quot;7 problems&quot;,&quot;5 problems&quot;,&quot;4 problems&quot;,&quot;3 problems&quot;,&quot;2 problems&quot;,&quot;0 problems&quot;]" role="group" aria-label="A React component checked and fixed by the rules">
-<div class="rd-head"><code>Cart.jsx</code><span class="rd-count" aria-hidden="true">7 problems</span></div>
-<div class="rd-code" aria-hidden="true">
-<div class="rd-row"><span class="rd-text"><span class="rd-line"><span class="tk-k">export</span> <span class="tk-k">const</span> Cart = ({ items }) =&gt; (</span></span></div>
-<div class="rd-row"><span class="rd-text">  <span class="rd-line"><span class="tk-k">&lt;section</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row" data-out="1" data-marks><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;img</span> <span class="tk-a">src</span>={sale} <span class="tk-k">/&gt;</span></span></span><span class="rd-ids">a11y/img-alt, perf/img-dimensions</span></div>
-<div class="rd-row" data-into="1" hidden><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;img</span></span></span></div>
-<div class="rd-row" data-into="1" hidden><span class="rd-text">      <span class="rd-line"><span class="tk-a">src</span>={sale} <span class="tk-a">alt</span>=<span class="tk-s">&quot;Winter sale&quot;</span></span></span></div>
-<div class="rd-row" data-into="1" hidden><span class="rd-text">      <span class="rd-line"><span class="tk-a">width</span>={640} <span class="tk-a">height</span>={180}</span></span></div>
-<div class="rd-row" data-into="1" hidden><span class="rd-text">    <span class="rd-line"><span class="tk-k">/&gt;</span></span></span></div>
-<div class="rd-row" data-out="2" data-marks><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;div</span> <span class="tk-a">onClick</span>={toCart}<span class="tk-k">&gt;</span>Cart<span class="tk-k">&lt;/div</span><span class="tk-k">&gt;</span></span></span><span class="rd-ids">a11y/no-click-on-static</span></div>
-<div class="rd-row" data-into="2" hidden><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;a</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/cart&quot;</span><span class="tk-k">&gt;</span>Cart<span class="tk-k">&lt;/a</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row" data-out="3" data-marks><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;input</span> <span class="tk-a">placeholder</span>=<span class="tk-s">&quot;Code&quot;</span> <span class="tk-k">/&gt;</span></span></span><span class="rd-ids">a11y/input-label</span></div>
-<div class="rd-row" data-into="3" hidden><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;label</span><span class="tk-k">&gt;</span>Code <span class="tk-k">&lt;input</span> <span class="tk-k">/&gt;</span><span class="tk-k">&lt;/label</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row"><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;ul</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row" data-out="4"><span class="rd-text">      <span class="rd-line">{items.map((p, i) =&gt; (</span></span></div>
-<div class="rd-row" data-out="4" data-marks><span class="rd-text">        <span class="rd-line"><span class="tk-k">&lt;li</span> <span class="tk-a">key</span>={i}<span class="tk-k">&gt;</span>{p.name}<span class="tk-k">&lt;/li</span><span class="tk-k">&gt;</span></span></span><span class="rd-ids">react/no-array-index-key</span></div>
-<div class="rd-row" data-into="4" hidden><span class="rd-text">      <span class="rd-line">{items.map((p) =&gt; (</span></span></div>
-<div class="rd-row" data-into="4" hidden><span class="rd-text">        <span class="rd-line"><span class="tk-k">&lt;li</span> <span class="tk-a">key</span>={p.id}<span class="tk-k">&gt;</span>{p.name}<span class="tk-k">&lt;/li</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row"><span class="rd-text">      <span class="rd-line">))}</span></span></div>
-<div class="rd-row"><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;/ul</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row" data-out="5" data-marks><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;button</span> <span class="tk-a">popoverTarget</span>=<span class="tk-s">&quot;terms&quot;</span><span class="tk-k">&gt;</span></span></span><span class="rd-ids">html/invoker-target, html/button-type</span></div>
-<div class="rd-row" data-into="5" hidden><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span></span></span></div>
-<div class="rd-row" data-into="5" hidden><span class="rd-text">      <span class="rd-line"><span class="tk-a">popoverTarget</span>=<span class="tk-s">&quot;terms&quot;</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row"><span class="rd-text">      <span class="rd-line">Terms</span></span></div>
-<div class="rd-row"><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;/button</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row" data-out="5"><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;p</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;terms&quot;</span><span class="tk-k">&gt;</span>Free returns<span class="tk-k">&lt;/p</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row" data-into="5" hidden><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;p</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;terms&quot;</span> popover<span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row" data-into="5" hidden><span class="rd-text">      <span class="rd-line">Free returns</span></span></div>
-<div class="rd-row" data-into="5" hidden><span class="rd-text">    <span class="rd-line"><span class="tk-k">&lt;/p</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row"><span class="rd-text">  <span class="rd-line"><span class="tk-k">&lt;/section</span><span class="tk-k">&gt;</span></span></span></div>
-<div class="rd-row"><span class="rd-text"><span class="rd-line">)</span></span></div>
-</div>
-<div class="rd-foot">
-<div class="rd-notes">
-<div class="rd-note is-on"><p class="rd-big">7 problems in one small component</p><p>Found by the audit in this repository: 85 rules ran on this code while the page was built. Watch them being fixed, one line at a time.</p></div>
-<div class="rd-note"><p><span class="sev sev-critical">critical</span> <a href="/rules/a11y/img-alt/">a11y/img-alt</a><br>A screen reader says only the file name. Now the image has a text.</p><p><span class="sev sev-moderate">moderate</span> <a href="/rules/perf/img-dimensions/">perf/img-dimensions</a><br>The page jumped when the image arrived. Now its place is kept.</p></div>
-<div class="rd-note"><p><span class="sev sev-serious">serious</span> <a href="/rules/a11y/no-click-on-static/">a11y/no-click-on-static</a><br>A <code>div</code> is not reachable by keyboard. It leads to a page, so it is a link.</p></div>
-<div class="rd-note"><p><span class="sev sev-critical">critical</span> <a href="/rules/a11y/input-label/">a11y/input-label</a><br>A placeholder disappears while you type. A label stays.</p></div>
-<div class="rd-note"><p><span class="sev sev-moderate">moderate</span> <a href="/rules/react/no-array-index-key/">react/no-array-index-key</a><br>With the index as key, React mixes rows up when the list changes. The id is stable.</p></div>
-<div class="rd-note"><p><span class="sev sev-serious">serious</span> <a href="/rules/html/invoker-target/">html/invoker-target</a><br>The button pointed at an element that is not a popover, so nothing opened.</p><p><span class="sev sev-minor">minor</span> <a href="/rules/html/button-type/">html/button-type</a><br>Without a type, a button inside a form submits it.</p></div>
-<div class="rd-note"><p class="rd-big">0 problems left</p><p>15 more rules need the whole project; <code>audit</code> runs those too. Try it on <a href="/check/">your own code</a>.</p></div>
-</div>
-<div class="rd-controls" hidden>
-<button type="button" data-back aria-label="Previous step" title="Previous step"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#back"/></svg></button>
-<button type="button" data-play data-play-label="Play" data-pause-label="Pause" data-again-label="Play again"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#pause"/></svg><span>Play</span></button>
-<button type="button" data-next aria-label="Next step" title="Next step"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></button>
-</div>
-</div>
+<div class="hero-visual"><div class="demo">
+<fieldset class="seg seg-demo"><legend class="visually-hidden">Show</legend><div class="seg-options"><label class="seg-opt"><input type="radio" name="demo" value="init" checked><span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg>init</span></label><label class="seg-opt"><input type="radio" name="demo" value="audit"><span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg>audit</span></label><label class="seg-opt"><input type="radio" name="demo" value="explain"><span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg>explain</span></label></div></fieldset>
+<figure class="demo-panel" data-demo="init"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/init.png" width="842" height="584"><img src="/media/init.svg" width="842" height="584" alt="Terminal recording: init learns a React and Tailwind project, installs the matching skills for Claude Code, writes the profile and runs the first audit." data-still="/media/init.png" fetchpriority="high" decoding="async"></picture><figcaption><code>init</code> on the example project: the stack it found, the skills and files it planned, the first audit.</figcaption></figure>
+<figure class="demo-panel" data-demo="audit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/audit.png" width="842" height="284"><img src="/media/audit.svg" width="842" height="284" alt="Terminal recording: audit lists findings by severity with rule ids and file:line, and fails at serious." data-still="/media/audit.png" loading="lazy" decoding="async"></picture><figcaption><code>audit</code>: counts by severity, each rule with its first location, the exit code.</figcaption></figure>
+<figure class="demo-panel" data-demo="explain"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/explain.png" width="842" height="584"><img src="/media/explain.svg" width="842" height="584" alt="Terminal recording: explain a11y/img-alt prints the rule, why it matters, the fix, examples and sources." data-still="/media/explain.png" loading="lazy" decoding="async"></picture><figcaption><code>explain a11y/img-alt</code>: the dictionary entry in the terminal.</figcaption></figure>
+</div></div>
 </div>
 </section>
-<section class="facts" aria-labelledby="stats-title">
-<div class="wrap-wide">
+<section class="stats" aria-labelledby="stats-title">
+<div class="wrap">
 <h2 id="stats-title" class="visually-hidden">In numbers</h2>
-<p><a href="/rules/"><strong>288</strong> rules</a> in <a href="/skills/"><strong>52</strong> skills</a> for <span class="nowrap"><a href="#agents-title"><strong>17</strong> coding agents</a>,</span> and no runtime dependencies.</p>
+<ul class="stat-list">
+<li><a class="lift" href="/rules/"><svg class="icon" width="28" height="28" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg><strong>288</strong><span>rules with a stable id</span></a></li>
+<li><a class="lift" href="/skills/"><svg class="icon" width="28" height="28" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg><strong>52</strong><span>skills</span></a></li>
+<li><a class="lift" href="#agents-title"><svg class="icon" width="28" height="28" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#agent"/></svg><strong>17</strong><span>coding agents</span></a></li>
+<li><a class="lift" href="/about/"><svg class="icon" width="28" height="28" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gift"/></svg><strong>0</strong><span>runtime dependencies</span></a></li>
+</ul>
 </div>
 </section>
 <section class="section band-dots" aria-labelledby="steps-title">
@@ -167,7 +128,7 @@
 <fieldset class="seg seg-tabs"><legend class="visually-hidden">Show</legend><div class="seg-options"><label class="seg-opt"><input type="radio" name="show" value="audit" checked><span>audit</span></label><label class="seg-opt"><input type="radio" name="show" value="explain"><span>explain</span></label><label class="seg-opt"><input type="radio" name="show" value="report"><span>Report</span></label><label class="seg-opt"><input type="radio" name="show" value="files"><span>Agent files</span></label></div></fieldset>
 <div class="show-panel" data-show="audit"><figure class="recording"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/audit.png" width="842" height="284"><img src="/media/audit.svg" width="842" height="284" alt="Terminal recording: audit lists findings by severity with rule ids and file:line, and fails at serious." data-still="/media/audit.png" loading="lazy" decoding="async"></picture><figcaption><code>audit</code>: counts by severity, each rule with its first location, the exit code.</figcaption></figure></div>
 <div class="show-panel" data-show="explain"><figure class="recording"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/explain.png" width="842" height="584"><img src="/media/explain.svg" width="842" height="584" alt="Terminal recording: explain a11y/img-alt prints the rule, why it matters, the fix, examples and sources." data-still="/media/explain.png" loading="lazy" decoding="async"></picture><figcaption><code>explain a11y/img-alt</code>: the dictionary entry in the terminal.</figcaption></figure></div>
-<div class="show-panel" data-show="report"><figure class="shot"><div class="window window-light"><div class="window-bar"><span class="window-title"><code>frontend-report.md</code></span></div><div class="window-body"><div class="report-view" tabindex="0" role="region" aria-label="frontend-report.md"><p>Project: <code>react-vite</code> · 2026-12-21 · 3 files read, 144 static rules run.</p>
+<div class="show-panel" data-show="report"><figure class="shot"><div class="window window-light"><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>frontend-report.md</code></span></div><div class="window-body"><div class="report-view" tabindex="0" role="region" aria-label="frontend-report.md"><p>Project: <code>react-vite</code> · 2026-12-24 · 3 files read, 144 static rules run.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="critical, serious, moderate, minor"><table><thead><tr><th scope="col">critical</th><th scope="col">serious</th><th scope="col">moderate</th><th scope="col">minor</th></tr></thead><tbody><tr><td>2</td><td>3</td><td>4</td><td>5</td></tr></tbody></table></div>
 <p>**Result: findings at <code>serious</code> or above.**</p>
 <p>Automated checks find only part of the problems; the checklist at the end needs a person.</p>
@@ -188,7 +149,7 @@
 <p>Fix: Style <code>:focus-visible</code> instead of removing focus styles: <code>button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }</code>. If the design needs no ring for mouse clicks, <code>:focus:not(:focus-visible) { outline: none; }</code> is acceptable. With Tailwind, pair <code>outline-none</code> with a <code>focus-visible:ring-*</code> or <code>focus-visible:outline-*</code> class.</p>
 <p>Sources: <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">WCAG 2.2, Understanding SC 2.4.7 Focus Visible</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible">MDN, the :focus-visible pseudo-class</a> · <a href="https://tailwindcss.com/docs/outline-style">Tailwind CSS, outline-style (outline-hidden and outline-none)</a></p>
 <ul><li><code>src/App.tsx:16</code> outline-none removes the focus indicator; add a focus-visible:ring-* or focus-visible:outline-* class.</li><li><code>src/app.css:9</code> &quot;a:focus&quot; removes the focus outline with no visible replacement.</li></ul></div></div></div><figcaption><code>frontend-report.md</code>, the report <code>audit</code> writes, as a person reads it.</figcaption></figure></div>
-<div class="show-panel" data-show="files"><figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.cursor/rules/fe-react.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<div class="show-panel" data-show="files"><figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.cursor/rules/fe-react.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked &quot;review this React code&quot;.
 globs: **/*.jsx, **/*.tsx
 alwaysApply: false
@@ -208,6 +169,24 @@ alwaysApply: false
 Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. Explain any rule id with `npx github:dawidolko/frontend-skills explain &lt;id&gt;`.</code></pre></div></div><figcaption>The rule file the installer writes for Cursor from the <code>fe-react</code> skill.</figcaption></figure></div>
 <p class="note">Recorded with <code>tools/record.mjs</code>; the animation stops when you ask for less motion.</p>
 </div>
+</div>
+</section>
+<section class="section band-dots" aria-labelledby="finds-title">
+<div class="wrap">
+<h2 id="finds-title">7 problems in one small component</h2>
+<p class="section-lead">A real result, not a picture: the audit ran 85 rules on this code while the page was built. Each finding names the line, the rule and what the fix changes.</p>
+<div class="finds">
+<div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">Cart.jsx</span></div><div class="window-body"><pre class="finds-code" tabindex="0"><code><span class="ln"><span class="tk-k">export</span> <span class="tk-k">const</span> Cart = ({ items }) =&gt; (</span><span class="ln">  <span class="tk-k">&lt;section</span><span class="tk-k">&gt;</span></span><span class="ln has-finding">    <span class="tk-k">&lt;img</span> <span class="tk-a">src</span>={sale} <span class="tk-k">/&gt;</span></span><span class="ln has-finding">    <span class="tk-k">&lt;div</span> <span class="tk-a">onClick</span>={toCart}<span class="tk-k">&gt;</span>Cart<span class="tk-k">&lt;/div</span><span class="tk-k">&gt;</span></span><span class="ln has-finding">    <span class="tk-k">&lt;input</span> <span class="tk-a">placeholder</span>=<span class="tk-s">&quot;Code&quot;</span> <span class="tk-k">/&gt;</span></span><span class="ln">    <span class="tk-k">&lt;ul</span><span class="tk-k">&gt;</span></span><span class="ln">      {items.map((p, i) =&gt; (</span><span class="ln has-finding">        <span class="tk-k">&lt;li</span> <span class="tk-a">key</span>={i}<span class="tk-k">&gt;</span>{p.name}<span class="tk-k">&lt;/li</span><span class="tk-k">&gt;</span></span><span class="ln">      ))}</span><span class="ln">    <span class="tk-k">&lt;/ul</span><span class="tk-k">&gt;</span></span><span class="ln has-finding">    <span class="tk-k">&lt;button</span> <span class="tk-a">popoverTarget</span>=<span class="tk-s">&quot;terms&quot;</span><span class="tk-k">&gt;</span></span><span class="ln">      Terms</span><span class="ln">    <span class="tk-k">&lt;/button</span><span class="tk-k">&gt;</span></span><span class="ln">    <span class="tk-k">&lt;p</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;terms&quot;</span><span class="tk-k">&gt;</span>Free returns<span class="tk-k">&lt;/p</span><span class="tk-k">&gt;</span></span><span class="ln">  <span class="tk-k">&lt;/section</span><span class="tk-k">&gt;</span></span><span class="ln">)</span></code></pre></div></div>
+<ul class="finds-list"><li><p class="finds-head"><span class="sev sev-critical">critical</span><a href="/rules/a11y/img-alt/">a11y/img-alt</a><span>line 3</span></p><p>A screen reader says only the file name. Now the image has a text.</p></li><li><p class="finds-head"><span class="sev sev-moderate">moderate</span><a href="/rules/perf/img-dimensions/">perf/img-dimensions</a><span>line 3</span></p><p>The page jumped when the image arrived. Now its place is kept.</p></li><li><p class="finds-head"><span class="sev sev-serious">serious</span><a href="/rules/a11y/no-click-on-static/">a11y/no-click-on-static</a><span>line 4</span></p><p>A <code>div</code> is not reachable by keyboard. It leads to a page, so it is a link.</p></li><li><p class="finds-head"><span class="sev sev-critical">critical</span><a href="/rules/a11y/input-label/">a11y/input-label</a><span>line 5</span></p><p>A placeholder disappears while you type. A label stays.</p></li><li><p class="finds-head"><span class="sev sev-moderate">moderate</span><a href="/rules/react/no-array-index-key/">react/no-array-index-key</a><span>line 8</span></p><p>With the index as key, React mixes rows up when the list changes. The id is stable.</p></li><li><p class="finds-head"><span class="sev sev-serious">serious</span><a href="/rules/html/invoker-target/">html/invoker-target</a><span>line 11</span></p><p>The button pointed at an element that is not a popover, so nothing opened.</p></li><li><p class="finds-head"><span class="sev sev-minor">minor</span><a href="/rules/html/button-type/">html/button-type</a><span>line 11</span></p><p>Without a type, a button inside a form submits it.</p></li></ul>
+</div>
+<p class="finds-more"><a class="button" href="/check/">Check your code<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></a></p>
+</div>
+</section>
+<section class="section" aria-labelledby="ways-title">
+<div class="wrap">
+<h2 id="ways-title">Fits the project you already have</h2>
+<p class="section-lead">An old code base does not have to be clean on the first day. Choose how much the audit looks at.</p>
+<div class="cards"><div class="card"><h3>Only what you changed</h3><p><code>--changed</code> checks the files you touched and <code>--lines</code> only the lines. It fits a pre-commit hook.</p><pre tabindex="0"><code>npx github:dawidolko/frontend-skills audit --changed --lines</code></pre></div><div class="card"><h3>Start from today</h3><p><code>--update-baseline</code> records the findings you have now. From then on only new ones fail.</p><pre tabindex="0"><code>npx github:dawidolko/frontend-skills audit --update-baseline</code></pre></div><div class="card"><h3>In your pull requests</h3><p><code>--sarif</code> writes the format that code scanning reads, so findings show up at the line.</p><pre tabindex="0"><code>npx github:dawidolko/frontend-skills audit --sarif report.sarif</code></pre></div></div>
 </div>
 </section>
 <section class="section band-lines" id="install">
@@ -237,7 +216,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.claude/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.claude/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 paths:
   - &quot;**/*.jsx&quot;
   - &quot;**/*.tsx&quot;
@@ -269,7 +248,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 <p class="note">OpenAI Codex has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -287,7 +266,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.cursor/rules/fe-react.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.cursor/rules/fe-react.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked &quot;review this React code&quot;.
 globs: **/*.jsx, **/*.tsx
 alwaysApply: false
@@ -317,7 +296,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.github/instructions/fe-react.instructions.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.github/instructions/fe-react.instructions.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 applyTo: &quot;**/*.jsx,**/*.tsx&quot;
 description: &quot;Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked \&quot;review this React code\&quot;.&quot;
 ---
@@ -346,7 +325,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 <p class="note">Gemini CLI has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>GEMINI.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>GEMINI.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -364,7 +343,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.agents/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.agents/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 trigger: glob
 globs: &quot;**/*.jsx, **/*.tsx&quot;
 description: &quot;Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked \&quot;review this React code\&quot;.&quot;
@@ -394,7 +373,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.devin/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.devin/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 trigger: glob
 globs: &quot;**/*.jsx,**/*.tsx&quot;
 ---
@@ -425,7 +404,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 <p class="note">OpenCode has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -443,7 +422,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.clinerules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.clinerules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 paths:
   - &quot;**/*.jsx&quot;
   - &quot;**/*.tsx&quot;
@@ -475,7 +454,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 <p class="note">Zed has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>CLAUDE.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>CLAUDE.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -493,7 +472,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 <p class="note">JetBrains Junie has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -511,7 +490,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.kiro/steering/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.kiro/steering/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 inclusion: fileMatch
 fileMatchPattern: [&quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;]
 ---
@@ -542,7 +521,7 @@ Before larger changes, read the full skill: `.kiro/skills/fe-react/SKILL.md`. Ex
 <p class="note">Augment has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -560,7 +539,7 @@ Before larger changes, read the full skill: `.kiro/skills/fe-react/SKILL.md`. Ex
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.trae/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.trae/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: &quot;Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked \&quot;review this React code\&quot;.&quot;
 globs: **/*.jsx,**/*.tsx
 alwaysApply: false
@@ -590,7 +569,7 @@ Before larger changes, read the full skill: `.trae/skills/fe-react/SKILL.md`. Ex
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.continue/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.continue/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 name: &quot;React components&quot;
 description: &quot;Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked \&quot;review this React code\&quot;.&quot;
 globs: [&quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;]
@@ -621,7 +600,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-react/SK
 <p class="note">Amazon Q Developer has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.amazonq/rules/frontend-skills.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.amazonq/rules/frontend-skills.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -643,7 +622,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-react/SK
 <p class="note">Aider has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>CONVENTIONS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>CONVENTIONS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -687,6 +666,13 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-react/SK
 <div class="card card-honest lift"><span class="card-icon"><svg class="icon" width="28" height="28" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#warning"/></svg></span><h2>What automated checks cannot do</h2><p>Static checks and browser audits find only part of the accessibility problems. Whether an alt text says the right thing, whether the reading order makes sense, whether a custom widget traps the keyboard: a person has to look. The report lists those as a checklist next to the findings. The tool helps you work to WCAG 2.2 AA; it certifies nothing.</p></div>
 </div>
 </section>
+<section class="section" aria-labelledby="qa-title">
+<div class="wrap">
+<h2 id="qa-title">Questions and answers</h2>
+<div class="home-faq"><div><h3>Is it free?</h3><p>Yes. The code, the skills and the rules are under the MIT licence. There is no account, no paid plan and nothing to sign up for.</p></div><div><h3>Does it send my code anywhere?</h3><p>No. The tool has no telemetry and makes no network call unless you start one: <code>npx</code> fetches the tool from GitHub, and <code>audit --url</code> asks before it fetches Lighthouse and axe-core and opens only the address you pass.</p></div><div><h3>Will it make my site WCAG compliant?</h3><p>No tool can. The rules cite WCAG 2.2 success criteria and the audit finds problems a machine can see, but only part of them. Meaning, reading order and many keyboard and screen reader issues need a person; the report lists them as a checklist.</p></div><div><h3>Will it overwrite my AGENTS.md or CLAUDE.md?</h3><p>No. It adds one block between marker comments and never touches the text around it. Files it creates and files it changes are recorded, and <code>--dry-run</code> shows everything before it writes.</p></div></div>
+<p><a class="button button-ghost" href="/faq/">All questions</a></p>
+</div>
+</section>
 <section class="cta-band" aria-labelledby="cta-title">
 <div class="wrap cta-inner">
 <div><h2 id="cta-title">Try it on your project</h2><p>One command, nothing to install globally, everything it writes can be removed with <code>uninstall</code>.</p></div>
@@ -697,7 +683,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-react/SK
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand-col">
-<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
 <p>Skills and a rule dictionary for AI coding agents that write front-end code.</p>
 <p>Free and open source under the MIT licence, made by <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
 </div>

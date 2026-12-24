@@ -8,16 +8,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e8d8f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#351d49" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d0d0f">
 <script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="canonical" href="https://skills.dawidolko.pl/pl/how-it-works/">
 <link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/how-it-works/">
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/how-it-works/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/how-it-works/">
 <link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/sofiasans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=9da4ca54ff">
+<link rel="stylesheet" href="/assets/styles.css?v=c24c8a4e75">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -35,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 
-<script src="/assets/site.js?v=19930612ef" defer></script>
+<script src="/assets/site.js?v=a61464ec90" defer></script>
 <script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
@@ -45,7 +43,7 @@
 <a class="skip-link" href="#main">Przejdź do treści</a>
 <header class="site-header">
 <div class="wrap-wide header-inner">
-<a class="brand" href="/pl/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<a class="brand" href="/pl/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
 <nav class="main-nav" aria-label="Główna"><ul><li><a href="/pl/check/">Sprawdź kod</a></li><li><a href="/pl/how-it-works/" aria-current="page">Jak to działa</a></li><li><a href="/pl/rules/">Reguły</a></li><li><a href="/pl/skills/">Skille</a></li><li><a href="/pl/commands/">Polecenia</a></li><li><a href="/pl/faq/">Pytania</a></li></ul></nav>
 <div class="header-tools">
 <div class="nsup" data-nsup>
@@ -78,7 +76,7 @@
 <figure class="recording"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/init.png" width="842" height="584"><img src="/media/init.svg" width="842" height="584" alt="Nagranie terminala: init poznaje projekt React z Tailwindem, instaluje pasujące skille dla Claude Code, zapisuje profil i uruchamia pierwszy audyt." data-still="/media/init.png" loading="lazy" decoding="async"></picture><figcaption><code>init</code> na przykładowym projekcie: wykryty stack, zaplanowane skille i pliki, pierwszy audyt.</figcaption></figure>
 <section aria-labelledby="profile"><h2 id="profile"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"/></svg>Profil projektu</h2>
 <p><code>init</code> i <code>learn</code> czytają projekt w jednym przebiegu, bez sieci: pliki <code>package.json</code> (oraz workspace'y w monorepo), pliki lock, konfiguracje takie jak <code>next.config.*</code>, <code>angular.json</code> czy <code>tailwind.config.*</code> i zainstalowane wersje z <code>node_modules</code>. Folder bez <code>package.json</code>, w którym są pliki HTML, CSS i JavaScript, to zwykła strona. Wynikiem jest <code>.frontend-skills/profile.json</code>, commitowany razem z projektem:</p>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.frontend-skills/profile.json</code></span></div><div class="window-body"><pre data-lang="json" tabindex="0"><code class="language-json">{
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.frontend-skills/profile.json</code></span></div><div class="window-body"><pre data-lang="json" tabindex="0"><code class="language-json">{
   &quot;version&quot;: 1,
   &quot;packageManager&quot;: &quot;pnpm&quot;,
   &quot;projects&quot;: [
@@ -135,7 +133,7 @@
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.claude/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.claude/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 paths:
   - &quot;**/*.jsx&quot;
   - &quot;**/*.tsx&quot;
@@ -167,7 +165,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 <p class="note">OpenAI Codex nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -185,7 +183,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.cursor/rules/fe-react.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.cursor/rules/fe-react.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked &quot;review this React code&quot;.
 globs: **/*.jsx, **/*.tsx
 alwaysApply: false
@@ -215,7 +213,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.github/instructions/fe-react.instructions.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.github/instructions/fe-react.instructions.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 applyTo: &quot;**/*.jsx,**/*.tsx&quot;
 description: &quot;Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked \&quot;review this React code\&quot;.&quot;
 ---
@@ -244,7 +242,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 <p class="note">Gemini CLI nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>GEMINI.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>GEMINI.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -262,7 +260,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.agents/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.agents/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 trigger: glob
 globs: &quot;**/*.jsx, **/*.tsx&quot;
 description: &quot;Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked \&quot;review this React code\&quot;.&quot;
@@ -292,7 +290,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.devin/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.devin/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 trigger: glob
 globs: &quot;**/*.jsx,**/*.tsx&quot;
 ---
@@ -323,7 +321,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 <p class="note">OpenCode nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -341,7 +339,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.clinerules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.clinerules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 paths:
   - &quot;**/*.jsx&quot;
   - &quot;**/*.tsx&quot;
@@ -373,7 +371,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 <p class="note">Zed nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>CLAUDE.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>CLAUDE.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -391,7 +389,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 <p class="note">JetBrains Junie nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -409,7 +407,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-react/SKILL.md`. 
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.kiro/steering/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.kiro/steering/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 inclusion: fileMatch
 fileMatchPattern: [&quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;]
 ---
@@ -440,7 +438,7 @@ Before larger changes, read the full skill: `.kiro/skills/fe-react/SKILL.md`. Ex
 <p class="note">Augment nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -458,7 +456,7 @@ Before larger changes, read the full skill: `.kiro/skills/fe-react/SKILL.md`. Ex
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.trae/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.trae/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: &quot;Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked \&quot;review this React code\&quot;.&quot;
 globs: **/*.jsx,**/*.tsx
 alwaysApply: false
@@ -488,7 +486,7 @@ Before larger changes, read the full skill: `.trae/skills/fe-react/SKILL.md`. Ex
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.continue/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.continue/rules/fe-react.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 name: &quot;React components&quot;
 description: &quot;Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked \&quot;review this React code\&quot;.&quot;
 globs: [&quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;]
@@ -519,7 +517,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-react/SK
 <p class="note">Amazon Q Developer nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.amazonq/rules/frontend-skills.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.amazonq/rules/frontend-skills.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -541,7 +539,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-react/SK
 <p class="note">Aider nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>CONVENTIONS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>CONVENTIONS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -561,7 +559,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-react/SK
 </section>
 <section aria-labelledby="globs"><h2 id="globs"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg>Reguły zawężone do typów plików</h2>
 <p>Tam, gdzie agent to obsługuje, każdy skill dostaje też krótki plik reguł z jego skrótem reguł i wzorcami plików, których dotyczy, więc reguła CSS nie jest ładowana, gdy agent edytuje test. Istnieje osiem takich formatów, każdy z własnym kluczem (<code>paths</code>, <code>globs</code>, <code>applyTo</code>, <code>fileMatchPattern</code>…). To prawdziwy plik zapisywany dla Cursora ze skilla <code>fe-react</code>:</p>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.cursor/rules/fe-react.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.cursor/rules/fe-react.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: Writes and reviews React 19 components (also inside Next.js, Vite or React Router apps) - keys, state, effects, events, refs, forms with actions, memoization and React Compiler - so they stay correct, accessible and fast. Use when creating or editing a .jsx or .tsx component or hook, fixing a re-render or stale-state bug, or when asked &quot;review this React code&quot;.
 globs: **/*.jsx, **/*.tsx
 alwaysApply: false
@@ -603,7 +601,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 <p>Gdy potwierdzisz coś o swoim projekcie („pola formularza używają naszego komponentu Field”), zostaje to zapisane jako jedna linia w <code>.frontend-skills/lessons.md</code>, a każdy skill czyta ten plik jako pierwszy. Lekcja ma najwyżej 300 znaków, może wymieniać identyfikatory reguł, których dotyczy, i jest odrzucana, jeśli wygląda na sekret.</p>
 <p>Zapisanie lekcji:</p>
 <div class="command"><pre class="command-text"><code id="cmd-3">npx github:<wbr>dawidolko/<wbr>frontend-skills learn --lesson &quot;Form fields use components/<wbr>ui/<wbr>Field.tsx&quot; --kind convention</code></pre><button type="button" class="copy-button" data-copy="cmd-3" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." aria-label="Skopiuj polecenie" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Skopiuj</span></button></div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.frontend-skills/lessons.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">- 2026-11-11 · convention · Form fields use components/ui/Field.tsx, which renders label, hint and error. [a11y/input-label]</code></pre></div></div></figure>
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.frontend-skills/lessons.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">- 2026-11-11 · convention · Form fields use components/ui/Field.tsx, which renders label, hint and error. [a11y/input-label]</code></pre></div></div></figure>
 </section>
 <section aria-labelledby="audit"><h2 id="audit"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#report"/></svg>Audyt i raport</h2>
 <p><code>audit</code> czyta kod źródłowy i sprawdza go każdą regułą, która ma test statyczny. Z <code>--url</code> uruchamia też, po zapytaniu, Lighthouse i axe-core w Twoim Chrome i przypisuje ich wyniki do tych samych identyfikatorów reguł. Reguły, których maszyna nie oceni, trafiają na listę kontrolną.</p>
@@ -613,7 +611,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 <div class="card"><span class="card-icon"><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#a11y"/></svg></span><h3>Przez człowieka</h3><p>Czy tekst alternatywny znaczy to, co trzeba, jakość komunikatów błędów, kolejność czytania, pułapki klawiatury we własnych widżetach, komunikaty czytnika ekranu, obciążenie poznawcze.</p></div>
 </div>
 <figure class="recording"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/audit.png" width="842" height="284"><img src="/media/audit.svg" width="842" height="284" alt="Nagranie terminala: audit wypisuje znaleziska według wagi z identyfikatorami reguł i miejscem plik:linia i kończy się błędem od progu serious." data-still="/media/audit.png" loading="lazy" decoding="async"></picture><figcaption><code>audit</code>: liczby według wagi, każda reguła z pierwszym miejscem, kod wyjścia.</figcaption></figure>
-<figure class="shot"><div class="window window-light"><div class="window-bar"><span class="window-title"><code>frontend-report.md</code></span></div><div class="window-body"><div class="report-view" tabindex="0" role="region" aria-label="frontend-report.md"><p>Project: <code>react-vite</code> · 2026-12-21 · 3 files read, 144 static rules run.</p>
+<figure class="shot"><div class="window window-light"><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>frontend-report.md</code></span></div><div class="window-body"><div class="report-view" tabindex="0" role="region" aria-label="frontend-report.md"><p>Project: <code>react-vite</code> · 2026-12-24 · 3 files read, 144 static rules run.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="critical, serious, moderate, minor"><table><thead><tr><th scope="col">critical</th><th scope="col">serious</th><th scope="col">moderate</th><th scope="col">minor</th></tr></thead><tbody><tr><td>2</td><td>3</td><td>4</td><td>5</td></tr></tbody></table></div>
 <p>**Result: findings at <code>serious</code> or above.**</p>
 <p>Automated checks find only part of the problems; the checklist at the end needs a person.</p>
@@ -652,7 +650,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-react/SKILL.md`. 
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand-col">
-<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
 <p>Skille i słownik reguł dla agentów AI, które piszą kod front-endu.</p>
 <p>Darmowy i otwarty, na licencji MIT. Autor: <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
 </div>

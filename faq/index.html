@@ -8,16 +8,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e8d8f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#351d49" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d0d0f">
 <script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="canonical" href="https://skills.dawidolko.pl/faq/">
 <link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/faq/">
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/faq/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/faq/">
 <link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/sofiasans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=9da4ca54ff">
+<link rel="stylesheet" href="/assets/styles.css?v=c24c8a4e75">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -35,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code, the skills and the rules are under the MIT licence. There is no account, no paid plan and nothing to sign up for."}},{"@type":"Question","name":"Does it send my code anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The tool has no telemetry and makes no network call unless you start one: npx fetches the tool from GitHub, and audit --url asks before it fetches Lighthouse and axe-core and opens only the address you pass."}},{"@type":"Question","name":"Which agents does it support?","acceptedAnswer":{"@type":"Answer","text":"Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, Antigravity CLI, Devin / Windsurf, OpenCode, Cline, Zed, JetBrains Junie, Kiro, Augment, Trae, Continue, Amazon Q Developer, Aider. What each one reads, with links to its documentation, is in docs/agents.md."}},{"@type":"Question","name":"Will it make my site WCAG compliant?","acceptedAnswer":{"@type":"Answer","text":"No tool can. The rules cite WCAG 2.2 success criteria and the audit finds problems a machine can see, but only part of them. Meaning, reading order and many keyboard and screen reader issues need a person; the report lists them as a checklist."}},{"@type":"Question","name":"Will it overwrite my AGENTS.md or CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"No. It adds one block between marker comments and never touches the text around it. Files it creates and files it changes are recorded, and --dry-run shows everything before it writes."}},{"@type":"Question","name":"How do I remove it?","acceptedAnswer":{"@type":"Answer","text":"Run npx github:dawidolko/frontend-skills uninstall. It removes the files it wrote while they are unchanged, removes its blocks from shared files and keeps anything you edited."}},{"@type":"Question","name":"How many tokens does it cost?","acceptedAnswer":{"@type":"Answer","text":"An agent always loads only the names and descriptions of the installed skills; the rest loads when a task needs it. frontend-skills tokens prints the numbers for your project; the measured cost of every skill is on the How it works page."}},{"@type":"Question","name":"My project has its own helpers. Will the rules fight them?","acceptedAnswer":{"@type":"Answer","text":"No. A rem function, generated icon classes, design tokens or custom properties are detected and recorded in the profile, and the rules that depend on them tell the agent to use your helper. You can correct or add one in the profile."}},{"@type":"Question","name":"Can I switch a rule off?","acceptedAnswer":{"@type":"Answer","text":"Yes: fs-ignore \u003crule id> in a comment on the line or the line above, or audit.ignore and audit.exclude in .frontend-skills/profile.json."}},{"@type":"Question","name":"My project is old and full of findings. Where do I start?","acceptedAnswer":{"@type":"Answer","text":"Run audit --update-baseline once. It records what is there today, and from then on the audit fails only on new findings. With --changed --lines it looks only at the lines you touched, which fits a pre-commit hook or a pull request."}},{"@type":"Question","name":"Does it work in a monorepo?","acceptedAnswer":{"@type":"Answer","text":"Yes. Workspaces from npm, pnpm, Yarn, Lerna, Nx and Turborepo are read, each package gets its own entry in the profile, and the skills match the union of their stacks."}},{"@type":"Question","name":"Why does it run from GitHub and not from npm?","acceptedAnswer":{"@type":"Answer","text":"So that it needs no install step: npx github:dawidolko/frontend-skills runs the repository as it is, with Node.js 20 or newer and no dependencies."}},{"@type":"Question","name":"How can I add a rule or a skill?","acceptedAnswer":{"@type":"Answer","text":"The authoring guide in docs/authoring.md describes the format, the checks and the tests. Issues and pull requests on GitHub are welcome."}}]}</script>
-<script src="/assets/site.js?v=19930612ef" defer></script>
+<script src="/assets/site.js?v=a61464ec90" defer></script>
 <script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
@@ -45,7 +43,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap-wide header-inner">
-<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
 <nav class="main-nav" aria-label="Main"><ul><li><a href="/check/">Check your code</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/rules/">Rules</a></li><li><a href="/skills/">Skills</a></li><li><a href="/commands/">Commands</a></li><li><a href="/faq/" aria-current="page">FAQ</a></li></ul></nav>
 <div class="header-tools">
 <div class="nsup" data-nsup>
@@ -95,7 +93,7 @@
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand-col">
-<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
 <p>Skills and a rule dictionary for AI coding agents that write front-end code.</p>
 <p>Free and open source under the MIT licence, made by <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
 </div>
