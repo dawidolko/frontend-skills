@@ -65,7 +65,7 @@ From then on your agent reads the profile and the skills before it writes front-
 
 ## Recordings
 
-Real sessions on [`fixtures/projects/react-vite`](fixtures/projects/react-vite), a small React, TypeScript and Tailwind project with a few typical mistakes. Recorded with [`tools/record.mjs`](tools/record.mjs), which runs the command, keeps its real output and timing, and draws it as an animated SVG (with reduced motion, the final screen is shown).
+Real sessions on [`fixtures/projects/react-vite`](fixtures/projects/react-vite), a small React, TypeScript and Tailwind project with a few typical mistakes. Recorded with a script that runs the command, keeps its real output and timing, and draws it as an animated SVG (with reduced motion, the final screen is shown).
 
 **`init`**: detects React 19, TypeScript and Tailwind, finds Claude Code and Cursor, installs 43 of the 52 skills into one folder both read, and runs the first audit.
 
