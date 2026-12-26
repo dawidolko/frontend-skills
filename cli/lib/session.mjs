@@ -2,6 +2,7 @@
  * Steps several commands share: detecting a project into a fresh profile, turning a profile and a list of agents into
  * an install plan, and printing that plan (what will be written, updated, kept, refused; duplicates and notes) in a
  * few readable lines.
+ * detectProject: Detects the project and returns { profile, previous, skills } without writing anything.
  */
 import { adapter } from '../../adapters/index.mjs'
 import { loadSkills } from './catalog.mjs'
@@ -12,7 +13,6 @@ import { today, version } from './io.mjs'
 import { buildProfile, matchSkills, readProfile } from './profile.mjs'
 import { estimateTokens } from './tokens.mjs'
 
-/** Detects the project and returns { profile, previous, skills } without writing anything. */
 export function detectProject(root, agents) {
   const previous = readProfile(root)
   const detected = detectStack(root)
@@ -22,7 +22,6 @@ export function detectProject(root, agents) {
   return { profile, previous, skills }
 }
 
-/** The skills a profile names, from this version of the catalog. */
 export const skillsOf = (profile) => {
   const names = new Set(profile?.skills || [])
   return loadSkills().filter((s) => names.has(s.name))
@@ -32,7 +31,6 @@ export function makePlan(root, { profile, agents, format }) {
   return planInstall({ root, skills: skillsOf(profile), agents, format, helpers: profile.helpers || {} })
 }
 
-/** Lines describing a profile. */
 export function describeProfile(profile) {
   const L = []
   for (const p of profile.projects) {
@@ -46,7 +44,6 @@ export function describeProfile(profile) {
   return L
 }
 
-/** Prints the plan; returns the dry-run result. */
 export function showPlan(root, plan, { agents, skills, out }) {
   const dry = applyPlan(root, plan, { dryRun: true })
   out(`Agents: ${agents.map((a) => adapter(a).label).join(', ')}`)

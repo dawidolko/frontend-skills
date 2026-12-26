@@ -5,11 +5,14 @@
  * ctx.lineOf(offset + index). With strings: true the contents of quoted strings are blanked as well. The engine's
  * CSS parser keeps only rule blocks and declarations, while these checks also need statements such as @import,
  * @use, @function, @return and top-level variables.
+ * findInScss: Every match of re (global) in the SCSS of the file: [{ match, index (in the file), code, offset
+ * }].
+ * functionRanges: The [start, end) ranges of @function bodies in code, with their names: [{ name, start, end
+ * }].
  */
 
 const STYLE = /<style\b([^>]*)>([\s\S]*?)<\/style\s*>/gi
 
-/** The SCSS parts of a file: [{ text, offset }]. */
 export function scssBlocks(ctx) {
   if (ctx.kind === 'scss') return [{ text: ctx.text, offset: 0 }]
   if (!['vue', 'svelte', 'astro'].includes(ctx.kind)) return []
@@ -23,7 +26,6 @@ export function scssBlocks(ctx) {
   return out
 }
 
-/** The text with comments (and, with strings: true, string contents) replaced by spaces. */
 export function blankScss(text, { strings = false } = {}) {
   const out = text.split('')
   const wipe = (a, b) => {
@@ -58,7 +60,6 @@ export function blankScss(text, { strings = false } = {}) {
   return out.join('')
 }
 
-/** Every match of re (global) in the SCSS of the file: [{ match, index (in the file), code, offset }]. */
 export function findInScss(ctx, re, options) {
   const found = []
   for (const block of scssBlocks(ctx)) {
@@ -73,7 +74,6 @@ export function findInScss(ctx, re, options) {
   return found
 }
 
-/** The [start, end) ranges of @function bodies in code, with their names: [{ name, start, end }]. */
 export function functionRanges(code) {
   const out = []
   const re = /@function\s+([\w-]+)\s*\(/g

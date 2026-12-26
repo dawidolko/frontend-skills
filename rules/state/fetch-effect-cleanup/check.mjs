@@ -2,13 +2,13 @@
  * state/fetch-effect-cleanup: reports useEffect and useLayoutEffect callbacks that call fetch or axios and a state
  * setter (set...) but never return a cleanup function. A returned arrow, function or variable counts as a cleanup;
  * an inner return inside a .then callback does not.
+ * ownLevel: The body with every nested function body removed, so only the effect's own returns remain.
  */
 import { closing, findInCode } from '../../js/source.mjs'
 
 const REQUEST = /(?<![\w$.])(?:fetch|axios(?:\s*\.\s*(?:get|post|put|patch|delete|request))?)\s*\(/
 const SETTER = /(?<![\w$.])set[A-Z][\w$]*\s*\(|\.\s*then\s*\(\s*set[A-Z][\w$]*\s*[,)]/
 
-/** The body with every nested function body removed, so only the effect's own returns remain. */
 function ownLevel(body) {
   let out = ''
   let i = 0

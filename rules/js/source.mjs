@@ -5,6 +5,15 @@
  * position and every line break. A check then searches code with a regular expression and maps a match back to
  * its line with ctx.lineOf(offset + index), without reporting words that only appear in a comment or a string.
  * It is a light scanner, not a parser: what it cannot classify it leaves as code.
+ * scriptBlocks: The script parts of a file: [{ text, offset, ts }]; ts is true when the block is TypeScript.
+ * blank: The same text with comments, string and template contents and regex literals replaced by spaces.
+ * Quotes and backticks stay, and so does the code inside ${...} of a template literal.
+ * findInCode: Every match of re (global) in the code of the file: [{ match, index (in the file), code, offset
+ * }].
+ * findInRaw: Every match of re (global) in the original text of the file's scripts whose first character is
+ * code (not in a comment or a string), for patterns that must read string contents such as event names.
+ * splitArgs: Splits the inside of a call's parentheses (blanked code) into top-level arguments: [{ start, end
+ * }].
  */
 
 const REGEX_BEFORE = /[(,=:[!&|?{};+\-*%<>~^]$/
@@ -12,7 +21,6 @@ const REGEX_KEYWORDS = /(?:^|[^\w$.])(?:return|typeof|case|do|else|in|of|void|th
 const SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi
 const NOT_JS = /\btype\s*=\s*["']?(?:application\/(?:ld\+)?json|importmap|text\/(?:template|html|x-template)|speculationrules)/i
 
-/** The script parts of a file: [{ text, offset, ts }]; ts is true when the block is TypeScript. */
 export function scriptBlocks(ctx) {
   if (ctx.kind === 'jsx') return [{ text: ctx.text, offset: 0, ts: /\.tsx?$/i.test(ctx.file) }]
   const out = []
@@ -30,10 +38,6 @@ export function scriptBlocks(ctx) {
   return out
 }
 
-/**
- * The same text with comments, string and template contents and regex literals replaced by spaces. Quotes and
- * backticks stay, and so does the code inside ${...} of a template literal.
- */
 export function blank(text) {
   const out = text.split('')
   const n = text.length
@@ -111,7 +115,6 @@ export function blank(text) {
   return out.join('')
 }
 
-/** Every match of re (global) in the code of the file: [{ match, index (in the file), code, offset }]. */
 export function findInCode(ctx, re) {
   const found = []
   for (const block of scriptBlocks(ctx)) {
@@ -126,10 +129,6 @@ export function findInCode(ctx, re) {
   return found
 }
 
-/**
- * Every match of re (global) in the original text of the file's scripts whose first character is code (not in a
- * comment or a string), for patterns that must read string contents such as event names.
- */
 export function findInRaw(ctx, re) {
   const found = []
   for (const block of scriptBlocks(ctx)) {
@@ -144,7 +143,6 @@ export function findInRaw(ctx, re) {
   return found
 }
 
-/** Splits the inside of a call's parentheses (blanked code) into top-level arguments: [{ start, end }]. */
 export function splitArgs(code, open, close) {
   const out = []
   let depth = 0
@@ -162,7 +160,6 @@ export function splitArgs(code, open, close) {
   return out
 }
 
-/** The index after the bracket that closes the one at code[open], or -1. */
 export function closing(code, open) {
   const pairs = { '(': ')', '[': ']', '{': '}' }
   const stack = []

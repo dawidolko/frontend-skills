@@ -3,6 +3,8 @@
  * the text between its start and end markers. upsertBlock replaces the block in place or appends it; removeBlock
  * takes it out and leaves everything else byte for byte, keeping the file's own line endings. Also renders the
  * block itself, which tells an agent to read the profile and lessons first and how to run the audit.
+ * removeBlock: Removes the block and the line breaks it added, so the file is again byte for byte what it
+ * was.
  */
 
 export const START = '<!-- frontend-skills:start -->'
@@ -11,7 +13,6 @@ const BLOCK = /<!-- frontend-skills:start -->[\s\S]*?<!-- frontend-skills:end --
 
 const eolOf = (text) => (/\r\n/.test(text) ? '\r\n' : '\n')
 
-/** Inserts or replaces the block. Returns the new text. */
 export function upsertBlock(text, body) {
   const eol = eolOf(text || '')
   const block = [START, body.trim(), END].join('\n').replace(/\n/g, eol)
@@ -20,7 +21,6 @@ export function upsertBlock(text, body) {
   return `${text}${eol}${block}${eol}`
 }
 
-/** Removes the block and the line breaks it added, so the file is again byte for byte what it was. */
 export function removeBlock(text) {
   if (!BLOCK.test(text)) return text
   const eol = eolOf(text)
@@ -28,13 +28,11 @@ export function removeBlock(text) {
   return out.trim() === '' ? '' : out
 }
 
-/** The block body of the current text, or null. */
 export function readBlock(text) {
   const m = BLOCK.exec(text || '')
   return m ? m[0].slice(START.length, -END.length).trim() : null
 }
 
-/** The always-on instructions. index: one line per skill for agents that read no skills folder. */
 export function renderBlock({ index = null, helpers = [] } = {}) {
   const lines = [
     '## Front-end work (frontend-skills)',

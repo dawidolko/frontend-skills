@@ -5,6 +5,7 @@
  * and tool vendors, W3Schools), and every URL in rules, skill references and docs is well formed. With --online it
  * also requests each unique URL (HEAD, then GET when HEAD is refused; four at a time) and reports anything that does
  * not answer with a success or a redirect. Usage: node tools/check-links.mjs [--online] [--json]
+ * collect: Every URL with where it appears: [{ url, file, ruleSource }].
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -66,7 +67,6 @@ function markdownFiles(dir) {
   return out
 }
 
-/** Every URL with where it appears: [{ url, file, ruleSource }]. */
 export function collect(root = PACKAGE_ROOT) {
   const rel = (f) => path.relative(root, f).split(path.sep).join('/')
   const out = []
@@ -77,7 +77,6 @@ export function collect(root = PACKAGE_ROOT) {
   return out
 }
 
-/** Offline problems: malformed URLs, plain http, rule sources from unknown publishers. */
 export function offline(links) {
   const problems = []
   for (const l of links) {
@@ -107,7 +106,6 @@ async function request(url) {
   }
 }
 
-/** Online problems for the unique URLs (localhost and example hosts are skipped). */
 export async function online(links, concurrency = 4) {
   const unique = [...new Set(links.map((l) => l.url))].filter((u) => !/localhost|example\.(com|test)|127\.0\.0\.1/.test(u))
   const results = new Map()

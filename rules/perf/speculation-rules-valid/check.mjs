@@ -7,7 +7,6 @@ import { speculationScripts } from '../speculation.mjs'
 
 const EAGERNESS = ['immediate', 'eager', 'moderate', 'conservative']
 
-/* What is wrong with parsed rules, or null. */
 function problem(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return 'the rules must be one JSON object'
   for (const action of ['prefetch', 'prerender']) {

@@ -2,6 +2,10 @@
  * The project profile (.frontend-skills/profile.json) and the confirmed lessons (.frontend-skills/lessons.md):
  * building a profile from detection while keeping the person's own `audit` settings, choosing the skills that match
  * the stack, and reading, checking and adding lessons (one line each, no secrets). Shapes: docs/architecture.md.
+ * matchSkills: The skills whose `requires` matches the stack, sorted by area then name.
+ * lessonProblem: Why a lesson cannot be stored, or null.
+ * addLesson: Appends a lesson; returns { added } or { problem }. Duplicates are not added twice.
+ * ensureLessons: Creates an empty lessons file when none exists.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -28,13 +32,11 @@ export function writeProfile(root, profile) {
   writeFileSync(file(root, PROFILE), `${JSON.stringify(profile, null, 2)}\n`)
 }
 
-/** The skills whose `requires` matches the stack, sorted by area then name. */
 export function matchSkills(skills, stack) {
   const keys = new Set(stack)
   return skills.filter((s) => s.requires.some((r) => keys.has(r)))
 }
 
-/** A new profile from detection, keeping audit settings and lesson-independent fields of the previous one. */
 export function buildProfile({ detected, helpers = {}, agents, skills, previous, version, today }) {
   return {
     version: 1,
@@ -51,7 +53,6 @@ export function buildProfile({ detected, helpers = {}, agents, skills, previous,
   }
 }
 
-/** What changed between two profiles, as short lines ("+ tailwind", "react 19.2.0 -> 19.3.1"). */
 export function profileDiff(before, after) {
   if (!before) return ['new profile']
   const out = []
@@ -68,8 +69,6 @@ export function profileDiff(before, after) {
   return out
 }
 
-/* ---------- lessons ---------- */
-
 const HEADER =
   '# Project lessons\n\nConventions of this project that a person confirmed. Every front-end skill reads this file first; a lesson wins over a skill. One line each; never secrets.\n\n'
 const LINE = /^- (\d{4}-\d{2}-\d{2}) · (convention|command|pitfall) · (.+)$/
@@ -84,7 +83,6 @@ const SECRETS = [
   /:\/\/[^/\s:@]+:[^/\s@]+@/
 ]
 
-/** Why a lesson cannot be stored, or null. */
 export function lessonProblem(text, kind) {
   if (!LESSON_KINDS.includes(kind)) return `the kind must be one of ${LESSON_KINDS.join(', ')}`
   if (!text?.trim()) return 'the lesson is empty'
@@ -108,7 +106,6 @@ export function readLessons(root) {
     .map((m) => ({ date: m[1], kind: m[2], text: m[3] }))
 }
 
-/** Appends a lesson; returns { added } or { problem }. Duplicates are not added twice. */
 export function addLesson(root, { text, kind, today }) {
   const problem = lessonProblem(text, kind)
   if (problem) return { problem }
@@ -125,7 +122,6 @@ export function addLesson(root, { text, kind, today }) {
   return { added: true }
 }
 
-/** Creates an empty lessons file when none exists. */
 export function ensureLessons(root) {
   try {
     readFileSync(file(root, LESSONS))

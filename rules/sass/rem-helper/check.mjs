@@ -15,7 +15,6 @@ const PATTERNS = [
   new RegExp(`calc\\(\\s*${N}(?:rem)?\\s*\\/\\s*[\\d.]+(?:px)?(?:\\s*\\*\\s*1rem)?\\s*\\)`, 'g'),
   new RegExp(`(?<![\\w.$(-])${N}\\s*\\/\\s*(?:16|\\$[\\w-]*(?:base|root|font-size)[\\w-]*)(?:px)?\\s*\\*\\s*1rem`, 'g')
 ]
-/* The declarations css/rem-helper reads, and its test for a raw px value. */
 const CSS_RULE_PROPS = /^(font-size|padding(-[a-z-]+)?|margin(-[a-z-]+)?|gap|row-gap|column-gap)$/
 const RAW_PX = /(?<![\w.(-])(\d*\.?\d+)px\b/g
 

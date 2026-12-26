@@ -2,16 +2,15 @@
  * Turns audit findings into the three outputs of `audit`: the short terminal summary, frontend-report.md (grouped by
  * severity, then rule, with why, sources, fix and every location) and the condensed JSON for agents (one entry per
  * rule, locations as file:line). Also decides the exit code from the severity threshold.
+ * baselineNote: What the project's baseline left out, in one sentence; empty without a baseline.
  */
 import { SEVERITIES } from './catalog.mjs'
 import { fillHelpers } from './conventions.mjs'
 
-/** A finding's location: file:line, or the page address (with its selector) for browser findings. */
 export const loc = (f) => (f.line ? `${f.file}:${f.line}` : f.file)
 
 export const failsAt = (severity, failOn) => failOn !== 'none' && SEVERITIES.indexOf(severity) <= SEVERITIES.indexOf(failOn)
 
-/** Counts per severity and whether the threshold is reached. */
 export function summarize(findings, failOn) {
   const counts = Object.fromEntries(SEVERITIES.map((s) => [s, 0]))
   for (const f of findings) counts[f.severity] = (counts[f.severity] || 0) + 1
@@ -33,7 +32,6 @@ const firstSentence = (text) => {
   return (m ? m[1] : plain).slice(0, 240)
 }
 
-/** The condensed JSON for agents. */
 export function toJson({ findings, rules, failOn, helpers = {}, extra = {} }) {
   const byId = new Map(rules.map((r) => [r.id, r]))
   const { counts, failed } = summarize(findings, failOn)
@@ -45,14 +43,12 @@ export function toJson({ findings, rules, failOn, helpers = {}, extra = {} }) {
   return { ...out, ...extra }
 }
 
-/* What the project's baseline left out, in one sentence; empty without a baseline. */
 function baselineNote(b) {
   if (!b) return ''
   const gone = b.gone ? ` ${b.gone} recorded finding(s) are fixed: run audit --update-baseline to drop them.` : ''
   return `Baseline: ${b.known} known finding(s) left out (--no-baseline shows them).${gone}`
 }
 
-/** The Markdown report. */
 export function toMarkdown({ findings, rules, failOn, root, date, stats, manual = [], browser = null, build = null, helpers = {} }) {
   const byId = new Map(rules.map((r) => [r.id, r]))
   const { counts, failed } = summarize(findings, failOn)
@@ -123,7 +119,6 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
   return L.join('\n')
 }
 
-/** The terminal summary: a few lines. */
 export function toSummary({ findings, failOn, reportPath, stats }) {
   const { counts, failed } = summarize(findings, failOn)
   const L = [

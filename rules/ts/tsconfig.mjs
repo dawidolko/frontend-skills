@@ -5,6 +5,9 @@
  * and trailing commas, finds the TypeScript version the nearest package.json asks for, and the line of a key for
  * the report. Paths are relative to the audit root with "/" separators (a leading "../" is kept, which the rule
  * fixtures use to point at their sample projects); ctx.read returns "" for a file that does not exist.
+ * parseJsonc: JSON with // and block comments and trailing commas, as tsconfig allows; null when it does not
+ * parse.
+ * tsconfigs: Every tsconfig of the project: [{ path, text, data }], each once.
  */
 
 const dirOf = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '')
@@ -18,7 +21,6 @@ const join = (dir, rel) => {
   return parts.join('/')
 }
 
-/** JSON with // and block comments and trailing commas, as tsconfig allows; null when it does not parse. */
 export function parseJsonc(text) {
   let out = ''
   for (let i = 0; i < text.length; i++) {
@@ -44,7 +46,6 @@ export function parseJsonc(text) {
   }
 }
 
-/** Every tsconfig of the project: [{ path, text, data }], each once. */
 export function tsconfigs(ctx) {
   const seen = new Map()
   const add = (p) => {
@@ -74,7 +75,6 @@ export function tsconfigs(ctx) {
   return [...seen.values()].filter((c) => c && c.data)
 }
 
-/** The major TypeScript version the nearest package.json above the config asks for, or null. */
 export function typescriptMajor(ctx, configPath) {
   let dir = dirOf(configPath)
   for (;;) {
@@ -92,7 +92,6 @@ export function typescriptMajor(ctx, configPath) {
   }
 }
 
-/** The nearest package.json above the config, parsed, or null. */
 export function packageOf(ctx, configPath) {
   let dir = dirOf(configPath)
   for (;;) {
@@ -103,11 +102,9 @@ export function packageOf(ctx, configPath) {
   }
 }
 
-/** The 1-based line of the first "key" in the config text, or 1. */
 export function lineOfKey(text, key) {
   const i = text.search(new RegExp(`"${key}"\\s*:`))
   return i < 0 ? 1 : text.slice(0, i).split('\n').length
 }
 
-/** A solution-style config compiles nothing itself: "files": [] with references. */
 export const isSolution = (data) => Array.isArray(data.files) && data.files.length === 0 && Array.isArray(data.references)

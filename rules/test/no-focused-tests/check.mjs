@@ -4,7 +4,6 @@
  * files; .ts test files are not read yet.
  */
 
-/* The text with line, block and HTML comments blanked (line breaks kept); strings are kept. */
 function codeOnly(s) {
   let out = ''
   let i = 0

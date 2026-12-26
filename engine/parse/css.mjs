@@ -4,13 +4,12 @@
  * block starts on. Comments and strings are skipped; SCSS "//" comments and "#{...}" interpolation are understood.
  * It does not compute the cascade: rules ask local questions ("does this :focus rule remove the outline and add
  * nothing else?"), which is what a static check can answer honestly. The indented Sass syntax is not read.
+ * parseCss: Parses CSS text. offset is added to every index so embedded <style> blocks report lines of the
+ * whole file; lineOf maps an index of the whole file to its line. Returns { blocks } where a block is {
+ * prelude, parents, decls: [{ prop, value, important, line }], line, atRule }.
+ * fullSelector: The selector a nested block resolves to, joining "&" with its parents; at-rules are left out.
  */
 
-/**
- * Parses CSS text. offset is added to every index so embedded <style> blocks report lines of the whole file;
- * lineOf maps an index of the whole file to its line. Returns { blocks } where a block is
- * { prelude, parents, decls: [{ prop, value, important, line }], line, atRule }.
- */
 export function parseCss(text, { offset = 0, lineOf, scss = false } = {}) {
   const line = lineOf || ((i) => text.slice(0, i).split('\n').length)
   const blocks = []
@@ -96,7 +95,6 @@ export function parseCss(text, { offset = 0, lineOf, scss = false } = {}) {
   return { blocks }
 }
 
-/** The selector a nested block resolves to, joining "&" with its parents; at-rules are left out. */
 export function fullSelector(block) {
   let sel = ''
   for (const p of [...block.parents, block.prelude]) {

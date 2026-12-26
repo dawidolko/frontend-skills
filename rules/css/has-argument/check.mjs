@@ -2,10 +2,10 @@
  * css/has-argument: reports a selector whose :has() argument contains another :has() or a pseudo-element (with two
  * colons, or one of the four old one-colon names). Deep selectors that a framework compiles away (::v-deep,
  * ::ng-deep, :deep()) are skipped.
+ * args: The arguments of every :has( ) in a selector.
  */
 const PSEUDO = /::[a-z-]+|(?<!:):(?:before|after|first-line|first-letter)\b/i
 
-/* The arguments of every :has( ) in a selector. */
 function* args(selector) {
   for (const m of selector.matchAll(/:has\(/gi)) {
     let depth = 1

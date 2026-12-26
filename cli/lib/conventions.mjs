@@ -5,6 +5,15 @@
  * Each helper has a stable id (HELPER_IDS); a rule may require one (`requires:` in rule.md) and name it in its fix
  * with a placeholder such as {{rem-function.name|your rem helper}}. Entries a person adds to profile.helpers with
  * "source": "person" are kept when the profile is refreshed. Reads at most a few hundred style files, no network.
+ * build: px-to-rem-build: a PostCSS plugin converts px at build time, so px in source is the convention.
+ * fontTool: icon-classes: an icon font or class-based icon build; prefix from its config or from the
+ * generated CSS.
+ * PLAIN: Values read from project files end up in the instruction block that agents read, so each one is kept
+ * only when it is plain: a name, a prefix or a relative path of ordinary characters, at most 120 long.
+ * mergeHelpers: Merges fresh detection with the previous profile: entries a person added (source "person")
+ * win.
+ * fillHelpers: Fills {{helper.field|fallback}} placeholders in rule or skill text from the profile's helpers;
+ * without the helper, the fallback (or the generic phrase after the bar) is used.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -99,7 +108,6 @@ function listFiles(root) {
 
 const lineAt = (text, index) => text.slice(0, index).split('\n').length
 
-/** Detects the helpers of the project at root. Returns { [helperId]: record }. */
 export function detectHelpers(root) {
   const pkg = readJson(path.join(root, 'package.json')) || {}
   const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) }
@@ -107,7 +115,6 @@ export function detectHelpers(root) {
   const files = listFiles(root)
   const helpers = {}
 
-  /* rem-function: a Sass/Less function whose name says px-to-rem, or Foundation's rem-calc. */
   let best = null
   const uses = new Map()
   for (const rel of files.styles.filter((f) => /\.(scss|sass|less)$/i.test(f))) {
@@ -128,7 +135,6 @@ export function detectHelpers(root) {
       source: 'detected'
     }
 
-  /* px-to-rem-build: a PostCSS plugin converts px at build time, so px in source is the convention. */
   const build =
     PX_TO_REM_BUILD.find((d) => d in deps) ||
     files.configs
@@ -137,7 +143,6 @@ export function detectHelpers(root) {
       .find(Boolean)
   if (build) helpers['px-to-rem-build'] = { kind: 'postcss-plugin', tool: build, source: 'detected' }
 
-  /* icon-classes: an icon font or class-based icon build; prefix from its config or from the generated CSS. */
   const fontTool = ICON_FONT_TOOLS.find((d) => d in deps) || ICON_FONT_TOOLS.find((t) => scripts.some(([, s]) => s.includes(t)))
   let prefix = null
   let inputDir = null
@@ -169,16 +174,13 @@ export function detectHelpers(root) {
     }
   }
 
-  /* icon-sprite: SVG files combined into one sprite used with <use href="#id">. */
   const spriteTool = ICON_SPRITE_TOOLS.find((d) => d in deps) || ICON_SPRITE_TOOLS.find((t) => scripts.some(([, s]) => s.includes(t)))
   if (spriteTool) helpers['icon-sprite'] = { kind: 'svg-sprite', tool: spriteTool, sourceDir: guessIconDir(files.svgDirs), source: 'detected' }
 
-  /* design-tokens: token files, with the tool that builds them. */
   const tokenTool = TOKEN_TOOLS.find((d) => d in deps) || (files.configs.some((c) => /style-dictionary|sd\.config/.test(c)) ? 'style-dictionary' : null)
   if (files.tokens.length || tokenTool)
     helpers['design-tokens'] = { kind: 'token-files', tool: tokenTool, files: files.tokens.slice(0, 10), source: 'detected' }
 
-  /* custom-properties: a set of --variables declared on :root (5 or more). */
   let props = null
   for (const rel of files.styles) {
     const t = read(path.join(root, ...rel.split('/')))
@@ -212,10 +214,6 @@ function guessIconDir(svgDirs) {
   return best ? best[0] : null
 }
 
-/*
- * Values read from project files end up in the instruction block that agents read, so each one is kept only when it
- * is plain: a name, a prefix or a relative path of ordinary characters, at most 120 long.
- */
 const PLAIN = /^[\w@./<>()-]{1,120}$/
 export function sanitizeHelpers(helpers) {
   const out = {}
@@ -233,17 +231,12 @@ export function sanitizeHelpers(helpers) {
   return out
 }
 
-/** Merges fresh detection with the previous profile: entries a person added (source "person") win. */
 export function mergeHelpers(detected, previous = {}) {
   const out = { ...detected }
   for (const [id, h] of Object.entries(previous || {})) if (h && h.source === 'person') out[id] = h
   return sanitizeHelpers(out)
 }
 
-/**
- * Fills {{helper.field|fallback}} placeholders in rule or skill text from the profile's helpers; without the helper,
- * the fallback (or the generic phrase after the bar) is used.
- */
 export function fillHelpers(text, helpers = {}) {
   return String(text).replace(/\{\{([\w-]+)\.([\w-]+)(?:\|([^}]*))?\}\}/g, (all, id, field, fallback) => {
     const v = helpers?.[id]?.[field]
@@ -251,7 +244,6 @@ export function fillHelpers(text, helpers = {}) {
   })
 }
 
-/** One line per helper for the always-on instruction block. */
 export function helperLines(helpers = {}) {
   const L = []
   const h = sanitizeHelpers(helpers)

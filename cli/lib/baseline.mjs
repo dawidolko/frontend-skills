@@ -3,6 +3,12 @@
  * and committed with the project, so an old code base fails only on new problems. A finding is remembered by its
  * rule, its file and a hash of the text of its line (white space collapsed), not by the line number, so moving code
  * around does not bring old findings back, and editing the line does. The same line twice counts twice.
+ * fingerprint: The stable identity of a finding: { rule, file, print }. read(file) returns the file's text.
+ * readBaseline: The recorded findings as { rule: { file: { print: count } } }, or null when the project has
+ * no baseline.
+ * applyBaseline: Splits findings into { fresh, known, gone }: the ones not in the baseline, how many the
+ * baseline covers, and how many recorded findings no longer exist (only meaningful after a whole-project
+ * audit).
  */
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -13,13 +19,11 @@ export const BASELINE_PATH = '.frontend-skills/baseline.json'
 
 const hash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 16)
 
-/** The stable identity of a finding: { rule, file, print }. read(file) returns the file's text. */
 export function fingerprint(finding, read) {
   const text = finding.line ? (read(finding.file).split('\n')[finding.line - 1] ?? '') : (finding.message ?? '')
   return { rule: finding.id, file: finding.file, print: hash(text.replace(/\s+/g, ' ').trim()) }
 }
 
-/** The recorded findings as { rule: { file: { print: count } } }, or null when the project has no baseline. */
 export function readBaseline(root) {
   const file = path.join(root, ...BASELINE_PATH.split('/'))
   if (!existsSync(file)) return null
@@ -33,7 +37,6 @@ export function readBaseline(root) {
   return data.findings
 }
 
-/** Writes the baseline from the findings of a whole-project audit; returns how many it holds. */
 export function writeBaseline(root, findings, read) {
   const out = {}
   for (const f of findings) {
@@ -50,10 +53,6 @@ export function writeBaseline(root, findings, read) {
   return findings.length
 }
 
-/**
- * Splits findings into { fresh, known, gone }: the ones not in the baseline, how many the baseline covers, and how
- * many recorded findings no longer exist (only meaningful after a whole-project audit).
- */
 export function applyBaseline(findings, baseline, read) {
   const left = structuredClone(baseline)
   const fresh = []

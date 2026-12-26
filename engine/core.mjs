@@ -4,6 +4,13 @@
  * helpers match, and returns the findings. engine/index.mjs feeds it from disk for the command; the page at
  * skills.dawidolko.pl/check feeds it pasted code in the browser. It must import nothing from Node.js. A finding is
  * dropped when its line or the line above carries "fs-ignore <rule id>", or when the profile ignores the rule.
+ * activeChecks: The checks that apply to this project: not ignored, stack matches, every required helper
+ * recorded.
+ * runChecks: Runs loaded checks ([{ rule, impl, project }]) over files ([{ path, kind, size }]) read through
+ * read(path), which returns text with LF line endings. only(path), when given, limits the audit to part of
+ * the project: file checks run on those files, while project checks still see every file (a token or a
+ * container may be defined elsewhere) and report only inside the part. Returns the sorted findings [{ id,
+ * severity, file, line, message }].
  */
 import { parseCss } from './parse/css.mjs'
 import { lineIndex, parseMarkup } from './parse/markup.mjs'
@@ -15,7 +22,6 @@ const IGNORE = /fs-ignore(?![\w-])([^\n]*)/
 
 const ORDER = ['critical', 'serious', 'moderate', 'minor']
 
-/** Sorts findings by severity, then rule id, then file and line (in place). */
 export function sortFindings(findings) {
   const order = (s) => ORDER.indexOf(s)
   return findings.sort(
@@ -78,7 +84,6 @@ function ignoredAt(lines, line, id) {
   return false
 }
 
-/** The checks that apply to this project: not ignored, stack matches, every required helper recorded. */
 export function activeChecks(checks, { profile = null, stack = new Set() } = {}) {
   const ignore = new Set(profile?.audit?.ignore || [])
   const helpers = profile?.helpers || {}
@@ -87,12 +92,6 @@ export function activeChecks(checks, { profile = null, stack = new Set() } = {})
   )
 }
 
-/**
- * Runs loaded checks ([{ rule, impl, project }]) over files ([{ path, kind, size }]) read through read(path), which
- * returns text with LF line endings. only(path), when given, limits the audit to part of the project: file checks run
- * on those files, while project checks still see every file (a token or a container may be defined elsewhere) and
- * report only inside the part. Returns the sorted findings [{ id, severity, file, line, message }].
- */
 export function runChecks({ files, read, checks, only = null, profile = null, root = '.' }) {
   const helpers = profile?.helpers || {}
   const findings = []

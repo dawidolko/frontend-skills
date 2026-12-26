@@ -2,13 +2,13 @@
  * css/view-transition-name-unique: reports a fixed view-transition-name (a style attribute or a JSX style object) on
  * an element that is rendered in a loop: inside .map() or .flatMap() in JSX and Astro, under v-for in Vue, inside
  * {#each} in Svelte. Names built from data, none, auto and match-element are accepted.
+ * loops: The parts of the file that run once per item: [start, end].
  */
 import { blank, closing } from '../../js/source.mjs'
 
 const FIXED = /(?:viewTransitionName|["']?view-transition-name["']?)\s*:\s*(["'`]?)([\w-]+)\1\s*(?=[;,}"']|$)/
 const FREE = /^(none|auto|match-element|inherit|initial|unset|revert|revert-layer)$/
 
-/* The parts of the file that run once per item: [start, end]. */
 function loops(ctx) {
   const out = []
   if (ctx.kind === 'svelte') {

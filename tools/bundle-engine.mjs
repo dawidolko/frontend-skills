@@ -5,6 +5,8 @@
  * audit, rules }. It understands only the forms this repository uses (named imports, export default, exported const
  * and function) and stops on anything else or on an import from Node.js, so a check that cannot run in a browser
  * fails here and in test/bundle.test.mjs. Usage: node tools/bundle-engine.mjs [--out <file>]
+ * add: Adds a module and, before it, everything it imports; returns its number. modules: { ids: Map, code: []
+ * }.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -14,7 +16,6 @@ import { fillHelpers } from '../cli/lib/conventions.mjs'
 
 const IMPORT = /^import\s+\{([^}]*)\}\s+from\s+'([^']+)'\s*;?[ \t]*$/gm
 
-/* Adds a module and, before it, everything it imports; returns its number. modules: { ids: Map, code: [] }. */
 function add(file, modules) {
   if (modules.ids.has(file)) {
     if (modules.ids.get(file) === null) throw new Error(`${file} is part of an import cycle`)
@@ -36,14 +37,12 @@ function add(file, modules) {
   const left = /^(?:import|export)\b.*$/m.exec(code)
   if (left) throw new Error(`${name}: tools/bundle-engine.mjs does not understand "${left[0]}"`)
   const id = modules.code.length
-  /* The header comment of a file is for its readers in the repository. */
   code = code.replace(/^#!.*\n/, '').replace(/^\/\*[\s\S]*?\*\/\s*/, '')
   modules.ids.set(file, id)
   modules.code.push(`m[${id}] = (() => { const e = {};\n${code}\nreturn Object.assign(e, { ${exported.join(', ')} }) })();`)
   return id
 }
 
-/** The browser script as text. */
 export function bundleEngine() {
   const version = JSON.parse(readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8')).version
   const modules = { ids: new Map(), code: [] }

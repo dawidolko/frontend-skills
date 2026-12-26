@@ -2,6 +2,7 @@
  * Turns a glob such as "src/**\/*.{ts,tsx}" into a regular expression over "/"-separated relative paths. Supports
  * "**", "*", "?", "{a,b}" and character classes; enough for profile excludes and for testing the globs an adapter
  * writes into an agent's rule file against fixture paths.
+ * matchesAny: True when the path matches any of the globs.
  */
 
 export function globToRegExp(glob) {
@@ -43,5 +44,4 @@ export function globToRegExp(glob) {
   return new RegExp(`^${re}$`)
 }
 
-/** True when the path matches any of the globs. */
 export const matchesAny = (file, globs) => globs.some((g) => globToRegExp(g).test(file))

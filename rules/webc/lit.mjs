@@ -2,10 +2,12 @@
  * Shared by the webc rules: finds the classes of a script that extend LitElement (or HTMLElement) with their body
  * range, and the reactive property names a Lit class declares (static properties, a static properties getter,
  * and @property() / @state() decorated fields). Works on code blanked by rules/js/source.mjs.
+ * classes: Classes in blanked code: [{ name, base, start, open, end }] where open..end is the body including
+ * braces.
+ * fields: Field declarations at the top level of a class body: [{ name, index, isStatic, modifiers }].
  */
 import { closing } from '../js/source.mjs'
 
-/** Classes in blanked code: [{ name, base, start, open, end }] where open..end is the body including braces. */
 export function classes(code, base = /LitElement|HTMLElement|HTML\w*Element/) {
   const out = []
   const re = /class\s+([\w$]+)?\s*extends\s+([\w$.]+(?:\([^)]*\))?)\s*\{/g
@@ -19,7 +21,6 @@ export function classes(code, base = /LitElement|HTMLElement|HTML\w*Element/) {
   return out
 }
 
-/** Top-level keys of the object literal whose "{" is at code[open]. */
 function objectKeys(code, open) {
   const end = closing(code, open)
   const keys = []
@@ -37,7 +38,6 @@ function objectKeys(code, open) {
   return keys
 }
 
-/** Reactive property names of the class body code.slice(open, end), from blanked code. */
 export function reactiveNames(code, cls) {
   const body = code.slice(cls.open, cls.end)
   const names = new Set()
@@ -56,7 +56,6 @@ export function reactiveNames(code, cls) {
   return names
 }
 
-/** Field declarations at the top level of a class body: [{ name, index, isStatic, modifiers }]. */
 export function fields(code, cls) {
   const out = []
   let depth = 0

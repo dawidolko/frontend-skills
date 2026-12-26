@@ -5,6 +5,7 @@
  * five weights by least squares and prints them; with --check it fails when the current estimator's error on the
  * corpus exceeds 10% in total or 25% on any file of 200 tokens or more. Method and numbers: docs/tokens.md.
  * Usage: node tools/calibrate-tokens.mjs [--check] [--json]
+ * fit: Least squares without intercept: solve (XᵀX) w = Xᵀy by Gaussian elimination.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -26,7 +27,6 @@ function corpus() {
   return out.map((f) => ({ file: path.relative(PACKAGE_ROOT, f).split(path.sep).join('/'), text: readFileSync(f, 'utf8') }))
 }
 
-/* The same features the estimator weighs. */
 function features(text) {
   const f = [0, 0, 0, 0, 0]
   for (const m of text.matchAll(/[\p{L}]+|\d+|\n|[^\s\p{L}\d]/gu)) {
@@ -41,7 +41,6 @@ function features(text) {
   return f
 }
 
-/* Least squares without intercept: solve (XᵀX) w = Xᵀy by Gaussian elimination. */
 function fit(rows, ys) {
   const n = rows[0].length
   const A = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => rows.reduce((s, r) => s + r[i] * r[j], 0)))

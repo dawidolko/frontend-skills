@@ -4,6 +4,19 @@
  * applyPlan() writes them safely and keeps the record in .frontend-skills/install.json (path, SHA-256, whether the
  * tool created the file), so a later run updates only what is unchanged since it was written, never overwrites a
  * file a person wrote or edited, removes what is no longer planned, and uninstall() removes exactly what is recorded.
+ * safeRelative: True when rel is a plain relative path: "/"-separated segments, no "..", ".", backslash,
+ * drive or absolute path.
+ * unsafe: The absolute path of a planned or recorded file. Refuses anything that could leave the project: a
+ * path that is not plain, a symbolic link anywhere between the root and the file, or a real path outside the
+ * root. A recorded path comes from a file in the repository, so it is treated as untrusted input.
+ * planInstall: Builds the plan. options: { root, skills, agents (ids), format }. Returns { ops, dirs,
+ * duplicates, notes, hints, skillPath } where an op is { type: 'file' | 'block' | 'createOnly', path, text,
+ * agents, what }.
+ * readRecord: The install record, with every entry that is not a plain project path dropped (and listed in
+ * `unsafe`).
+ * applyPlan: Applies a plan. Returns { written, updated, unchanged, kept, conflicts, removed } (paths). With
+ * dryRun, nothing is written and the same lists say what would happen. meta goes into the record (agents,
+ * skills, format, tool).
  */
 import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
@@ -22,14 +35,8 @@ export const FORMATS = ['both', 'skills', 'rules']
 export const sha256 = (text) => createHash('sha256').update(text).digest('hex')
 const SAFE_PATH = /^[A-Za-z0-9._@+-]+(\/[A-Za-z0-9._@+-]+)*$/
 
-/** True when rel is a plain relative path: "/"-separated segments, no "..", ".", backslash, drive or absolute path. */
 export const safeRelative = (rel) => typeof rel === 'string' && SAFE_PATH.test(rel) && !rel.split('/').some((seg) => seg === '..' || seg === '.')
 
-/*
- * The absolute path of a planned or recorded file. Refuses anything that could leave the project: a path that is not
- * plain, a symbolic link anywhere between the root and the file, or a real path outside the root. A recorded path
- * comes from a file in the repository, so it is treated as untrusted input.
- */
 const unsafe = (message) => Object.assign(new Error(message), { code: 'EUNSAFE' })
 
 function abs(root, rel) {
@@ -72,10 +79,6 @@ function skillFiles(skill) {
   return out.sort((a, b) => (a.rel < b.rel ? -1 : 1))
 }
 
-/**
- * Builds the plan. options: { root, skills, agents (ids), format }. Returns { ops, dirs, duplicates, notes, hints,
- * skillPath } where an op is { type: 'file' | 'block' | 'createOnly', path, text, agents, what }.
- */
 export function planInstall({ root, skills, agents, format = 'both', helpers = {} }) {
   if (!FORMATS.includes(format)) throw new Error(`unknown format "${format}"; use ${FORMATS.join(', ')}`)
   const adapters = agents.map(adapter)
@@ -137,7 +140,6 @@ export function planInstall({ root, skills, agents, format = 'both', helpers = {
   return { ops, dirs: copyDirs, duplicates: cover.duplicates, notes, hints, skillPath }
 }
 
-/** The install record, with every entry that is not a plain project path dropped (and listed in `unsafe`). */
 export function readRecord(root) {
   let r
   try {
@@ -173,7 +175,6 @@ function pruneDirs(root, rel) {
   }
 }
 
-/** Removes one recorded entry; returns 'removed', 'kept' (changed by a person) or 'gone'. */
 function removeEntry(root, rel, entry, dryRun) {
   let file
   try {
@@ -201,10 +202,6 @@ function removeEntry(root, rel, entry, dryRun) {
   return 'removed'
 }
 
-/**
- * Applies a plan. Returns { written, updated, unchanged, kept, conflicts, removed } (paths). With dryRun, nothing is
- * written and the same lists say what would happen. meta goes into the record (agents, skills, format, tool).
- */
 export function applyPlan(root, plan, { dryRun = false, meta = {} } = {}) {
   const old = readRecord(root) || { version: 1, files: {} }
   const files = {}
@@ -258,7 +255,6 @@ export function applyPlan(root, plan, { dryRun = false, meta = {} } = {}) {
   return res
 }
 
-/** Removes everything the record lists. Returns { removed, kept, gone }. */
 export function uninstall(root, { dryRun = false } = {}) {
   const record = readRecord(root)
   const res = { removed: [], kept: [], gone: [] }

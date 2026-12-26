@@ -2,10 +2,16 @@
  * Shared by the two speculation rule checks: finds <script type="speculationrules"> elements, parses their JSON, and
  * decides whether a document rule ("where") matches a link of the project. A condition it cannot decide from the
  * source (selector_matches) gives undefined, and the checks then stay silent.
+ * speculationScripts: The speculation scripts among elements of one file: [{ el, src, data, error }];
+ * template expressions are skipped.
+ * patternTest: A URL pattern ("/shop/*", "/*\\?*add-to-cart=*") as a test on path and query; undefined when
+ * it is not understood. "(^|&)" is written against the query alone, so here "^" means "right after the
+ * question mark".
+ * whereMatches: Whether a "where" condition matches a root-relative href: true, false or undefined when it
+ * cannot be known.
  */
 import { literal } from '../../engine/helpers.mjs'
 
-/** The speculation scripts among elements of one file: [{ el, src, data, error }]; template expressions are skipped. */
 export function speculationScripts(elements, text) {
   const out = []
   for (const el of elements) {
@@ -29,8 +35,6 @@ export function speculationScripts(elements, text) {
   return out
 }
 
-/* A URL pattern ("/shop/*", "/*\\?*add-to-cart=*") as a test on path and query; undefined when it is not
- * understood. "(^|&)" is written against the query alone, so here "^" means "right after the question mark". */
 function patternTest(pattern) {
   if (typeof pattern !== 'string' || !pattern.startsWith('/')) return undefined
   const source = pattern
@@ -47,7 +51,6 @@ function patternTest(pattern) {
   }
 }
 
-/** Whether a "where" condition matches a root-relative href: true, false or undefined when it cannot be known. */
 export function whereMatches(where, href) {
   if (!where || typeof where !== 'object') return undefined
   if (where.and) {

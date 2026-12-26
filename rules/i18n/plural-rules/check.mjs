@@ -3,7 +3,6 @@
  * (count === 1 ? 'item' : 'items', or n > 1 ? t('photos') : t('photo')), which works only for languages with two plural forms. Comments are ignored.
  */
 
-/* The text with line, block and HTML comments blanked (line breaks kept); strings are kept. */
 function codeOnly(s) {
   let out = ''
   let i = 0

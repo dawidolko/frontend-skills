@@ -3,6 +3,10 @@
  * double-quoted scalars, block lists of scalars or of flat maps, and one level of nested maps. Anything else is an
  * error with a line number, so a file that some agent would read differently is refused here first. Line endings
  * (LF, CRLF, CR) and a byte order mark are accepted. Also serialises such data back for generated files.
+ * parseFrontMatter: Splits a document into { data, body, bodyLine } where bodyLine is the 1-based line the
+ * body starts on. A document without front matter returns data null.
+ * stringifyFrontMatter: Serialises a flat object (scalars, lists of scalars, one level of maps) as front
+ * matter with LF endings.
  */
 
 const KEY = /^([A-Za-z0-9_][A-Za-z0-9_.-]*):(?:\s+(.*))?$/
@@ -14,7 +18,6 @@ export class FrontMatterError extends Error {
   }
 }
 
-/** Normalises line endings to LF and drops a byte order mark. */
 export const normalizeText = (text) => text.replace(/^﻿/, '').replace(/\r\n?/g, '\n')
 
 function scalar(raw, line) {
@@ -37,10 +40,6 @@ function scalar(raw, line) {
   return v
 }
 
-/**
- * Splits a document into { data, body, bodyLine } where bodyLine is the 1-based line the body starts on.
- * A document without front matter returns data null.
- */
 export function parseFrontMatter(input) {
   const text = normalizeText(input)
   if (!text.startsWith('---\n')) return { data: null, body: text, bodyLine: 1 }
@@ -140,7 +139,6 @@ function parseList(children) {
 const needsQuote = (v) => v === '' || /^[\s[\]{}>|&*!%@`#'"-]|[:#]\s|\s$|^(true|false|null|yes|no|~)$/i.test(v) || /:$/.test(v)
 const quote = (v) => (needsQuote(String(v)) ? JSON.stringify(String(v)) : String(v))
 
-/** Serialises a flat object (scalars, lists of scalars, one level of maps) as front matter with LF endings. */
 export function stringifyFrontMatter(data) {
   const out = ['---']
   for (const [k, v] of Object.entries(data)) {

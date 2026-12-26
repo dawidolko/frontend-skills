@@ -5,6 +5,13 @@
  * returned relative to the root with "/" separators on every platform. --changed uses changedFiles() and --lines
  * changedLines(); both compare with the point where the branch left the base ref, so work merged into the base since
  * then does not count as yours.
+ * kindOf: The kind of a file from its name, or null when the audit does not read it.
+ * listFiles: Every file under root the audit may read, as { path, kind, size }.
+ * forkPoint: The commit to compare with: where HEAD and the base ref parted, or the ref itself when they
+ * share no history.
+ * changedLines: The lines added or edited against base, as { has(file, line) }; every line of an untracked
+ * file counts. Null outside a git repository. Reads the hunk headers of a diff without context ("@@ -a,b +c,d
+ * @@").
  */
 
 import { execFileSync } from 'node:child_process'
@@ -67,7 +74,6 @@ const KINDS = [
   [/\.(woff2?|ttf|otf|eot)$/i, 'font']
 ]
 
-/** The kind of a file from its name, or null when the audit does not read it. */
 export function kindOf(file) {
   if (/\.min\.(js|css)$/i.test(file)) return null
   for (const [re, kind] of KINDS) if (re.test(file)) return kind
@@ -102,7 +108,6 @@ function walk(root) {
   return out
 }
 
-/** Every file under root the audit may read, as { path, kind, size }. */
 export function listFiles(root) {
   let files
   try {
@@ -129,7 +134,6 @@ export function listFiles(root) {
   return out.sort((a, b) => (a.path < b.path ? -1 : 1))
 }
 
-/* The commit to compare with: where HEAD and the base ref parted, or the ref itself when they share no history. */
 function forkPoint(root, base) {
   try {
     return git(root, ['merge-base', '--end-of-options', base, 'HEAD']).trim() || base
@@ -140,7 +144,6 @@ function forkPoint(root, base) {
 
 const untracked = (root) => git(root, ['ls-files', '-z', '--others', '--exclude-standard']).split('\0').filter(Boolean).map(toPosix)
 
-/** Files changed against base (default HEAD): staged, unstaged and untracked. Null outside a git repository. */
 export function changedFiles(root, base = 'HEAD') {
   try {
     const diff = git(root, ['diff', '--name-only', '-z', '--relative', '--end-of-options', forkPoint(root, base)])
@@ -150,10 +153,6 @@ export function changedFiles(root, base = 'HEAD') {
   }
 }
 
-/**
- * The lines added or edited against base, as { has(file, line) }; every line of an untracked file counts. Null
- * outside a git repository. Reads the hunk headers of a diff without context ("@@ -a,b +c,d @@").
- */
 export function changedLines(root, base = 'HEAD') {
   try {
     const point = forkPoint(root, base)
@@ -176,7 +175,6 @@ export function changedLines(root, base = 'HEAD') {
   }
 }
 
-/** Build output folders that exist, for the bundle summary. */
 export function buildDirs(root) {
   const out = []
   for (const d of ['dist', 'build', 'out', '.next/static', '.output/public', 'public/build']) {

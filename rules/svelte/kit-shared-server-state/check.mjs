@@ -4,6 +4,8 @@
  * name marks it as server code. It reads .js and .ts by path, so TypeScript files are covered. It reports a
  * top-level let that a function reassigns, and a top-level array or object literal that a function pushes to or
  * writes a property of; writes at module level (filling a table in a top-level loop) are not per request. Maps and Sets (often deliberate caches or rate limiters) are left out.
+ * scopes: depth[i]: bracket depth at i; fn[i]: 1 when i is inside a function body (a brace after a parameter
+ * list or =>).
  */
 import { blank } from '../../js/source.mjs'
 
@@ -12,7 +14,6 @@ const SERVER_JS = /(?:\.server|\/\+server|\/server\/[^/]+)\.js$/
 
 const NOT_FUNCTION = /(?:^|[^\w$.])(?:if|for|while|switch|catch|with)\s*$/
 
-/** depth[i]: bracket depth at i; fn[i]: 1 when i is inside a function body (a brace after a parameter list or =>). */
 function scopes(code) {
   const depth = new Int16Array(code.length + 1)
   const fn = new Uint8Array(code.length + 1)

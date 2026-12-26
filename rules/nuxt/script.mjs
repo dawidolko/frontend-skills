@@ -3,10 +3,15 @@
  * is nested in brackets (0 is the top level of the script, where code runs once per component instance in
  * <script setup> and once per server process in a module), and names the function that encloses a position.
  * Works on code blanked by rules/js/source.mjs, so brackets in strings and comments do not count.
+ * blocks: The script blocks of a file with setup: true for <script setup> in a .vue file.
+ * runsAtTopLevel: True when the code at index runs when the module or <script setup> runs: not inside a block
+ * ({ }) and not inside a function written in call arguments (onMounted(() => ...), computed(() => ...)).
+ * enclosingFunction: The name of the innermost named function around index ({ name } or null when the
+ * position is at the top level or inside an anonymous callback). Blocks of if, for, try and the like are
+ * looked through.
  */
 import { scriptBlocks } from '../js/source.mjs'
 
-/** The script blocks of a file with setup: true for <script setup> in a .vue file. */
 export function blocks(ctx) {
   return scriptBlocks(ctx).map((b) => {
     let setup = false
@@ -18,7 +23,6 @@ export function blocks(ctx) {
   })
 }
 
-/** Bracket depth of code at index: 0 at the top level. */
 export function depthAt(code, index) {
   let depth = 0
   for (let i = 0; i < index; i++) {
@@ -29,10 +33,6 @@ export function depthAt(code, index) {
   return depth
 }
 
-/**
- * True when the code at index runs when the module or <script setup> runs: not inside a block ({ }) and not inside
- * a function written in call arguments (onMounted(() => ...), computed(() => ...)).
- */
 export function runsAtTopLevel(code, index) {
   const opens = []
   for (let i = 0; i < index; i++) {
@@ -49,10 +49,6 @@ export function runsAtTopLevel(code, index) {
 
 const TRANSPARENT = new Set(['if', 'for', 'while', 'switch', 'catch', 'with', 'else', 'try', 'finally', 'do'])
 
-/**
- * The name of the innermost named function around index ({ name } or null when the position is at the top level
- * or inside an anonymous callback). Blocks of if, for, try and the like are looked through.
- */
 export function enclosingFunction(code, index) {
   const opens = []
   for (let i = 0; i < index; i++) {

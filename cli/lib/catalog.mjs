@@ -2,6 +2,11 @@
  * Loads the two halves of the dictionary from this package: the skills (skills/<area>/<name>/SKILL.md) and the rules
  * (rules/<area>/<name>/rule.md, with an optional check.mjs). It also holds the shape both must have, so the
  * validator, the installer, `list`, `explain` and the audit engine agree on one definition. See docs/architecture.md.
+ * list: Front matter lists are YAML lists; metadata lists (strings by the Agent Skills spec) are
+ * space-separated.
+ * loadRules: Every rule of the dictionary, sorted by id.
+ * loadSkills: Every skill: { name, area, dir, description, metadata, body, lines }.
+ * findRule: The rule with this id, following replaced-by for a deprecated id. Returns { rule, via } or null.
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -52,10 +57,8 @@ const dirs = (p) => {
   }
 }
 
-/* Front matter lists are YAML lists; metadata lists (strings by the Agent Skills spec) are space-separated. */
 const list = (v) => (Array.isArray(v) ? v : typeof v === 'string' && v.trim() ? v.trim().split(/\s+/) : [])
 
-/** Splits a Markdown body into { heading: text } by its "## " headings. */
 export function sections(body) {
   const out = {}
   let current = '_'
@@ -68,7 +71,6 @@ export function sections(body) {
   return out
 }
 
-/** Reads one rule folder; returns the rule or throws with the file named. */
 export function readRule(dir, area, name) {
   const file = path.join(dir, 'rule.md')
   const { data, body } = parseFrontMatter(readFileSync(file, 'utf8'))
@@ -102,7 +104,6 @@ export function readRule(dir, area, name) {
   }
 }
 
-/** Every rule of the dictionary, sorted by id. */
 export function loadRules(root = PACKAGE_ROOT) {
   const out = []
   const base = path.join(root, 'rules')
@@ -110,7 +111,6 @@ export function loadRules(root = PACKAGE_ROOT) {
   return out.sort((a, b) => (a.id < b.id ? -1 : 1))
 }
 
-/** Every skill: { name, area, dir, description, metadata, body, lines }. */
 export function loadSkills(root = PACKAGE_ROOT) {
   const out = []
   const base = path.join(root, 'skills')
@@ -143,7 +143,6 @@ export function loadSkills(root = PACKAGE_ROOT) {
   return out.sort((a, b) => (a.name < b.name ? -1 : 1))
 }
 
-/** The rule with this id, following replaced-by for a deprecated id. Returns { rule, via } or null. */
 export function findRule(rules, id) {
   const byId = new Map(rules.map((r) => [r.id, r]))
   let rule = byId.get(id)

@@ -4,6 +4,14 @@
  * HTML sites with no package.json. Also detects which coding agents the project already uses. The result feeds the
  * project profile (docs/architecture.md); STACK_KEYS lists every key it can produce, and docs/skills-plan.md
  * repeats that list for skill authors.
+ * IMPLIED_BUILD: Build tools implied by a framework even without a direct dependency.
+ * cleanVersion: A version range from package.json reduced to a plain version ("^19.3.0" -> "19.3.0"); null
+ * for tags and urls.
+ * scanFiles: Counts files by extension in the first levels of a folder (for plain sites and CSS Modules).
+ * scanForWebComponents: Reads up to a few source files to see whether plain custom elements are defined (no
+ * Lit).
+ * detectAgents: Which coding agents the project already uses, from the files they leave; adapters list their
+ * own signals.
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -49,7 +57,6 @@ export const STACK_KEYS = [
   'i18n'
 ]
 
-/* package name -> [group, key]; the first matching package of a key gives its version. */
 const PACKAGES = [
   ['next', 'frameworks', 'next'],
   ['react', 'frameworks', 'react'],
@@ -102,7 +109,6 @@ const PACKAGES = [
   ['typescript', 'typescript', 'typescript']
 ]
 
-/* Build tools implied by a framework even without a direct dependency. */
 const IMPLIED_BUILD = { next: 'next', nuxt: 'nuxt', angular: 'angular', sveltekit: 'vite', astro: 'astro' }
 
 const SKIP = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.output', '.svelte-kit', 'coverage', 'vendor', '.frontend-skills'])
@@ -129,7 +135,6 @@ const isDir = (p) => {
   }
 }
 
-/** A version range from package.json reduced to a plain version ("^19.3.0" -> "19.3.0"); null for tags and urls. */
 export function cleanVersion(range) {
   if (typeof range !== 'string') return null
   const m = /(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?/.exec(range.replace(/^(workspace|npm):[^@]*@?/, ''))
@@ -155,7 +160,6 @@ function packageManager(root, pkg) {
   return pkg ? 'npm' : null
 }
 
-/* Workspace globs from package.json, pnpm-workspace.yaml or lerna.json, expanded one or two levels (a/*, a/**). */
 function workspaceDirs(root, pkg) {
   let globs = []
   if (Array.isArray(pkg?.workspaces)) globs = pkg.workspaces
@@ -221,7 +225,6 @@ const safeList = (dir) => {
   }
 }
 
-/* Counts files by extension in the first levels of a folder (for plain sites and CSS Modules). */
 function scanFiles(dir, depth = 0, acc = { html: 0, css: 0, js: 0, modules: 0, scss: 0, tailwindImport: false }) {
   if (depth > 4) return acc
   let entries = []
@@ -298,7 +301,6 @@ function describeProject(dir, root, rel) {
   return { project, pkg, files }
 }
 
-/* Reads up to a few source files to see whether plain custom elements are defined (no Lit). */
 function scanForWebComponents(dir) {
   let found = ''
   const visit = (d, depth) => {
@@ -326,7 +328,6 @@ function scanForWebComponents(dir) {
   return found
 }
 
-/** The stack keys a project description implies (always includes "web"). */
 export function stackKeys(projects) {
   const keys = new Set(['web'])
   for (const p of projects) {
@@ -339,7 +340,6 @@ export function stackKeys(projects) {
   return STACK_KEYS.filter((k) => keys.has(k))
 }
 
-/** Detects the stack of the project at root. */
 export function detectStack(root) {
   const rootPkg = readJson(path.join(root, 'package.json'))
   const ws = workspaceDirs(root, rootPkg)
@@ -360,9 +360,6 @@ export function detectStack(root) {
   }
 }
 
-/* ---------- coding agents ---------- */
-
-/** Which coding agents the project already uses, from the files they leave; adapters list their own signals. */
 export function detectAgents(root, adapters) {
   const found = []
   for (const a of adapters)

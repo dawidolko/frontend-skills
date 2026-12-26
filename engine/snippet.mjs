@@ -4,10 +4,12 @@
  * container anywhere? does anything honour reduced motion?) or a detected helper are left out and counted, so the page
  * can say what the command checks on top. tools/bundle-engine.mjs turns this file, the core and all checks into
  * one script for the browser; it must import nothing from Node.js.
+ * STACKS: The stack a kind of file implies when there is no package.json to read.
+ * snippetAudit: Returns audit({ text, kind }) => { findings, ran, needProject } for loaded checks ([{ rule,
+ * impl, project }]).
  */
 import { runChecks } from './core.mjs'
 
-/* The stack a kind of file implies when there is no package.json to read. */
 export const STACKS = {
   html: ['web', 'html'],
   css: ['web'],
@@ -21,7 +23,6 @@ export const STACKS = {
 }
 const NAMES = { jsx: 'pasted.tsx', angular: 'pasted.component.html' }
 
-/** Returns audit({ text, kind }) => { findings, ran, needProject } for loaded checks ([{ rule, impl, project }]). */
 export function snippetAudit(checks) {
   return function audit({ text, kind }) {
     const stack = new Set(STACKS[kind] || ['web'])

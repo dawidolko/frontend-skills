@@ -2,13 +2,14 @@
  * state/query-client-stable: reports new QueryClient(...) inside the body of a component or hook (a function named
  * with a capital letter or use...), unless it is the initialiser of useState, useRef or useMemo. Module-level clients
  * and factory helpers (getQueryClient, makeQueryClient) are left out.
+ * bodyBrace: The index of the "{" that opens the body of the function whose parameters start at code[paren],
+ * or -1.
  */
 import { closing, findInCode } from '../../js/source.mjs'
 
 const FN =
   /(?:function\s+([\w$]+)\s*(?=\()|(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s*)?(?=\()|(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s+)?function\s*[\w$]*\s*(?=\())/g
 
-/** The index of the "{" that opens the body of the function whose parameters start at code[paren], or -1. */
 function bodyBrace(code, paren) {
   const end = closing(code, paren)
   if (end < 0) return -1

@@ -4,6 +4,10 @@
  * checks. The profile can ignore rules and exclude files. With changed it reads only the files changed against a git
  * ref; with lines it keeps only the findings on lines that were added or edited there. The context a check receives
  * is described in docs/architecture.md.
+ * runAudit: Runs the audit. options: { root, rules (from loadRules), profile, stack (Set of detected names),
+ * changed (bool), lines (bool: only findings on changed lines, implies changed), base (git ref), scope (a
+ * file or folder to limit the audit to), files (override list, for tests) }. Returns { findings, files,
+ * rules, changedOnly, linesOnly, read }.
  */
 
 import { readFileSync } from 'node:fs'
@@ -16,7 +20,6 @@ import { changedFiles, changedLines, listFiles } from './files.mjs'
 
 export { sortFindings }
 
-/** Loads the check module of each rule that has one. */
 export async function loadChecks(rules) {
   const out = []
   for (const rule of rules) {
@@ -29,12 +32,6 @@ export async function loadChecks(rules) {
   return out
 }
 
-/**
- * Runs the audit. options: { root, rules (from loadRules), profile, stack (Set of detected names), changed (bool),
- * lines (bool: only findings on changed lines, implies changed), base (git ref), scope (a file or folder to limit the
- * audit to), files (override list, for tests) }.
- * Returns { findings, files, rules, changedOnly, linesOnly, read }.
- */
 export async function runAudit({ root, rules, profile = null, stack = new Set(), changed = false, lines = false, base, scope = '', files } = {}) {
   const exclude = (profile?.audit?.exclude || []).map((g) => globToRegExp(g))
   const all = (files || listFiles(root)).filter((f) => !exclude.some((re) => re.test(f.path)))

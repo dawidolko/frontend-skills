@@ -2,6 +2,8 @@
  * Command-line plumbing shared by the commands: a small argument parser (--flag, --key value, --key=value, short
  * positional arguments), yes/no and choice prompts that only ask on an interactive terminal, the package version,
  * today's date, and a usage error that the dispatcher turns into exit code 2.
+ * parseArgs: Parses argv. booleans lists flags that never take a value.
+ * confirm: Asks a yes/no question; false when not interactive.
  */
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -10,7 +12,6 @@ import { PACKAGE_ROOT } from './catalog.mjs'
 
 export class UsageError extends Error {}
 
-/** Parses argv. booleans lists flags that never take a value. */
 export function parseArgs(argv, booleans = []) {
   const out = { _: [] }
   for (let i = 0; i < argv.length; i++) {
@@ -37,7 +38,6 @@ export const version = () => JSON.parse(readFileSync(path.join(PACKAGE_ROOT, 'pa
 export const today = () => new Date().toISOString().slice(0, 10)
 export const interactive = () => Boolean(process.stdin.isTTY && process.stdout.isTTY)
 
-/** Asks a yes/no question; false when not interactive. */
 export async function confirm(question, { input = process.stdin, output = process.stdout } = {}) {
   if (!interactive()) return false
   const rl = createInterface({ input, output })
@@ -49,7 +49,6 @@ export async function confirm(question, { input = process.stdin, output = proces
   }
 }
 
-/** Asks for one or more numbered choices ("1,3"); returns the chosen values or []. */
 export async function choose(question, options, { input = process.stdin, output = process.stdout } = {}) {
   if (!interactive()) return []
   output.write(`${question}\n${options.map((o, i) => `  ${i + 1}. ${o.label}`).join('\n')}\n`)
@@ -66,7 +65,6 @@ export async function choose(question, options, { input = process.stdin, output 
   }
 }
 
-/** The project root from --cwd or the current folder. */
 export const rootOf = (args) => path.resolve(typeof args.cwd === 'string' ? args.cwd : '.')
 
 export const list = (v) =>

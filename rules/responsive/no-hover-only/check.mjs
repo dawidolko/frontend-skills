@@ -3,6 +3,8 @@
  * shows a descendant or sibling (display other than none, visibility: visible, opacity above 0) and no selector in
  * the same file reveals it on :focus-within, :focus or :focus-visible. In markup: Tailwind group-hover:block (flex,
  * grid, visible, opacity-100) on an element without a group-focus-within: or group-focus: counterpart.
+ * selectorList: Splits a selector list on its top-level commas (not those inside :is(), :not(), :where() or
+ * attribute values).
  */
 import { fullSelector } from '../../../engine/parse/css.mjs'
 import { classTokens } from '../../../engine/helpers.mjs'
@@ -13,7 +15,6 @@ const FOCUS = /:focus(-within|-visible)?/
 const FOCUS_ALL = /:focus(-within|-visible)?/g
 const TW_REVEAL = /^group-hover:(block|flex|inline-flex|grid|inline-block|visible|opacity-100)$/
 
-/** Splits a selector list on its top-level commas (not those inside :is(), :not(), :where() or attribute values). */
 function selectorList(sel) {
   const out = []
   let depth = 0

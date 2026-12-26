@@ -5,7 +5,6 @@
  * not read .env files, so a definition there without a use in code is not found.
  */
 
-/* The text with line, block and HTML comments blanked (line breaks kept); strings are kept. */
 function codeOnly(s) {
   let out = ''
   let i = 0

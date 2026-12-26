@@ -4,6 +4,7 @@
  * inline queryFn, and reports variables the function reads that the key does not mention. Function call targets,
  * the function's own parameters and locals, imports, module-level names, globals and capitalised names (types,
  * classes, constants) are not dependencies. A key that is only a variable cannot be read and is skipped.
+ * exprEnd: The end of the expression that starts at i: the next top-level comma or closing bracket.
  */
 import { closing, findInCode } from '../../js/source.mjs'
 
@@ -18,7 +19,6 @@ const GLOBALS = new Set(
   ).split(' ')
 )
 
-/** The end of the expression that starts at i: the next top-level comma or closing bracket. */
 function exprEnd(code, i, limit) {
   let depth = 0
   for (; i < limit; i++) {

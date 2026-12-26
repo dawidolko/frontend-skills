@@ -3,6 +3,11 @@
  * where, in which format; sources in docs/agents.md). chooseSkillDirs() picks the smallest set of skills folders that
  * every chosen agent reads, with the fewest duplicates (an agent that reads two chosen folders lists each skill twice),
  * preferring the shared .agents/skills folder.
+ * resolveAgents: Resolves a list of ids and aliases to unique adapter ids; unknown names are returned
+ * separately.
+ * chooseSkillDirs: Chooses the skills folders for these agent ids. Returns { dirs, duplicates: [{ agent, dirs
+ * }], readers: { agent: dir } } where readers names the folder each agent reads (null for agents with no
+ * skills folder).
  */
 import aider from './aider.mjs'
 import amazonq from './amazonq.mjs'
@@ -48,10 +53,8 @@ for (const a of ADAPTERS) {
   for (const alias of a.aliases || []) BY_ID.set(alias, a)
 }
 
-/** The adapter for an id or alias, or undefined. */
 export const adapter = (id) => BY_ID.get(String(id).toLowerCase())
 
-/** Resolves a list of ids and aliases to unique adapter ids; unknown names are returned separately. */
 export function resolveAgents(names) {
   const ids = []
   const unknown = []
@@ -93,10 +96,6 @@ function* subsets(items, size, start = 0, acc = []) {
   for (let i = start; i < items.length; i++) yield* subsets(items, size, i + 1, [...acc, items[i]])
 }
 
-/**
- * Chooses the skills folders for these agent ids. Returns { dirs, duplicates: [{ agent, dirs }], readers:
- * { agent: dir } } where readers names the folder each agent reads (null for agents with no skills folder).
- */
 export function chooseSkillDirs(ids) {
   const agents = ids.map(adapter).filter((a) => a?.skillDirs.length)
   const candidates = [...new Set(agents.flatMap((a) => a.skillDirs))].sort((a, b) => rank(a) - rank(b))

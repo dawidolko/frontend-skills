@@ -12,7 +12,6 @@ const HIDES = /:not\(\s*(?:\[open\]|:open|:popover-open)\s*\)/
 const KEEPS = /^(none|revert|revert-layer|inherit)$|var\(|[#$@]/
 const TW_DISPLAY = /^(flex|grid|block|inline-flex|inline-grid|inline-block|contents|table)$/
 
-/* The part of a selector after its last combinator, ignoring combinators inside brackets. */
 function subject(selector) {
   let depth = 0
   let start = 0

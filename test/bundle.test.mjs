@@ -26,7 +26,6 @@ test('the browser engine reports what the command reports, on every fixture', as
     for (const file of readdirSync(dir).filter((f) => kindOf(f) && !['image', 'svg', 'font'].includes(kindOf(f)))) {
       const kind = kindOf(file)
       const text = readFileSync(path.join(dir, file), 'utf8')
-      /* Array.from: the result lives in the other context, and deepEqual compares prototypes. */
       const got = Array.from(web.audit({ text, kind }).findings).filter((f) => f.id === rule.id)
       const ran = web.rules.find((r) => r.id === rule.id)
       assert.ok(ran, `${rule.id} is in the bundle`)

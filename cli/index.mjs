@@ -3,6 +3,7 @@
  * The frontend-skills command: `npx github:dawidolko/frontend-skills <command>`. Dispatches to cli/commands/<name>.mjs,
  * prints help, and maps errors to exit codes (0 fine, 1 findings or problems at the threshold, 2 usage error,
  * 3 a requested tool is not available). Runs on Node 20 or newer with no dependencies and no build step.
+ * A reader that stops early (| head) closes the pipe; that is not an error of this command.
  */
 import { UsageError, version } from './lib/io.mjs'
 
@@ -31,7 +32,6 @@ Run "frontend-skills <command> --help" for the options of one command.
 Docs: https://github.com/dawidolko/frontend-skills/blob/main/docs/architecture.md
 `
 
-/* A reader that stops early (| head) closes the pipe; that is not an error of this command. */
 process.stdout.on('error', (err) => {
   if (err.code === 'EPIPE') process.exit(0)
   throw err

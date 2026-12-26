@@ -5,6 +5,9 @@
  * the project (FRONTEND_SKILLS_CACHE, else ~/.cache/frontend-skills or %LOCALAPPDATA%\frontend-skills). Results are
  * mapped to dictionary ids through each rule's `axe` and `lighthouse` keys; anything unmapped keeps the tool's own id
  * (axe/<rule>, lighthouse/<audit>). No other network call is made.
+ * toolsReady: True when every pinned tool is in the cache at its pinned version.
+ * runBrowserAudit: Runs both tools on url. Returns { url, findings, scores, metrics } or { unavailable:
+ * reason }.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -31,10 +34,8 @@ const pkgJson = (dir, name) => {
   }
 }
 
-/** True when every pinned tool is in the cache at its pinned version. */
 export const toolsReady = (dir) => Object.entries(TOOLS).every(([n, v]) => pkgJson(dir, n)?.version === v)
 
-/** The ESM entry file of a package in the cache. */
 function entryOf(dir, name, sub = '.') {
   const base = path.join(dir, 'node_modules', ...name.split('/'))
   const pkg = pkgJson(dir, name)
@@ -77,7 +78,6 @@ function install(dir, log) {
   )
 }
 
-/** Maps a Lighthouse result (lhr) to findings and a short score summary. */
 export function mapLighthouse(lhr, rules, url) {
   const byAudit = new Map()
   for (const r of rules) for (const id of r.lighthouse) byAudit.set(id, r)
@@ -116,7 +116,6 @@ export function mapLighthouse(lhr, rules, url) {
   }
 }
 
-/** Maps axe-core results to findings (one per rule and page, with the first selectors). */
 export function mapAxe(results, rules, url) {
   const byAxe = new Map()
   for (const r of rules) for (const id of r.axe) byAxe.set(id, r)
@@ -134,7 +133,6 @@ export function mapAxe(results, rules, url) {
   })
 }
 
-/** Runs both tools on url. Returns { url, findings, scores, metrics } or { unavailable: reason }. */
 export async function runBrowserAudit({ url, rules, yes = false, log = () => {}, env = process.env }) {
   let parsed
   try {

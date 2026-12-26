@@ -11,7 +11,6 @@ import { version } from './io.mjs'
 const SITE = 'https://skills.dawidolko.pl'
 const LEVEL = { critical: 'error', serious: 'error', moderate: 'warning', minor: 'note' }
 
-/** The SARIF log as an object. read(file) returns the text of a file. */
 export function toSarif({ findings, rules, helpers = {}, read }) {
   const byId = new Map(rules.map((r) => [r.id, r]))
   const inFiles = findings.filter((f) => f.line)

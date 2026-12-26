@@ -48,7 +48,6 @@ const RULE_KEYS = [
 ]
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
-/** Returns a list of { file, problem } for the package at root. */
 export function validate(root = PACKAGE_ROOT) {
   const problems = []
   const rel = (f) => path.relative(root, f).split(path.sep).join('/')

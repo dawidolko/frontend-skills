@@ -12,7 +12,6 @@ import { matchesAny } from '../cli/lib/glob.mjs'
 import { planInstall } from '../cli/lib/install.mjs'
 import { copyFixture } from './helpers.mjs'
 
-/* Where each agent reads skills and glob rules, copied from docs/agents.md (checked 2026-11-11). */
 const DOCUMENTED = {
   claude: { skills: ['.claude/skills'], rules: /^\.claude\/rules\/fe-react\.md$/, key: /^paths:\n {2}- "\*\*\/\*\.jsx"/m },
   codex: { skills: ['.agents/skills'], rules: null },

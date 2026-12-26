@@ -7,6 +7,11 @@
  * (click) -> onclick); a bound value is marked dynamic, and a spread ({...props}, v-bind="obj") marks the element so
  * that a rule never reports an attribute as missing when it may come from the spread. Whatever cannot be parsed is
  * skipped, never guessed. The audit engine and the rules read the result through ctx.elements().
+ * lineIndex: Precomputes line starts so index -> line is a binary search.
+ * parseJsx: Parses one JSX element at s[i] === "<"; returns the index after it, or -1 when it is not valid
+ * JSX.
+ * parseMarkup: Parses a file. kind is one of html, angular, vue, svelte, astro, jsx. Returns { elements,
+ * styles, doctype, line } where styles are { start, end, lang } ranges of embedded CSS for the CSS scanner.
  */
 
 export const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'keygen', 'link', 'meta', 'param', 'source', 'track', 'wbr'])
@@ -33,7 +38,6 @@ const NAME_START = /[A-Za-z_$]/
 const JSX_NAME = /[\w$.:-]/
 const WS = /\s/
 
-/** Precomputes line starts so index -> line is a binary search. */
 export function lineIndex(text) {
   const starts = [0]
   for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) starts.push(i + 1)
@@ -113,8 +117,6 @@ class Scan {
     if (!el.attrs.has(n.name)) el.attrs.set(n.name, { name: n.name, raw, value, dynamic: dynamic || n.dynamic, event: n.event, line: this.line(index) })
   }
 
-  /* ---------- JavaScript / JSX ---------- */
-
   skipString(i, q) {
     const s = this.s
     i++
@@ -156,7 +158,6 @@ class Scan {
     return i
   }
 
-  /** Scans JavaScript from i; with untilBrace, returns the index after the matching "}". */
   scanJs(i, untilBrace, stack = []) {
     const s = this.s
     let expr = true
@@ -255,7 +256,6 @@ class Scan {
     return i
   }
 
-  /** Parses one JSX element at s[i] === "<"; returns the index after it, or -1 when it is not valid JSX. */
   parseJsx(i, stack) {
     const s = this.s
     const start = i
@@ -344,8 +344,6 @@ class Scan {
     }
     return -1
   }
-
-  /* ---------- HTML and template dialects ---------- */
 
   skipBalanced(i) {
     const s = this.s
@@ -512,10 +510,6 @@ class Scan {
 
 const blockRe = (tag) => new RegExp(`^<${tag}(\\s[^>]*)?>`, 'gm')
 
-/**
- * Parses a file. kind is one of html, angular, vue, svelte, astro, jsx. Returns { elements, styles, doctype, line }
- * where styles are { start, end, lang } ranges of embedded CSS for the CSS scanner.
- */
 export function parseMarkup(text, kind) {
   const scan = new Scan(text, kind === 'angular' ? 'angular' : kind)
   if (kind === 'jsx') {

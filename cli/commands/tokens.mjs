@@ -3,6 +3,8 @@
  * skill in the package): what each agent always loads (the names and descriptions of the skills in the folders it
  * reads, the instruction block, always-on rule files) and what it loads on use (a skill body, each reference, each
  * glob-scoped rule file). Numbers come from cli/lib/tokens.mjs and are estimates; docs/tokens.md has the method.
+ * packageCost: Cost of every skill in the package.
+ * projectCost: Cost of what is installed in a project, per agent. Null without an install record.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -16,7 +18,6 @@ import { readProfile } from '../lib/profile.mjs'
 import { makePlan } from '../lib/session.mjs'
 import { ESTIMATOR, estimateTokens } from '../lib/tokens.mjs'
 
-/** Tokens an agent pays for one skill in its list: the name and the description. */
 export const listingTokens = (text) => {
   const { data } = parseFrontMatter(text)
   return estimateTokens(`${data?.name || ''}: ${data?.description || ''}`)
@@ -32,7 +33,6 @@ const refsOf = (dir) => {
   }
 }
 
-/** Cost of every skill in the package. */
 export function packageCost() {
   return loadSkills().map((s) => ({
     name: s.name,
@@ -42,7 +42,6 @@ export function packageCost() {
   }))
 }
 
-/** Cost of what is installed in a project, per agent. Null without an install record. */
 export function projectCost(root) {
   const record = readRecord(root)
   const profile = readProfile(root)

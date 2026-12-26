@@ -3,7 +3,6 @@
  * number, and new Promise((r) => setTimeout(r, n)) sleeps in files that contain tests. Comments are ignored.
  */
 
-/* The text with line, block and HTML comments blanked (line breaks kept); strings are kept. */
 function codeOnly(s) {
   let out = ''
   let i = 0

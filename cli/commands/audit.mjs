@@ -5,6 +5,7 @@
  * project's baseline, writes frontend-report.md (and SARIF when asked), prints a short summary or, with --json, the
  * condensed JSON for agents, and exits 1 when a finding is at or above the threshold. Also exported as
  * runProjectAudit() for `init`.
+ * runProjectAudit: Runs the audit for a project and returns everything the outputs need.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -55,7 +56,6 @@ function buildSummary(root) {
   return out.sort((a, b) => b.gzip - a.gzip).slice(0, 10)
 }
 
-/** Runs the audit for a project and returns everything the outputs need. */
 export async function runProjectAudit(
   root,
   { scope = null, changed = false, lines = false, base, failOn, url = null, yes = false, baseline = true, log = () => {} } = {}

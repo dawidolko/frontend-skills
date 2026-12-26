@@ -3,6 +3,19 @@
  * style source of the project once (stylesheets and the <style> blocks of components), and collects the design
  * tokens the project defines (custom properties, Sass and Less variables) with normalised values, so a check can
  * tell "this literal already has a token" from "this project has no token for it".
+ * styleSources: Every style source: { file, kind, text, blocks, lineOf }. Cached per audit (keyed on the file
+ * list).
+ * normColour: Lower-case colour with #abc expanded to #aabbcc and spaces removed, or null when the text is
+ * not one colour.
+ * coloursIn: Colour literals in a declaration value (url() contents are ignored, so url(#mask) is not a
+ * colour).
+ * GLOBAL_SCOPE: A custom property is a project token only when it is defined globally: on :root, html, :host,
+ * a theme scope or in Tailwind's @theme. One defined on a component class (.widget { --widget-bg: … })
+ * belongs to that component.
+ * collectTokens: The design tokens: [{ name, ref, value, kind, file, line }], ref being how code uses it:
+ * var(--x), $x or @x.
+ * usableIn: True when code in a source of this kind can use the token: custom properties anywhere, Sass and
+ * Less only in their own files.
  */
 import { parseCss } from '../../../engine/parse/css.mjs'
 import { lineIndex, parseMarkup } from '../../../engine/parse/markup.mjs'
@@ -11,7 +24,6 @@ const STYLE_KINDS = new Set(['css', 'scss', 'less'])
 const MARKUP_KINDS = new Set(['html', 'vue', 'svelte', 'astro', 'angular'])
 const cache = new WeakMap()
 
-/** Every style source: { file, kind, text, blocks, lineOf }. Cached per audit (keyed on the file list). */
 export function styleSources(ctx) {
   if (cache.has(ctx.files)) return cache.get(ctx.files)
   const out = []
@@ -36,7 +48,6 @@ export function styleSources(ctx) {
   return out
 }
 
-/** Lower-case colour with #abc expanded to #aabbcc and spaces removed, or null when the text is not one colour. */
 export function normColour(v) {
   const s = v.trim().toLowerCase().replace(/\s*!default$/, '')
   let m = /^#([0-9a-f]{3,8})$/.exec(s)
@@ -49,13 +60,11 @@ export function normColour(v) {
   return m ? s.replace(/\s+/g, '') : null
 }
 
-/** Colour literals in a declaration value (url() contents are ignored, so url(#mask) is not a colour). */
 export function coloursIn(value) {
   const v = value.replace(/url\([^)]*\)/gi, '')
   return (v.match(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\([^()]*\)/g) || []).map(normColour).filter(Boolean)
 }
 
-/** A px or rem length as px (rem and em at 16px), or null. */
 export function toPx(token) {
   const m = /^(-?\d*\.?\d+)(px|rem|em)$/.exec(token.trim())
   if (!m) return null
@@ -63,11 +72,8 @@ export function toPx(token) {
   return m[2] === 'px' ? n : n * 16
 }
 
-/* A custom property is a project token only when it is defined globally: on :root, html, :host, a theme scope or
- * in Tailwind's @theme. One defined on a component class (.widget { --widget-bg: … }) belongs to that component. */
 const GLOBAL_SCOPE = /^(:root|html|:host|body)\b|^\[data-(theme|mode|color-scheme)[^\]]*\]$|^\.(dark|light|theme-[\w-]+)$|^@theme\b/
 
-/** The design tokens: [{ name, ref, value, kind, file, line }], ref being how code uses it: var(--x), $x or @x. */
 export function collectTokens(sources) {
   const out = []
   for (const src of sources) {
@@ -92,10 +98,8 @@ export const SPACE_NAME = /(^|[-_])(space|spacing|spacer|gap|gutter)s?([-_]|$)/i
 export const SPACING_PROPS = /^(margin|padding)(-(top|right|bottom|left|inline|block)(-(start|end))?)?$|^(gap|row-gap|column-gap)$/
 export const OFFSET_PROPS = /^(top|right|bottom|left|inset(-(inline|block)(-(start|end))?)?)$/
 
-/** True when code in a source of this kind can use the token: custom properties anywhere, Sass and Less only in their own files. */
 export const usableIn = (token, kind) => token.kind === 'custom' || token.kind === kind
 
-/** Spacing tokens whose value is one length: Map px → token (first definition wins). */
 export function spacingScale(tokens) {
   const scale = new Map()
   for (const t of tokens) {

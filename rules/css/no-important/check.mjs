@@ -4,11 +4,12 @@
  * inside a cascade layer named for utilities or overrides, and blocks inside prefers-reduced-motion, forced-colors
  * or print media queries, and global mode overrides scoped to a state of the root (html.high-contrast …,
  * :root[data-theme] …), such as a theme or an accessibility panel's contrast mode.
+ * selectorList: Splits a selector list on its top-level commas (not those inside :is(), :not(), :where() or
+ * attribute values).
  */
 const UTILITY_SELECTOR = /^\.[\w-]+(\\:[\w-]+)*$|^(html|:root|body)[.[]/
 const ALLOWED_PARENT = /^@layer\s+[\w.-]*(util|override|vendor|third)|prefers-reduced-motion|forced-colors|^@media\s+print/i
 
-/** Splits a selector list on its top-level commas (not those inside :is(), :not(), :where() or attribute values). */
 function selectorList(sel) {
   const out = []
   let depth = 0
