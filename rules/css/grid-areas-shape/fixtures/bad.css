@@ -1,0 +1,7 @@
+.page {
+  display: grid;
+  grid-template-areas: "head head head" "side main";
+}
+.panel {
+  grid-template-areas: "a a" "a b";
+}

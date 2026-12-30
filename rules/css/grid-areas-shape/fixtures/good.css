@@ -1,0 +1,9 @@
+.page {
+  grid-template-areas:
+    "head head head"
+    "side main main"
+    ".... foot foot";
+}
+.panel {
+  grid-template-areas: none;
+}

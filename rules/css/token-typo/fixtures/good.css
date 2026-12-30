@@ -1,0 +1,11 @@
+:root {
+  --color-primary: #1d4ed8;
+  --space-10: 2.5rem;
+  --shade-colored: 0 0 2px var(--shade-color);
+}
+.button {
+  background: var(--color-primary);
+  color: var(--color-primry, white);
+  padding: var(--space-11);
+  width: var(--radix-popover-trigger-width);
+}

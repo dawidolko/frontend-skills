@@ -1,0 +1,11 @@
+:root {
+  --muted: #9ca3af;
+}
+.badge {
+  color: #999;
+  background: #fff;
+}
+.note {
+  color: var(--muted);
+  background-color: white;
+}

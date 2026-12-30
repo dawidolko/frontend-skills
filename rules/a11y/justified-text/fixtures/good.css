@@ -1,0 +1,9 @@
+.article p {
+  text-align: start;
+}
+@media print {
+  .contract p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}

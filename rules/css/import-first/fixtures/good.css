@@ -1,0 +1,9 @@
+@charset "utf-8";
+/* order of the layers { } */
+@layer base, components;
+@import "./theme.css" layer(base);
+@import url("./print.css") print;
+
+body {
+  margin: 0;
+}

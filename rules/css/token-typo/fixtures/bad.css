@@ -1,0 +1,6 @@
+:root {
+  --color-primary: #1d4ed8;
+}
+.button {
+  background: var(--color-primry);
+}

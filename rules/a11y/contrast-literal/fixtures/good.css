@@ -1,0 +1,31 @@
+:root {
+  --muted: #9ca3af;
+}
+[data-theme="dark"] {
+  --muted: #4b5563;
+}
+.badge {
+  color: #767676;
+  background: #fff;
+}
+.title {
+  color: #8a8a8a;
+  background: #fff;
+  font-size: 2rem;
+}
+.note {
+  color: var(--muted);
+  background-color: white;
+}
+.button:disabled {
+  color: #bbb;
+  background: #eee;
+}
+.photo {
+  color: #fff;
+  background: url("/hero.jpg") #ddd;
+}
+.glass {
+  color: #fff;
+  background: rgb(255 255 255 / 10%);
+}
