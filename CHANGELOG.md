@@ -41,7 +41,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Fixed
 
-- The Markdown report shows file names, messages and values of a project as plain text: none of them can become a picture, a tag, a table cell or a link behind other words.
+- The Markdown report shows file names, messages and values of a project as plain text: none of them can become a picture, a tag, a table cell or a link behind other words. That holds for a name with a backslash before a pipe and for helper values of the profile that are lists or objects.
 
 ## [0.2.0] - 2026-12-22
 

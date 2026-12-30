@@ -14,7 +14,7 @@ import { buildDirs } from '../../engine/files.mjs'
 import { runAudit, sortFindings } from '../../engine/index.mjs'
 import { applyBaseline, BASELINE_PATH, readBaseline, writeBaseline } from '../lib/baseline.mjs'
 import { loadRules, loadSkills, SEVERITIES } from '../lib/catalog.mjs'
-import { detectHelpers } from '../lib/conventions.mjs'
+import { detectHelpers, sanitizeHelpers } from '../lib/conventions.mjs'
 import { detectStack } from '../lib/detect.mjs'
 import { parseArgs, rootOf, today, UsageError } from '../lib/io.mjs'
 import { matchSkills, readProfile } from '../lib/profile.mjs'
@@ -64,7 +64,7 @@ export async function runProjectAudit(
   const profile = readProfile(root)
   const detected = profile?.projects ? profile : detectStack(root)
   const stack = new Set(profile?.stack || detected.stack)
-  const helpers = profile?.helpers || detectHelpers(root)
+  const helpers = profile?.helpers ? sanitizeHelpers(profile.helpers) : detectHelpers(root)
   const rules = loadRules()
   const within = (scope || '')
     .replace(/\\/g, '/')

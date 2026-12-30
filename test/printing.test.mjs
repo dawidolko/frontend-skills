@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
+import { runProjectAudit } from '../cli/commands/audit.mjs'
 import { toMarkdown } from '../cli/lib/report.mjs'
 import { code, json, printable, prose } from '../cli/lib/text.mjs'
 import { run, tempDir } from './helpers.mjs'
@@ -32,7 +33,10 @@ test('json escapes the control characters JSON.stringify leaves, and loses nothi
 test('code and prose keep Markdown of the project as text', () => {
   assert.equal(code('src/a.css:4'), '`src/a.css:4`')
   assert.equal(code('a`b``c'), '``` a`b``c ```')
-  assert.equal(code('a|b', { cell: true }), '`a\\|b`')
+  assert.equal(code('src/a.css', { cell: true }), '`src/a.css`')
+  assert.equal(code('a|b', { cell: true }), '<code>a&#124;b</code>')
+  assert.equal(code('a\\|b', { cell: true }), '<code>a&#92;&#124;b</code>')
+  assert.equal(code('`*|<i>&www.e.test', { cell: true }), '<code>&#96;&#42;&#124;&#60;i&#62;&#38;www&#46;e&#46;test</code>')
   assert.equal(prose('![x](http://e.test) <img src=x> a|b `c`'), '!\\[x\\](http://e.test) &lt;img src=x&gt; a\\|b \\`c\\`')
 })
 
@@ -57,6 +61,50 @@ test('the Markdown report shows hostile names, messages and helpers as text', ()
       .match(/(?<!\\)\|/g).length,
     4
   )
+})
+
+test('a name with a backslash before a pipe stays in one cell of the build table', () => {
+  const file = 'a\\|b\\\\|c.css'
+  const md = toMarkdown({
+    findings: [],
+    rules: [],
+    failOn: 'serious',
+    root: '.',
+    date: '',
+    stats: { files: 1, rules: 1, changedOnly: null },
+    build: [{ file, size: 1000, gzip: 1000 }]
+  })
+  const row = md.split('\n').find((l) => l.includes('1 KB'))
+  assert.equal(row.split('|').length, 5)
+})
+
+test('helper values that are lists or objects reach the report as plain text', () => {
+  const tag = '<img src=x>[p](http://e.test)`'
+  for (const call of [[tag], [[tag]], { a: tag }, { toString: tag }]) {
+    const md = toMarkdown({
+      findings: [{ id: 'css/rem-helper', severity: 'serious', file: 'a.css', line: 1 }],
+      rules: [{ id: 'css/rem-helper', title: 'T', why: 'W.', fix: 'Use {{rem-function.call}} here, {{rem-function.name|your helper}}.', sources: [] }],
+      failOn: 'serious',
+      root: '.',
+      date: '',
+      stats: { files: 1, rules: 1, changedOnly: null },
+      helpers: { 'rem-function': { call, name: null } }
+    })
+    const fix = md.split('\n').find((l) => l.startsWith('Fix:'))
+    assert.match(fix, /e\.test/)
+    assert.match(fix, /your helper/)
+    assert.doesNotMatch(fix, /[<>[\]`]/)
+  }
+})
+
+test('the audit cleans the helpers of a profile somebody edited', async () => {
+  const root = tempDir()
+  mkdirSync(path.join(root, '.frontend-skills'))
+  const helpers = { 'rem-function': { name: 'rem-calc', call: ['<img src=x>', 'rem(16px)'], file: '<img src=x>', uses: { toString: 1 } }, other: { name: 'x' } }
+  writeFileSync(path.join(root, '.frontend-skills', 'profile.json'), JSON.stringify({ version: 1, stack: ['web'], projects: [], helpers }))
+  writeFileSync(path.join(root, 'a.css'), '.x { margin: 0 }')
+  const res = await runProjectAudit(root, {})
+  assert.deepEqual(res.helpers, { 'rem-function': { name: 'rem-calc', call: ['rem(16px)'] } })
 })
 
 function hostile() {

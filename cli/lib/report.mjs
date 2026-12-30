@@ -2,6 +2,7 @@
  * Turns audit findings into the three outputs of `audit`: the short terminal summary, frontend-report.md (grouped by
  * severity, then rule, with why, sources, fix and every location) and the condensed JSON for agents (one entry per
  * rule, locations as file:line). Also decides the exit code from the severity threshold.
+ * flat: A value of the profile as one string, whatever its type is; a list or an object must not pass by the cleaning.
  * quiet: Helper values of a project before they fill a sentence of the report: no backtick, bracket or tag.
  * baselineNote: What the project's baseline left out, in one sentence; empty without a baseline.
  */
@@ -51,11 +52,13 @@ function baselineNote(b) {
   return `Baseline: ${b.known} known finding(s) left out (--no-baseline shows them).${gone}`
 }
 
+const flat = (v) => (Array.isArray(v) ? v.map(flat).join(', ') : v && typeof v === 'object' ? JSON.stringify(v) : String(v))
+
 const quiet = (helpers) =>
   Object.fromEntries(
     Object.entries(helpers).map(([id, fields]) => [
       id,
-      Object.fromEntries(Object.entries(fields ?? {}).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/[`<>[\]]/g, '?') : v]))
+      Object.fromEntries(Object.entries(fields ?? {}).map(([k, v]) => [k, v === undefined || v === null ? v : flat(v).replace(/[`<>[\]]/g, '?')]))
     ])
   )
 
