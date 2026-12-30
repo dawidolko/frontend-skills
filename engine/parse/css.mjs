@@ -4,6 +4,7 @@
  * block starts on. Comments and strings are skipped; SCSS "//" comments and "#{...}" interpolation are understood.
  * It does not compute the cascade: rules ask local questions ("does this :focus rule remove the outline and add
  * nothing else?"), which is what a static check can answer honestly. The indented Sass syntax is not read.
+ * Blocks nested deeper than 32 levels are passed over, and siblings share one list of parents, so a file built to be slow is not.
  * parseCss: Parses CSS text. offset is added to every index so embedded <style> blocks report lines of the
  * whole file; lineOf maps an index of the whole file to its line. Returns { blocks } where a block is {
  * prelude, parents, decls: [{ prop, value, important, line, start, end }], line, open, atRule }; start and end
@@ -11,10 +12,13 @@
  * fullSelector: The selector a nested block resolves to, joining "&" with its parents; at-rules are left out.
  */
 
+const DEEPEST = 32
+
 export function parseCss(text, { offset = 0, lineOf, scss = false } = {}) {
   const line = lineOf || ((i) => text.slice(0, i).split('\n').length)
   const blocks = []
   const stack = []
+  const inside = new Map()
   let buf = ''
   let bufStart = -1
   const s = text
@@ -65,15 +69,18 @@ export function parseCss(text, { offset = 0, lineOf, scss = false } = {}) {
     if (c === '{') {
       const prelude = buf.trim().replace(/\s+/g, ' ')
       const start = bufStart < 0 ? i : bufStart
+      const outer = stack.at(-1)
+      const parents = outer && stack.length < DEEPEST ? (inside.get(outer) ?? [...outer.parents, outer.prelude]) : []
+      if (parents.length) inside.set(outer, parents)
       const block = {
         prelude,
-        parents: stack.map((b) => b.prelude),
+        parents,
         decls: [],
         line: line(offset + start),
         open: offset + i + 1,
         atRule: prelude.startsWith('@') ? prelude.slice(1).split(/[\s(]/)[0].toLowerCase() : null
       }
-      blocks.push(block)
+      if (stack.length < DEEPEST) blocks.push(block)
       stack.push(block)
       buf = ''
       bufStart = -1

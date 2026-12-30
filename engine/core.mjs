@@ -31,7 +31,7 @@ export function sortFindings(findings) {
   )
 }
 
-function makeFileContext(file, text, profile) {
+export function fileContext(file, text, profile) {
   let markup = null
   let css = null
   const parse = () => {
@@ -109,7 +109,7 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
     if (file.size > 2 * 1024 * 1024) continue
     const text = read(file.path)
     const lines = text.split('\n')
-    const ctx = makeFileContext(file, text, profile)
+    const ctx = fileContext(file, text, profile)
     ctx.helpers = helpers
     ctx.imageSize = (src) => facts.imageSize?.(file.path, src) ?? null
     ctx.imagesKeepRatio = () => facts.imagesKeepRatio?.() ?? false

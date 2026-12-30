@@ -15,7 +15,7 @@ export default {
       if (!rel.includes('preload') || (staticValue(el, 'as') || '').toLowerCase() !== 'font') continue
       if (!el.attrs.has('crossorigin'))
         ctx.report(el, 'A font preload without crossorigin does not match the font request, so the font downloads twice; add crossorigin.', {
-          edits: [insertAttr(el, el.dialect === 'jsx' ? `${attrName(ctx, el, 'crossorigin')}="anonymous"` : 'crossorigin')]
+          edits: [insertAttr(el, { [attrName(ctx, el, 'crossorigin')]: el.dialect === 'jsx' ? 'anonymous' : true })]
         })
     }
   }

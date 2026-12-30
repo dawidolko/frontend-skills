@@ -2,7 +2,9 @@
  * Edits that a check can propose with a finding, for `audit --fix`. A check passes them as the third argument of
  * ctx.report: { edits: [{ start, end, text }] } when one edit is right without knowing more, or { suggest: '…' } when a person
  * has to decide. Positions count in the text with LF line endings. Imports nothing from Node.js.
- * insertAttr: Adds an attribute right after the tag name. replaceAttr, removeAttr: Change or drop an existing one.
+ * attribute: The only place where an attribute is written: a value always stands in double quotes, with every sign that could
+ * end it or start an expression of a template (& " < > { }) as an entity. The value true gives the name alone.
+ * insertAttr: Adds attributes ({ name: value }) right after the tag name. replaceAttr, removeAttr: Change or drop an existing one.
  * attrName: The spelling of an attribute for the file: React's camel case in JSX, the HTML name everywhere else.
  * applyEdits: { text, done, skipped }: edits that overlap an earlier one are left for the next run; the same edit twice
  * counts once.
@@ -18,12 +20,17 @@ const JSX_NAMES = {
 
 export const attrName = (ctx, el, name) => (el.dialect === 'jsx' && !ctx.profile?.projects?.some((p) => p.frameworks?.solid) ? JSX_NAMES[name] || name : name)
 
-export function insertAttr(el, text) {
+const ENTITIES = { '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;', '{': '&#123;', '}': '&#125;' }
+
+export const attribute = (name, value) => (value === true ? name : `${name}="${String(value).replace(/[&"<>{}]/g, (c) => ENTITIES[c])}"`)
+
+export function insertAttr(el, values) {
   const at = el.index + 1 + el.rawName.length
-  return { start: at, end: at, text: ` ${text}` }
+  const text = Object.entries(values).map(([name, value]) => ` ${attribute(name, value)}`)
+  return { start: at, end: at, text: text.join('') }
 }
 
-export const replaceAttr = (a, text) => ({ start: a.start, end: a.end, text })
+export const replaceAttr = (a, name, value) => ({ start: a.start, end: a.end, text: attribute(name, value) })
 
 export function removeAttr(ctx, a) {
   let start = a.start

@@ -11,7 +11,7 @@ function fixOf(ctx, el) {
   const text = `width="${size.width}" height="${size.height}"`
   if (el.attrs.has('width') || el.attrs.has('height')) return { suggest: `${text} (the size of the file)` }
   return ctx.imagesKeepRatio()
-    ? { edits: [insertAttr(el, text)] }
+    ? { edits: [insertAttr(el, size)] }
     : { suggest: `${text}, with img { max-width: 100%; height: auto } in the styles so that it keeps its shape` }
 }
 

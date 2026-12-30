@@ -7,7 +7,7 @@
  * (click) -> onclick); a bound value is marked dynamic, and a spread ({...props}, v-bind="obj") marks the element so
  * that a rule never reports an attribute as missing when it may come from the spread. JSX passed in an attribute is a
  * child of the element that receives it, which decides where it ends up. Whatever cannot be parsed is
- * skipped, never guessed. The audit engine and the rules read the result through ctx.elements().
+ * skipped, never guessed; elements deeper than 512 levels count as siblings, as in browsers. The audit engine and the rules read the result through ctx.elements().
  * lineIndex: Precomputes line starts so index -> line is a binary search.
  * parseJsx: Parses one JSX element at s[i] === "<"; returns the index after it, or -1 when it is not valid
  * JSX.
@@ -38,6 +38,7 @@ const EXPR_KEYWORDS = new Set([
 const NAME_START = /[A-Za-z_$]/
 const JSX_NAME = /[\w$.:-]/
 const WS = /\s/
+const DEEPEST = 512
 
 export function lineIndex(text) {
   const starts = [0]
@@ -90,6 +91,7 @@ class Scan {
     this.elements = []
     this.styles = []
     this.doctype = false
+    this.paths = new Map()
     this.line = lineIndex(text)
   }
 
@@ -105,9 +107,10 @@ class Scan {
       spread: false,
       selfClosing: false,
       parent,
-      ancestors: stack.map((e) => e.name),
+      ancestors: parent ? (this.paths.get(parent) ?? [...parent.ancestors, parent.name]) : [],
       dialect
     }
+    if (parent) this.paths.set(parent, el.ancestors)
     this.elements.push(el)
     return el
   }
@@ -507,7 +510,7 @@ class Scan {
       return el.end
     }
     el.contentStart = i
-    stack.push(el)
+    if (stack.length < DEEPEST) stack.push(el)
     return i
   }
 }

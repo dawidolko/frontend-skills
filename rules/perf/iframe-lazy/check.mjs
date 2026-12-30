@@ -15,7 +15,7 @@ export default {
       const src = el.attrs.get('src')
       if (src && HOSTS.test(src.value) && !mayHave(el, 'loading'))
         ctx.report(el, 'This embed loads with the page; add loading="lazy", or create it when the person presses play.', {
-          edits: [insertAttr(el, 'loading="lazy"')]
+          edits: [insertAttr(el, { loading: 'lazy' })]
         })
     }
   }

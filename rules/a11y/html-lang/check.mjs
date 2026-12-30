@@ -17,7 +17,7 @@ function declared(ctx) {
 function fixOf(ctx, el) {
   const lang = declared(ctx)
   const at = el.attrs.get('lang')
-  const edit = (tag) => (at ? replaceAttr(at, `lang="${tag}"`) : insertAttr(el, `lang="${tag}"`))
+  const edit = (tag) => (at ? replaceAttr(at, 'lang', tag) : insertAttr(el, { lang: tag }))
   return lang ? { edits: [edit(lang)] } : { suggest: 'lang="…" with the language of the text, or run with --lang <tag>', withLang: (tag) => [edit(tag)] }
 }
 

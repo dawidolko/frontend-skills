@@ -19,7 +19,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { normalizeText } from '../cli/lib/frontmatter.mjs'
 import { globToRegExp } from '../cli/lib/glob.mjs'
-import { activeChecks, runChecks, sortFindings } from './core.mjs'
+import { activeChecks, fileContext, runChecks, sortFindings } from './core.mjs'
 import { imageSize } from './image-size.mjs'
 import { changedFiles, changedLines, containedFile, listFiles } from './files.mjs'
 
@@ -54,6 +54,15 @@ export function readerOf(root) {
   }
 }
 
+const keepsRatio = (blocks) =>
+  blocks.some(
+    (b) =>
+      !b.atRule &&
+      b.parents.every((p) => /^@layer\b/.test(p)) &&
+      b.decls.some((d) => d.prop === 'height' && d.value.toLowerCase() === 'auto') &&
+      b.prelude.split(',').some((s) => s.trim().toLowerCase() === 'img')
+  )
+
 function factsOf(root, files, read, stack) {
   let ratio = null
   return {
@@ -72,8 +81,8 @@ function factsOf(root, files, read, stack) {
       return found.length === 1 ? imageSize(new Uint8Array(readFileSync(found[0]))) : null
     },
     imagesKeepRatio() {
-      const auto = /(?:^|[,}/])\s*img\s*(?:,[^{}]*)?\{[^}]*\bheight\s*:\s*auto/m
-      ratio ??= stack.has('tailwind') || files.some((f) => /^(css|scss|less|html)$/.test(f.kind) && f.size < 2e6 && auto.test(read(f.path)))
+      ratio ??=
+        stack.has('tailwind') || files.some((f) => /^(css|scss|less|html)$/.test(f.kind) && f.size < 2e6 && keepsRatio(fileContext(f, read(f.path)).css()))
       return ratio
     }
   }

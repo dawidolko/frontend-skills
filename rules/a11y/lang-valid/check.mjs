@@ -22,7 +22,7 @@ export default {
         ctx.report(
           el,
           `${name}="${v}" is not a valid language tag; use a BCP 47 tag such as "en", "en-GB" or "pl".`,
-          TAG.test(near) ? { edits: [replaceAttr(el.attrs.get(name), `${name}="${near}"`)] } : undefined
+          TAG.test(near) ? { edits: [replaceAttr(el.attrs.get(name), name, near)] } : undefined
         )
       }
     }

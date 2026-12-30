@@ -4,6 +4,8 @@
  * over strings or numbers, where tracking the value is right, is left out, and so is track $index, which is fine
  * for static lists. Blocks inside HTML comments are ignored.
  */
+import { withoutComments } from '../../../engine/helpers.mjs'
+
 const FOR = /@for\s*\(\s*([\w$]+)\s+of\s+[^;]*;\s*track\s+([^;)]+?)\s*[;)][^{]*\{/g
 const PRIMITIVE =
   /^(?:length|at|charAt|codePointAt|concat|endsWith|includes|indexOf|localeCompare|padEnd|padStart|replace|replaceAll|slice|split|startsWith|substring|toFixed|toLowerCase|toString|toUpperCase|trim|trimEnd|trimStart|valueOf)\b/
@@ -19,7 +21,7 @@ function blockEnd(text, open) {
 
 export default {
   check(ctx) {
-    const text = ctx.text.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '))
+    const text = withoutComments(ctx.text)
     FOR.lastIndex = 0
     for (const m of text.matchAll(FOR)) {
       const name = m[1]

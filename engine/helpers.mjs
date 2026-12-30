@@ -7,6 +7,8 @@
  * literal: A JSX/Vue/Svelte expression that is a plain string or number literal, unwrapped; otherwise null.
  * classTokens: The static class tokens of an element (class, className, Vue :class string literals are not
  * resolved).
+ * withoutComments: The text with its HTML comments (and with css also the C-style ones) replaced by spaces, so every position stays.
+ * It reads each part of the text once; an unfinished comment stays as it is.
  * inner: The source between an element's start and end tag, or null when the element was not closed.
  * staticText: That source as plain text without tags, or null when part of it is decided at run time.
  * childrenOf: The elements directly inside an element.
@@ -41,6 +43,23 @@ export function classTokens(el) {
   return v.split(/\s+/).filter(Boolean)
 }
 
+export function withoutComments(text, { css = false } = {}) {
+  const kinds = [['<!--', '-->'], ...(css ? [['/*', '*/']] : [])].map(([open, close]) => ({ open, close, at: text.indexOf(open) }))
+  let out = ''
+  let from = 0
+  for (;;) {
+    for (const k of kinds) if (k.at !== -1 && k.at < from) k.at = text.indexOf(k.open, from)
+    const next = kinds.filter((k) => k.at !== -1).sort((a, b) => a.at - b.at)[0]
+    if (!next) return out + text.slice(from)
+    const end = text.indexOf(next.close, next.at + next.open.length)
+    if (end === -1) next.at = -1
+    else {
+      out += text.slice(from, next.at) + text.slice(next.at, end + next.close.length).replace(/[^\n]/g, ' ')
+      from = end + next.close.length
+    }
+  }
+}
+
 export function inner(ctx, el) {
   if (el.contentStart === undefined || !el.end) return null
   const close = ctx.text.lastIndexOf('</', el.end - 1)
@@ -53,8 +72,7 @@ const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
 export function staticText(ctx, el) {
   const source = inner(ctx, el)
   if (source === null || (EXPRESSION[ctx.kind] || /\{/).test(source)) return null
-  return source
-    .replace(/<!--[\s\S]*?-->/g, '')
+  return withoutComments(source)
     .replace(/<\/?[A-Za-z][^>]*>/g, ' ')
     .replace(/&(#\d+|\w+);/g, (all, name) => (name[0] === '#' ? String.fromCodePoint(Number(name.slice(1))) : (ENTITIES[name] ?? all)))
     .replace(/\s+/g, ' ')

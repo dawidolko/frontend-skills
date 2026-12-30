@@ -10,10 +10,10 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { loadRules } from '../cli/lib/catalog.mjs'
 import { kindOf } from '../engine/files.mjs'
-import { applyEdits, diffOf } from '../engine/fix.mjs'
+import { applyEdits, diffOf, insertAttr, replaceAttr } from '../engine/fix.mjs'
 import { imageSize } from '../engine/image-size.mjs'
 import { loadChecks, runAudit } from '../engine/index.mjs'
-import { REPO, run, tempDir } from './helpers.mjs'
+import { CLI, REPO, run, tempDir } from './helpers.mjs'
 
 const rules = loadRules()
 const checks = await loadChecks(rules)
@@ -182,4 +182,91 @@ test('the size of a picture comes from its file', () => {
   assert.deepEqual(imageSize(jpeg), { width: 512, height: 256 })
   assert.equal(imageSize(new Uint8Array(40)), null)
   assert.equal(imageSize(new Uint8Array(3)), null)
+})
+
+test('a value from the page cannot leave the attribute it is written into', () => {
+  const a = { start: 0, end: 5 }
+  const el = { index: 0, rawName: 'meta' }
+  assert.equal(replaceAttr(a, 'content', 'a" onload="x&y').text, 'content="a&quot; onload=&quot;x&amp;y"')
+  assert.equal(insertAttr(el, { width: 3, title: '"><b {{x}}' }).text, ' width="3" title="&quot;&gt;&lt;b &#123;&#123;x&#125;&#125;"')
+  assert.equal(insertAttr(el, { crossorigin: true }).text, ' crossorigin')
+  for (const { rule } of checks.filter((c) => c.impl.fix)) {
+    const source = readFileSync(path.join(rule.dir, 'check.mjs'), 'utf8')
+    assert.doesNotMatch(source, /(insert|replace)Attr\([^)]*`/, `${rule.id} builds an attribute by hand`)
+  }
+})
+
+test('the viewport is edited only when what stays is a plain viewport; anything else is a suggestion', () => {
+  const tag = (attribute) => `<meta name="viewport" ${attribute}>`
+  const cases = {
+    [tag(`content='width=device-width, user-scalable=no, x=" onload="alert(1)'`)]: null,
+    [tag(`content='width=device-width" autofocus="1, user-scalable=no'`)]: null,
+    [tag('content="width=device-width, user-scalable=no, theme=dark"')]: null,
+    [tag('content="user-scalable=no"')]: null,
+    [tag('content="width=device-width, initial-scale=1&amp;, user-scalable=no"')]: null,
+    [tag(`content='width=device-width; initial-scale=1.0; maximum-scale=1.0; viewport-fit=cover'`)]: tag(
+      'content="width=device-width, initial-scale=1.0, viewport-fit=cover"'
+    )
+  }
+  for (const [before, after] of Object.entries(cases)) {
+    const root = project({ 'a.html': `<!doctype html>\n<html lang="en"><head><title>T</title>${before}</head><body></body></html>\n` })
+    const { fix } = JSON.parse(run(['audit', '--fix', '--json', '--no-report', '--cwd', root]).stdout)
+    assert.ok(read(root, 'a.html').includes(after ?? before), before)
+    assert.equal(
+      fix.suggestions.some((s) => s.id === 'a11y/zoom-not-blocked'),
+      !after,
+      before
+    )
+  }
+})
+
+test('styles built to be slow do not hold up the audit', () => {
+  const hostile = {
+    'a selector list without an end': 'img,'.repeat(262144),
+    'spaces before a block that never comes': `img${' '.repeat(1048576)}`,
+    'the same rule without height': 'img{color:red}'.repeat(74899),
+    'blocks in blocks without an end': '{'.repeat(1048576),
+    'blocks in blocks with a name': 'a{'.repeat(524288)
+  }
+  for (const [name, css] of Object.entries(hostile)) {
+    const root = tempDir()
+    writeFileSync(path.join(root, 'a.png'), png(4, 3))
+    writeFileSync(path.join(root, 'a.css'), css)
+    writeFileSync(path.join(root, 'a.html'), '<!doctype html>\n<html lang="en"><body><img src="a.png" alt="A"></body></html>\n')
+    const r = spawnSync(process.execPath, [CLI, 'audit', 'a.html', '--json', '--no-report', '--cwd', root], { encoding: 'utf8', timeout: 10000 })
+    assert.equal(r.signal, null, `${name}: more than 10 seconds`)
+    assert.ok(JSON.parse(r.stdout).rules['perf/img-dimensions'], name)
+  }
+})
+
+test('a page built to be slow does not hold up the audit either', () => {
+  for (const part of ['<!--', '<svg>', '<a href=x>', '<b><!-- x -->', '<li><p>']) {
+    const root = tempDir()
+    writeFileSync(path.join(root, 'a.html'), part.repeat(Math.floor(524288 / part.length)))
+    const r = spawnSync(process.execPath, [CLI, 'audit', '--json', '--no-report', '--cwd', root], { encoding: 'utf8', timeout: 20000, maxBuffer: 1e9 })
+    assert.equal(r.signal, null, `${part}: more than 20 seconds`)
+    assert.doesNotMatch(r.stdout, /check-error/)
+  }
+})
+
+test('a picture gets its size only where the styles keep its shape', () => {
+  const auto = 'height:auto'
+  const cases = {
+    [`img{max-width:100%;${auto}}`]: true,
+    'video, img, svg { HEIGHT : AUTO }': true,
+    [`@layer base { img { ${auto} } }`]: true,
+    [`/* img{${auto}} */ img { height: 10px }`]: false,
+    [`.card img { ${auto} }`]: false,
+    [`.card { img { ${auto} } }`]: false,
+    [`@media print { img { ${auto} } }`]: false,
+    [`a::before{content:"img{${auto}}"}`]: false
+  }
+  for (const [css, fits] of Object.entries(cases)) {
+    const root = project({
+      'a.png': png(4, 3),
+      'a.html': `<!doctype html>\n<html lang="en"><style>${css}</style><body><img src="a.png" alt="A"></body></html>\n`
+    })
+    run(['audit', '--fix', '--no-report', '--cwd', root])
+    assert.equal(/width="4" height="3"/.test(read(root, 'a.html')), fits, css)
+  }
 })

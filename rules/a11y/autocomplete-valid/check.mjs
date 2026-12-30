@@ -76,7 +76,7 @@ const MEANT = {
 function fixOf(ctx, el, a, v) {
   const meant = MEANT[v.trim().toLowerCase()]
   const fits = el.name === 'form' ? meant === 'on' || meant === 'off' : meant
-  return fits ? { edits: [replaceAttr(a, `${attrName(ctx, el, 'autocomplete')}="${meant}"`)] } : undefined
+  return fits ? { edits: [replaceAttr(a, attrName(ctx, el, 'autocomplete'), meant)] } : undefined
 }
 
 export default {

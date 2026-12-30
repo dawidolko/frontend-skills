@@ -13,7 +13,7 @@ function fixOf(ctx, el, ac) {
   const hint = ['name', 'id', 'placeholder'].map((a) => staticValue(el, a) || '').join(' ')
   const token = CURRENT.test(hint) ? 'current-password' : NEW.test(hint) ? 'new-password' : null
   const name = attrName(ctx, el, 'autocomplete')
-  if (token && !ac && !el.attrs.has('autocomplete')) return { edits: [insertAttr(el, `${name}="${token}"`)] }
+  if (token && !ac && !el.attrs.has('autocomplete')) return { edits: [insertAttr(el, { [name]: token })] }
   return { suggest: `${name}="current-password" to sign in, ${name}="new-password" to sign up or change` }
 }
 

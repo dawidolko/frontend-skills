@@ -9,9 +9,9 @@ const ACTS = ['onclick', 'popovertarget', 'commandfor']
 function fixOf(ctx, el) {
   const acts = ACTS.some((a) => el.attrs.has(a))
   if (el.ancestors.includes('form') || el.attrs.has('form'))
-    return acts ? { suggest: 'type="button", or type="submit" if it sends the form' } : { edits: [insertAttr(el, 'type="submit"')] }
+    return acts ? { suggest: 'type="button", or type="submit" if it sends the form' } : { edits: [insertAttr(el, { type: 'submit' })] }
   return acts || ctx.kind === 'html'
-    ? { edits: [insertAttr(el, 'type="button"')] }
+    ? { edits: [insertAttr(el, { type: 'button' })] }
     : { suggest: 'type="button", or type="submit" if a form around the component uses it' }
 }
 
