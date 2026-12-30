@@ -21,6 +21,9 @@ export const CHECK_KINDS = ['static', 'browser', 'manual']
 export const RULE_AREAS = [
   'html',
   'css',
+  'design',
+  'ux',
+  'ui',
   'responsive',
   'a11y',
   'perf',
@@ -38,12 +41,14 @@ export const RULE_AREAS = [
   'angular',
   'svelte',
   'astro',
+  'solid',
+  'qwik',
   'webc',
   'tailwind',
   'sass',
   'state'
 ]
-export const SKILL_AREAS = ['foundations', 'styling', 'frameworks', 'accessibility', 'performance', 'quality', 'workflow']
+export const SKILL_AREAS = ['foundations', 'design', 'styling', 'frameworks', 'accessibility', 'performance', 'quality', 'workflow']
 export const APPLIES = ['html', 'angular', 'vue', 'svelte', 'astro', 'jsx', 'css', 'scss', 'less', 'image', 'svg', 'font', 'project', 'page']
 
 const dirs = (p) => {

@@ -1,12 +1,13 @@
 /*
  * Unit tests of the front matter reader, the markup scanner (HTML, JSX in TS, Vue, Svelte, Astro, Angular) and the
- * CSS scanner: the cases that decide whether a rule sees an element or a declaration at the right line.
+ * CSS and script scanners: the cases that decide whether a rule sees an element or a declaration at the right line.
  */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { FrontMatterError, parseFrontMatter, stringifyFrontMatter } from '../cli/lib/frontmatter.mjs'
 import { fullSelector, parseCss } from '../engine/parse/css.mjs'
 import { parseMarkup } from '../engine/parse/markup.mjs'
+import { blank } from '../rules/js/source.mjs'
 
 const names = (r) => r.elements.map((e) => `${e.line}:${e.name}`)
 
@@ -111,4 +112,20 @@ test('css: nesting, comments, strings, SCSS comments and interpolation', () => {
   )
   assert.equal(fullSelector(blocks[1]), '.a:focus')
   assert.deepEqual(blocks[3].decls[0], { prop: 'height', value: '100vh', important: true, line: 8 })
+})
+
+test('markup: contentStart and end frame the content; JSX in an attribute belongs to the element that receives it', () => {
+  const text = 'const a = <Tip content={<b>x</b>}><i>go</i></Tip>'
+  const { elements } = parseMarkup(text, 'jsx')
+  const [tip, bold, italic] = elements
+  assert.equal(text.slice(tip.contentStart, tip.end), '<i>go</i></Tip>')
+  assert.equal(bold.parent, tip)
+  assert.equal(italic.parent, tip)
+  const html = '<p class="a>b">Hi <b>you</b></p>'
+  assert.equal(html.slice(parseMarkup(html, 'html').elements[0].contentStart), 'Hi <b>you</b></p>')
+})
+
+test('scripts: a slash in a closing tag is not the start of a regular expression', () => {
+  assert.equal(blank('<li>{a}</li>; b = /x{y/'), '<li>{a}</li>; b = /   /')
+  assert.equal(blank('<i a={b} />; c'), '<i a={b} />; c')
 })

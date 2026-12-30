@@ -61,14 +61,24 @@ export async function runProjectAudit(
   { scope = null, changed = false, lines = false, base, failOn, url = null, yes = false, baseline = true, log = () => {} } = {}
 ) {
   const profile = readProfile(root)
-  const stack = new Set(profile?.stack || detectStack(root).stack)
+  const detected = profile?.projects ? profile : detectStack(root)
+  const stack = new Set(profile?.stack || detected.stack)
   const helpers = profile?.helpers || detectHelpers(root)
   const rules = loadRules()
   const within = (scope || '')
     .replace(/\\/g, '/')
     .replace(/^\.\/?/, '')
     .replace(/\/$/, '')
-  const result = await runAudit({ root, rules, profile: { ...(profile || {}), helpers }, stack, changed, lines, base, scope: within })
+  const result = await runAudit({
+    root,
+    rules,
+    profile: { projects: detected.projects, ...(profile || {}), helpers },
+    stack,
+    changed,
+    lines,
+    base,
+    scope: within
+  })
   let browser = null
   if (url) {
     const { runBrowserAudit } = await import('../../engine/browser.mjs')

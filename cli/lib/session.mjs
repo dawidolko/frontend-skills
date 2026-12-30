@@ -35,7 +35,12 @@ export function describeProfile(profile) {
   const L = []
   for (const p of profile.projects) {
     const fw = Object.entries(p.frameworks).map(([k, v]) => (v ? `${k} ${v}` : k))
-    const extra = [p.typescript ? `typescript${p.typescript !== 'unknown' ? ` ${p.typescript}` : ''}` : null, ...p.styling, ...p.testing].filter(Boolean)
+    const extra = [
+      p.typescript ? `typescript${p.typescript !== 'unknown' ? ` ${p.typescript}` : ''}` : null,
+      ...p.styling,
+      ...(p.components || []),
+      ...p.testing
+    ].filter(Boolean)
     L.push(`  ${p.path === '.' ? 'project' : p.path}: ${[...fw, ...extra].join(', ') || (p.plainHtml ? 'plain HTML site' : 'no front-end framework found')}`)
   }
   if (profile.monorepo) L.push(`  monorepo (${profile.monorepo.tool}): ${profile.monorepo.packages.length} packages`)

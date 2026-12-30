@@ -7,6 +7,11 @@
  * literal: A JSX/Vue/Svelte expression that is a plain string or number literal, unwrapped; otherwise null.
  * classTokens: The static class tokens of an element (class, className, Vue :class string literals are not
  * resolved).
+ * inner: The source between an element's start and end tag, or null when the element was not closed.
+ * staticText: That source as plain text without tags, or null when part of it is decided at run time.
+ * childrenOf: The elements directly inside an element.
+ * insideOf: Whether an element sits, at any depth, inside another one.
+ * majorOf: The major version of a framework in the project that owns the file, or null when it is unknown.
  * isDocument: True when the file holds a whole document: an <html> element or a doctype.
  */
 
@@ -32,6 +37,41 @@ export function classTokens(el) {
   if (!a) return []
   const v = a.dynamic ? (literal(a) ?? a.value.replace(/[`'"{}()[\]$:?,]/g, ' ')) : a.value
   return v.split(/\s+/).filter(Boolean)
+}
+
+export function inner(ctx, el) {
+  if (el.contentStart === undefined || !el.end) return null
+  const close = ctx.text.lastIndexOf('</', el.end - 1)
+  return close < el.contentStart ? null : ctx.text.slice(el.contentStart, close)
+}
+
+const EXPRESSION = { html: /\{\{|\{%|<\?|<%/, vue: /\{\{/, angular: /\{\{|@\w+\s*[({]/ }
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
+
+export function staticText(ctx, el) {
+  const source = inner(ctx, el)
+  if (source === null || (EXPRESSION[ctx.kind] || /\{/).test(source)) return null
+  return source
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<\/?[A-Za-z][^>]*>/g, ' ')
+    .replace(/&(#\d+|\w+);/g, (all, name) => (name[0] === '#' ? String.fromCodePoint(Number(name.slice(1))) : (ENTITIES[name] ?? all)))
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export const childrenOf = (ctx, el) => ctx.elements().filter((e) => e.parent === el)
+
+export function insideOf(el, outer) {
+  for (let p = el.parent; p; p = p.parent) if (p === outer) return true
+  return false
+}
+
+export function majorOf(ctx, name) {
+  const own = (ctx.profile?.projects || [])
+    .filter((p) => name in (p.frameworks || {}) && (p.path === '.' || ctx.file.startsWith(`${p.path}/`)))
+    .sort((a, b) => b.path.length - a.path.length)[0]
+  const m = /^\d+/.exec(own?.frameworks[name] || '')
+  return m ? Number(m[0]) : null
 }
 
 export const isDocument = (ctx) => ctx.doctype || ctx.elements('html').length > 0

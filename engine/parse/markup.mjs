@@ -5,7 +5,8 @@
  * start (after "(", "=", "return", "=>", "&&" and similar), so comparisons and TypeScript generics are not taken for
  * tags. Attribute names are normalised to their HTML names (className -> class, onClick -> onclick, :alt -> alt,
  * (click) -> onclick); a bound value is marked dynamic, and a spread ({...props}, v-bind="obj") marks the element so
- * that a rule never reports an attribute as missing when it may come from the spread. Whatever cannot be parsed is
+ * that a rule never reports an attribute as missing when it may come from the spread. JSX passed in an attribute is a
+ * child of the element that receives it, which decides where it ends up. Whatever cannot be parsed is
  * skipped, never guessed. The audit engine and the rules read the result through ctx.elements().
  * lineIndex: Precomputes line starts so index -> line is a binary search.
  * parseJsx: Parses one JSX element at s[i] === "<"; returns the index after it, or -1 when it is not valid
@@ -308,16 +309,17 @@ class Scan {
         this.addAttr(el, name, s.slice(j + 1, e), false, at)
         i = e + 1
       } else if (s[j] === '{') {
-        const e = this.scanJs(j + 1, true, stack)
+        const e = this.scanJs(j + 1, true, [...stack, el])
         this.addAttr(el, name, s.slice(j + 1, e - 1).trim(), true, at)
         i = e
       } else if (s[j] === '<') {
-        const e = this.parseJsx(j, stack)
+        const e = this.parseJsx(j, [...stack, el])
         if (e < 0) return -1
         this.addAttr(el, name, '', true, at)
         i = e
       } else return -1
     }
+    if (el) el.contentStart = i
     const inner = el ? [...stack, el] : stack
     while (i < s.length) {
       const c = s[i]
@@ -503,6 +505,7 @@ class Scan {
       el.end = m && m.index < end ? close + m[0].length : end
       return el.end
     }
+    el.contentStart = i
     stack.push(el)
     return i
   }

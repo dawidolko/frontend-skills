@@ -88,6 +88,39 @@ An icon component helper (`<Icon name>` over a sprite or `unplugin-icons`) is no
 | ✅ `fe-testing` | quality | vitest jest playwright cypress testing-library | Unit, component (Testing Library queries by role), end-to-end (Playwright 1.65), accessibility in tests (axe-core). |
 | ✅ `fe-tooling` | quality | vite eslint prettier biome | Vite 8, ESLint 10 flat config with a11y plugins, Prettier 3 or Biome 2, browserslist and Baseline. |
 
+## Added in 1.0.0: design, UX, component libraries and more frameworks
+
+The gap list behind these skills is in [`roadmap.md`](roadmap.md). Versions were checked on **2026-12-30**.
+
+| Skill | Area | requires | One line |
+| --- | --- | --- | --- |
+| ✅ `fe-ui-craft` | design | web | Hierarchy, spacing, alignment, one main action, real content, a direction of its own. |
+| ✅ `fe-typography` | design | web | Type scale, line height, measure, choice of typefaces, numbers and languages. |
+| ✅ `fe-color-system` | design | web | Palette in OKLCH, colour roles, contrast, light and dark themes. |
+| ✅ `fe-ui-states` | design | web | Empty, loading, error, success, partial and offline states; confirm or undo. |
+| ✅ `fe-form-ux` | design | web | Order and number of fields, validation timing, long forms, review, saved input. |
+| ✅ `fe-navigation` | design | web | Menus, breadcrumbs, tabs, pagination, the current place, mobile navigation. |
+| ✅ `fe-search-ux` | design | web | Search field, suggestions, results, filters, no results. |
+| ✅ `fe-onboarding` | design | web | First run, sign-up, permissions, help in place. |
+| ✅ `fe-microcopy` | design | web | Buttons, links, errors, empty states, dates and numbers in words. |
+| ✅ `fe-design-tokens` | design | web | Tiers, names, the DTCG format, themes, build to CSS, Tailwind and Figma. |
+| ✅ `fe-data-tables` | design | web | Columns, alignment, sorting, selection, small screens, long lists, TanStack Table 9. |
+| ✅ `fe-charts` | design | web | Which chart, labels, colour, accessible alternatives, libraries. |
+| ✅ `fe-dashboards` | design | web | Key figures, layout by question, filters, live data. |
+| ✅ `fe-mobile` | foundations | web | Thumb reach, keyboards, safe areas, sheets, gestures with alternatives. |
+| ✅ `fe-component-libraries` | frameworks | base-ui radix shadcn bits-ui reka-ui kobalte | Which primitives to pick, `render` and `asChild`, portals, styling by state. |
+| ✅ `fe-shadcn` | frameworks | shadcn | Owning the copied components, themes, Base UI or Radix underneath, updates. |
+| ✅ `fe-bits-ui` | frameworks | bits-ui | Svelte primitives: child snippets, floating content, forms. |
+| ✅ `fe-reka-ui` | frameworks | reka-ui | Vue primitives: `as-child`, portals, forwarding, Nuxt. |
+| ✅ `fe-kobalte` | frameworks | kobalte | Solid primitives: polymorphism, state attributes, form controls. |
+| ✅ `fe-solid` | frameworks | solid | Signals, props, async values and boundaries, Solid 2 and what changed since 1. |
+| ✅ `fe-qwik` | frameworks | qwik | Resumability, `$`, tasks, loaders and actions, version 1 and 2. |
+| ✅ `fe-structured-data` | quality | web | JSON-LD per page type, required properties, what still gives a rich result. |
+| ✅ `fe-perf-budgets` | performance | web | Budgets for size and timing, tools in CI, what to do when one breaks. |
+| ✅ `fe-pwa` | quality | pwa | Manifest, service worker strategies, updates, offline, install. |
+| ✅ `fe-visual-testing` | quality | playwright storybook cypress | Screenshots that fail for a reason: states, a fixed environment, reviews. |
+| ✅ `fe-a11y-testing` | accessibility | web | axe per state, keyboard tests, screen reader passes, what a scanner cannot see. |
+
 ## Workflow skills (lane C after its first three skills, or a fourth agent)
 
 | Skill | One line |
@@ -96,13 +129,14 @@ An icon component helper (`<Icon name>` over a sprite or `unplugin-icons`) is no
 | ✅ `fe-audit` | Run `audit` (and `--url` when a page is running), read the JSON, explain the top findings, propose an order of fixes. |
 | ✅ `fe-fix` | Fix findings by rule id, smallest change first, re-run `audit --changed`, never suppress without a reason. |
 | ✅ `fe-review` | Review a diff of front-end code: run `audit --changed`, then the manual rules of the touched skills; report by rule id. |
+| ✅ `fe-design-review` | Run `review`, judge the screen against the design rules at two widths, report by rule id. Added in 1.0.0. |
 | ✅ `fe-component` | Build a new component: semantics first, keyboard model from the APG, states, responsive, tests, then audit. |
 
 ## Stack keys
 
 What `requires` and a rule's `stack` may name. `cli/lib/detect.mjs` produces exactly these.
 
-`web` (every front-end project), `html` (a plain site without a framework), `react`, `next`, `preact`, `vue`, `nuxt`, `angular`, `svelte`, `sveltekit`, `astro`, `solid`, `lit`, `webc` (custom elements without Lit), `tailwind`, `sass`, `less`, `css-modules`, `typescript`, `vite`, `webpack`, `vitest`, `jest`, `playwright`, `cypress`, `testing-library`, `storybook`, `eslint`, `prettier`, `biome`, `tanstack-query`, `swr`, `redux`, `zustand`, `pinia`, `jotai`, `i18n`.
+`web` (every front-end project), `html` (a plain site without a framework), `react`, `next`, `preact`, `vue`, `nuxt`, `angular`, `svelte`, `sveltekit`, `astro`, `solid`, `lit`, `webc` (custom elements without Lit), `tailwind`, `sass`, `less`, `css-modules`, `typescript`, `vite`, `webpack`, `vitest`, `jest`, `playwright`, `cypress`, `testing-library`, `storybook`, `eslint`, `prettier`, `biome`, `tanstack-query`, `swr`, `redux`, `zustand`, `pinia`, `jotai`, `i18n`, `qwik`, `base-ui`, `radix`, `shadcn`, `bits-ui`, `reka-ui`, `kobalte`, `pwa` (a PWA package or a web app manifest).
 
 ## Helper ids
 

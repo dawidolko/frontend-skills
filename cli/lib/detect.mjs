@@ -4,6 +4,8 @@
  * HTML sites with no package.json. Also detects which coding agents the project already uses. The result feeds the
  * project profile (docs/architecture.md); STACK_KEYS lists every key it can produce, and docs/skills-plan.md
  * repeats that list for skill authors.
+ * PACKAGES: Package name (or a prefix ending in *), the group of the profile it goes to and its stack key.
+ * MANIFESTS: Web app manifests that mark an installable app even without a PWA package.
  * IMPLIED_BUILD: Build tools implied by a framework even without a direct dependency.
  * cleanVersion: A version range from package.json reduced to a plain version ("^19.3.0" -> "19.3.0"); null
  * for tags and urls.
@@ -30,6 +32,7 @@ export const STACK_KEYS = [
   'sveltekit',
   'astro',
   'solid',
+  'qwik',
   'lit',
   'webc',
   'tailwind',
@@ -54,7 +57,14 @@ export const STACK_KEYS = [
   'zustand',
   'pinia',
   'jotai',
-  'i18n'
+  'i18n',
+  'base-ui',
+  'radix',
+  'shadcn',
+  'bits-ui',
+  'reka-ui',
+  'kobalte',
+  'pwa'
 ]
 
 const PACKAGES = [
@@ -68,6 +78,8 @@ const PACKAGES = [
   ['svelte', 'frameworks', 'svelte'],
   ['astro', 'frameworks', 'astro'],
   ['solid-js', 'frameworks', 'solid'],
+  ['@qwik.dev/core', 'frameworks', 'qwik'],
+  ['@builder.io/qwik', 'frameworks', 'qwik'],
   ['lit', 'frameworks', 'lit'],
   ['tailwindcss', 'styling', 'tailwind'],
   ['sass', 'styling', 'sass'],
@@ -106,10 +118,28 @@ const PACKAGES = [
   ['@nuxtjs/i18n', 'i18n', 'i18n'],
   ['@angular/localize', 'i18n', 'i18n'],
   ['svelte-i18n', 'i18n', 'i18n'],
+  ['@base-ui/react', 'components', 'base-ui'],
+  ['@base-ui-components/react', 'components', 'base-ui'],
+  ['radix-ui', 'components', 'radix'],
+  ['@radix-ui/react-*', 'components', 'radix'],
+  ['shadcn', 'components', 'shadcn'],
+  ['bits-ui', 'components', 'bits-ui'],
+  ['reka-ui', 'components', 'reka-ui'],
+  ['@kobalte/core', 'components', 'kobalte'],
+  ['vite-plugin-pwa', 'build', 'pwa'],
+  ['@vite-pwa/*', 'build', 'pwa'],
+  ['serwist', 'build', 'pwa'],
+  ['@serwist/*', 'build', 'pwa'],
+  ['workbox-*', 'build', 'pwa'],
+  ['@angular/service-worker', 'build', 'pwa'],
   ['typescript', 'typescript', 'typescript']
 ]
 
 const IMPLIED_BUILD = { next: 'next', nuxt: 'nuxt', angular: 'angular', sveltekit: 'vite', astro: 'astro' }
+
+const MANIFESTS = ['', 'public/', 'static/', 'src/', 'app/', 'src/app/']
+  .flatMap((d) => [`${d}manifest.webmanifest`, `${d}site.webmanifest`])
+  .concat('app/manifest.ts', 'src/app/manifest.ts')
 
 const SKIP = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.output', '.svelte-kit', 'coverage', 'vendor', '.frontend-skills'])
 
@@ -261,14 +291,16 @@ function describeProject(dir, root, rel) {
     build: [],
     linting: [],
     data: [],
+    components: [],
     i18n: [],
     plainHtml: false
   }
   const add = (list, v) => {
     if (!list.includes(v)) list.push(v)
   }
-  for (const [name, group, key] of PACKAGES) {
-    if (!(name in deps)) continue
+  for (const [wanted, group, key] of PACKAGES) {
+    const name = wanted.endsWith('*') ? Object.keys(deps).find((d) => d.startsWith(wanted.slice(0, -1))) : wanted
+    if (!name || !(name in deps)) continue
     const version = installedVersion(dir, root, name) || cleanVersion(deps[name])
     if (group === 'frameworks') {
       if (!(key in project.frameworks)) project.frameworks[key] = version
@@ -292,6 +324,8 @@ function describeProject(dir, root, rel) {
   if ('nuxt' in project.frameworks && !('vue' in project.frameworks)) project.frameworks.vue = installedVersion(dir, root, 'vue')
   if ('next' in project.frameworks && !('react' in project.frameworks)) project.frameworks.react = installedVersion(dir, root, 'react')
   if ('sveltekit' in project.frameworks && !('svelte' in project.frameworks)) project.frameworks.svelte = installedVersion(dir, root, 'svelte')
+  if (/ui\.shadcn\.com/.test(read(path.join(dir, 'components.json')))) add(project.components, 'shadcn')
+  if (has(...MANIFESTS)) add(project.build, 'pwa')
   const files = scanFiles(dir)
   if (files.modules) add(project.styling, 'css-modules')
   if (files.scss && !project.styling.includes('sass')) add(project.styling, 'sass')
@@ -333,7 +367,8 @@ export function stackKeys(projects) {
   for (const p of projects) {
     for (const fw of Object.keys(p.frameworks)) keys.add(fw)
     if (p.typescript) keys.add('typescript')
-    for (const group of ['styling', 'testing', 'build', 'linting', 'data']) for (const k of p[group]) if (STACK_KEYS.includes(k)) keys.add(k)
+    for (const group of ['styling', 'testing', 'build', 'linting', 'data', 'components'])
+      for (const k of p[group] || []) if (STACK_KEYS.includes(k)) keys.add(k)
     if (p.i18n.length) keys.add('i18n')
     if (p.plainHtml) keys.add('html')
   }

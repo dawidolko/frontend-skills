@@ -28,6 +28,7 @@ engine/
   index.mjs              the runner of the command: reads the project from disk and calls core.mjs
   files.mjs              which files are read and their kind
   helpers.mjs            shared helpers for checks
+  colour.mjs             colour maths: contrast, OKLCH, the nearest colour that passes
   parse/markup.mjs       elements and attributes of HTML, JSX, Vue, Svelte, Astro, Angular templates
   parse/css.mjs          rule blocks of CSS, SCSS, Less
   browser.mjs            --url: Lighthouse and axe-core in the person's Chrome, fetched on demand
@@ -47,8 +48,8 @@ tools/                   repository checks: skill validator, link checker, token
 site/                    the site's source (its own agent)
 ```
 
-Skill areas (folders under `skills/`): `foundations`, `styling`, `frameworks`, `accessibility`, `performance`, `quality`, `workflow`.
-Rule areas (the first part of a rule id): `html`, `css`, `responsive`, `a11y`, `perf`, `seo`, `i18n`, `security`, `js`, `ts`, `test`, `tooling`, `react`, `next`, `vue`, `nuxt`, `angular`, `svelte`, `astro`, `webc`, `tailwind`, `sass`, `state`. A new area is added to `RULE_AREAS` in `cli/lib/catalog.mjs` and here, in the same commit.
+Skill areas (folders under `skills/`): `foundations`, `design`, `styling`, `frameworks`, `accessibility`, `performance`, `quality`, `workflow`.
+Rule areas (the first part of a rule id): `html`, `css`, `design`, `ux`, `ui`, `responsive`, `a11y`, `perf`, `seo`, `i18n`, `security`, `js`, `ts`, `test`, `tooling`, `react`, `next`, `vue`, `nuxt`, `angular`, `svelte`, `astro`, `solid`, `qwik`, `webc`, `tailwind`, `sass`, `state`. A new area is added to `RULE_AREAS` in `cli/lib/catalog.mjs` and here, in the same commit.
 
 ## Data model
 
@@ -109,7 +110,7 @@ export default {
 }
 ```
 
-File checks receive `ctx.file`, `ctx.kind`, `ctx.helpers` (the profile's helpers), `ctx.text` (LF line endings), `ctx.elements(name?)` (native elements: `{ name, attrs: Map, spread, ancestors, parent, line, index, end, component }`; attribute names normalised to HTML: `className` → `class`, `onClick` → `onclick`, `:alt` → `alt`, `(click)` → `onclick`), `ctx.doctype`, `ctx.css()` (blocks: `{ prelude, parents, decls: [{ prop, value, important, line }], line, atRule }`), `ctx.lineOf(index)`, `ctx.profile` and `ctx.report(elementOrLine, message?)`. Project checks (`applies: [project]`) receive `ctx.files` (`{ path, kind, size }`), `ctx.read(path)` and `ctx.report({ file, line }, message?)`.
+File checks receive `ctx.file`, `ctx.kind`, `ctx.helpers` (the profile's helpers), `ctx.text` (LF line endings), `ctx.elements(name?)` (native elements: `{ name, attrs: Map, spread, ancestors, parent, line, index, contentStart, end, component }`; attribute names normalised to HTML: `className` → `class`, `onClick` → `onclick`, `:alt` → `alt`, `(click)` → `onclick`), `ctx.doctype`, `ctx.css()` (blocks: `{ prelude, parents, decls: [{ prop, value, important, line }], line, atRule }`), `ctx.lineOf(index)`, `ctx.profile` (its `projects` are detected even without a profile file, so `majorOf(ctx, 'solid')` from `engine/helpers.mjs` tells the version a file runs on) and `ctx.report(elementOrLine, message?)`. Project checks (`applies: [project]`) receive `ctx.files` (`{ path, kind, size }`), `ctx.read(path)` and `ctx.report({ file, line }, message?)`.
 
 A check imports nothing from Node.js: the same modules run in the browser on skills.dawidolko.pl/check, bundled with `engine/core.mjs`. A project check always sees every file, also with `--changed` or a path, because a token or a container may be defined in a file that did not change; its findings are then kept only inside the part that was asked for.
 

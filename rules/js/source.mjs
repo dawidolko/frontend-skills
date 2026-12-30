@@ -4,7 +4,8 @@
  * comments, string contents, template literal text and regular expression literals, keeping every character's
  * position and every line break. A check then searches code with a regular expression and maps a match back to
  * its line with ctx.lineOf(offset + index), without reporting words that only appear in a comment or a string.
- * It is a light scanner, not a parser: what it cannot classify it leaves as code.
+ * It is a light scanner, not a parser: what it cannot classify it leaves as code. A slash in </tag or /> is JSX, never
+ * the start of a regular expression.
  * scriptBlocks: The script parts of a file: [{ text, offset, ts }]; ts is true when the block is TypeScript.
  * blank: The same text with comments, string and template contents and regex literals replaced by spaces.
  * Quotes and backticks stay, and so does the code inside ${...} of a template literal.
@@ -87,7 +88,7 @@ export function blank(text) {
       }
       continue
     }
-    if (c === '/') {
+    if (c === '/' && text[i - 1] !== '<' && text[i + 1] !== '>') {
       const before = text.slice(Math.max(0, i - 12), i).trimEnd()
       if (!before || REGEX_BEFORE.test(before) || REGEX_KEYWORDS.test(before)) {
         let j = i + 1

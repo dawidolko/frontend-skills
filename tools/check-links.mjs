@@ -2,7 +2,7 @@
 /*
  * Checks the source links of the dictionary. Offline (the default, part of `npm run check`): every rule source is an
  * https URL on a publisher this project accepts as a source (standards bodies, MDN, web.dev and Chrome docs, framework
- * and tool vendors, W3Schools), and every URL in rules, skill references and docs is well formed. With --online it
+ * and tool vendors, public design systems, W3Schools), and every URL in rules, skill references and docs is well formed. With --online it
  * also requests each unique URL (HEAD, then GET when HEAD is refused; four at a time) and reports anything that does
  * not answer with a success or a redirect. Usage: node tools/check-links.mjs [--online] [--json]
  * collect: Every URL with where it appears: [{ url, file, ruleSource }].
@@ -46,7 +46,23 @@ export const PUBLISHERS = [
   'tc39.es',
   'nodejs.org',
   'storybook.js.org',
-  'jestjs.io'
+  'jestjs.io',
+  'design-system.service.gov.uk',
+  'gov.uk',
+  'designsystem.digital.gov',
+  'carbondesignsystem.com',
+  'designtokens.org',
+  'base-ui.com',
+  'radix-ui.com',
+  'ui.shadcn.com',
+  'bits-ui.com',
+  'reka-ui.com',
+  'kobalte.dev',
+  'solidjs.com',
+  'qwik.dev',
+  'motion.dev',
+  'webkit.org',
+  'developers.google.com'
 ]
 
 const URL_RE = /https?:\/\/[^\s)<>"'`\]]+/g

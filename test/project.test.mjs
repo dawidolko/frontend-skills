@@ -2,6 +2,8 @@
  * Stack detection, project helpers, profile building, lessons and the marked blocks, on the fixture projects.
  */
 import assert from 'node:assert/strict'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
 import { test } from 'node:test'
 import { ADAPTERS } from '../adapters/index.mjs'
 import { readBlock, removeBlock, upsertBlock } from '../cli/lib/blocks.mjs'
@@ -9,7 +11,8 @@ import { loadSkills } from '../cli/lib/catalog.mjs'
 import { detectHelpers, fillHelpers, helperLines, mergeHelpers } from '../cli/lib/conventions.mjs'
 import { cleanVersion, detectAgents, detectStack } from '../cli/lib/detect.mjs'
 import { addLesson, lessonProblem, matchSkills, readLessons } from '../cli/lib/profile.mjs'
-import { copyFixture } from './helpers.mjs'
+import { majorOf } from '../engine/helpers.mjs'
+import { copyFixture, tempDir } from './helpers.mjs'
 
 test('cleanVersion', () => {
   assert.equal(cleanVersion('^19.3.1'), '19.3.1')
@@ -183,4 +186,42 @@ test('marked blocks: insert, replace, remove leave the rest byte for byte', () =
     assert.equal(removeBlock(twice), t)
     if (t.includes('\r\n')) assert.ok(!/[^\r]\n/.test(twice), 'CRLF kept')
   }
+})
+
+test('component libraries, Solid, Qwik and installable apps become stack keys', () => {
+  const stackOf = (pkg, files = {}) => {
+    const root = tempDir()
+    writeFileSync(path.join(root, 'package.json'), JSON.stringify(pkg))
+    for (const [name, text] of Object.entries(files)) {
+      mkdirSync(path.dirname(path.join(root, name)), { recursive: true })
+      writeFileSync(path.join(root, name), text)
+    }
+    return detectStack(root)
+  }
+  const shadcn = stackOf(
+    { dependencies: { react: '^19.3.1', '@radix-ui/react-dialog': '1', '@base-ui/react': '^1.10.0' } },
+    { 'components.json': '{ "$schema": "https://ui.shadcn.com/schema.json" }', 'public/manifest.webmanifest': '{}' }
+  )
+  for (const key of ['react', 'radix', 'base-ui', 'shadcn', 'pwa']) assert.ok(shadcn.stack.includes(key), key)
+  assert.deepEqual(shadcn.projects[0].components.sort(), ['base-ui', 'radix', 'shadcn'])
+  assert.ok(stackOf({ dependencies: { vue: '3', 'reka-ui': '2' } }).stack.includes('reka-ui'))
+  assert.ok(stackOf({ dependencies: { svelte: '5', 'bits-ui': '2' } }).stack.includes('bits-ui'))
+  const solid = stackOf({ dependencies: { 'solid-js': '^2.0.6', '@kobalte/core': '2' }, devDependencies: { 'workbox-build': '7' } })
+  assert.equal(solid.projects[0].frameworks.solid, '2.0.6')
+  for (const key of ['solid', 'kobalte', 'pwa']) assert.ok(solid.stack.includes(key), key)
+  assert.equal(stackOf({ dependencies: { '@builder.io/qwik': '^1.20.5' } }).projects[0].frameworks.qwik, '1.20.5')
+  const plain = stackOf({ dependencies: { vue: '3' } }, { 'components.json': '{ "$schema": "https://shadcn-vue.com/schema.json" }' })
+  assert.ok(!plain.stack.includes('shadcn'))
+})
+
+test('a check learns the framework version of the project that owns the file, with or without a profile', () => {
+  const profile = {
+    projects: [
+      { path: '.', frameworks: { solid: '1.9.0' } },
+      { path: 'apps/web', frameworks: { solid: '2.0.6' } }
+    ]
+  }
+  assert.equal(majorOf({ file: 'src/a.tsx', profile }, 'solid'), 1)
+  assert.equal(majorOf({ file: 'apps/web/a.tsx', profile }, 'solid'), 2)
+  assert.equal(majorOf({ file: 'a.tsx', profile: null }, 'solid'), null)
 })
