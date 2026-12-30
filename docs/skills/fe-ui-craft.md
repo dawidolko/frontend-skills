@@ -9,7 +9,7 @@ Gives a screen clear hierarchy, consistent spacing and a look of its own - one m
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 78 always, 761 when used, 1387 for the reference |
+| Size (estimated tokens) | 78 always, 803 when used, 1387 for the reference |
 | Source | [SKILL.md](../../skills/design/fe-ui-craft/SKILL.md), [craft.md](../../skills/design/fe-ui-craft/references/craft.md) |
 
 ## What it tells the agent

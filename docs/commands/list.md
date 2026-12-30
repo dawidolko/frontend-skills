@@ -20,7 +20,7 @@ Stack: web, react, tailwind, typescript, vite, vitest, testing-library, eslint, 
 ✓ fe-a11y-testing          accessibility  ~  621 tokens  Accessibility testing
 ✓ fe-a11y-visual           accessibility  ~ 1009 tokens  Contrast, colour, size and reflow
 ✓ fe-audit                 workflow       ~  826 tokens  Audit the project
-✓ fe-charts                design         ~  679 tokens  Charts
+✓ fe-charts                design         ~  697 tokens  Charts
 [… 47 more lines]
 ```
 

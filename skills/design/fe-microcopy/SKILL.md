@@ -31,7 +31,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Do this
 
-1. Read `lessons.md` and existing texts for the voice, the form of address and the names of things. Keep a small list of terms.
+1. Read `lessons.md` and existing texts for the voice, the form of address and the names of things. Keep a small list of terms. `frontend-skills search copy error` shows what a message in that state has to say.
 2. Write each text as the answer to the question the person has at that moment.
 3. Say it aloud to someone. Take the spoken sentence, then cut what is not needed.
 4. Check the pairs: title and button of a dialog, menu entry and heading, label and error use the same words.

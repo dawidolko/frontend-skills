@@ -20,19 +20,19 @@
 
 | Skill | What for | For projects with | Listing | Body |
 | --- | --- | --- | ---: | ---: |
-| [`fe-charts`](fe-charts.md) | Charts | any front end | 83 | 679 |
-| [`fe-color-system`](fe-color-system.md) | Colour system | any front end | 75 | 759 |
+| [`fe-charts`](fe-charts.md) | Charts | any front end | 83 | 697 |
+| [`fe-color-system`](fe-color-system.md) | Colour system | any front end | 75 | 798 |
 | [`fe-dashboards`](fe-dashboards.md) | Dashboards | any front end | 76 | 633 |
 | [`fe-data-tables`](fe-data-tables.md) | Data tables | any front end | 74 | 659 |
-| [`fe-design-tokens`](fe-design-tokens.md) | Design tokens | any front end | 87 | 724 |
+| [`fe-design-tokens`](fe-design-tokens.md) | Design tokens | any front end | 87 | 750 |
 | [`fe-form-ux`](fe-form-ux.md) | Form design | any front end | 77 | 773 |
-| [`fe-microcopy`](fe-microcopy.md) | Interface text | any front end | 75 | 664 |
+| [`fe-microcopy`](fe-microcopy.md) | Interface text | any front end | 75 | 681 |
 | [`fe-navigation`](fe-navigation.md) | Navigation | any front end | 75 | 685 |
 | [`fe-onboarding`](fe-onboarding.md) | First run and onboarding | any front end | 75 | 641 |
 | [`fe-search-ux`](fe-search-ux.md) | Search and filters | any front end | 70 | 667 |
-| [`fe-typography`](fe-typography.md) | Typography | any front end | 74 | 771 |
-| [`fe-ui-craft`](fe-ui-craft.md) | Visual craft | any front end | 78 | 761 |
-| [`fe-ui-states`](fe-ui-states.md) | Interface states | any front end | 81 | 763 |
+| [`fe-typography`](fe-typography.md) | Typography | any front end | 74 | 790 |
+| [`fe-ui-craft`](fe-ui-craft.md) | Visual craft | any front end | 78 | 803 |
+| [`fe-ui-states`](fe-ui-states.md) | Interface states | any front end | 81 | 778 |
 
 ## Styling
 

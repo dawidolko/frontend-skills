@@ -31,7 +31,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Do this
 
-1. Ask for the question, the data (how many series, how many points, gaps, negative values) and where it will be read.
+1. Ask for the question, the data (how many series, how many points, gaps, negative values) and where it will be read. `frontend-skills search chart share` names a form, its limit and the usual wrong choice.
 2. Try the smallest form: a sentence, a number with a comparison, a table with bars in the cells. A chart only when the shape of the data is the message.
 3. Choose the library the project has. For a new one see the table in the reference.
 4. Take colours from the roles: one accent for what matters, greys for context; then categorical colours in a fixed order.

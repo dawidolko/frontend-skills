@@ -32,7 +32,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Do this
 
-1. Look before you draw: open two existing screens of the product and note their type sizes, spacing, radii and tone. `npx github:dawidolko/frontend-skills review` lists what the code uses.
+1. Look before you draw: open two existing screens of the product and note their type sizes, spacing, radii and tone. `npx github:dawidolko/frontend-skills review` lists what the code uses. No look yet: `npx github:dawidolko/frontend-skills design "<what, how it feels, for whom>"` writes a direction with reasons, tokens and `DESIGN.md`; read that file before every page.
 2. Write the three sentences (audience, first action, what is special) and ask the person when you cannot answer them.
 3. Rank the content: one first thing, two or three second things, the rest. Build the plain HTML in that order.
 4. Lay it out in grey with spacing only. When the ranking is not visible without colour, colour will not repair it.

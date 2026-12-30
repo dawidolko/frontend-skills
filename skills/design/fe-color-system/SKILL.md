@@ -31,7 +31,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Do this
 
-1. List the colours in use with `frontend-skills review`; merge the ones that nobody can tell apart.
+1. List the colours in use with `frontend-skills review`; merge the ones that nobody can tell apart. Nothing there yet: `frontend-skills design "<brief>"` writes a measured system for both themes, with `--brand "#0b5fff"` around a colour you must keep.
 2. Write the roles (reference: twelve are enough for most products) and map each to a palette step per theme.
 3. Check text on every surface it can stand on with `contrast`; repair the palette step, not the single component.
 4. Add the dark theme by redefining the roles only. Follow the system by default, let people choose, and remember the choice.

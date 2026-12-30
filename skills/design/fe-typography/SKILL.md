@@ -32,7 +32,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Do this
 
-1. Find the scale the project has: tokens, the Tailwind theme, or the sizes `frontend-skills review` lists. Extend it before you invent one.
+1. Find the scale the project has: tokens, the Tailwind theme, or the sizes `frontend-skills review` lists. Extend it before you invent one. No fonts chosen: `frontend-skills search type editorial` lists pairings of free fonts with Polish signs.
 2. Set body text first (size, line height, measure, colour), then the headings from the scale.
 3. Give each level one job: page title, section, group, body, note. Two levels that look alike become one.
 4. Check the typeface: does it have the letters of every language of the product (Polish `ł ż`, German `ß`, Vietnamese), the weights you need and tabular figures?

@@ -32,7 +32,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## Do this
 
 1. Find the source: `*.tokens.json`, `:root` in a stylesheet, `@theme` in Tailwind 4, a Sass map. `profile.helpers` names it when the tool found it.
-2. Take stock with `frontend-skills review`: which literals repeat, which nearly equal ones should merge.
+2. Take stock with `frontend-skills review`: which literals repeat, which nearly equal ones should merge. No design yet: `frontend-skills design "<brief>"` writes the roles as CSS variables, JSON tokens and a Tailwind theme.
 3. Write the palette, then the roles. Test the roles by writing the dark theme: if a component needs an exception, a role is missing.
 4. In a project with one stylesheet, plain custom properties are enough. Use the DTCG format when a design tool, several platforms or several brands read the same tokens.
 5. Generate the outputs in the build and mark generated files.

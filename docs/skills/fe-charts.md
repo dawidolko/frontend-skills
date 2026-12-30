@@ -9,7 +9,7 @@ Chooses and builds charts that answer a question - line, bar, scatter or just a 
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 83 always, 679 when used, 1205 for the reference |
+| Size (estimated tokens) | 83 always, 697 when used, 1205 for the reference |
 | Source | [SKILL.md](../../skills/design/fe-charts/SKILL.md), [charts.md](../../skills/design/fe-charts/references/charts.md) |
 
 ## What it tells the agent

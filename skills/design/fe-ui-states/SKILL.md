@@ -31,7 +31,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Do this
 
-1. Model the states as one value, so that two cannot be true at once: `{ status: 'loading' | 'error' | 'ready', … }`, or the states of the query library.
+1. Model the states as one value, so that two cannot be true at once: `{ status: 'loading' | 'error' | 'ready', … }`, or the states of the query library. `frontend-skills search copy empty` gives the parts of the text for each.
 2. Write the words for each state first; if you cannot say what the person should do, the state is not designed yet.
 3. Build a small component per state (`EmptyState`, `ErrorState`, `Skeleton`) and use it everywhere.
 4. Put error boundaries around regions (a panel, a list), not only around the page.
