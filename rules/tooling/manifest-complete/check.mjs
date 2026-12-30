@@ -1,8 +1,9 @@
 /*
  * tooling/manifest-complete: a project-level check. Follows each static <link rel="manifest"> to the file (next to
  * the page, or in public/ or static/) and reports invalid JSON and the members that installation needs. A manifest
- * that is generated or cannot be found is skipped.
+ * that is generated, cannot be found or lies outside the project is skipped.
  */
+import { projectPath } from '../../../engine/helpers.mjs'
 import { parseMarkup } from '../../../engine/parse/markup.mjs'
 
 const ROOTS = ['', 'public/', 'static/', 'src/', 'src/assets/']
@@ -20,7 +21,7 @@ export default {
         const name = href.value.replace(/^%[\w.]+%\/?|^\{\{.*?\}\}|^\.?\//, '').replace(/[?#].*$/, '')
         const folder = f.path.includes('/') ? f.path.slice(0, f.path.lastIndexOf('/') + 1) : ''
         const base = folder.replace(/(?:^|\/)src\/.*$/, (m) => (m.startsWith('/') ? '/' : ''))
-        const file = [folder + name, ...ROOTS.map((r) => base + r + name), ...ROOTS.map((r) => r + name)].find((p) => ctx.read(p))
+        const file = [folder + name, ...ROOTS.map((r) => base + r + name), ...ROOTS.map((r) => r + name)].map(projectPath).find((p) => p && ctx.read(p))
         if (!file || done.has(file)) continue
         done.add(file)
         let manifest

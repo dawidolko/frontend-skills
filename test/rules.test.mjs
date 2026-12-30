@@ -1,7 +1,7 @@
 /*
  * Proves every rule of the dictionary on its own fixtures: each rules/<area>/<name>/fixtures/bad.* file must give
  * at least one finding of that rule, each good.* file none. A bad.json or good.json fixture lists virtual files for
- * a project-level rule; fixtures/profile.json, when present, is the project profile (for rules that require a
+ * a project-level rule (paths that start with ../projects/ are read with the rule's folder as the root); fixtures/profile.json, when present, is the project profile (for rules that require a
  * project helper). Also checks that a CRLF copy of every fixture gives the same lines as the LF original.
  */
 import assert from 'node:assert/strict'
@@ -25,7 +25,9 @@ async function findings(rule, dir, file) {
   }
   if (file.endsWith('.json')) {
     const { files } = JSON.parse(readFileSync(path.join(dir, file), 'utf8'))
-    return (await runAudit({ root: dir, rules: [rule], files, stack, profile })).findings
+    const sample = files.every((f) => f.path.startsWith('../projects/'))
+    const listed = sample ? files.map((f) => ({ ...f, path: f.path.slice(3) })) : files
+    return (await runAudit({ root: sample ? rule.dir : dir, rules: [rule], files: listed, stack, profile })).findings
   }
   const size = readFileSync(path.join(dir, file)).length
   return (await runAudit({ root: dir, rules: [rule], files: [{ path: file, kind: kindOf(file), size }], stack, profile })).findings

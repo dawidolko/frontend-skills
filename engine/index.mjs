@@ -3,7 +3,8 @@
  * (rules/<area>/<name>/check.mjs), reads each file at most once and hands them to engine/core.mjs, which runs the
  * checks. The profile can ignore rules and exclude files. With changed it reads only the files changed against a git
  * ref; with lines it keeps only the findings on lines that were added or edited there. The context a check receives
- * is described in docs/architecture.md.
+ * is described in docs/architecture.md. read() answers "" for everything that is not a regular file inside the root,
+ * so a path a check took from the project's own source cannot reach another part of the disk.
  * runAudit: Runs the audit. options: { root, rules (from loadRules), profile, stack (Set of detected names),
  * changed (bool), lines (bool: only findings on changed lines, implies changed), base (git ref), scope (a
  * file or folder to limit the audit to), files (override list, for tests) }. Returns { findings, files,
@@ -16,7 +17,7 @@ import { pathToFileURL } from 'node:url'
 import { normalizeText } from '../cli/lib/frontmatter.mjs'
 import { globToRegExp } from '../cli/lib/glob.mjs'
 import { activeChecks, runChecks, sortFindings } from './core.mjs'
-import { changedFiles, changedLines, listFiles } from './files.mjs'
+import { changedFiles, changedLines, containedFile, listFiles } from './files.mjs'
 
 export { sortFindings }
 
@@ -42,8 +43,9 @@ export async function runAudit({ root, rules, profile = null, stack = new Set(),
   const read = (rel) => {
     if (!texts.has(rel)) {
       let t = ''
+      const file = containedFile(root, rel)
       try {
-        t = normalizeText(readFileSync(path.join(root, rel), 'utf8'))
+        if (file) t = normalizeText(readFileSync(file, 'utf8'))
       } catch {
         t = ''
       }

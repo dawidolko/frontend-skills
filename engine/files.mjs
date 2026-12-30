@@ -7,6 +7,9 @@
  * then does not count as yours.
  * kindOf: The kind of a file from its name, or null when the audit does not read it.
  * listFiles: Every file under root the audit may read, as { path, kind, size }.
+ * containedFile: The real path of a regular file inside root, or null for anything else: an absolute path, one
+ * that leaves root through "..", a symbolic link that points out of it, a folder, a device, or a file above
+ * MAX_READ. The project is untrusted input, so every read of the audit goes through it.
  * forkPoint: The commit to compare with: where HEAD and the base ref parted, or the ref itself when they
  * share no history.
  * changedLines: The lines added or edited against base, as { has(file, line) }; every line of an untracked
@@ -15,7 +18,7 @@
  */
 
 import { execFileSync } from 'node:child_process'
-import { readdirSync, statSync } from 'node:fs'
+import { lstatSync, readdirSync, realpathSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { MARKUP_KINDS, STYLE_KINDS } from './core.mjs'
 
@@ -108,6 +111,24 @@ function walk(root) {
   return out
 }
 
+export const MAX_READ = 8 * 1024 * 1024
+
+export function containedFile(root, rel) {
+  if (typeof rel !== 'string' || !rel || rel.includes('\0') || rel.includes('\\') || path.posix.isAbsolute(rel) || path.win32.isAbsolute(rel)) return null
+  const clean = path.posix.normalize(rel)
+  if (clean === '.' || clean === '..' || clean.startsWith('../')) return null
+  try {
+    const base = realpathSync(root)
+    const real = realpathSync(path.join(base, clean))
+    const inside = path.relative(base, real)
+    if (!inside || inside === '..' || inside.startsWith(`..${path.sep}`) || path.isAbsolute(inside)) return null
+    const st = statSync(real)
+    return st.isFile() && st.size <= MAX_READ ? real : null
+  } catch {
+    return null
+  }
+}
+
 export function listFiles(root) {
   let files
   try {
@@ -123,9 +144,13 @@ export function listFiles(root) {
     if (!kind) continue
     let size = 0
     try {
-      const st = statSync(path.join(root, p))
-      if (!st.isFile()) continue
-      size = st.size
+      const st = lstatSync(path.join(root, p))
+      if (st.isSymbolicLink()) {
+        const real = containedFile(root, p)
+        if (!real) continue
+        size = statSync(real).size
+      } else if (st.isFile()) size = st.size
+      else continue
     } catch {
       continue
     }

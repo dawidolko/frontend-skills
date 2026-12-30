@@ -12,6 +12,8 @@
  * childrenOf: The elements directly inside an element.
  * insideOf: Whether an element sits, at any depth, inside another one.
  * majorOf: The major version of a framework in the project that owns the file, or null when it is unknown.
+ * projectPath: A path taken from the project's source, normalised with "/" separators, or null when it is empty,
+ * absolute or leaves the project.
  * isDocument: True when the file holds a whole document: an <html> element or a doctype.
  */
 
@@ -75,3 +77,14 @@ export function majorOf(ctx, name) {
 }
 
 export const isDocument = (ctx) => ctx.doctype || ctx.elements('html').length > 0
+
+export function projectPath(value) {
+  if (!value || /^\/|^[A-Za-z]:|[\\\0]/.test(value)) return null
+  const parts = []
+  for (const part of value.split('/')) {
+    if (!part || part === '.') continue
+    if (part !== '..') parts.push(part)
+    else if (parts.pop() === undefined) return null
+  }
+  return parts.join('/') || null
+}

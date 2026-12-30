@@ -1,13 +1,18 @@
 /*
  * The install record and the project tree are untrusted input (a cloned repository carries both): a recorded path
  * that leaves the project (.., backslashes, absolute paths) is ignored by uninstall and update, and a symbolic link
- * inside the project that points elsewhere is never followed for writing or deleting.
+ * inside the project that points elsewhere is never followed for reading, writing or deleting. The audit reads only
+ * regular files of limited size inside the root, also when a check takes a path from the project's own source.
  */
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
+import { loadRules } from '../cli/lib/catalog.mjs'
 import { readRecord, safeRelative } from '../cli/lib/install.mjs'
+import { containedFile, listFiles, MAX_READ } from '../engine/files.mjs'
+import { projectPath } from '../engine/helpers.mjs'
+import { runAudit } from '../engine/index.mjs'
 import { copyFixture, run, tempDir } from './helpers.mjs'
 
 test('only plain relative paths are accepted', () => {
@@ -43,4 +48,54 @@ test('a symbolic link inside the project is not followed', { skip: process.platf
   assert.equal(r.code, 1)
   assert.match(r.stderr, /symbolic link/)
   assert.ok(!existsSync(path.join(outside, 'skills')), 'nothing written through the link')
+})
+
+test('the audit reads only regular files inside the root', { skip: process.platform === 'win32' && 'symlinks need privileges on Windows' }, () => {
+  const outside = tempDir('fs outside ')
+  writeFileSync(path.join(outside, 'secret.json'), '{ "secret": true }')
+  const root = tempDir('fs root ')
+  mkdirSync(path.join(root, 'public'))
+  writeFileSync(path.join(root, 'public/ok.json'), '{}')
+  writeFileSync(path.join(root, 'public/large.json'), Buffer.alloc(MAX_READ + 1, 32))
+  symlinkSync(path.join(outside, 'secret.json'), path.join(root, 'public/link.json'))
+  symlinkSync(outside, path.join(root, 'folder'), 'dir')
+  symlinkSync(path.join(root, 'public/ok.json'), path.join(root, 'public/inner.json'))
+  const up = path.relative(root, path.join(outside, 'secret.json')).split(path.sep).join('/')
+  assert.ok(containedFile(root, 'public/ok.json'))
+  assert.ok(containedFile(root, './public/../public/ok.json'))
+  assert.ok(containedFile(root, 'public/inner.json'), 'a link that stays inside is fine')
+  const refused = [up, `public/../${up}`, path.join(outside, 'secret.json'), '..', '.', '', 'public', 'C:/x.json', 'public\\ok.json', 'public/link.json']
+  for (const no of [...refused, 'folder/secret.json', 'public/large.json', 'public/none.json']) assert.equal(containedFile(root, no), null, no)
+})
+
+test('a link that points out of the project is not listed', { skip: process.platform === 'win32' && 'symlinks need privileges on Windows' }, () => {
+  const outside = tempDir('fs outside ')
+  writeFileSync(path.join(outside, 'page.html'), '<img src="x.png">')
+  const root = tempDir('fs root ')
+  writeFileSync(path.join(root, 'index.html'), '<p>Hello</p>')
+  symlinkSync(path.join(outside, 'page.html'), path.join(root, 'linked.html'))
+  const listed = listFiles(root).map((f) => f.path)
+  assert.deepEqual(listed, ['index.html'])
+})
+
+test('a manifest link cannot make the audit read outside the project', async () => {
+  const base = tempDir('fs base ')
+  const root = path.join(base, 'app')
+  mkdirSync(path.join(root, 'pages'), { recursive: true })
+  writeFileSync(path.join(base, 'private.json'), 'not json, not yours')
+  writeFileSync(path.join(root, 'site.webmanifest'), '{ "name": "App" }')
+  const rules = loadRules().filter((r) => r.id === 'tooling/manifest-complete')
+  const audit = async (href) => {
+    writeFileSync(path.join(root, 'pages/index.html'), `<link rel="manifest" href="${href}">`)
+    return (await runAudit({ root, rules })).findings.map((f) => f.file)
+  }
+  for (const href of ['../../private.json', '../../../app/../private.json', './../../private.json', '..', '../..', path.join(base, 'private.json')])
+    assert.deepEqual(await audit(href), [], href)
+  assert.deepEqual(await audit('../site.webmanifest'), ['site.webmanifest'])
+})
+
+test('paths taken from the source are normalised and kept inside the project', () => {
+  assert.equal(projectPath('pages/../site.json'), 'site.json')
+  assert.equal(projectPath('./a//b/./c.json'), 'a/b/c.json')
+  for (const no of ['', '.', '..', '../x', 'a/../../x', '/etc/x', 'C:/x', 'a\\..\\x', 'a\0b']) assert.equal(projectPath(no), null, JSON.stringify(no))
 })
