@@ -34,7 +34,7 @@ A kind of the library is a word too: `palette`, `type`, `style`, `pattern`, `cha
 ```text
 $ npx github:dawidolko/frontend-skills search palette calm health --limit 5
 palette palette/apricot-steel              Apricot and steel: Warm page, cool actions: friendly without looking like a bakery.
-palette palette/cinder-rose                Cinder rose: Dusty rose with charcoal actions; soft without candy.
+palette palette/cinder-rose                Cinder rose: The pink of raw clay with dark brown actions: warm, but neither cream nor terracotta.
 palette palette/citrus-clinic              Lemon balm: Blue-green actions on white with a lemon band: clean, but not cold.
 palette palette/harbour-morning            Harbour morning: Blue-grey paper with a signal orange used once per screen, like a buoy.
 palette palette/linden                     Linden: Leaf green on a page with a breath of yellow: calm without the hospital blue everybody uses.

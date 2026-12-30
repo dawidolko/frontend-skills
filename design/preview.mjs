@@ -27,7 +27,8 @@ export function fontsUrl(s) {
       return cuts.length < 2 ? name : `${name}:wght@${cuts.join(';')}`
     }
     const wanted = weights.map((w) => Math.min(Number(range[2]), Math.max(Number(range[1]), w)))
-    const span = `${Math.min(...wanted)}..${Math.max(...wanted, Math.min(...wanted) + 1)}`
+    const [least, most] = [Math.min(...wanted), Math.max(...wanted)]
+    const span = least === most ? least : `${least}..${most}`
     return width && family === s.type.heading.family && s.type.heading.width ? `${name}:wdth,wght@${width[1]}..${width[2]},${span}` : `${name}:wght@${span}`
   })
   return `https://fonts.googleapis.com/css2?${query.join('&')}&display=swap`
@@ -168,9 +169,7 @@ const CARDS = {
 .card h3 { margin: 0; grid-row: span 2; }
 .card-meta { margin: 0; }
 @media (max-width: 760px) { .card { grid-template-columns: minmax(0, 1fr); } }`,
-  fill: `.cards { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
-.card:first-child { background: var(--band); color: var(--on-band); }
-.card:first-child h3 { font-size: var(--text-2xl); }`,
+  fill: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
   lift: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
   tab: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
   divided:

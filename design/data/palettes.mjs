@@ -110,9 +110,9 @@ export const PALETTES = [
     id: 'rye',
     name: 'Rye field',
     page: 'tinted',
-    light: ['0.962 0.02 95', '0.27 0.03 75', '0.4 0.07 135', '0.87 0.07 92', '0.58 0.13 45'],
+    light: ['0.94 0.045 98', '0.27 0.03 75', '0.38 0.07 135', '0.84 0.09 94', '0.58 0.13 45'],
     dark: ['0.215 0.015 85', '0.82 0.11 100', '0.31 0.035 95'],
-    tags: 'natural warm handmade friendly',
+    tags: 'natural warm friendly readable',
     fits: 'restaurant shop cause stay',
     why: 'Grain and field green: warm, but the action is green, so it does not fall into beige with rust.',
     avoid: 'Technical products.'
@@ -440,11 +440,11 @@ export const PALETTES = [
     id: 'cinder-rose',
     name: 'Cinder rose',
     page: 'tinted',
-    light: ['0.95 0.012 20', '0.27 0.015 10', '0.34 0.03 10', '0.82 0.045 15', '0.55 0.15 15'],
+    light: ['0.9 0.035 24', '0.25 0.025 10', '0.31 0.05 12', '0.79 0.07 22', '0.5 0.09 200'],
     dark: ['0.22 0.01 10', '0.85 0.05 18', '0.3 0.02 12'],
-    tags: 'elegant calm minimal premium',
-    fits: 'shop health portfolio stay',
-    why: 'Dusty rose with charcoal actions; soft without candy.',
+    tags: 'warm handmade elegant calm',
+    fits: 'shop portfolio stay health',
+    why: 'The pink of raw clay with dark brown actions: warm, but neither cream nor terracotta.',
     avoid: 'Bright product photos.'
   },
   {

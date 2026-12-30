@@ -13,6 +13,7 @@ import { FONTS, PAIRINGS } from '../design/data/type.mjs'
 import { designFiles, directions } from '../design/index.mjs'
 import { details, ENTRIES } from '../design/library.mjs'
 import { measure, paletteFromBrand, resolvePalette, supports } from '../design/palette.mjs'
+import { fontsUrl } from '../design/preview.mjs'
 import { SCENES } from '../design/scenes.mjs'
 import { SIGNATURES } from '../design/signatures.mjs'
 import { LIBRARY } from '../design/system.mjs'
@@ -64,6 +65,18 @@ test('the parts of the library point at things that exist', () => {
     for (const id of scene.patterns) assert.ok(has('pattern', id), id)
     for (const id of scene.charts) assert.ok(has('chart', id), id)
   }
+})
+
+test('the address of the web fonts asks only for cuts that exist', () => {
+  for (const type of LIBRARY.type)
+    for (const [, name, axis, range] of fontsUrl({ type }).matchAll(/family=([^:&]+)(?::([\w,]+)@([^&]+))?/g)) {
+      const { axes } = FONTS[name.replaceAll('+', ' ')]
+      if (!range?.includes('..')) continue
+      const [from, to] = range.split(',').at(-1).split('..').map(Number)
+      const has = /wght (\d+)\.\.(\d+)/.exec(axes)
+      assert.ok(to === undefined || from < to, `${type.id}: ${name} ${range}`)
+      assert.ok(from >= Number(has[1]) && (to ?? from) <= Number(has[2]), `${type.id}: ${name} ${axis}@${range}, it has ${axes}`)
+    }
 })
 
 test('a brief is read by its words, in English and Polish', () => {
