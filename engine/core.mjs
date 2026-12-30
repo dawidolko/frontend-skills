@@ -102,6 +102,8 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
     findings.push({ id: rule.id, severity: rule.severity, file, line, message: message || rule.title, ...(fix ? { fix } : {}) })
   }
 
+  const unchecked = (file, message) => findings.push({ id: 'tooling/check-error', severity: 'critical', file, line: 1, message })
+
   for (const file of files) {
     if (only && !only(file.path)) continue
     const fileChecks = checks.filter(({ rule, project }) => !project && rule.applies.includes(file.kind))
@@ -113,6 +115,7 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
     ctx.helpers = helpers
     ctx.imageSize = (src) => facts.imageSize?.(file.path, src) ?? null
     ctx.imagesKeepRatio = () => facts.imagesKeepRatio?.() ?? false
+    const deep = []
     for (const { rule, impl } of fileChecks) {
       ctx.report = (at, message, fix) => {
         const line = typeof at === 'number' ? at : at?.line || 1
@@ -121,18 +124,13 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
       try {
         impl.check(ctx)
       } catch (err) {
-        if (err instanceof RangeError) {
-          findings.push({
-            id: 'tooling/check-error',
-            severity: 'minor',
-            file: file.path,
-            line: 1,
-            message: 'Not checked: the code is nested too deeply to read.'
-          })
-          break
-        }
-        findings.push({ id: 'tooling/check-error', severity: 'minor', file: file.path, line: 1, message: `${rule.id} failed: ${err.message}` })
+        if (err instanceof RangeError && /call stack/i.test(err.message)) deep.push(rule.id)
+        else unchecked(file.path, `${rule.id} failed: ${err.message}`)
       }
+    }
+    if (deep.length) {
+      const named = `${deep.slice(0, 3).join(', ')}${deep.length > 3 ? ' and others' : ''}`
+      unchecked(file.path, `Not checked by ${deep.length} rule${deep.length === 1 ? '' : 's'}: the code is nested too deeply to read (${named}).`)
     }
   }
 

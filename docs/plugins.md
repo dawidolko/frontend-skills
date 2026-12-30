@@ -65,6 +65,5 @@ jobs:
 | `path` | | only this file or folder |
 | `base` | | report only lines changed against this ref; needs `fetch-depth: 0` |
 | `fail-on` | `serious` | the lowest severity that fails the job; `none` never fails |
-| `sarif` | `frontend-skills.sarif` | the file to write, inside the project folder |
 
-The output `sarif` is the path of that file. Leave out the last step and `security-events: write` when code scanning is not available for your repository; the summary works everywhere. The runner needs Node.js 20 or newer, which the GitHub images have.
+The output `sarif` is the path of the SARIF file, in the temporary folder of the job, so nothing is written into the checkout. Leave out the last step and `security-events: write` when code scanning is not available for your repository; the summary works everywhere. The runner needs Node.js 20 or newer, which the GitHub images have.

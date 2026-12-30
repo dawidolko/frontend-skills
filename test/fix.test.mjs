@@ -9,6 +9,7 @@ import { mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from
 import path from 'node:path'
 import { test } from 'node:test'
 import { loadRules } from '../cli/lib/catalog.mjs'
+import { runChecks } from '../engine/core.mjs'
 import { kindOf } from '../engine/files.mjs'
 import { applyEdits, diffOf, insertAttr, replaceAttr } from '../engine/fix.mjs'
 import { imageSize } from '../engine/image-size.mjs'
@@ -249,13 +250,44 @@ test('a page built to be slow does not hold up the audit either', () => {
   }
 })
 
-test('code nested too deeply to read is named once, not once per rule', () => {
+test('code nested too deeply is named once, fails the gate, and the other rules still run', () => {
   const root = tempDir()
   writeFileSync(path.join(root, 'package.json'), '{"dependencies":{"react":"19.0.0"}}')
-  writeFileSync(path.join(root, 'a.tsx'), '`${'.repeat(100000))
-  const out = JSON.parse(run(['audit', '--json', '--no-report', '--cwd', root]).stdout)
+  writeFileSync(path.join(root, 'a.tsx'), `${'`${'.repeat(100000)}`)
+  writeFileSync(path.join(root, 'b.html'), `<!doctype html><html><head><title>A</title></head><body>${'<div>'.repeat(9000)}<img src="a.png"></body></html>`)
+  const r = run(['audit', '--json', '--no-report', '--cwd', root])
+  const out = JSON.parse(r.stdout)
   assert.deepEqual(out.rules['tooling/check-error'].at, ['a.tsx:1'])
-  assert.match(out.rules['tooling/check-error'].fix, /^Not checked/)
+  assert.equal(out.rules['tooling/check-error'].s, 'critical')
+  assert.match(out.rules['tooling/check-error'].fix, /^Not checked by \d+ rules?: /)
+  assert.equal(r.code, 1)
+  assert.ok(out.rules['a11y/img-alt'])
+})
+
+test('no text of a file can switch the audit off for the rest of it', () => {
+  const root = project({
+    'a.html':
+      '<!doctype html>\n<html lang="en"><head><title>A</title></head><body><a href="/a">&#1114112;</a><a href="/b">&#99999999999999999999999;</a><img src="a.png"></body></html>\n'
+  })
+  const out = JSON.parse(run(['audit', '--json', '--no-report', '--cwd', root]).stdout)
+  assert.equal(out.rules['tooling/check-error'], undefined)
+  assert.ok(out.rules['a11y/img-alt'])
+})
+
+test('a check that throws does not stop the others, and what was not checked fails the gate', () => {
+  const rule = (id) => ({ rule: { id, severity: 'minor', applies: ['css'], stack: [], requires: [], title: id } })
+  const seen = []
+  const checks = [
+    { ...rule('t/range'), impl: { check: () => 'a'.repeat(-1) } },
+    { ...rule('t/after'), impl: { check: (ctx) => seen.push(ctx.path) } }
+  ]
+  const found = runChecks({ files: [{ path: 'a.css', kind: 'css', size: 1 }], read: () => 'a{}', checks })
+  assert.equal(seen.length, 1)
+  assert.deepEqual(
+    found.map((f) => [f.id, f.severity]),
+    [['tooling/check-error', 'critical']]
+  )
+  assert.match(found[0].message, /^t\/range failed: /)
 })
 
 test('a picture gets its size only where the styles keep its shape', () => {

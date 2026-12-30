@@ -12,8 +12,8 @@
  * only when it is plain: a name, a prefix or a relative path of ordinary characters, at most 120 long.
  * mergeHelpers: Merges fresh detection with the previous profile: entries a person added (source "person")
  * win.
- * fillHelpers: Fills {{helper.field|fallback}} placeholders in rule or skill text from the profile's helpers;
- * without the helper, the fallback (or the generic phrase after the bar) is used.
+ * fillHelpers: Fills {{helper.field|fallback}} placeholders in rule or skill text from the profile's helpers, cleaned here;
+ * without the helper, the fallback (or the generic phrase after the bar) is used. show: how a value is written.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -238,10 +238,11 @@ export function mergeHelpers(detected, previous = {}) {
   return sanitizeHelpers(out)
 }
 
-export function fillHelpers(text, helpers = {}) {
+export function fillHelpers(text, helpers = {}, show = printable) {
+  const clean = sanitizeHelpers(helpers)
   return String(text).replace(/\{\{([\w-]+)\.([\w-]+)(?:\|([^}]*))?\}\}/g, (all, id, field, fallback) => {
-    const v = helpers?.[id]?.[field]
-    return v === undefined || v === null ? (fallback ?? all) : printable(v)
+    const v = clean[id]?.[field]
+    return v === undefined || v === null || v.length === 0 ? (fallback ?? all) : show(v)
   })
 }
 

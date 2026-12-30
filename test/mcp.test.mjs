@@ -224,6 +224,14 @@ test('the plugins of the marketplace hold every skill once, and only folders tha
   assert.ok(existsSync(path.join(REPO, file)))
 })
 
+test('the command that design suggests holds nothing of the brief', () => {
+  const tools = toolsFor(copyFixture('plain html site'))
+  const text = tools.find((t) => t.name === 'design').run({ brief: "clinic $(touch pwned) `touch pwned` ' calm" })
+  const line = text.split('\n').find((l) => l.includes('npx github:dawidolko/frontend-skills design'))
+  assert.ok(line)
+  assert.doesNotMatch(line, /\$|`|touch|clinic/)
+})
+
 test('the script of the GitHub Action writes SARIF, the summary and the output, and keeps the exit code', { skip: process.platform === 'win32' }, () => {
   const yaml = readFileSync(path.join(REPO, 'action.yml'), 'utf8')
   const script = /\n {6}run: \|\n([\s\S]+)$/.exec(yaml)[1].replace(/^ {8}/gm, '')
@@ -236,13 +244,15 @@ test('the script of the GitHub Action writes SARIF, the summary and the output, 
     return spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script], {
       cwd: root,
       encoding: 'utf8',
-      env: { ...process.env, ...files, TOOL: REPO, FOLDER: './web/', ONLY: '', BASE: '', FAIL_ON: 'serious', SARIF: 'out.sarif', ...env }
+      env: { ...process.env, ...files, TOOL: REPO, RUNNER_TEMP: out, ONLY: '', BASE: '', FAIL_ON: 'serious', ...env }
     })
   }
   assert.equal(go({}).status, 1)
-  assert.equal(JSON.parse(readFileSync(path.join(root, 'out.sarif'), 'utf8')).version, '2.1.0')
+  const sarifOf = () => /^sarif<<(end-[\w-]+)\n(.+)\n\1\n$/.exec(readFileSync(files.GITHUB_OUTPUT, 'utf8'))[2]
+  assert.equal(JSON.parse(readFileSync(sarifOf(), 'utf8')).version, '2.1.0')
+  assert.ok(path.isAbsolute(sarifOf()) && !sarifOf().startsWith(root))
+  assert.ok(!existsSync(path.join(root, 'frontend-skills.sarif')))
   assert.match(readFileSync(files.GITHUB_STEP_SUMMARY, 'utf8'), /^# Front-end report/)
-  assert.match(readFileSync(files.GITHUB_OUTPUT, 'utf8'), /^sarif<<(end-[\w-]+)\n\.\/web\/out\.sarif\n\1\n$/)
   assert.ok(!existsSync(path.join(root, 'frontend-report.md')))
   assert.equal(go({ FAIL_ON: 'none', ONLY: '$(touch pwned)' }).status, 0)
   assert.ok(!existsSync(path.join(root, 'pwned')))

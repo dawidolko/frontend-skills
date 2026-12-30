@@ -69,12 +69,14 @@ export function inner(ctx, el) {
 const EXPRESSION = { html: /\{\{|\{%|<\?|<%/, vue: /\{\{/, angular: /\{\{|@\w+\s*[({]/ }
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
 
+const codePoint = (n) => (n <= 0x10ffff ? String.fromCodePoint(n) : '\uFFFD')
+
 export function staticText(ctx, el) {
   const source = inner(ctx, el)
   if (source === null || (EXPRESSION[ctx.kind] || /\{/).test(source)) return null
   return withoutComments(source)
     .replace(/<\/?[A-Za-z][^>]*>/g, ' ')
-    .replace(/&(#\d+|\w+);/g, (all, name) => (name[0] === '#' ? String.fromCodePoint(Number(name.slice(1))) : (ENTITIES[name] ?? all)))
+    .replace(/&(#\d+|\w+);/g, (all, name) => (name[0] === '#' ? codePoint(Number(name.slice(1))) : (ENTITIES[name] ?? all)))
     .replace(/\s+/g, ' ')
     .trim()
 }

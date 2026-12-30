@@ -10,6 +10,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 - Nothing was removed or renamed: every command, option, rule id and file format of 0.2.0 still works, and an old profile needs no change.
 - **`init` installs more skills.** On the React sample project it is 61 where it was 43, and the listings an agent always loads grow from about 3,682 to about 5,082 tokens. `init --without design` leaves the design and UX skills out; `init --only fe-react,accessibility` takes only what you name.
+- A relative `--report` or `--sarif` path must stay inside the project now. To write elsewhere, give an absolute path.
 - `update` renews the skills you already have. Run `learn` or `init` to get the new ones.
 - **New rules can report old code.** To fail only on new findings, run `audit --update-baseline` once after the update and commit the file.
 - The `solid` rules are written for Solid 2; those that would be wrong on Solid 1 stay quiet there.
@@ -42,6 +43,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Security
 
+- The report, the SARIF file and the baseline are never written through a symbolic link of the project.
+- A file or a check that could not be read counts as critical (`tooling/check-error`), so a page cannot pass the gate by breaking the audit; the other rules still run on it.
+- Helper names of the profile are cleaned wherever a text of a rule uses them.
 - The audit reads only regular files whose real path lies inside the project, up to 8 MB each. Before, a symbolic link in the project or a path in a configuration file could make it open a file outside the project. Nothing read this way was sent anywhere.
 - Text taken from the project (file names, values, versions, recorded paths) is printed on one line and without control characters, in every command, in the report and in the JSON output. Before, a file name with an escape sequence or a line break could change what the terminal showed.
 

@@ -18,7 +18,7 @@ import { find, hitLines } from '../commands/search.mjs'
 import { loadRules, SEVERITIES } from './catalog.mjs'
 import { ToolError } from './mcp.mjs'
 import { toJson } from './report.mjs'
-import { json, printable } from './text.mjs'
+import { printable } from './text.mjs'
 
 const FILES = [
   'DESIGN.md',
@@ -183,7 +183,7 @@ export function toolsFor(root) {
         const given = wanted.filter((name) => files[name] !== undefined)
         const rest = Object.keys(files).filter((name) => !given.includes(name))
         const blocks = given.map((name) => `===== ${name} =====\n${files[name]}`)
-        const more = `Not shown: ${rest.join(', ')} (name them in files). To write everything into the project: npx github:dawidolko/frontend-skills design ${json(brief)}`
+        const more = `Not shown: ${rest.join(', ')} (name them in files). To write everything into the project: npx github:dawidolko/frontend-skills design "<the same brief>"`
         return [...telling(system, picks, pick - 1), '', ...blocks, ...(rest.length ? [more] : [])].join('\n')
       }
     }

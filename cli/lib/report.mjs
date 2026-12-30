@@ -2,8 +2,7 @@
  * Turns audit findings into the three outputs of `audit`: the short terminal summary, frontend-report.md (grouped by
  * severity, then rule, with why, sources, fix and every location) and the condensed JSON for agents (one entry per
  * rule, locations as file:line). Also decides the exit code from the severity threshold.
- * flat: A value of the profile as one string, whatever its type is; a list or an object must not pass by the cleaning.
- * quiet: Helper values of a project before they fill a sentence of the report: no backtick, bracket or tag.
+ * quiet: A helper value of a project as it stands in a sentence of the report: no backtick, bracket or tag.
  * baselineNote: What the project's baseline left out, in one sentence; empty without a baseline.
  */
 import { SEVERITIES } from './catalog.mjs'
@@ -52,18 +51,9 @@ function baselineNote(b) {
   return `Baseline: ${b.known} known finding(s) left out (--no-baseline shows them).${gone}`
 }
 
-const flat = (v) => (Array.isArray(v) ? v.map(flat).join(', ') : v && typeof v === 'object' ? JSON.stringify(v) : String(v))
+const quiet = (value) => printable(value).replace(/[`<>[\]]/g, '?')
 
-const quiet = (helpers) =>
-  Object.fromEntries(
-    Object.entries(helpers).map(([id, fields]) => [
-      id,
-      Object.fromEntries(Object.entries(fields ?? {}).map(([k, v]) => [k, v === undefined || v === null ? v : flat(v).replace(/[`<>[\]]/g, '?')]))
-    ])
-  )
-
-export function toMarkdown({ findings, rules, failOn, root, date, stats, manual = [], browser = null, build = null, helpers: given = {} }) {
-  const helpers = quiet(given)
+export function toMarkdown({ findings, rules, failOn, root, date, stats, manual = [], browser = null, build = null, helpers = {} }) {
   const byId = new Map(rules.map((r) => [r.id, r]))
   const { counts, failed } = summarize(findings, failOn)
   const L = []
@@ -102,9 +92,9 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
     L.push(`## ${sev[0].toUpperCase()}${sev.slice(1)}`, '')
     for (const g of groups) {
       const r = byId.get(g.id)
-      L.push(`### \`${g.id}\` ${r ? fillHelpers(r.title, helpers) : ''}`.trim(), '')
+      L.push(`### \`${g.id}\` ${r ? fillHelpers(r.title, helpers, quiet) : ''}`.trim(), '')
       if (r?.why) L.push(`Why: ${firstSentence(r.why)}`, '')
-      if (r?.fix) L.push(`Fix: ${fillHelpers(r.fix, helpers).replace(/\n+/g, ' ')}`, '')
+      if (r?.fix) L.push(`Fix: ${fillHelpers(r.fix, helpers, quiet).replace(/\n+/g, ' ')}`, '')
       if (r?.sources.length) L.push(`Sources: ${r.sources.map((s) => `[${s.title}](${s.url})`).join(' · ')}`, '')
       const shown = g.items.slice(0, 50)
       for (const f of shown) L.push(`- ${code(loc(f))}${f.message && f.message !== r?.title ? ` ${prose(f.message)}` : ''}`)
@@ -143,7 +133,8 @@ export function toSummary({ findings, failOn, reportPath, stats, fixable = 0 }) 
   if (stats.baseline) L.push(baselineNote(stats.baseline))
   if (fixable) L.push(`${fixable} of them can be fixed without a decision: audit --fix (--dry-run shows the changes first).`)
   if (reportPath) L.push(`Report: ${printable(reportPath)}`)
-  if (top.length) L.push(`Explain a rule: frontend-skills explain ${top[0].id}`)
+  const known = top.find((g) => !g.id.startsWith('tooling/'))
+  if (known) L.push(`Explain a rule: frontend-skills explain ${known.id}`)
   L.push(failOn === 'none' ? 'No threshold (--fail-on none).' : failed ? `Failed: findings at ${failOn} or above.` : `Passed: nothing at ${failOn} or above.`)
   return L.join('\n')
 }

@@ -18,6 +18,7 @@ import { loadRules, loadSkills, SEVERITIES } from '../lib/catalog.mjs'
 import { detectHelpers, sanitizeHelpers } from '../lib/conventions.mjs'
 import { detectStack } from '../lib/detect.mjs'
 import { isLang, planFixes, writeFixes } from '../lib/fix.mjs'
+import { outputFile } from '../lib/install.mjs'
 import { parseArgs, rootOf, today, UsageError } from '../lib/io.mjs'
 import { matchSkills, readProfile } from '../lib/profile.mjs'
 import { toJson, toMarkdown, toSummary } from '../lib/report.mjs'
@@ -202,11 +203,11 @@ export default async function audit(argv) {
       build: res.build,
       helpers: res.helpers
     })
-    writeFileSync(path.resolve(root, reportPath), md)
+    writeFileSync(outputFile(root, reportPath), md)
   }
   if (typeof args.sarif === 'string') {
     writeFileSync(
-      path.resolve(root, args.sarif),
+      outputFile(root, args.sarif),
       `${JSON.stringify(toSarif({ findings: res.findings, rules: res.rules, helpers: res.helpers, read: res.read }), null, 2)}\n`
     )
     const skipped = res.findings.filter((f) => !f.line).length

@@ -78,12 +78,12 @@ test('a name with a backslash before a pipe stays in one cell of the build table
   assert.equal(row.split('|').length, 5)
 })
 
-test('helper values that are lists or objects reach the report as plain text', () => {
+test('a helper value with a tag, a list or an object never reaches the report as markup', () => {
   const tag = '<img src=x>[p](http://e.test)`'
-  for (const call of [[tag], [[tag]], { a: tag }, { toString: tag }]) {
+  for (const call of [tag, [tag], [[tag]], { a: tag }, { toString: tag }, '<img>(e.test)', ['<img>(e.test)']]) {
     const md = toMarkdown({
       findings: [{ id: 'css/rem-helper', severity: 'serious', file: 'a.css', line: 1 }],
-      rules: [{ id: 'css/rem-helper', title: 'T', why: 'W.', fix: 'Use {{rem-function.call}} here, {{rem-function.name|your helper}}.', sources: [] }],
+      rules: [{ id: 'css/rem-helper', title: 'T', why: 'W.', fix: 'Use {{rem-function.call|rem}} here, {{rem-function.name|your helper}}.', sources: [] }],
       failOn: 'serious',
       root: '.',
       date: '',
@@ -91,7 +91,7 @@ test('helper values that are lists or objects reach the report as plain text', (
       helpers: { 'rem-function': { call, name: null } }
     })
     const fix = md.split('\n').find((l) => l.startsWith('Fix:'))
-    assert.match(fix, /e\.test/)
+    assert.match(fix, JSON.stringify(call).includes('src') ? /Use rem here/ : /Use \?img\?\(e\.test\) here/)
     assert.match(fix, /your helper/)
     assert.doesNotMatch(fix, /[<>[\]`]/)
   }

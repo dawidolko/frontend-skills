@@ -9,6 +9,8 @@
  * projectFile: The absolute path of a planned or recorded file. Refuses anything that could leave the project: a
  * path that is not plain, a symbolic link anywhere between the root and the file, or a real path outside the
  * root. A recorded path comes from a file in the repository, so it is treated as untrusted input.
+ * outputFile: Where a file named by the caller (a report) is written: any name inside the project, never through a
+ * symbolic link of the project; outside of it only by an absolute path.
  * planInstall: Builds the plan. options: { root, skills, agents (ids), format }. Returns { ops, dirs,
  * duplicates, notes, hints, skillPath } where an op is { type: 'file' | 'block' | 'createOnly', path, text,
  * agents, what }.
@@ -39,20 +41,37 @@ export const safeRelative = (rel) => typeof rel === 'string' && SAFE_PATH.test(r
 
 const unsafe = (message) => Object.assign(new Error(message), { code: 'EUNSAFE' })
 
-export function projectFile(root, rel) {
-  if (!safeRelative(rel)) throw unsafe(`refusing a path that is not a plain project path: ${JSON.stringify(rel)}`)
-  const base = realpathSync(root)
+function refuseLinks(base, rel) {
   let cur = base
-  for (const seg of rel.split('/')) {
+  for (const seg of rel.split(/[\\/]/)) {
     cur = path.join(cur, seg)
     let st = null
     try {
       st = lstatSync(cur)
     } catch {
-      break
+      return
     }
     if (st.isSymbolicLink()) throw unsafe(`refusing to follow a symbolic link inside the project: ${rel}`)
   }
+}
+
+export function outputFile(root, given) {
+  const [plain, base] = [path.resolve(root), realpathSync(root)]
+  const target = path.resolve(base, given)
+  const from = [base, plain].find((dir) => target.startsWith(dir + path.sep))
+  if (from) {
+    const rel = path.relative(from, target)
+    refuseLinks(base, rel)
+    return path.join(base, rel)
+  }
+  if (!path.isAbsolute(given)) throw unsafe(`refusing to write outside the project: ${given}; use an absolute path if you want that`)
+  return target
+}
+
+export function projectFile(root, rel) {
+  if (!safeRelative(rel)) throw unsafe(`refusing a path that is not a plain project path: ${JSON.stringify(rel)}`)
+  const base = realpathSync(root)
+  refuseLinks(base, rel)
   const file = path.join(base, ...rel.split('/'))
   if (path.relative(base, file).startsWith('..')) throw unsafe(`refusing to write outside the project: ${rel}`)
   return file

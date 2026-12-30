@@ -13,6 +13,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { projectFile } from './install.mjs'
 import { today, UsageError, version } from './io.mjs'
 
 export const BASELINE_PATH = '.frontend-skills/baseline.json'
@@ -47,7 +48,7 @@ export function writeBaseline(root, findings, read) {
   }
   const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)))
   const byRule = sorted(Object.fromEntries(Object.entries(out).map(([rule, files]) => [rule, sorted(files)])))
-  const target = path.join(root, ...BASELINE_PATH.split('/'))
+  const target = projectFile(root, BASELINE_PATH)
   mkdirSync(path.dirname(target), { recursive: true })
   writeFileSync(target, `${JSON.stringify({ version: 1, tool: `frontend-skills ${version()}`, updated: today(), findings: byRule }, null, 2)}\n`)
   return findings.length
