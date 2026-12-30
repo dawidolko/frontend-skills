@@ -17,6 +17,7 @@
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
+import { printable } from './text.mjs'
 
 export const HELPER_IDS = ['rem-function', 'px-to-rem-build', 'icon-classes', 'icon-sprite', 'design-tokens', 'custom-properties']
 
@@ -240,7 +241,7 @@ export function mergeHelpers(detected, previous = {}) {
 export function fillHelpers(text, helpers = {}) {
   return String(text).replace(/\{\{([\w-]+)\.([\w-]+)(?:\|([^}]*))?\}\}/g, (all, id, field, fallback) => {
     const v = helpers?.[id]?.[field]
-    return v === undefined || v === null ? (fallback ?? all) : String(v)
+    return v === undefined || v === null ? (fallback ?? all) : printable(v)
   })
 }
 

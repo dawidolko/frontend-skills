@@ -17,6 +17,7 @@ import { parseArgs, rootOf } from '../lib/io.mjs'
 import { readProfile } from '../lib/profile.mjs'
 import { makePlan } from '../lib/session.mjs'
 import { ESTIMATOR, estimateTokens } from '../lib/tokens.mjs'
+import { json, printable, say } from '../lib/text.mjs'
 
 export const listingTokens = (text) => {
   const { data } = parseFrontMatter(text)
@@ -76,7 +77,7 @@ export function projectCost(root) {
 
 export default async function tokens(argv) {
   const args = parseArgs(argv, ['all', 'json', 'help'])
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   if (args.help) {
     out('Usage: frontend-skills tokens [--all] [--json]')
     return 0
@@ -85,7 +86,7 @@ export default async function tokens(argv) {
   const project = args.all ? null : projectCost(root)
   if (!project) {
     const skills = packageCost()
-    if (args.json) out(JSON.stringify({ estimator: ESTIMATOR, skills }))
+    if (args.json) out(json({ estimator: ESTIMATOR, skills }))
     else {
       if (!args.all) out('No install record in this project; showing every skill in the package.')
       out(`Token estimates (${ESTIMATOR}). Listing = always loaded per skill; body = loaded when the skill is used.`)
@@ -98,7 +99,7 @@ export default async function tokens(argv) {
     return 0
   }
   if (args.json) {
-    out(JSON.stringify({ estimator: ESTIMATOR, ...project }))
+    out(json({ estimator: ESTIMATOR, ...project }))
     return 0
   }
   out(`Token estimates (${ESTIMATOR}).`)
@@ -109,6 +110,6 @@ export default async function tokens(argv) {
     out(`  ${a.label.padEnd(22)} always ~${a.alwaysLoaded} (${a.skills} skills listed ~${a.listing}, instruction block ~${a.block})${rule}`)
   }
   out('On use:')
-  for (const s of project.skills) out(`  ${s.path.padEnd(52)} ~${s.body}`)
+  for (const s of project.skills) out(`  ${printable(s.path).padEnd(52)} ~${s.body}`)
   return 0
 }

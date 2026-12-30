@@ -5,6 +5,7 @@
  */
 import { contrast, nearestPassing, parseColour, toHex } from '../../engine/colour.mjs'
 import { parseArgs, UsageError } from '../lib/io.mjs'
+import { json, printable, say } from '../lib/text.mjs'
 
 const HELP = `Usage: frontend-skills contrast <text colour> <background colour> [options]
 
@@ -21,7 +22,7 @@ const USES = [
 
 export default async function contrastCommand(argv) {
   const args = parseArgs(argv, ['json', 'help'])
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   if (args.help) {
     process.stdout.write(HELP)
     return 0
@@ -29,7 +30,7 @@ export default async function contrastCommand(argv) {
   const [a, b] = args._
   if (args._.length !== 2) throw new UsageError('name two colours, for example: contrast "#777" "#fff" (quote them, or the shell drops what follows #)')
   const [text, back] = [parseColour(a), parseColour(b)]
-  if (!text || !back) throw new UsageError(`"${text ? b : a}" is not a colour this command reads (hex, name, rgb, hsl, hwb, oklab, oklch)`)
+  if (!text || !back) throw new UsageError(`"${printable(text ? b : a)}" is not a colour this command reads (hex, name, rgb, hsl, hwb, oklab, oklch)`)
   if (back.a < 1) throw new UsageError('the background needs a colour without transparency; the result depends on what lies behind it')
   const min = args.min === undefined ? 4.5 : Number(args.min)
   if (!(min >= 1 && min <= 21)) throw new UsageError('--min must be a number from 1 to 21')
@@ -39,7 +40,7 @@ export default async function contrastCommand(argv) {
   const near = passes ? null : { text: nearestPassing(text, back, min), background: text.a === 1 ? nearestPassing(back, text, min, 0.35) : null }
   if (args.json) {
     out(
-      JSON.stringify({
+      json({
         text: toHex(text),
         background: toHex(back),
         ratio: shown,
@@ -51,7 +52,7 @@ export default async function contrastCommand(argv) {
     )
     return passes ? 0 : 1
   }
-  out(`${a} on ${b}: ${shown}:1`)
+  out(`${printable(a)} on ${printable(b)}: ${shown}:1`)
   for (const [r, use] of USES) out(`  ${ratio >= r ? 'passes' : 'fails '} ${String(r).padStart(3)}:1  ${use}`)
   if (near?.text) out(`Nearest text colour that reaches ${min}:1: ${near.text}`)
   if (near?.background) out(`Nearest background that reaches ${min}:1: ${near.background}`)

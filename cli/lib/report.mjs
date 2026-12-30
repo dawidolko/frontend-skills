@@ -6,6 +6,7 @@
  */
 import { SEVERITIES } from './catalog.mjs'
 import { fillHelpers } from './conventions.mjs'
+import { printable } from './text.mjs'
 
 export const loc = (f) => (f.line ? `${f.file}:${f.line}` : f.file)
 
@@ -55,7 +56,7 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
   const L = []
   L.push('# Front-end report', '')
   L.push(
-    `Project: \`${root}\` · ${date} · ${stats.files} ${stats.files === 1 ? 'file' : 'files'} read, ${stats.rules} static rules run${stats.changedOnly === null ? '' : stats.linesOnly ? ' (changed lines only)' : ' (changed files only)'}${browser ? ` · page: ${browser.url}` : ''}.`,
+    `Project: \`${printable(root)}\` · ${date} · ${stats.files} ${stats.files === 1 ? 'file' : 'files'} read, ${stats.rules} static rules run${stats.changedOnly === null ? '' : stats.linesOnly ? ' (changed lines only)' : ' (changed files only)'}${browser ? ` · page: ${printable(browser.url)}` : ''}.`,
     ''
   )
   L.push(
@@ -70,7 +71,7 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
   L.push('Automated checks find only part of the problems; the checklist at the end needs a person.', '')
   if (browser?.scores) {
     L.push(
-      `Page \`${browser.url}\`: Lighthouse ${Object.entries(browser.scores)
+      `Page \`${printable(browser.url)}\`: Lighthouse ${Object.entries(browser.scores)
         .map(([k, v]) => `${k} ${v ?? '–'}`)
         .join(', ')}.`
     )
@@ -93,14 +94,14 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
       if (r?.fix) L.push(`Fix: ${fillHelpers(r.fix, helpers).replace(/\n+/g, ' ')}`, '')
       if (r?.sources.length) L.push(`Sources: ${r.sources.map((s) => `[${s.title}](${s.url})`).join(' · ')}`, '')
       const shown = g.items.slice(0, 50)
-      for (const f of shown) L.push(`- \`${loc(f)}\`${f.message && f.message !== r?.title ? ` ${f.message}` : ''}`)
+      for (const f of shown) L.push(`- \`${printable(loc(f))}\`${f.message && f.message !== r?.title ? ` ${printable(f.message)}` : ''}`)
       if (g.items.length > shown.length) L.push(`- … and ${g.items.length - shown.length} more (see \`--json\`)`)
       L.push('')
     }
   }
   if (build?.length) {
     L.push('## Build output', '', '| File | Size | Gzip |', '| --- | ---: | ---: |')
-    for (const b of build) L.push(`| \`${b.file}\` | ${Math.round(b.size / 1000)} KB | ${Math.round(b.gzip / 1000)} KB |`)
+    for (const b of build) L.push(`| \`${printable(b.file)}\` | ${Math.round(b.size / 1000)} KB | ${Math.round(b.gzip / 1000)} KB |`)
     L.push('')
   }
   if (!browser)
@@ -125,9 +126,9 @@ export function toSummary({ findings, failOn, reportPath, stats }) {
     `${stats.files} ${stats.files === 1 ? 'file' : 'files'}, ${stats.rules} rules: ${counts.critical} critical, ${counts.serious} serious, ${counts.moderate} moderate, ${counts.minor} minor.`
   ]
   const top = groupByRule(findings).slice(0, 5)
-  for (const g of top) L.push(`  ${g.severity.padEnd(8)} ${g.id}  ${g.items.length}× (first: ${loc(g.items[0])})`)
+  for (const g of top) L.push(`  ${g.severity.padEnd(8)} ${g.id}  ${g.items.length}× (first: ${printable(loc(g.items[0]))})`)
   if (stats.baseline) L.push(baselineNote(stats.baseline))
-  if (reportPath) L.push(`Report: ${reportPath}`)
+  if (reportPath) L.push(`Report: ${printable(reportPath)}`)
   if (top.length) L.push(`Explain a rule: frontend-skills explain ${top[0].id}`)
   L.push(failOn === 'none' ? 'No threshold (--fail-on none).' : failed ? `Failed: findings at ${failOn} or above.` : `Passed: nothing at ${failOn} or above.`)
   return L.join('\n')

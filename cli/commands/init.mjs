@@ -15,6 +15,7 @@ import { choiceProblem, ensureLessons, writeProfile } from '../lib/profile.mjs'
 import { toMarkdown, toSummary } from '../lib/report.mjs'
 import { describeProfile, detectProject, makePlan, showPlan } from '../lib/session.mjs'
 import { runProjectAudit } from './audit.mjs'
+import { say } from '../lib/text.mjs'
 
 const HELP = `Usage: frontend-skills init [options]
 
@@ -33,7 +34,7 @@ export default async function init(argv) {
     process.stdout.write(HELP)
     return 0
   }
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   const root = rootOf(args)
   const format = typeof args.format === 'string' ? args.format : 'both'
   if (!FORMATS.includes(format)) throw new UsageError(`--format must be one of ${FORMATS.join(', ')}`)

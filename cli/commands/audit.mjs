@@ -20,6 +20,7 @@ import { parseArgs, rootOf, today, UsageError } from '../lib/io.mjs'
 import { matchSkills, readProfile } from '../lib/profile.mjs'
 import { toJson, toMarkdown, toSummary } from '../lib/report.mjs'
 import { toSarif } from '../lib/sarif.mjs'
+import { complain, json, say } from '../lib/text.mjs'
 
 const HELP = `Usage: frontend-skills audit [path] [options]
 
@@ -109,7 +110,7 @@ export default async function audit(argv) {
     return 0
   }
   const root = rootOf(args)
-  const log = args.json ? () => {} : (s) => process.stderr.write(`${s}\n`)
+  const log = args.json ? () => {} : complain
   const update = !!args['update-baseline']
   if (update && (args._[0] || args.changed || args.lines || args.url))
     throw new UsageError('--update-baseline records the whole project; run it without a path, --changed, --lines or --url')
@@ -126,13 +127,13 @@ export default async function audit(argv) {
     log
   })
   if (res.browser?.unavailable) {
-    process.stderr.write(`frontend-skills: ${res.browser.unavailable}\n`)
+    complain(`frontend-skills: ${res.browser.unavailable}`)
     return 3
   }
   if (update) {
     const n = writeBaseline(root, res.findings, res.read)
-    if (args.json) process.stdout.write(`${JSON.stringify({ v: 1, baseline: { file: BASELINE_PATH, recorded: n } })}\n`)
-    else process.stdout.write(`Recorded ${n} finding(s) in ${BASELINE_PATH}. Commit it; from now on audit reports only new ones (--no-baseline shows all).\n`)
+    if (args.json) say(json({ v: 1, baseline: { file: BASELINE_PATH, recorded: n } }))
+    else say(`Recorded ${n} finding(s) in ${BASELINE_PATH}. Commit it; from now on audit reports only new ones (--no-baseline shows all).`)
     return 0
   }
   const stats = { files: res.files, rules: res.rulesRun, changedOnly: res.changedOnly, linesOnly: res.linesOnly, baseline: res.baseline }
@@ -162,8 +163,7 @@ export default async function audit(argv) {
     if (skipped) log(`${skipped} finding(s) of the running page are not in ${args.sarif}: SARIF results need a file.`)
   }
   const extra = { ...(res.baseline ? { baseline: res.baseline } : {}), ...(reportPath ? { report: reportPath } : {}) }
-  if (args.json)
-    process.stdout.write(`${JSON.stringify(toJson({ findings: res.findings, rules: res.rules, failOn: res.failOn, helpers: res.helpers, extra }))}\n`)
-  else process.stdout.write(`${toSummary({ findings: res.findings, failOn: res.failOn, reportPath, stats })}\n`)
+  if (args.json) say(json(toJson({ findings: res.findings, rules: res.rules, failOn: res.failOn, helpers: res.helpers, extra })))
+  else say(toSummary({ findings: res.findings, failOn: res.failOn, reportPath, stats }))
   return toJson({ findings: res.findings, rules: res.rules, failOn: res.failOn }).failed ? 1 : 0
 }

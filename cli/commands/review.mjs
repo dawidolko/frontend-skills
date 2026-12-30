@@ -10,6 +10,7 @@ import { GROUPS, nearColours, takeInventory } from '../../engine/inventory.mjs'
 import { loadRules } from '../lib/catalog.mjs'
 import { parseArgs, rootOf, UsageError } from '../lib/io.mjs'
 import { runProjectAudit } from './audit.mjs'
+import { json, printable, say } from '../lib/text.mjs'
 
 const LABELS = {
   fontSizes: 'Font sizes',
@@ -42,7 +43,10 @@ const HELP = `Usage: frontend-skills review [path] [--json]
 `
 
 const share = (g) => (g.uses + g.tokens ? `${Math.round((g.tokens / (g.uses + g.tokens)) * 100)}%` : '-')
-const short = (v) => (v.length > 60 ? `${v.slice(0, 57)}...` : v)
+const short = (value) => {
+  const v = printable(value)
+  return v.length > 60 ? `${v.slice(0, 57)}...` : v
+}
 
 function byRule(findings) {
   const out = new Map()
@@ -56,7 +60,7 @@ function byRule(findings) {
 
 export default async function review(argv) {
   const args = parseArgs(argv, ['json', 'help'])
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   if (args.help) {
     process.stdout.write(HELP)
     return 0
@@ -67,7 +71,7 @@ export default async function review(argv) {
     .replace(/^\.\/?/, '')
     .replace(/\/$/, '')
   const files = listFiles(root).filter((f) => !scope || f.path === scope || f.path.startsWith(`${scope}/`))
-  if (!files.length) throw new UsageError(scope ? `no front-end files under "${scope}"` : 'no front-end files found here')
+  if (!files.length) throw new UsageError(scope ? `no front-end files under "${printable(scope)}"` : 'no front-end files found here')
   const { groups, signals } = takeInventory({ files, read: readerOf(root) })
   const audit = await runProjectAudit(root, { scope: scope || null, baseline: false, failOn: 'none' })
   const findings = byRule(audit.findings.filter((f) => AREAS.has(f.id.split('/')[0]) || ALSO.has(f.id)))
@@ -76,7 +80,7 @@ export default async function review(argv) {
     .filter((r) => r.check === 'manual' && r.status === 'active' && !r.stack.length && /^(?:design|ux)\//.test(r.id))
     .sort((a, b) => (FIRST.indexOf(a.id) + 1 || 99) - (FIRST.indexOf(b.id) + 1 || 99) || (a.id < b.id ? -1 : 1))
   if (args.json) {
-    out(JSON.stringify({ files: files.length, groups, nearColours: near, signals, findings, questions: looks.map((r) => ({ id: r.id, title: r.title })) }))
+    out(json({ files: files.length, groups, nearColours: near, signals, findings, questions: looks.map((r) => ({ id: r.id, title: r.title })) }))
     return 0
   }
 
@@ -100,7 +104,7 @@ export default async function review(argv) {
       out(
         `${often.length ? '  used once' : `${LABELS[g]}, each used once`}: ${once
           .slice(0, 5)
-          .map((v) => `${short(v.value)} at ${v.at}`)
+          .map((v) => `${short(v.value)} at ${printable(v.at)}`)
           .join(', ')}${once.length > 5 ? `, and ${once.length - 5} more` : ''}`
       )
   }
@@ -109,17 +113,17 @@ export default async function review(argv) {
     out(
       `\nDistances off a 2px step: ${off
         .slice(0, 8)
-        .map((v) => `${v.value} at ${v.at}`)
+        .map((v) => `${short(v.value)} at ${printable(v.at)}`)
         .join(', ')}`
     )
   if (near.length) {
     out(`\nNearly the same colour (${near.length} pairs):`)
-    for (const [a, b] of near.slice(0, 5)) out(`  ${a} and ${b}`)
+    for (const [a, b] of near.slice(0, 5)) out(`  ${printable(a)} and ${printable(b)}`)
   }
   out(signals.length ? '\nSignals of a stock look:' : '\nNo signals of a stock look.')
-  for (const s of signals) out(`  ${s.text} ${s.uses}x, first at ${s.at}`)
+  for (const s of signals) out(`  ${printable(s.text)} ${s.uses}x, first at ${printable(s.at)}`)
   out(findings.length ? '\nFindings of the design, ux and ui rules:' : '\nNo findings of the design, ux and ui rules.')
-  for (const f of findings.slice(0, 12)) out(`  ${f.id} ${f.uses}x, first at ${f.at}`)
+  for (const f of findings.slice(0, 12)) out(`  ${f.id} ${f.uses}x, first at ${printable(f.at)}`)
   out(`\nLook at the page and answer (${looks.length} questions in all, see --json):`)
   for (const r of looks.slice(0, FIRST.length)) out(`  ${r.id.padEnd(26)} ${r.title}`)
   out('\nThe numbers do not judge. The skill fe-design-review says how to read them.')

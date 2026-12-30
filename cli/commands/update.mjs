@@ -7,10 +7,11 @@ import { applyPlan, readRecord } from '../lib/install.mjs'
 import { parseArgs, rootOf, today, UsageError, version } from '../lib/io.mjs'
 import { readProfile } from '../lib/profile.mjs'
 import { makePlan, showPlan, skillsOf } from '../lib/session.mjs'
+import { say } from '../lib/text.mjs'
 
 export default async function update(argv) {
   const args = parseArgs(argv, ['dry-run', 'help'])
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   if (args.help) {
     out('Usage: frontend-skills update [--dry-run]')
     return 0

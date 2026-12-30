@@ -10,10 +10,11 @@ import { applyPlan, readRecord } from '../lib/install.mjs'
 import { parseArgs, rootOf } from '../lib/io.mjs'
 import { LESSONS, PROFILE, readProfile } from '../lib/profile.mjs'
 import { makePlan } from '../lib/session.mjs'
+import { json, printable, say } from '../lib/text.mjs'
 
 export default async function doctor(argv) {
   const args = parseArgs(argv, ['json', 'help'])
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   if (args.help) {
     out('Usage: frontend-skills doctor [--json]')
     return 0
@@ -41,15 +42,15 @@ export default async function doctor(argv) {
     }
     report.duplicates = plan.duplicates
   }
-  if (args.json) out(JSON.stringify(report))
+  if (args.json) out(json(report))
   else {
     for (const a of Object.values(report.agents)) {
       const state = a.missing.length || a.stale.length ? 'needs attention' : 'ok'
       out(`${a.label.padEnd(22)} ${state}: ${a.files} files${a.changed.length ? `, ${a.changed.length} changed by you (kept)` : ''}`)
-      for (const n of a.notes) out(`  note: ${n}`)
+      for (const n of a.notes) out(`  note: ${printable(n)}`)
     }
-    for (const d of report.duplicates || []) out(`Duplicate: ${adapter(d.agent).label} reads ${d.dirs.join(' and ')}.`)
-    for (const p of problems) out(`Problem: ${p}`)
+    for (const d of report.duplicates || []) out(`Duplicate: ${adapter(d.agent).label} reads ${printable(d.dirs.join(' and '))}.`)
+    for (const p of problems) out(`Problem: ${printable(p)}`)
     if (!problems.length) out('Everything is installed and current.')
   }
   return problems.length ? 1 : 0

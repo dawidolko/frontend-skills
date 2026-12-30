@@ -6,6 +6,7 @@
  * A reader that stops early (| head) closes the pipe; that is not an error of this command.
  */
 import { UsageError, version } from './lib/io.mjs'
+import { complain, printable } from './lib/text.mjs'
 
 const COMMANDS = {
   init: 'Detect the stack and the agents, install the matching skills, write the profile, run the first audit.',
@@ -51,7 +52,7 @@ async function main(argv) {
     process.stdout.write(`${version()}\n`)
     return 0
   }
-  if (!(name in COMMANDS)) throw new UsageError(`unknown command "${name}". Run with --help.`)
+  if (!(name in COMMANDS)) throw new UsageError(`unknown command "${printable(name)}". Run with --help.`)
   const mod = await import(`./commands/${name}.mjs`)
   return mod.default(rest)
 }
@@ -62,10 +63,10 @@ main(process.argv.slice(2)).then(
   },
   (err) => {
     if (err instanceof UsageError || err.code === 'EUNSAFE') {
-      process.stderr.write(`frontend-skills: ${err.message}\n`)
+      complain(`frontend-skills: ${err.message}`)
       process.exitCode = err.code === 'EUNSAFE' ? 1 : 2
     } else {
-      process.stderr.write(`frontend-skills: ${err.stack || err.message}\n`)
+      complain(`frontend-skills: ${err.stack || err.message}`)
       process.exitCode = err.exitCode || 1
     }
   }

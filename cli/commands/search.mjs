@@ -5,6 +5,7 @@
  */
 import { loadRules, loadSkills } from '../lib/catalog.mjs'
 import { parseArgs, UsageError } from '../lib/io.mjs'
+import { json, printable, say } from '../lib/text.mjs'
 
 const plain = (s) =>
   String(s || '')
@@ -58,7 +59,7 @@ export function searchCatalog(words, { rules, skills }) {
 
 export default async function search(argv) {
   const args = parseArgs(argv, ['skills', 'rules', 'json', 'help'])
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   if (args.help) {
     out('Usage: frontend-skills search <words> [--skills] [--rules] [--limit <n>] [--json]')
     return 0
@@ -71,11 +72,11 @@ export default async function search(argv) {
   const hits = searchCatalog(words, { rules: both || args.rules ? loadRules() : [], skills: both || args.skills ? loadSkills() : [] })
   const shown = hits.slice(0, limit)
   if (args.json) {
-    out(JSON.stringify({ total: hits.length, hits: shown.map(({ type, id, title }) => ({ type, id, title })) }))
+    out(json({ total: hits.length, hits: shown.map(({ type, id, title }) => ({ type, id, title })) }))
     return hits.length ? 0 : 1
   }
   if (!hits.length) {
-    out(`Nothing found for "${words.join(' ')}". Try fewer or other words, or list --rules for all rules.`)
+    out(`Nothing found for "${printable(words.join(' '))}". Try fewer or other words, or list --rules for all rules.`)
     return 1
   }
   for (const h of shown) out(`${h.type.padEnd(6)} ${h.id.padEnd(34)} ${h.title}`)

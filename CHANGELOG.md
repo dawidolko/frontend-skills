@@ -37,6 +37,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ### Security
 
 - The audit reads only regular files whose real path lies inside the project, up to 8 MB each. Before, a symbolic link in the project or a path in a configuration file could make it open a file outside the project. Nothing read this way was sent anywhere.
+- Text taken from the project (file names, values, versions, recorded paths) is printed on one line and without control characters, in every command, in the report and in the JSON output. Before, a file name with an escape sequence or a line break could change what the terminal showed.
 
 ## [0.2.0] - 2026-12-22
 

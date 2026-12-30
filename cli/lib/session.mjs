@@ -12,6 +12,7 @@ import { detectStack } from './detect.mjs'
 import { applyPlan, planInstall } from './install.mjs'
 import { today, version } from './io.mjs'
 import { buildProfile, matchSkills, readProfile } from './profile.mjs'
+import { printable } from './text.mjs'
 import { estimateTokens } from './tokens.mjs'
 
 export function detectProject(root, agents, wanted) {
@@ -43,11 +44,13 @@ export function describeProfile(profile) {
       ...(p.components || []),
       ...p.testing
     ].filter(Boolean)
-    L.push(`  ${p.path === '.' ? 'project' : p.path}: ${[...fw, ...extra].join(', ') || (p.plainHtml ? 'plain HTML site' : 'no front-end framework found')}`)
+    L.push(
+      `  ${p.path === '.' ? 'project' : printable(p.path)}: ${printable([...fw, ...extra].join(', ')) || (p.plainHtml ? 'plain HTML site' : 'no front-end framework found')}`
+    )
   }
   if (profile.monorepo) L.push(`  monorepo (${profile.monorepo.tool}): ${profile.monorepo.packages.length} packages`)
   for (const [id, h] of Object.entries(profile.helpers || {}))
-    L.push(`  helper ${id}: ${h.name || h.tool || h.file || ''}${h.prefix ? ` (prefix ${h.prefix})` : ''}`)
+    L.push(`  helper ${printable(id)}: ${printable(`${h.name || h.tool || h.file || ''}${h.prefix ? ` (prefix ${h.prefix})` : ''}`)}`)
   return L
 }
 
@@ -59,7 +62,7 @@ export function showPlan(root, plan, { agents, skills, out }) {
   const show = (label, list) => {
     if (!list.length) return
     out(`${label} (${list.length}):`)
-    for (const p of list.slice(0, 40)) out(`  ${p}`)
+    for (const p of list.slice(0, 40)) out(`  ${printable(p)}`)
     if (list.length > 40) out(`  … and ${list.length - 40} more`)
   }
   show('New files', dry.written)
@@ -69,7 +72,7 @@ export function showPlan(root, plan, { agents, skills, out }) {
   show('Not written, the file exists and is yours', dry.conflicts)
   if (dry.unchanged.length) out(`Unchanged: ${dry.unchanged.length} files`)
   for (const d of plan.duplicates) out(`Note: ${adapter(d.agent).label} reads ${d.dirs.join(' and ')}, so it lists each skill twice.`)
-  for (const n of plan.notes) out(`Note: ${n}`)
-  for (const h of plan.hints) out(`To do by hand: ${h}`)
+  for (const n of plan.notes) out(`Note: ${printable(n)}`)
+  for (const h of plan.hints) out(`To do by hand: ${printable(h)}`)
   return dry
 }

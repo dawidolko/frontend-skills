@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { RULE_AREAS, SKILL_AREAS } from '../lib/catalog.mjs'
 import { parseArgs, rootOf, UsageError, version } from '../lib/io.mjs'
+import { say } from '../lib/text.mjs'
 
 const HELP = `Usage: frontend-skills new rule <area>/<name> [--static]
        frontend-skills new skill <area>/fe-<name>
@@ -108,7 +109,7 @@ Depth for \`${name}\`.
 
 export default async function create(argv) {
   const args = parseArgs(argv, ['static', 'help'])
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   if (args.help) {
     process.stdout.write(HELP)
     return 0

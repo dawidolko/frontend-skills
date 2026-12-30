@@ -7,6 +7,7 @@ import { applyPlan, readRecord } from '../lib/install.mjs'
 import { confirm, interactive, parseArgs, rootOf, today, UsageError, version } from '../lib/io.mjs'
 import { addLesson, ensureLessons, LESSON_KINDS, profileDiff, writeProfile } from '../lib/profile.mjs'
 import { describeProfile, detectProject, makePlan, showPlan } from '../lib/session.mjs'
+import { printable, say } from '../lib/text.mjs'
 
 const HELP = `Usage: frontend-skills learn [options]
 
@@ -23,14 +24,14 @@ export default async function learn(argv) {
     process.stdout.write(HELP)
     return 0
   }
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   const root = rootOf(args)
   const ask = async (q) => args.yes || (interactive() && (await confirm(q)))
 
   if (args.lesson !== undefined) {
     if (typeof args.lesson !== 'string') throw new UsageError('--lesson needs the text of the lesson')
     const kind = typeof args.kind === 'string' ? args.kind : 'convention'
-    out(`Lesson (${kind}): ${args.lesson}`)
+    out(`Lesson (${printable(kind)}): ${printable(args.lesson)}`)
     if (args['dry-run']) return 0
     if (!(await ask('Record this lesson in .frontend-skills/lessons.md?'))) throw new UsageError('not recorded: confirm, or pass --yes')
     const r = addLesson(root, { text: args.lesson, kind, today: today() })
@@ -45,7 +46,7 @@ export default async function learn(argv) {
   const diff = profileDiff(previous, profile)
   out('Stack:')
   for (const l of describeProfile(profile)) out(l)
-  out(diff.length ? `Changes: ${diff.join('; ')}` : 'No change in the stack.')
+  out(diff.length ? `Changes: ${printable(diff.join('; '))}` : 'No change in the stack.')
   const plan = agents.length ? makePlan(root, { profile, agents, format: record.format || 'both' }) : null
   if (plan) showPlan(root, plan, { agents, skills, out })
   else out('No install record: run init to install skills for your agents.')

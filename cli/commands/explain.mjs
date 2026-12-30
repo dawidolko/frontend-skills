@@ -8,11 +8,12 @@ import { findRule, loadRules, loadSkills } from '../lib/catalog.mjs'
 import { fillHelpers } from '../lib/conventions.mjs'
 import { parseArgs, rootOf, UsageError } from '../lib/io.mjs'
 import { readProfile } from '../lib/profile.mjs'
+import { json, printable, say } from '../lib/text.mjs'
 
-function explainSkill(s, rules, { json, out }) {
+function explainSkill(s, rules, { asJson, out }) {
   const own = rules.filter((r) => s.rules.includes(r.id))
-  if (json) {
-    out(JSON.stringify({ name: s.name, title: s.title, area: s.area, requires: s.requires, description: s.description, rules: own.map((r) => r.id) }))
+  if (asJson) {
+    out(json({ name: s.name, title: s.title, area: s.area, requires: s.requires, description: s.description, rules: own.map((r) => r.id) }))
     return
   }
   out(`${s.name}  (${s.area}, for projects with: ${s.requires.join(', ')})`)
@@ -23,7 +24,7 @@ function explainSkill(s, rules, { json, out }) {
 
 export default async function explain(argv) {
   const args = parseArgs(argv, ['json', 'help'])
-  const out = (s) => process.stdout.write(`${s}\n`)
+  const out = say
   const id = args._[0]
   if (args.help || !id) {
     if (!id && !args.help) throw new UsageError('name a rule or a skill, for example: explain a11y/img-alt (find one with: search alt text)')
@@ -33,19 +34,19 @@ export default async function explain(argv) {
   const rules = loadRules()
   const skill = id.includes('/') ? null : loadSkills().find((s) => s.name === id || s.name === `fe-${id}`)
   if (skill) {
-    explainSkill(skill, rules, { json: args.json, out })
+    explainSkill(skill, rules, { asJson: args.json, out })
     return 0
   }
   const found = findRule(rules, id)
   if (!found) {
     const near = rules.filter((r) => r.id.includes(id.split('/').pop())).map((r) => r.id)
-    throw new UsageError(`no rule or skill "${id}"${near.length ? `; did you mean ${near.slice(0, 5).join(', ')}?` : '; try: search <words>'}`)
+    throw new UsageError(`no rule or skill "${printable(id)}"${near.length ? `; did you mean ${near.slice(0, 5).join(', ')}?` : '; try: search <words>'}`)
   }
   const r = found.rule
   const fill = (t) => fillHelpers(t, readProfile(rootOf(args))?.helpers || {})
   if (args.json) {
     out(
-      JSON.stringify({
+      json({
         id: r.id,
         via: found.via,
         title: fill(r.title),
