@@ -5,6 +5,8 @@
  * the same brief gives the same files. Without a brief it asks three questions on a terminal.
  * design.json keeps the brief, the choices and a SHA-256 of every file, so a later run (also without a brief) replaces
  * only what nobody has changed. One changed file stops the whole run: half of two systems is no system.
+ * make: The directions for a brief and the system and files of one of them; what the brief or an option cannot give is a
+ * UsageError. telling: What was chosen and why, as lines. The MCP server uses both.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -55,7 +57,7 @@ async function questions() {
   return [parts[0], parts[1], parts[2] && !/^(for|dla)\b/i.test(parts[2]) ? `for ${parts[2]}` : parts[2]].filter(Boolean).join(', ')
 }
 
-function stackOf(root) {
+export function stackOf(root) {
   const used = new Set(detectStack(root).stack)
   return ['react', 'vue'].find((s) => used.has(s)) || 'css'
 }
@@ -64,20 +66,36 @@ const inside = (dir, name) => (dir === '.' ? name : `${dir}/${name}`)
 const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`
 const lines = (d) => [`style/${d.style.item.id}`, `palette/${d.palette.item.id}`, `type/${d.type.item.id}`]
 
-function show(system, picks, chosen, reading) {
-  say(`${system.name}: ${system.style.name}, in ${system.palette.name}, set in ${system.type.name}`)
-  for (const r of system.reasons) say(`  ${r.part.padEnd(8)} ${printable(r.text)}`)
+export function telling(system, picks, chosen) {
+  const { reading } = system
+  const out = [`${system.name}: ${system.style.name}, in ${system.palette.name}, set in ${system.type.name}`]
+  for (const r of system.reasons) out.push(`  ${r.part.padEnd(8)} ${printable(r.text)}`)
   const worst = system.checked.reduce((a, b) => (b.ratio / b.min < a.ratio / a.min ? b : a))
-  say(
+  out.push(
     `  contrast ${system.checked.length} pairs of text and background measured in light and dark, all pass level ${system.level}; the closest is ${worst.ratio.toFixed(2)}:1 where ${worst.min}:1 is needed`
   )
-  if (reading.guessed) say('  note     The brief does not name a kind of product, so this is a product page. Say what it is: a shop, a clinic, a dashboard…')
-  if (reading.unknown.length) say(`  note     Not used from the brief: ${printable([...new Set(reading.unknown)].join(', '))}`)
+  if (reading.guessed)
+    out.push('  note     The brief does not name a kind of product, so this is a product page. Say what it is: a shop, a clinic, a dashboard…')
+  if (reading.unknown.length) out.push(`  note     Not used from the brief: ${printable([...new Set(reading.unknown)].join(', '))}`)
   if (picks.length > 1) {
-    say('\nDirections (take another with --pick):')
+    out.push('\nDirections (take another with --pick):')
     picks.forEach((d, i) => {
-      say(`  ${i + 1}${i === chosen ? ' *' : '  '} ${`${d.style.item.name}, ${d.palette.item.name}, ${d.type.item.name}`.padEnd(64)} ${lines(d).join(' ')}`)
+      out.push(
+        `  ${i + 1}${i === chosen ? ' *' : '  '} ${`${d.style.item.name}, ${d.palette.item.name}, ${d.type.item.name}`.padEnd(64)} ${lines(d).join(' ')}`
+      )
     })
+  }
+  return out
+}
+
+export function make(brief, options, pick = 1) {
+  try {
+    const picks = directions(brief, options)
+    if (!picks[pick - 1]) throw new Error('there is only one direction with the style fixed; leave out --pick or --style')
+    return { picks, ...designFiles(brief, { ...options, pick: picks[pick - 1] }) }
+  } catch (err) {
+    if (err.constructor !== Error) throw err
+    throw new UsageError(printable(err.message))
   }
 }
 
@@ -118,18 +136,7 @@ export default async function design(argv) {
   if (given.scheme && !['light', 'dark'].includes(given.scheme)) throw new UsageError('--scheme must be light or dark')
   const pick = Number(args.pick ?? 1)
   if (![1, 2, 3].includes(pick)) throw new UsageError('--pick must be 1, 2 or 3')
-  const options = { ...given, stack, webFonts: Boolean(given['web-fonts']) }
-  let made
-  let picks
-  try {
-    picks = directions(brief, options)
-    if (!picks[pick - 1]) throw new Error(`there is only one direction with the style fixed; leave out --pick or --style`)
-    made = designFiles(brief, { ...options, pick: picks[pick - 1] })
-  } catch (err) {
-    if (err.constructor !== Error) throw err
-    throw new UsageError(printable(err.message))
-  }
-  const { system, files } = made
+  const { system, files, picks } = make(brief, { ...given, stack, webFonts: Boolean(given['web-fonts']) }, pick)
   const chosen = picks[pick - 1]
   const res = plan(root, dir, files, record, args.force)
   const stopped = res.changed.length > 0
@@ -165,7 +172,7 @@ export default async function design(argv) {
       })
     )
   else {
-    show(system, picks, pick - 1, system.reading)
+    for (const line of telling(system, picks, pick - 1)) say(line)
     if (stopped) say('\nNothing was written.')
     else if (!written.length) say('\nNothing to write: every file is as this brief makes it.')
     else say(`\n${args['dry-run'] ? 'Would write' : 'Wrote'} ${plural(written.length, 'file')}: ${written.join(', ')}`)

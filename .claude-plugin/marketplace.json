@@ -1,0 +1,110 @@
+{
+  "name": "frontend-skills",
+  "description": "Front-end skills, a design engine and an audit for coding agents. Take the plugins that fit your project.",
+  "owner": { "name": "Dawid Olko", "url": "https://dawidolko.pl" },
+  "plugins": [
+    {
+      "name": "frontend-skills",
+      "source": "./",
+      "description": "The core: audit, review and fix a project, build components, a design system from a one-line brief, UI and UX skills, and the MCP server with search, explain, audit, contrast and design.",
+      "homepage": "https://skills.dawidolko.pl",
+      "repository": "https://github.com/dawidolko/frontend-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["frontend", "design-system", "ui", "ux", "audit", "mcp"],
+      "skills": ["./skills/workflow/", "./skills/design/"],
+      "mcpServers": { "frontend-skills": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/cli/index.mjs", "mcp"] } }
+    },
+    {
+      "name": "frontend-accessibility",
+      "source": "./",
+      "description": "WCAG 2.2 in practice: names, forms, keyboard, dialogs, menus, comboboxes, tabs, tables, media, contrast and testing with assistive technology.",
+      "homepage": "https://skills.dawidolko.pl",
+      "repository": "https://github.com/dawidolko/frontend-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["accessibility", "a11y", "wcag", "aria"],
+      "skills": ["./skills/accessibility/"]
+    },
+    {
+      "name": "frontend-html-css",
+      "source": "./",
+      "description": "HTML, forms, popovers, responsive and mobile pages, JavaScript and TypeScript, CSS architecture, layout, modern CSS, motion, icons, Sass and Tailwind CSS.",
+      "homepage": "https://skills.dawidolko.pl",
+      "repository": "https://github.com/dawidolko/frontend-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["html", "css", "tailwindcss", "sass", "typescript"],
+      "skills": ["./skills/foundations/", "./skills/styling/"]
+    },
+    {
+      "name": "frontend-quality",
+      "source": "./",
+      "description": "Core Web Vitals, images, fonts, delivery and budgets, SEO metadata, structured data, security, translations, PWA, tests and tooling.",
+      "homepage": "https://skills.dawidolko.pl",
+      "repository": "https://github.com/dawidolko/frontend-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["performance", "core-web-vitals", "seo", "security", "testing"],
+      "skills": ["./skills/performance/", "./skills/quality/"]
+    },
+    {
+      "name": "frontend-react",
+      "source": "./",
+      "description": "React, Next.js, shadcn/ui, component libraries, state and data fetching.",
+      "homepage": "https://skills.dawidolko.pl",
+      "repository": "https://github.com/dawidolko/frontend-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["react", "nextjs", "shadcn-ui"],
+      "skills": [
+        "./skills/frameworks/fe-react/",
+        "./skills/frameworks/fe-nextjs/",
+        "./skills/frameworks/fe-shadcn/",
+        "./skills/frameworks/fe-component-libraries/",
+        "./skills/frameworks/fe-state/",
+        "./skills/frameworks/fe-data-fetching/"
+      ]
+    },
+    {
+      "name": "frontend-vue",
+      "source": "./",
+      "description": "Vue 3, Nuxt and Reka UI.",
+      "homepage": "https://skills.dawidolko.pl",
+      "repository": "https://github.com/dawidolko/frontend-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["vue", "nuxt", "reka-ui"],
+      "skills": ["./skills/frameworks/fe-vue/", "./skills/frameworks/fe-nuxt/", "./skills/frameworks/fe-reka-ui/"]
+    },
+    {
+      "name": "frontend-svelte",
+      "source": "./",
+      "description": "Svelte 5, SvelteKit and Bits UI.",
+      "homepage": "https://skills.dawidolko.pl",
+      "repository": "https://github.com/dawidolko/frontend-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["svelte", "sveltekit", "bits-ui"],
+      "skills": ["./skills/frameworks/fe-svelte/", "./skills/frameworks/fe-sveltekit/", "./skills/frameworks/fe-bits-ui/"]
+    },
+    {
+      "name": "frontend-more-frameworks",
+      "source": "./",
+      "description": "Angular, Astro, Solid with Kobalte, Qwik and web components.",
+      "homepage": "https://skills.dawidolko.pl",
+      "repository": "https://github.com/dawidolko/frontend-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["angular", "astro", "solidjs", "qwik", "web-components"],
+      "skills": [
+        "./skills/frameworks/fe-angular/",
+        "./skills/frameworks/fe-astro/",
+        "./skills/frameworks/fe-solid/",
+        "./skills/frameworks/fe-kobalte/",
+        "./skills/frameworks/fe-qwik/",
+        "./skills/frameworks/fe-web-components/"
+      ]
+    }
+  ]
+}

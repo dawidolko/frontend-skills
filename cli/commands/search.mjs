@@ -3,6 +3,8 @@
  * library (palette, type, style, pattern, chart, copy) by words, so nobody has to know an id. Every word must occur (in the
  * id, title, description, why or fix); a hit in the id or title counts most.
  * Words are compared without case and by their beginning, so "contrast" finds "contrasts".
+ * find: The hits for a sentence in one part of the catalog (rules, skills, library) or in all of it; the MCP server uses it too.
+ * hitLines: The hits as lines for a person or an agent.
  */
 import { ENTRIES } from '../../design/library.mjs'
 import { loadRules, loadSkills } from '../lib/catalog.mjs'
@@ -28,6 +30,8 @@ const has = (text, word) => {
   const i = text.indexOf(word)
   return i >= 0 && (i === 0 || !/[a-z0-9]/.test(text[i - 1]) || text.split(/[^a-z0-9]+/).some((w) => w.startsWith(word)))
 }
+
+const byScore = (a, b) => b.score - a.score || (a.id < b.id ? -1 : 1)
 
 export function searchCatalog(words, { rules = [], skills = [], library = [] }) {
   const score = (fields) => {
@@ -79,38 +83,50 @@ export function searchCatalog(words, { rules = [], skills = [], library = [] }) 
       ])
     }))
   ]
-  return hits.filter((h) => h.score).sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1))
+  return hits.filter((h) => h.score).sort(byScore)
+}
+
+export function find(sentence, part = 'all') {
+  const words = plain(sentence)
+    .split(/[^a-z0-9:]+/)
+    .filter(Boolean)
+  if (!words.length) throw new UsageError('name what you look for, for example: search focus dialog')
+  const wanted = (name) => part === 'all' || part === name
+  const hits = searchCatalog(words, {
+    rules: wanted('rules') ? loadRules() : [],
+    skills: wanted('skills') ? loadSkills() : [],
+    library: wanted('library') ? ENTRIES : []
+  })
+  return { words, hits }
+}
+
+export function hitLines(shown) {
+  const wide = Math.max(6, ...shown.map((h) => h.type.length))
+  return shown.map((h) => `${h.type.padEnd(wide)} ${h.id.padEnd(34)} ${h.title.length > 150 ? `${h.title.slice(0, 149).trimEnd()}…` : h.title}`)
 }
 
 export default async function search(argv) {
   const args = parseArgs(argv, ['skills', 'rules', 'library', 'json', 'help'])
-  const out = say
   if (args.help) {
     process.stdout.write(HELP)
     return 0
   }
-  const words = args._.flatMap((w) => plain(w).split(/[^a-z0-9:]+/)).filter(Boolean)
-  if (!words.length) throw new UsageError('name what you look for, for example: search focus dialog')
   const limit = args.limit === undefined ? 12 : Number(args.limit)
   if (!Number.isInteger(limit) || limit < 1) throw new UsageError('--limit must be a whole number above 0')
-  const all = !args.skills && !args.rules && !args.library
-  const hits = searchCatalog(words, {
-    rules: all || args.rules ? loadRules() : [],
-    skills: all || args.skills ? loadSkills() : [],
-    library: all || args.library ? ENTRIES : []
-  })
+  const parts = ['skills', 'rules', 'library'].filter((p) => args[p])
+  const found = (parts.length ? parts : ['all']).map((p) => find(args._.join(' '), p))
+  const hits = found.flatMap((f) => f.hits).sort(byScore)
   const shown = hits.slice(0, limit)
   if (args.json) {
-    out(json({ total: hits.length, hits: shown.map(({ type, id, title }) => ({ type, id, title })) }))
+    say(json({ total: hits.length, hits: shown.map(({ type, id, title }) => ({ type, id, title })) }))
     return hits.length ? 0 : 1
   }
   if (!hits.length) {
-    out(`Nothing found for "${printable(words.join(' '))}". Try fewer or other words, or list --rules for all rules.`)
+    say(`Nothing found for "${printable(found[0].words.join(' '))}". Try fewer or other words, or list --rules for all rules.`)
     return 1
   }
-  const wide = Math.max(6, ...shown.map((h) => h.type.length))
-  for (const h of shown) out(`${h.type.padEnd(wide)} ${h.id.padEnd(34)} ${h.title.length > 150 ? `${h.title.slice(0, 149).trimEnd()}…` : h.title}`)
-  if (hits.length > shown.length) out(`${hits.length - shown.length} more (--limit ${hits.length}).`)
-  out(`Read one with: frontend-skills explain ${shown[0].id}`)
+  for (const line of hitLines(shown)) say(line)
+  if (hits.length > shown.length) say(`${hits.length - shown.length} more (--limit ${hits.length}).`)
+  say(`Read one with: frontend-skills explain ${shown[0].id}`)
   return 0
 }

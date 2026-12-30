@@ -13,10 +13,13 @@
 | [`explain`](explain.md) | read a rule, a skill or a part of the library |
 | [`list`](list.md) | see the skills that fit, all skills or all rules |
 | [`learn`](learn.md) | record a convention, or follow a changed stack |
+| [`mcp`](mcp.md) | give an agent search, explain, audit, contrast and design as tools |
 | [`doctor`](doctor.md) | check the installed files |
 | [`update`](update.md) | move to the current version |
 | [`uninstall`](uninstall.md) | remove everything again |
 | [`tokens`](tokens.md) | see what it costs the agent |
 | [`new`](new.md) | contribute: scaffold a rule or a skill |
+
+Claude Code plugins and the GitHub Action are on [their own page](../plugins.md).
 
 All commands take `--cwd <folder>` and `--help`. `--json` prints machine output where it makes sense.

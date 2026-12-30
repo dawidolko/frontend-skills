@@ -18,6 +18,7 @@ const COMMANDS = {
   search: 'Find rules, skills and parts of the design library by words.',
   explain: 'Explain a rule (why, fix, examples, sources), a skill or a part of the design library.',
   contrast: 'The contrast ratio of two colours and the nearest pair that passes.',
+  mcp: 'Run the MCP server: search, explain, audit, contrast and design as tools for an agent.',
   doctor: 'Check that every agent has its files and that they are current.',
   update: 'Re-install the recorded selection from this version.',
   uninstall: 'Remove everything this tool wrote.',

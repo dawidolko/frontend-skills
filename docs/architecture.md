@@ -16,9 +16,12 @@ Decisions in this file are binding for every contributor. Change them here first
 ## Folder layout
 
 ```text
+.claude-plugin/marketplace.json   the Claude Code plugins: groups of skills, and the MCP server
+action.yml               the GitHub Action: runs audit, writes SARIF and the job summary
 cli/
   index.mjs              the command (bin), argument parsing and dispatch
   commands/<name>.mjs    one file per command
+  lib/mcp.mjs, lib/mcp-tools.mjs   the protocol of the MCP server, and its tools, which call the functions of the commands
   lib/                   catalog, front matter, profile, stack detection, install plan, blocks, tokens, report
 adapters/
   <agent>.mjs            one file per coding agent: where files go and how they look
@@ -55,7 +58,7 @@ skills/<area>/<skill>/
   scripts/*.mjs          optional, zero dependencies, short output
 fixtures/showcase/        the form of the README, before and after
 fixtures/projects/<name>/ small projects for stack detection, adapters and end-to-end audits
-docs/                    this file, authoring.md, agents.md, tokens.md, design-library.md, roadmap.md, skills-plan.md
+docs/                    this file, authoring.md, agents.md, plugins.md, tokens.md, design-library.md, roadmap.md, skills-plan.md
   commands/<name>.md     a page per command, written by hand; the output blocks are filled by tools/docs.mjs
   skills/<name>.md       a page per skill, generated
   rules.md               every rule by area, generated
@@ -244,6 +247,7 @@ Exit code: `0` when nothing is at or above `--fail-on` (default `serious`, or `a
 | `learn [--lesson "<text>" --kind convention\|command\|pitfall] [--yes]` | Re-detects the stack, shows the difference, updates the profile and the installed skills; with `--lesson`, records a confirmed lesson. |
 | `list [--rules] [--all]` | Skills that match this project (or all), with their token cost; with `--rules`, the dictionary. |
 | `explain <rule id>` | The rule: title, severity, why, fix, examples, sources, the skill that teaches it. |
+| `mcp` | A Model Context Protocol server on standard input and output with the read-only tools `search`, `explain`, `audit`, `contrast` and `design`. |
 | `doctor` | Per agent: which files exist, whether they are current, duplicates, Zed's first-file caveat, Junie's trust requirement. Exit 1 when something is missing or stale. |
 | `update [--dry-run]` | Re-installs the recorded selection from the current version; files a person changed are kept and listed. |
 | `uninstall [--dry-run] [--yes]` | Removes what the record lists, as described above. |

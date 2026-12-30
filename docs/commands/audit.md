@@ -102,7 +102,7 @@ A file with uncommitted changes is left alone, so `git diff` afterwards shows on
 | `html/button-type` | `type="submit"` for a button in a form without a handler of its own, which is what it does today; `type="button"` outside a form |
 | `a11y/html-lang` | the page names its language in `og:locale` or `content-language`, or you gave `--lang` |
 | `a11y/lang-valid` | `en_US` becomes `en-US` |
-| `a11y/zoom-not-blocked` | `user-scalable` and `maximum-scale` leave the viewport |
+| `a11y/zoom-not-blocked` | `user-scalable` and `maximum-scale` leave the viewport, when everything else in it is plain viewport syntax |
 | `a11y/autocomplete-valid` | a common name has one value in the standard: `zip` becomes `postal-code` |
 | `html/password-autocomplete` | the name of the field says that the password is new or the current one |
 | `perf/img-dimensions` | the size read from the file (PNG, JPEG, GIF, WebP, SVG), when the styles let images keep their shape |
@@ -114,6 +114,8 @@ A file with uncommitted changes is left alone, so `git diff` afterwards shows on
 | `angular/banana-in-box`, `solid/native-attributes`, `test/no-focused-tests` | always |
 
 Everything else that has a likely answer is listed under "Your decision" and not touched: a label made from a placeholder (`a11y/input-label`), `a11y/positive-tabindex`, `html/doctype`, `responsive/viewport-meta`, `html/no-number-for-codes`, `i18n/dir-rtl`, and the cases of the table where the condition does not hold. With `--json` the same is under `fix`.
+
+There is no fix, and no rule, for `rel="noopener"` on links with `target="_blank"`: browsers have implied it since Chrome and Edge 88, Firefox 79 and Safari 12.1. `window.open` does not, which is why `security/window-open-noopener` exists. Add `rel="noreferrer"` yourself when the other site must not see where the visitor came from.
 
 ## In daily work
 
@@ -131,11 +133,13 @@ npx github:dawidolko/frontend-skills audit --url http://localhost:5173
 ## In CI
 
 ```yaml
-- uses: actions/checkout@v5
+- uses: actions/checkout@v7
   with:
     fetch-depth: 0
 - run: npx github:dawidolko/frontend-skills audit --lines --base origin/main --sarif frontend.sarif
 ```
+
+The [GitHub Action](../plugins.md#github-action) does the same and adds the report to the summary of the job.
 
 ## Silencing a finding
 

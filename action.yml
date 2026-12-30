@@ -1,0 +1,50 @@
+name: Front-end audit
+description: Checks HTML, CSS and components for accessibility, performance, SEO and framework mistakes; writes SARIF and a job summary. No comments, no network, no dependencies.
+author: Dawid Olko
+branding:
+  icon: check-square
+  color: purple
+inputs:
+  working-directory:
+    description: The project folder
+    default: .
+  path:
+    description: Audit only this file or folder of the project
+    default: ''
+  base:
+    description: Report only findings on lines changed against this git ref, for example origin/main (needs fetch-depth 0)
+    default: ''
+  fail-on:
+    description: The lowest severity that fails the job, critical, serious, moderate, minor or none
+    default: serious
+  sarif:
+    description: The SARIF file to write, inside the project folder
+    default: frontend-skills.sarif
+outputs:
+  sarif:
+    description: The path of the SARIF file, for github/codeql-action/upload-sarif
+    value: ${{ steps.audit.outputs.sarif }}
+runs:
+  using: composite
+  steps:
+    - id: audit
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        TOOL: ${{ github.action_path }}
+        FOLDER: ${{ inputs.working-directory }}
+        ONLY: ${{ inputs.path }}
+        BASE: ${{ inputs.base }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SARIF: ${{ inputs.sarif }}
+      run: |
+        report="$(mktemp)"
+        args=(--fail-on="$FAIL_ON" --sarif="$SARIF" --report="$report")
+        if [ -n "$BASE" ]; then args+=(--lines --base="$BASE"); fi
+        if [ -n "$ONLY" ]; then args+=(-- "$ONLY"); fi
+        code=0
+        node "$TOOL/cli/index.mjs" audit "${args[@]}" || code=$?
+        if [ -s "$report" ]; then head -c 900000 "$report" >> "$GITHUB_STEP_SUMMARY"; fi
+        delimiter="end-$(node -p 'crypto.randomUUID()')"
+        printf 'sarif<<%s\n%s\n%s\n' "$delimiter" "${FOLDER%/}/$SARIF" "$delimiter" >> "$GITHUB_OUTPUT"
+        exit "$code"

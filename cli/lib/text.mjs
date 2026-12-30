@@ -5,6 +5,7 @@
  * before a text is cut to a length.
  * say: Prints a line of ours; the last guard, which leaves only line breaks and tabs of the control characters.
  * complain: The same on standard error.
+ * tame: A text of several lines with only line breaks and tabs left of its control characters; the guard behind say.
  * prose: The same line for a Markdown report: punctuation escaped, so no link, picture, tag or heading comes from it.
  * code: The same line as Markdown code: the fence is longer than any run of backticks inside. In a table cell a text with
  * "|" becomes a <code> element with its punctuation as entities: a backslash before the pipe is not safe there, because
@@ -30,8 +31,7 @@ export function code(text, { cell = false } = {}) {
   return `${fence}${inner}${fence}`
 }
 
-const line = (text) => `${String(text).replace(NOT_LAYOUT, '?')}\n`
-
-export const say = (text) => process.stdout.write(line(text))
-export const complain = (text) => process.stderr.write(line(text))
+export const tame = (text) => String(text).replace(NOT_LAYOUT, '?')
+export const say = (text) => process.stdout.write(`${tame(text)}\n`)
+export const complain = (text) => process.stderr.write(`${tame(text)}\n`)
 export const json = (value) => JSON.stringify(value).replace(CONTROL, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`)
