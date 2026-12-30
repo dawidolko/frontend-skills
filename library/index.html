@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design library: colours, type pairings and UI patterns</title>
+<meta name="description" content="60 colour systems, 51 type pairings, 24 styles and 44 page patterns with reasons and limits. Free to copy, for you and for your coding agent.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d0d0f">
+<script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="canonical" href="https://skills.dawidolko.pl/library/">
+<link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/library/">
+<link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/library/">
+<link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/library/">
+<link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=947baafee4">
+<link rel="stylesheet" href="/assets/studio.css?v=a091868870">
+<link rel="stylesheet" href="/assets/library.css?v=6bfab93d45">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frontend Skills">
+<meta property="og:title" content="Design library: colours, type pairings and UI patterns">
+<meta property="og:description" content="60 colour systems, 51 type pairings, 24 styles and 44 page patterns with reasons and limits. Free to copy, for you and for your coding agent.">
+<meta property="og:url" content="https://skills.dawidolko.pl/library/">
+<meta property="og:image" content="https://skills.dawidolko.pl/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The home page of Frontend Skills: Front-end skills for every AI coding agent, beside a terminal with the init command.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Dawid Olko">
+
+<script src="/assets/site.js?v=a61464ec90" defer></script>
+<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
+<script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
+<script src="/pwa.js?v=45dedaf083" defer></script>
+<script src="/support/support-button.js?v=481d4a68e0" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap-wide header-inner">
+<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="/studio/">Studio</a></li><li><a href="/library/" aria-current="page">Library</a></li><li><a href="/check/">Check your code</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/rules/">Rules</a></li><li><a href="/skills/">Skills</a></li><li><a href="/commands/">Commands</a></li><li><a href="/faq/">FAQ</a></li></ul></nav>
+<div class="header-tools">
+<div class="nsup" data-nsup>
+<button type="button" class="nsup__btn" aria-expanded="false" aria-controls="nsup-panel" title="Support"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="nsup__label">Support</span></button>
+<div class="nsup__panel" id="nsup-panel" hidden>
+<p class="nsup__lead">Like it? Support development</p>
+<a class="nsup__opt" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span><strong>GitHub Sponsors</strong><small>monthly or one-time</small></span><span class="nsup__sr">(opens in a new tab)</span></a>
+<a class="nsup__opt" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span><strong>Buy Coffee</strong><small>one-time tip in PLN</small></span><span class="nsup__sr">(opens in a new tab)</span></a>
+</div>
+</div>
+<div class="theme-switch" role="group" aria-label="Colour theme" hidden><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow the system theme" title="Follow the system theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#system"/></svg></button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg></button></div>
+<a class="lang-switch" href="/pl/library/" hreflang="pl" lang="pl" title="Ta strona po polsku">Polski</a>
+<a class="gh-link" href="https://github.com/dawidolko/frontend-skills" aria-label="Source code on GitHub"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#github"/></svg></a>
+</div>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="section"><div class="wrap-wide">
+<h1>Library</h1>
+<p class="section-lead">The parts the <a href="/studio/">Studio</a> chooses from. Each one says why it works and when not to take it.</p>
+<ul class="lib-doors">
+<li><a class="lib-door" href="/library/colours/"><svg viewBox="0 0 400 192" aria-hidden="true" focusable="false"><rect x="0" y="0" width="100" height="64" fill="#f8faf1"/><rect x="12" y="12" width="40" height="40" fill="#2d6634"/><rect x="52" y="12" width="20" height="40" fill="#dae4b7"/><rect x="72" y="12" width="16" height="40" fill="#e1901f"/><rect x="100" y="0" width="100" height="64" fill="#fcd732"/><rect x="112" y="12" width="40" height="40" fill="#221f14"/><rect x="152" y="12" width="20" height="40" fill="#19160b"/><rect x="172" y="12" width="16" height="40" fill="#cc2823"/><rect x="200" y="0" width="100" height="64" fill="#fef4f8"/><rect x="212" y="12" width="40" height="40" fill="#8c0e46"/><rect x="252" y="12" width="20" height="40" fill="#620d31"/><rect x="272" y="12" width="16" height="40" fill="#dca744"/><rect x="300" y="0" width="100" height="64" fill="#e9f7fb"/><rect x="312" y="12" width="40" height="40" fill="#006583"/><rect x="352" y="12" width="20" height="40" fill="#84cbdc"/><rect x="372" y="12" width="16" height="40" fill="#e4405e"/><rect x="0" y="64" width="100" height="64" fill="#cae6aa"/><rect x="12" y="76" width="40" height="40" fill="#124020"/><rect x="52" y="76" width="20" height="40" fill="#124020"/><rect x="72" y="76" width="16" height="40" fill="#d83f66"/><rect x="100" y="64" width="100" height="64" fill="#f0f7f4"/><rect x="112" y="76" width="40" height="40" fill="#115a48"/><rect x="152" y="76" width="20" height="40" fill="#1c362f"/><rect x="172" y="76" width="16" height="40" fill="#ebd981"/><rect x="200" y="64" width="100" height="64" fill="#fbf9f5"/><rect x="212" y="76" width="40" height="40" fill="#942124"/><rect x="252" y="76" width="20" height="40" fill="#1b412a"/><rect x="272" y="76" width="16" height="40" fill="#dcba5c"/><rect x="300" y="64" width="100" height="64" fill="#123eb2"/><rect x="312" y="76" width="40" height="40" fill="#f5f9ff"/><rect x="352" y="76" width="20" height="40" fill="#0a2272"/><rect x="372" y="76" width="16" height="40" fill="#fad03e"/><rect x="0" y="128" width="100" height="64" fill="#eff7f7"/><rect x="12" y="140" width="40" height="40" fill="#005860"/><rect x="52" y="140" width="20" height="40" fill="#0e2b2f"/><rect x="72" y="140" width="16" height="40" fill="#fd9156"/><rect x="100" y="128" width="100" height="64" fill="#eff0f1"/><rect x="112" y="140" width="40" height="40" fill="#1b1d20"/><rect x="152" y="140" width="20" height="40" fill="#1b1d20"/><rect x="172" y="140" width="16" height="40" fill="#f6ce00"/><rect x="200" y="128" width="100" height="64" fill="#fefaf8"/><rect x="212" y="140" width="40" height="40" fill="#bf4213"/><rect x="252" y="140" width="20" height="40" fill="#fdd9c2"/><rect x="272" y="140" width="16" height="40" fill="#117555"/><rect x="300" y="128" width="100" height="64" fill="#fdfcf9"/><rect x="312" y="140" width="40" height="40" fill="#204569"/><rect x="352" y="140" width="20" height="40" fill="#f2f0e9"/><rect x="372" y="140" width="16" height="40" fill="#c13d34"/></svg><strong>Colours</strong><span>60 systems for light and dark. Every pair of text and background passes WCAG AA.</span></a></li>
+<li><a class="lib-door" href="/library/type/"><span class="door-type" aria-hidden="true"><span class="tp-lexend-only"><span class="sp-head">Lexend</span></span><span class="tp-fira-field"><span class="sp-head">Fira Sans Condensed</span></span><span class="tp-ysabeau-solo"><span class="sp-head">Ysabeau</span></span><span class="tp-syne-mulish"><span class="sp-head">Syne</span></span><span class="tp-literata-figtree"><span class="sp-head">Literata</span></span><span class="tp-martian-spline"><span class="sp-head">Martian Mono</span></span></span><strong>Type pairings</strong><span>51 pairings of free fonts, each shown in a real heading and paragraph.</span></a></li>
+<li><a class="lib-door" href="/library/patterns/"><span class="door-pattern" aria-hidden="true" lang="en"><b>Slot picker</b><span>1. Who or what the visit is for</span><span>2. Days as a row, with weekday and date</span><span>3. Free times under each day</span><span>4. The next free slot, named in words</span><span>5. What happens after choosing</span></span><strong>Patterns</strong><span>44 pages and sections, 20 charts, 32 messages.</span></a></li>
+</ul>
+</div></div>
+<section class="section section-line" aria-labelledby="styles-title"><div class="wrap-wide">
+<h2 id="styles-title">24 styles</h2>
+<p class="section-lead">A style decides the shape: how dense a page is, how it starts, what a card and a button look like. It is not a colour.</p>
+<ul class="lib-rows"><li id="quiet-care" lang="en"><h3>Quiet care</h3><p>People arrive worried, tired or unsure. One question at a time, a lot of room, no surprise.</p><p><b>Not for:</b> Experts who do the same task fifty times a day.</p><p lang="en"><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;style=quiet-care">Open in the Studio<span class="visually-hidden">: Quiet care</span></a></p></li>
+<li id="swiss-grid" lang="en"><h3>Grid and air</h3><p>The content is strong and there is not much of it. The grid is visible through alignment, not lines.</p><p><b>Not for:</b> Teams that add a box whenever something feels empty.</p><p lang="en"><a href="/studio/#brief=portfolio%20of%20a%20graphic%20designer%2C%20bold&amp;style=swiss-grid">Open in the Studio<span class="visually-hidden">: Grid and air</span></a></p></li>
+<li id="ledger" lang="en"><h3>Ledger</h3><p>Numbers are the subject. Columns line up, sums have a double rule, notes stay small.</p><p><b>Not for:</b> Pages without figures; it becomes an empty form.</p><p lang="en"><a href="/studio/#brief=bank%20account%20for%20families%2C%20trustworthy&amp;style=ledger">Open in the Studio<span class="visually-hidden">: Ledger</span></a></p></li>
+<li id="broadsheet" lang="en"><h3>Broadsheet</h3><p>Many pieces of text compete for the front page. Rules and column widths rank them.</p><p><b>Not for:</b> Single-purpose pages.</p><p lang="en"><a href="/studio/#brief=local%20magazine%2C%20serious&amp;style=broadsheet">Open in the Studio<span class="visually-hidden">: Broadsheet</span></a></p></li>
+<li id="control-room" lang="en"><h3>Control room</h3><p>A screen that stays open all day and must show the one thing out of range.</p><p><b>Not for:</b> First-time visitors.</p><p lang="en"><a href="/studio/#brief=sales%20dashboard%2C%20precise&amp;style=control-room">Open in the Studio<span class="visually-hidden">: Control room</span></a></p></li>
+<li id="timetable" lang="en"><h3>Timetable</h3><p>People look for one row: a time, a place, a number. The row is the design.</p><p><b>Not for:</b> Stories and persuasion.</p><p lang="en"><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;style=timetable">Open in the Studio<span class="visually-hidden">: Timetable</span></a></p></li>
+<li id="poster" lang="en"><h3>Poster</h3><p>One event, one date, one action. Read from across the street.</p><p><b>Not for:</b> Anything people must fill in for longer than a minute.</p><p lang="en"><a href="/studio/#brief=repair%20festival%2C%20loud&amp;style=poster">Open in the Studio<span class="visually-hidden">: Poster</span></a></p></li>
+<li id="museum-label" lang="en"><h3>Museum label</h3><p>Objects speak for themselves; the text is a small label beside them.</p><p><b>Not for:</b> Catalogues with hundreds of items.</p><p lang="en"><a href="/studio/#brief=portfolio%20of%20a%20graphic%20designer%2C%20bold&amp;style=museum-label">Open in the Studio<span class="visually-hidden">: Museum label</span></a></p></li>
+<li id="shop-counter" lang="en"><h3>Shop counter</h3><p>Goods with price and one button; tinted blocks hold pictures of any shape.</p><p><b>Not for:</b> Long reading.</p><p lang="en"><a href="/studio/#brief=ceramics%20shop%2C%20handmade&amp;style=shop-counter">Open in the Studio<span class="visually-hidden">: Shop counter</span></a></p></li>
+<li id="market-stall" lang="en"><h3>Market stall</h3><p>Small producers with a changing offer. Price lists, chalk, stamps.</p><p><b>Not for:</b> Large, anonymous catalogues.</p><p lang="en"><a href="/studio/#brief=small%20restaurant%2C%20cosy&amp;style=market-stall">Open in the Studio<span class="visually-hidden">: Market stall</span></a></p></li>
+<li id="soft-square" lang="en"><h3>Soft square</h3><p>A light product with short tasks. Big flat shapes, thick controls, few words.</p><p><b>Not for:</b> Dense tools: the corners eat the space.</p><p lang="en"><a href="/studio/#brief=maths%20course%2C%20playful&amp;style=soft-square">Open in the Studio<span class="visually-hidden">: Soft square</span></a></p></li>
+<li id="index-card" lang="en"><h3>Index card</h3><p>Knowledge in small units that can be sorted: notes, exercises, recipes, cases.</p><p><b>Not for:</b> One long story.</p><p lang="en"><a href="/studio/#brief=maths%20course%2C%20playful&amp;style=index-card">Open in the Studio<span class="visually-hidden">: Index card</span></a></p></li>
+<li id="blueprint-sheet" lang="en"><h3>Drawing sheet</h3><p>Plans, parts and measurements. A fine grid and dimension lines carry the look.</p><p><b>Not for:</b> Warm, personal subjects.</p><p lang="en"><a href="/studio/#brief=flat%20for%20rent%2C%20premium&amp;style=blueprint-sheet">Open in the Studio<span class="visually-hidden">: Drawing sheet</span></a></p></li>
+<li id="civic-form" lang="en"><h3>Public counter</h3><p>Everybody has to use it, once, on any device. Plain words and thick borders.</p><p><b>Not for:</b> Brands that sell a feeling.</p><p lang="en"><a href="/studio/#brief=parking%20permit%2C%20city%20service&amp;style=civic-form">Open in the Studio<span class="visually-hidden">: Public counter</span></a></p></li>
+<li id="field-guide" lang="en"><h3>Field guide</h3><p>Places, plants, routes: things to recognise and compare outdoors.</p><p><b>Not for:</b> Software.</p><p lang="en"><a href="/studio/#brief=two%20cabins%20by%20a%20river%2C%20quiet&amp;style=field-guide">Open in the Studio<span class="visually-hidden">: Field guide</span></a></p></li>
+<li id="parts-catalogue" lang="en"><h3>Parts catalogue</h3><p>Buyers know the code. Small pictures, exact data, order from the list.</p><p><b>Not for:</b> Gifts and inspiration.</p><p lang="en"><a href="/studio/#brief=ceramics%20shop%2C%20handmade&amp;style=parts-catalogue">Open in the Studio<span class="visually-hidden">: Parts catalogue</span></a></p></li>
+<li id="big-type" lang="en"><h3>Big type</h3><p>There are no pictures, or they come later. The sentence is the picture.</p><p><b>Not for:</b> Languages with long words, unless the size drops on phones.</p><p lang="en"><a href="/studio/#brief=portfolio%20of%20a%20graphic%20designer%2C%20bold&amp;style=big-type">Open in the Studio<span class="visually-hidden">: Big type</span></a></p></li>
+<li id="console" lang="en"><h3>Console</h3><p>The reader will copy a command before reading a sentence.</p><p><b>Not for:</b> People who fear a command line.</p><p lang="en"><a href="/studio/#brief=tracing%20tool%20for%20developers%2C%20technical&amp;style=console">Open in the Studio<span class="visually-hidden">: Console</span></a></p></li>
+<li id="ticket" lang="en"><h3>Ticket</h3><p>The result is a pass: a seat, a table, a time. Show it as one from the first screen.</p><p><b>Not for:</b> Services without a moment in time.</p><p lang="en"><a href="/studio/#brief=repair%20festival%2C%20loud&amp;style=ticket">Open in the Studio<span class="visually-hidden">: Ticket</span></a></p></li>
+<li id="club-kit" lang="en"><h3>Club kit</h3><p>Results, training, teams. Numbers are large and names are short.</p><p><b>Not for:</b> Calm subjects.</p><p lang="en"><a href="/studio/#brief=running%20club%2C%20fast&amp;style=club-kit">Open in the Studio<span class="visually-hidden">: Club kit</span></a></p></li>
+<li id="reading-room" lang="en"><h3>Reading room</h3><p>Text is the product. One column, notes in the margin, nothing that moves.</p><p><b>Not for:</b> Comparison and choice.</p><p lang="en"><a href="/studio/#brief=local%20magazine%2C%20serious&amp;style=reading-room">Open in the Studio<span class="visually-hidden">: Reading room</span></a></p></li>
+<li id="house-style" lang="en"><h3>Brass plate</h3><p>A firm with an address, a history and expensive decisions.</p><p><b>Not for:</b> Impulse purchases.</p><p lang="en"><a href="/studio/#brief=flat%20for%20rent%2C%20premium&amp;style=house-style">Open in the Studio<span class="visually-hidden">: Brass plate</span></a></p></li>
+<li id="workbench" lang="en"><h3>Workbench</h3><p>A daily tool for a mixed team. Familiar controls, tight but not cramped.</p><p><b>Not for:</b> A campaign page.</p><p lang="en"><a href="/studio/#brief=back%20office%20for%20orders%2C%20dense&amp;style=workbench">Open in the Studio<span class="visually-hidden">: Workbench</span></a></p></li>
+<li id="block-print" lang="en"><h3>Block print</h3><p>A group with energy and no budget: thick lines, solid shadow, flat colour.</p><p><b>Not for:</b> Institutions that must look neutral. The look is known; use it with one colour, not five.</p><p lang="en"><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;style=block-print">Open in the Studio<span class="visually-hidden">: Block print</span></a></p></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-brand-col">
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p>Skills and a rule dictionary for AI coding agents that write front-end code.</p>
+<p>Free and open source under the MIT licence, made by <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
+</div>
+<nav class="footer-nav" aria-label="More">
+<div class="footer-col"><h2>Guide</h2><ul><li><a href="/">Home</a></li><li><a href="/studio/">Studio</a></li><li><a href="/library/">Library</a></li><li><a href="/check/">Check your code</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/commands/">Commands</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div class="footer-col"><h2>Dictionary</h2><ul><li><a href="/rules/">All rules</a></li><li><a href="/rules/#area-a11y">Accessibility</a></li><li><a href="/rules/#area-design">Visual design</a></li><li><a href="/rules/#area-ux">User experience</a></li><li><a href="/rules/#area-perf">Performance</a></li><li><a href="/rules/#area-html">HTML</a></li><li><a href="/rules/#area-css">CSS</a></li></ul></div>
+<div class="footer-col"><h2>Skills</h2><ul><li><a href="/skills/">All skills</a></li><li><a href="/skills/#sa-foundations">Foundations</a></li><li><a href="/skills/#sa-design">Design and UX</a></li><li><a href="/skills/#sa-styling">Styling</a></li><li><a href="/skills/#sa-frameworks">Frameworks</a></li><li><a href="/skills/#sa-accessibility">Accessibility</a></li><li><a href="/skills/#sa-performance">Performance</a></li></ul></div>
+<div class="footer-col"><h2>Project</h2><ul><li><a href="https://github.com/dawidolko/frontend-skills">GitHub</a></li><li><a href="https://github.com/dawidolko/frontend-skills/issues">Report an issue</a></li><li><a href="/about/#licence">MIT licence</a></li><li><a href="/about/">About</a></li><li><a href="https://dawidolko.pl">dawidolko.pl</a></li></ul></div>
+</nav>
+</div>
+<div class="wrap footer-support">
+<section class="sk-support" aria-labelledby="sk-support-lead">
+<p class="sk-support__lead" id="sk-support-lead">Like it? Support development</p>
+<div class="sk-support__actions">
+<a class="sk-btn" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub Sponsors</span><svg class="sk-heart" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="sk-sr">(opens in a new tab)</span></a>
+<a class="sk-btn" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span>Buy Coffee</span><span class="sk-sr">(opens in a new tab)</span></a>
+<button type="button" class="sk-btn sk-install" data-pwa-install aria-controls="sk-support-hint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Install app</span></button>
+</div>
+<p class="sk-hint" id="sk-support-hint" data-pwa-hint hidden>On iPhone or iPad, tap Share, then Add to Home Screen.</p>
+</section>
+</div>
+<div class="wrap footer-legal">
+<p>Built to WCAG 2.2 AA as a target. Automated checks find only part of the problems.</p>
+<p>No cookies, no analytics, no third-party requests. The accessibility button keeps its settings on your device.</p>
+</div>
+</footer>
+<p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

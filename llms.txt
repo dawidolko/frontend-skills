@@ -7,10 +7,15 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 ## Docs
 
 - [How it works](https://skills.dawidolko.pl/how-it-works/): How Frontend Skills learns a project, writes files for each coding agent, scopes rules to file types, keeps token cost low and records lessons.
+- [Studio](https://skills.dawidolko.pl/studio/): Type what you are building and get three designs with colours, fonts, spacing, components, a live page and the files. Free, in your browser, nothing is sent.
+- [Colour systems](https://skills.dawidolko.pl/library/colours/): 60 colour palettes with every role for light and dark. Every pair of text and background passes WCAG AA. See each on a small page, copy the CSS.
+- [Type pairings](https://skills.dawidolko.pl/library/type/): 51 pairings of free fonts with weight, letter spacing and scale. See each one in a real heading and paragraph, know when to avoid it, copy the CSS.
+- [Patterns](https://skills.dawidolko.pl/library/patterns/): 44 page and section patterns with their parts in order, the reason and the usual mistake. Also charts by the question they answer and messages that help.
 - [Check your code](https://skills.dawidolko.pl/check/): Paste a component, a page or a stylesheet and see which front-end rules it breaks, with the line, the reason and the fix. Runs in your browser; nothing is sent.
-- [Commands](https://skills.dawidolko.pl/commands/): Thirteen commands for front-end projects: install skills, audit the source, review the design, check contrast, search and explain rules. With real output.
+- [Commands](https://skills.dawidolko.pl/commands/): Fifteen commands for front-end projects: make a design system, audit and fix the source, review the design, check contrast, search the rules. With real output.
 - [Skills](https://skills.dawidolko.pl/skills/): Agent Skills for UI design, UX, accessibility, CSS, performance, React, Next.js, Vue, Angular, Svelte, Astro, Solid and more, with their token cost.
 - [init](https://skills.dawidolko.pl/commands/init/): init reads your stack, finds Claude Code, Codex, Cursor, Copilot and others, installs the matching skills and runs a first audit. Options and real output.
+- [design](https://skills.dawidolko.pl/commands/design/): design turns a brief into colours, type, spacing, components and a preview page, for CSS, Tailwind, React and Vue. The same brief always gives the same files.
 - [audit](https://skills.dawidolko.pl/commands/audit/): audit checks HTML, JSX, Vue, Svelte, Astro, Angular and CSS for accessibility, design, UX and speed, with line, reason and fix. Options, CI and output.
 - [review](https://skills.dawidolko.pl/commands/review/): review counts the font sizes, distances, colours, radii and shadows your interface uses, finds nearly equal colours and signs of a stock look. Real output.
 - [contrast](https://skills.dawidolko.pl/commands/contrast/): contrast gives the WCAG ratio of two colours in hex, rgb, hsl or oklch, says what it is enough for and proposes the nearest colour that passes.
@@ -22,6 +27,7 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [update](https://skills.dawidolko.pl/commands/update/): update installs the recorded agents and skills again from the current version and keeps every file you changed. A dry run shows the plan first.
 - [uninstall](https://skills.dawidolko.pl/commands/uninstall/): uninstall removes exactly the files and blocks that init recorded and keeps what you edited. A dry run shows the list before anything goes.
 - [tokens](https://skills.dawidolko.pl/commands/tokens/): tokens estimates what each coding agent always loads and what it loads only when a skill, a reference or a rule file is used. Real numbers per agent.
+- [mcp](https://skills.dawidolko.pl/commands/mcp/): mcp gives Claude Code, Codex, Cursor and VS Code five read-only tools: search, explain, audit, contrast and design. How to add it, with real output.
 - [new](https://skills.dawidolko.pl/commands/new/): new creates the files of a rule (dictionary entry, check, fixtures) or a skill from the template, ready to be filled in for a pull request.
 - [Questions and answers](https://skills.dawidolko.pl/faq/): Answers about Frontend Skills: cost, privacy, supported agents, WCAG, your own instruction files, removing it, token use and contributing.
 - [Search index of the rules (JSON)](https://skills.dawidolko.pl/rules/index.json)

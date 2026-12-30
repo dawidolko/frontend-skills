@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands: audit, design review, contrast and more · Frontend Skills</title>
-<meta name="description" content="Thirteen commands for front-end projects: install skills, audit the source, review the design, check contrast, search and explain rules. With real output.">
+<meta name="description" content="Fifteen commands for front-end projects: make a design system, audit and fix the source, review the design, check contrast, search the rules. With real output.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
@@ -15,14 +15,14 @@
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/commands/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/commands/">
 <link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=94c6c5f809">
+<link rel="stylesheet" href="/assets/styles.css?v=947baafee4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Frontend Skills">
 <meta property="og:title" content="Commands: audit, design review, contrast and more">
-<meta property="og:description" content="Thirteen commands for front-end projects: install skills, audit the source, review the design, check contrast, search and explain rules. With real output.">
+<meta property="og:description" content="Fifteen commands for front-end projects: make a design system, audit and fix the source, review the design, check contrast, search the rules. With real output.">
 <meta property="og:url" content="https://skills.dawidolko.pl/commands/">
 <meta property="og:image" content="https://skills.dawidolko.pl/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
 <header class="site-header">
 <div class="wrap-wide header-inner">
 <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
-<nav class="main-nav" aria-label="Main"><ul><li><a href="/check/">Check your code</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/rules/">Rules</a></li><li><a href="/skills/">Skills</a></li><li><a href="/commands/" aria-current="page">Commands</a></li><li><a href="/faq/">FAQ</a></li></ul></nav>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="/studio/">Studio</a></li><li><a href="/library/">Library</a></li><li><a href="/check/">Check your code</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/rules/">Rules</a></li><li><a href="/skills/">Skills</a></li><li><a href="/commands/" aria-current="page">Commands</a></li><li><a href="/faq/">FAQ</a></li></ul></nav>
 <div class="header-tools">
 <div class="nsup" data-nsup>
 <button type="button" class="nsup__btn" aria-expanded="false" aria-controls="nsup-panel" title="Support"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="nsup__label">Support</span></button>
@@ -64,7 +64,7 @@
 <button type="button" class="docs-toggle" popovertarget="docs-nav" aria-controls="docs-nav"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg><span>Guide</span></button>
 <nav id="docs-nav" class="docs-nav" popover aria-label="Guide">
 <div class="docs-nav-head"><span>Guide</span><button type="button" class="docs-close" popovertarget="docs-nav" popovertargetaction="hide" aria-label="Close the chapters"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div>
-<ul class="side-chapters side-guide"><li><a class="side-link" href="/how-it-works/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg><span>How it works</span></a></li><li><a class="side-link" href="/commands/" aria-current="page"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg><span>Commands</span></a><ul class="side-sub"><li><a href="#c-init"><code>init</code></a></li><li><a href="#c-audit"><code>audit</code></a></li><li><a href="#c-review"><code>review</code></a></li><li><a href="#c-contrast"><code>contrast</code></a></li><li><a href="#c-search"><code>search</code></a></li><li><a href="#c-explain"><code>explain</code></a></li><li><a href="#c-list"><code>list</code></a></li><li><a href="#c-learn"><code>learn</code></a></li><li><a href="#c-doctor"><code>doctor</code></a></li><li><a href="#c-update"><code>update</code></a></li><li><a href="#c-uninstall"><code>uninstall</code></a></li><li><a href="#c-tokens"><code>tokens</code></a></li><li><a href="#c-new"><code>new</code></a></li></ul></li><li><a class="side-link" href="/guides/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><span>Guides</span></a></li><li><a class="side-link" href="/faq/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>FAQ</span></a></li><li><a class="side-link" href="/about/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gift"/></svg><span>About</span></a></li></ul>
+<ul class="side-chapters side-guide"><li><a class="side-link" href="/how-it-works/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg><span>How it works</span></a></li><li><a class="side-link" href="/commands/" aria-current="page"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg><span>Commands</span></a><ul class="side-sub"><li><a href="#c-init"><code>init</code></a></li><li><a href="#c-design"><code>design</code></a></li><li><a href="#c-audit"><code>audit</code></a></li><li><a href="#c-review"><code>review</code></a></li><li><a href="#c-contrast"><code>contrast</code></a></li><li><a href="#c-search"><code>search</code></a></li><li><a href="#c-explain"><code>explain</code></a></li><li><a href="#c-list"><code>list</code></a></li><li><a href="#c-learn"><code>learn</code></a></li><li><a href="#c-doctor"><code>doctor</code></a></li><li><a href="#c-update"><code>update</code></a></li><li><a href="#c-uninstall"><code>uninstall</code></a></li><li><a href="#c-tokens"><code>tokens</code></a></li><li><a href="#c-mcp"><code>mcp</code></a></li><li><a href="#c-new"><code>new</code></a></li></ul></li><li><a class="side-link" href="/guides/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><span>Guides</span></a></li><li><a class="side-link" href="/faq/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>FAQ</span></a></li><li><a class="side-link" href="/about/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gift"/></svg><span>About</span></a></li></ul>
 <p class="side-cta"><a href="/rules/"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>All rules</a><a href="/skills/"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg>All skills</a></p>
 </nav>
 <main id="main" tabindex="-1" class="docs-main">
@@ -88,10 +88,34 @@
   --yes, -y          write without asking (for scripts)
   --no-audit         skip the first audit</code></pre></details>
 </section>
+<section class="command-card" aria-labelledby="c-design">
+<h2 id="c-design"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg><code>design</code> <span class="status status-ok">available</span></h2>
+<p>Turns one line about your product into a design system: three directions, colours for light and dark, a type pairing, spacing, components, a preview page and the rules your agent follows.</p>
+<div class="command"><pre class="command-text"><code id="cmd-2">npx github:<wbr>dawidolko/<wbr>frontend-skills design</code></pre><button type="button" class="copy-button" data-copy="cmd-2" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<p><a href="/commands/design/">design: example and exit codes</a></p>
+<details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills design &quot;&lt;brief&gt;&quot; [options]
+
+A brief is one line: what it is, how it should feel, who it is for. English and Polish work.
+  frontend-skills design &quot;clinic booking, calm, for older people&quot;
+
+  --out &lt;dir&gt;          where to write, inside the project (default design-system)
+  --stack &lt;name&gt;       components for css | react | vue (default: what the project uses)
+  --pick &lt;1-3&gt;         take the second or third direction instead of the first
+  --style &lt;id&gt;         fix the style; --palette &lt;id&gt; the colours, --type &lt;id&gt; the pairing
+  --brand &lt;colour&gt;     build the colours around the colour of a brand, for example &quot;#0b5fff&quot;
+  --scheme &lt;name&gt;      which theme comes first: light | dark (both are always written)
+  --name &lt;text&gt;        the name on the preview page
+  --web-fonts          link the fonts from Google Fonts in the preview (default: only after a click)
+  --dry-run            show the directions and the files, write nothing
+  --force              replace files that were changed by hand
+  --json               print the result as JSON
+
+Look into the library with: search palette warm, search style editorial, explain palette/spruce-paper</code></pre></details>
+</section>
 <section class="command-card" aria-labelledby="c-audit">
 <h2 id="c-audit"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#report"/></svg><code>audit</code> <span class="status status-ok">available</span></h2>
 <p>Checks the source against the rules and writes <code>frontend-report.md</code>. <code>--changed</code> checks only the files you changed and <code>--lines</code> only the lines; <code>--update-baseline</code> accepts what is there today, so only new findings fail; <code>--sarif &lt;file&gt;</code> writes the format of code scanning tools; <code>--url</code> also checks a running page in your Chrome; <code>--json</code> prints the condensed output for agents.</p>
-<div class="command"><pre class="command-text"><code id="cmd-2">npx github:<wbr>dawidolko/<wbr>frontend-skills audit</code></pre><button type="button" class="copy-button" data-copy="cmd-2" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-3">npx github:<wbr>dawidolko/<wbr>frontend-skills audit</code></pre><button type="button" class="copy-button" data-copy="cmd-3" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/audit/">audit: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills audit [path] [options]
 
@@ -106,12 +130,16 @@
   --sarif &lt;file&gt;      also write the findings as SARIF 2.1.0 (GitHub code scanning, editor viewers)
   --update-baseline   record today's findings in .frontend-skills/baseline.json; later audits report only new ones
   --no-baseline       report the recorded findings too
+  --fix               apply the fixes that need no decision, list the others; files with uncommitted changes are left alone
+  --dry-run           with --fix: show the changes, write nothing
+  --force             with --fix: also change files with uncommitted changes, or without git
+  --lang &lt;tag&gt;        with --fix: the language for pages without lang, for example --lang pl
   --yes               fetch the browser tools without asking (with --url)</code></pre></details>
 </section>
 <section class="command-card" aria-labelledby="c-review">
 <h2 id="c-review"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#design"/></svg><code>review</code> <span class="status status-ok">available</span></h2>
 <p>Takes stock of the look: every font size, distance, colour, radius, shadow, layer and duration in use, nearly equal colours, signs of a stock look, and the questions a person should answer. It counts and never judges.</p>
-<div class="command"><pre class="command-text"><code id="cmd-3">npx github:<wbr>dawidolko/<wbr>frontend-skills review</code></pre><button type="button" class="copy-button" data-copy="cmd-3" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-4">npx github:<wbr>dawidolko/<wbr>frontend-skills review</code></pre><button type="button" class="copy-button" data-copy="cmd-4" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/review/">review: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills review [path] [--json]
 
@@ -121,7 +149,7 @@
 <section class="command-card" aria-labelledby="c-contrast">
 <h2 id="c-contrast"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#styling"/></svg><code>contrast</code> <span class="status status-ok">available</span></h2>
 <p>Works out the WCAG contrast ratio of two colours, says what it is enough for and gives the nearest colour of the same hue that passes.</p>
-<div class="command"><pre class="command-text"><code id="cmd-4">npx github:<wbr>dawidolko/<wbr>frontend-skills contrast &quot;#777&quot; white</code></pre><button type="button" class="copy-button" data-copy="cmd-4" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-5">npx github:<wbr>dawidolko/<wbr>frontend-skills contrast &quot;#777&quot; white</code></pre><button type="button" class="copy-button" data-copy="cmd-5" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/contrast/">contrast: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills contrast &lt;text colour&gt; &lt;background colour&gt; [options]
 
@@ -133,28 +161,36 @@ Colours: hex, names, rgb(), hsl(), hwb(), oklab(), oklch(). Put quotes around th
 <section class="command-card" aria-labelledby="c-search">
 <h2 id="c-search"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"/></svg><code>search</code> <span class="status status-ok">available</span></h2>
 <p>Finds rules and skills by words, when you do not know the id.</p>
-<div class="command"><pre class="command-text"><code id="cmd-5">npx github:<wbr>dawidolko/<wbr>frontend-skills search focus ring</code></pre><button type="button" class="copy-button" data-copy="cmd-5" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-6">npx github:<wbr>dawidolko/<wbr>frontend-skills search focus ring</code></pre><button type="button" class="copy-button" data-copy="cmd-6" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/search/">search: example and exit codes</a></p>
-<details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills search &lt;words&gt; [--skills] [--rules] [--limit &lt;n&gt;] [--json]</code></pre></details>
+<details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills search &lt;words&gt; [options]
+
+  --skills      only skills
+  --rules       only rules
+  --library     only the design library: palette, type, style, pattern, chart, copy
+  --limit &lt;n&gt;   how many to show (default 12)
+  --json        print the result as JSON
+
+A kind is a word like any other: search palette warm, search chart share, search copy error</code></pre></details>
 </section>
 <section class="command-card" aria-labelledby="c-explain">
 <h2 id="c-explain"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg><code>explain</code> <span class="status status-ok">available</span></h2>
 <p>Prints one rule: title, severity, why, fix, examples, sources and the skill that teaches it. With the name of a skill it prints what that skill tells the agent.</p>
-<div class="command"><pre class="command-text"><code id="cmd-6">npx github:<wbr>dawidolko/<wbr>frontend-skills explain a11y/<wbr>img-alt</code></pre><button type="button" class="copy-button" data-copy="cmd-6" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-7">npx github:<wbr>dawidolko/<wbr>frontend-skills explain a11y/<wbr>img-alt</code></pre><button type="button" class="copy-button" data-copy="cmd-7" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/explain/">explain: example and exit codes</a></p>
-<details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills explain &lt;rule id | skill name&gt; [--json]</code></pre></details>
+<details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills explain &lt;rule id | skill name | library id&gt; [--json]</code></pre></details>
 </section>
 <section class="command-card" aria-labelledby="c-list">
 <h2 id="c-list"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg><code>list</code> <span class="status status-ok">available</span></h2>
 <p>Lists the skills that fit this project with their token cost; <code>--all</code> for every skill, <code>--rules</code> for the dictionary.</p>
-<div class="command"><pre class="command-text"><code id="cmd-7">npx github:<wbr>dawidolko/<wbr>frontend-skills list</code></pre><button type="button" class="copy-button" data-copy="cmd-7" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-8">npx github:<wbr>dawidolko/<wbr>frontend-skills list</code></pre><button type="button" class="copy-button" data-copy="cmd-8" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/list/">list: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills list [--all] [--rules] [--json]</code></pre></details>
 </section>
 <section class="command-card" aria-labelledby="c-learn">
 <h2 id="c-learn"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#folder"/></svg><code>learn</code> <span class="status status-ok">available</span></h2>
 <p>Re-detects the stack after it changed, shows the difference and updates the profile and the installed skills. With <code>--lesson</code> it records a lesson you confirmed.</p>
-<div class="command"><pre class="command-text"><code id="cmd-8">npx github:<wbr>dawidolko/<wbr>frontend-skills learn</code></pre><button type="button" class="copy-button" data-copy="cmd-8" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-9">npx github:<wbr>dawidolko/<wbr>frontend-skills learn</code></pre><button type="button" class="copy-button" data-copy="cmd-9" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/learn/">learn: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills learn [options]
 
@@ -167,35 +203,51 @@ Colours: hex, names, rgb(), hsl(), hwb(), oklab(), oklch(). Put quotes around th
 <section class="command-card" aria-labelledby="c-doctor">
 <h2 id="c-doctor"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#a11y"/></svg><code>doctor</code> <span class="status status-ok">available</span></h2>
 <p>Checks, per agent, which files exist, whether they are current and whether any skill is listed twice. Exits with 1 when something is missing or stale.</p>
-<div class="command"><pre class="command-text"><code id="cmd-9">npx github:<wbr>dawidolko/<wbr>frontend-skills doctor</code></pre><button type="button" class="copy-button" data-copy="cmd-9" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-10">npx github:<wbr>dawidolko/<wbr>frontend-skills doctor</code></pre><button type="button" class="copy-button" data-copy="cmd-10" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/doctor/">doctor: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills doctor [--json]</code></pre></details>
 </section>
 <section class="command-card" aria-labelledby="c-update">
 <h2 id="c-update"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#workflow"/></svg><code>update</code> <span class="status status-ok">available</span></h2>
 <p>Re-installs the recorded selection from the current version. Files you changed are kept and listed.</p>
-<div class="command"><pre class="command-text"><code id="cmd-10">npx github:<wbr>dawidolko/<wbr>frontend-skills update</code></pre><button type="button" class="copy-button" data-copy="cmd-10" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-11">npx github:<wbr>dawidolko/<wbr>frontend-skills update</code></pre><button type="button" class="copy-button" data-copy="cmd-11" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/update/">update: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills update [--dry-run]</code></pre></details>
 </section>
 <section class="command-card" aria-labelledby="c-uninstall">
 <h2 id="c-uninstall"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg><code>uninstall</code> <span class="status status-ok">available</span></h2>
 <p>Removes exactly what the install record lists; a file you changed is kept.</p>
-<div class="command"><pre class="command-text"><code id="cmd-11">npx github:<wbr>dawidolko/<wbr>frontend-skills uninstall</code></pre><button type="button" class="copy-button" data-copy="cmd-11" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-12">npx github:<wbr>dawidolko/<wbr>frontend-skills uninstall</code></pre><button type="button" class="copy-button" data-copy="cmd-12" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/uninstall/">uninstall: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills uninstall [--dry-run] [--yes]</code></pre></details>
 </section>
 <section class="command-card" aria-labelledby="c-tokens">
 <h2 id="c-tokens"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#perf"/></svg><code>tokens</code> <span class="status status-ok">available</span></h2>
 <p>Shows the estimated token cost of what is installed: what each agent always loads and what it loads on use.</p>
-<div class="command"><pre class="command-text"><code id="cmd-12">npx github:<wbr>dawidolko/<wbr>frontend-skills tokens</code></pre><button type="button" class="copy-button" data-copy="cmd-12" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-13">npx github:<wbr>dawidolko/<wbr>frontend-skills tokens</code></pre><button type="button" class="copy-button" data-copy="cmd-13" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/tokens/">tokens: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills tokens [--all] [--json]</code></pre></details>
+</section>
+<section class="command-card" aria-labelledby="c-mcp">
+<h2 id="c-mcp"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg><code>mcp</code> <span class="status status-ok">available</span></h2>
+<p>Runs a server for the Model Context Protocol, so an agent can search the rules and the library, audit code it has not saved yet, measure contrast and make a design system.</p>
+<div class="command"><pre class="command-text"><code id="cmd-14">npx github:<wbr>dawidolko/<wbr>frontend-skills mcp</code></pre><button type="button" class="copy-button" data-copy="cmd-14" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<p><a href="/commands/mcp/">mcp: example and exit codes</a></p>
+<details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills mcp [--cwd &lt;project folder&gt;]
+
+An MCP server with five tools that only read: search, explain, audit, contrast, design. Your agent starts it.
+
+  Claude Code   claude mcp add frontend-skills -- npx -y github:dawidolko/frontend-skills mcp
+  Codex         codex mcp add frontend-skills -- npx -y github:dawidolko/frontend-skills mcp
+  VS Code       code --add-mcp '{&quot;name&quot;:&quot;frontend-skills&quot;,&quot;type&quot;:&quot;stdio&quot;,&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;github:dawidolko/frontend-skills&quot;,&quot;mcp&quot;]}'
+  Cursor        in .cursor/mcp.json: {&quot;mcpServers&quot;:{&quot;frontend-skills&quot;:{&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;github:dawidolko/frontend-skills&quot;,&quot;mcp&quot;]}}}
+
+The project is the folder the agent starts the server in; --cwd names another one.</code></pre></details>
 </section>
 <section class="command-card" aria-labelledby="c-new">
 <h2 id="c-new"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><code>new</code> <span class="status status-ok">available</span></h2>
 <p>For contributors: creates the files of a new rule or skill from the template and says what to fill in.</p>
-<div class="command"><pre class="command-text"><code id="cmd-13">npx github:<wbr>dawidolko/<wbr>frontend-skills new rule ux/<wbr>my-rule --static</code></pre><button type="button" class="copy-button" data-copy="cmd-13" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+<div class="command"><pre class="command-text"><code id="cmd-15">npx github:<wbr>dawidolko/<wbr>frontend-skills new rule ux/<wbr>my-rule --static</code></pre><button type="button" class="copy-button" data-copy="cmd-15" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
 <p><a href="/commands/new/">new: example and exit codes</a></p>
 <details><summary>Options, as printed by <code>--help</code></summary><pre class="terminal" tabindex="0"><code>Usage: frontend-skills new rule &lt;area&gt;/&lt;name&gt; [--static]
        frontend-skills new skill &lt;area&gt;/fe-&lt;name&gt;
@@ -206,7 +258,7 @@ Run it in a clone of the repository. Areas of rules: html, css, design, ux, ui, 
 Areas of skills: foundations, design, styling, frameworks, accessibility, performance, quality, workflow.</code></pre></details>
 </section>
 </main>
-<aside class="docs-outline"><nav aria-labelledby="outline-title"><h2 id="outline-title">On this page</h2><ol><li><a href="#c-init"><code>init</code></a></li><li><a href="#c-audit"><code>audit</code></a></li><li><a href="#c-review"><code>review</code></a></li><li><a href="#c-contrast"><code>contrast</code></a></li><li><a href="#c-search"><code>search</code></a></li><li><a href="#c-explain"><code>explain</code></a></li><li><a href="#c-list"><code>list</code></a></li><li><a href="#c-learn"><code>learn</code></a></li><li><a href="#c-doctor"><code>doctor</code></a></li><li><a href="#c-update"><code>update</code></a></li><li><a href="#c-uninstall"><code>uninstall</code></a></li><li><a href="#c-tokens"><code>tokens</code></a></li><li><a href="#c-new"><code>new</code></a></li></ol></nav></aside>
+<aside class="docs-outline"><nav aria-labelledby="outline-title"><h2 id="outline-title">On this page</h2><ol><li><a href="#c-init"><code>init</code></a></li><li><a href="#c-design"><code>design</code></a></li><li><a href="#c-audit"><code>audit</code></a></li><li><a href="#c-review"><code>review</code></a></li><li><a href="#c-contrast"><code>contrast</code></a></li><li><a href="#c-search"><code>search</code></a></li><li><a href="#c-explain"><code>explain</code></a></li><li><a href="#c-list"><code>list</code></a></li><li><a href="#c-learn"><code>learn</code></a></li><li><a href="#c-doctor"><code>doctor</code></a></li><li><a href="#c-update"><code>update</code></a></li><li><a href="#c-uninstall"><code>uninstall</code></a></li><li><a href="#c-tokens"><code>tokens</code></a></li><li><a href="#c-mcp"><code>mcp</code></a></li><li><a href="#c-new"><code>new</code></a></li></ol></nav></aside>
 </div>
 <footer class="site-footer">
 <div class="wrap footer-grid">
@@ -216,7 +268,7 @@ Areas of skills: foundations, design, styling, frameworks, accessibility, perfor
 <p>Free and open source under the MIT licence, made by <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
 </div>
 <nav class="footer-nav" aria-label="More">
-<div class="footer-col"><h2>Guide</h2><ul><li><a href="/">Home</a></li><li><a href="/check/">Check your code</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/commands/">Commands</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div class="footer-col"><h2>Guide</h2><ul><li><a href="/">Home</a></li><li><a href="/studio/">Studio</a></li><li><a href="/library/">Library</a></li><li><a href="/check/">Check your code</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/commands/">Commands</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
 <div class="footer-col"><h2>Dictionary</h2><ul><li><a href="/rules/">All rules</a></li><li><a href="/rules/#area-a11y">Accessibility</a></li><li><a href="/rules/#area-design">Visual design</a></li><li><a href="/rules/#area-ux">User experience</a></li><li><a href="/rules/#area-perf">Performance</a></li><li><a href="/rules/#area-html">HTML</a></li><li><a href="/rules/#area-css">CSS</a></li></ul></div>
 <div class="footer-col"><h2>Skills</h2><ul><li><a href="/skills/">All skills</a></li><li><a href="/skills/#sa-foundations">Foundations</a></li><li><a href="/skills/#sa-design">Design and UX</a></li><li><a href="/skills/#sa-styling">Styling</a></li><li><a href="/skills/#sa-frameworks">Frameworks</a></li><li><a href="/skills/#sa-accessibility">Accessibility</a></li><li><a href="/skills/#sa-performance">Performance</a></li></ul></div>
 <div class="footer-col"><h2>Project</h2><ul><li><a href="https://github.com/dawidolko/frontend-skills">GitHub</a></li><li><a href="https://github.com/dawidolko/frontend-skills/issues">Report an issue</a></li><li><a href="/about/#licence">MIT licence</a></li><li><a href="/about/">About</a></li><li><a href="https://dawidolko.pl">dawidolko.pl</a></li></ul></div>

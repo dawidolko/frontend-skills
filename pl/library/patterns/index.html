@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wzorce UI: co ma być na stronie i w jakiej kolejności (44)</title>
+<meta name="description" content="Wzorce stron i sekcji (44) z częściami w kolejności, powodem i typowym błędem. Do tego wykresy według pytań i komunikaty, które pomagają.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d0d0f">
+<script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="canonical" href="https://skills.dawidolko.pl/pl/library/patterns/">
+<link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/library/patterns/">
+<link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/library/patterns/">
+<link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/library/patterns/">
+<link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=947baafee4">
+<link rel="stylesheet" href="/assets/studio.css?v=a091868870">
+<link rel="stylesheet" href="/assets/library.css?v=6bfab93d45">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frontend Skills">
+<meta property="og:title" content="Wzorce UI: co ma być na stronie i w jakiej kolejności (44)">
+<meta property="og:description" content="Wzorce stron i sekcji (44) z częściami w kolejności, powodem i typowym błędem. Do tego wykresy według pytań i komunikaty, które pomagają.">
+<meta property="og:url" content="https://skills.dawidolko.pl/pl/library/patterns/">
+<meta property="og:image" content="https://skills.dawidolko.pl/og-pl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strona główna Frontend Skills: hasło o skillach front-endowych dla każdego agenta AI, obok terminal z poleceniem init.">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Dawid Olko">
+
+<script src="/assets/site.js?v=a61464ec90" defer></script>
+<script src="/assets/library.js?v=1566c997ef" defer></script>
+<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
+<script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
+<script src="/pwa.js?v=45dedaf083" defer></script>
+<script src="/support/support-button.js?v=481d4a68e0" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+<div class="wrap-wide header-inner">
+<a class="brand" href="/pl/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<nav class="main-nav" aria-label="Główna"><ul><li><a href="/pl/studio/">Studio</a></li><li><a href="/pl/library/" class="is-section">Biblioteka</a></li><li><a href="/pl/check/">Sprawdź kod</a></li><li><a href="/pl/how-it-works/">Jak to działa</a></li><li><a href="/pl/rules/">Reguły</a></li><li><a href="/pl/skills/">Skille</a></li><li><a href="/pl/commands/">Polecenia</a></li><li><a href="/pl/faq/">Pytania</a></li></ul></nav>
+<div class="header-tools">
+<div class="nsup" data-nsup>
+<button type="button" class="nsup__btn" aria-expanded="false" aria-controls="nsup-panel" title="Wesprzyj"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="nsup__label">Wesprzyj</span></button>
+<div class="nsup__panel" id="nsup-panel" hidden>
+<p class="nsup__lead">Podoba Ci się? Wesprzyj rozwój</p>
+<a class="nsup__opt" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span><strong>GitHub Sponsors</strong><small>co miesiąc lub jednorazowo</small></span><span class="nsup__sr">(otwiera się w nowej karcie)</span></a>
+<a class="nsup__opt" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span><strong>Buy Coffee</strong><small>jednorazowo, BLIK lub kartą</small></span><span class="nsup__sr">(otwiera się w nowej karcie)</span></a>
+</div>
+</div>
+<div class="theme-switch" role="group" aria-label="Motyw kolorów" hidden><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Jasny motyw" title="Jasny motyw"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Motyw systemu" title="Motyw systemu"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#system"/></svg></button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Ciemny motyw" title="Ciemny motyw"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg></button></div>
+<a class="lang-switch" href="/library/patterns/" hreflang="en" lang="en" title="This page in English">English</a>
+<a class="gh-link" href="https://github.com/dawidolko/frontend-skills" aria-label="Kod źródłowy na GitHubie"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#github"/></svg></a>
+</div>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="section"><div class="wrap-wide">
+<nav class="lib-tabs" aria-label="Części biblioteki"><ul><li><a href="/pl/library/">Biblioteka</a></li><li><a href="/pl/library/colours/">Kolory</a></li><li><a href="/pl/library/type/">Pary krojów</a></li><li><a href="/pl/library/patterns/" aria-current="page">Wzorce</a></li></ul></nav>
+<h1>Wzorce (44)</h1>
+<p class="section-lead">Co należy do strony, w jakiej kolejności i dlaczego. Skopiuj wzorzec dla agenta, zanim zbuduje stronę. Treść wzorców jest po angielsku.</p>
+<div class="lib-filter" data-filter hidden><label for="find-patterns">Filtruj po słowie (angielskim)</label><input type="search" id="find-patterns" autocomplete="off"><p class="note" role="status" data-shown="Pokazano {n} z {all}"></p></div>
+<section aria-labelledby="lib-pages"><h2 id="lib-pages">Strony i sekcje</h2><ul class="lib-grid"><li class="lib-card lib-pattern" id="slot-picker" data-words="slot picker slot-picker section health restaurant sport civic who or what the visit is for days as a row, with weekday and date free times under each day the next free slot, named in words what happens after choosing" lang="en"><h3>Slot picker</h3><ol><li>Who or what the visit is for</li><li>Days as a row, with weekday and date</li><li>Free times under each day</li><li>The next free slot, named in words</li><li>What happens after choosing</li></ol>
+<p>People choose a day first and a time second; showing both at once saves a screen.</p><p><b>Avoid:</b> A month calendar where most days are empty, and times that look free until the last step.</p><p><b>Check:</b> Can the first free slot be found in five seconds without scrolling?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Slot picker. Parts, in this order:
+1. Who or what the visit is for
+2. Days as a row, with weekday and date
+3. Free times under each day
+4. The next free slot, named in words
+5. What happens after choosing
+Why: People choose a day first and a time second; showing both at once saves a screen.
+Avoid: A month calendar where most days are empty, and times that look free until the last step.
+Check: Can the first free slot be found in five seconds without scrolling?" aria-label="Kopiuj: Slot picker" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/target-size/">a11y/target-size</a>, <a href="/pl/rules/ux/current-location/">ux/current-location</a></span></p></li>
+<li class="lib-card lib-pattern" id="visit-summary" data-words="visit summary visit-summary page health stay event restaurant date, time and place in one block what to bring change or cancel, with the deadline add to calendar contact for questions" lang="en"><h3>Visit summary</h3><ol><li>Date, time and place in one block</li><li>What to bring</li><li>Change or cancel, with the deadline</li><li>Add to calendar</li><li>Contact for questions</li></ol>
+<p>After booking people come back for one thing: when and where.</p><p><b>Avoid:</b> A thank-you page without the data, and cancelling only by phone.</p><p><b>Check:</b> Does a printed copy hold everything needed on the day?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Visit summary. Parts, in this order:
+1. Date, time and place in one block
+2. What to bring
+3. Change or cancel, with the deadline
+4. Add to calendar
+5. Contact for questions
+Why: After booking people come back for one thing: when and where.
+Avoid: A thank-you page without the data, and cancelling only by phone.
+Check: Does a printed copy hold everything needed on the day?" aria-label="Kopiuj: Visit summary" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/confirm-destructive/">ux/confirm-destructive</a></span></p></li>
+<li class="lib-card lib-pattern" id="product-shelf" data-words="product shelf product-shelf page shop category name and number of goods filters with the number behind each option goods: picture, name, price, one difference load more, with the count so far" lang="en"><h3>Product shelf</h3><ol><li>Category name and number of goods</li><li>Filters with the number behind each option</li><li>Goods: picture, name, price, one difference</li><li>Load more, with the count so far</li></ol>
+<p>Comparing needs equal pictures, equal text lengths and the price in the same place.</p><p><b>Avoid:</b> Endless scroll that hides the footer, and prices that appear on hover.</p><p><b>Check:</b> After opening a product and going back, is the place in the list kept?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Product shelf. Parts, in this order:
+1. Category name and number of goods
+2. Filters with the number behind each option
+3. Goods: picture, name, price, one difference
+4. Load more, with the count so far
+Why: Comparing needs equal pictures, equal text lengths and the price in the same place.
+Avoid: Endless scroll that hides the footer, and prices that appear on hover.
+Check: After opening a product and going back, is the place in the list kept?" aria-label="Kopiuj: Product shelf" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/refresh-in-place/">ux/refresh-in-place</a>, <a href="/pl/rules/perf/img-dimensions/">perf/img-dimensions</a></span></p></li>
+<li class="lib-card lib-pattern" id="product-page" data-words="product page product-page page shop pictures at useful angles, one with a sense of scale name, price, delivery date choice of size or colour, with what is out of stock add to basket measurements, material, care returns in one sentence" lang="en"><h3>Product page</h3><ol><li>Pictures at useful angles, one with a sense of scale</li><li>Name, price, delivery date</li><li>Choice of size or colour, with what is out of stock</li><li>Add to basket</li><li>Measurements, material, care</li><li>Returns in one sentence</li></ol>
+<p>The questions come in this order: is it the one, what does it cost, when does it arrive.</p><p><b>Avoid:</b> A price without delivery, and a size choice that only says &quot;unavailable&quot; after pressing.</p><p><b>Check:</b> Can someone answer &quot;will it fit and when will it come&quot; without opening a tab?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Product page. Parts, in this order:
+1. Pictures at useful angles, one with a sense of scale
+2. Name, price, delivery date
+3. Choice of size or colour, with what is out of stock
+4. Add to basket
+5. Measurements, material, care
+6. Returns in one sentence
+Why: The questions come in this order: is it the one, what does it cost, when does it arrive.
+Avoid: A price without delivery, and a size choice that only says &quot;unavailable&quot; after pressing.
+Check: Can someone answer &quot;will it fit and when will it come&quot; without opening a tab?" aria-label="Kopiuj: Product page" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/seo/jsonld-required/">seo/jsonld-required</a>, <a href="/pl/rules/a11y/form-errors/">a11y/form-errors</a></span></p></li>
+<li class="lib-card lib-pattern" id="basket" data-words="basket basket section shop restaurant lines with quantity to type or step remove, with undo delivery cost or the way to know it sum with tax one action to pay" lang="en"><h3>Basket</h3><ol><li>Lines with quantity to type or step</li><li>Remove, with undo</li><li>Delivery cost or the way to know it</li><li>Sum with tax</li><li>One action to pay</li></ol>
+<p>Surprises in the sum are why people leave.</p><p><b>Avoid:</b> A voucher field above the total, which sends people away to look for one.</p><p><b>Check:</b> Is the final sum visible before any personal data is asked for?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Basket. Parts, in this order:
+1. Lines with quantity to type or step
+2. Remove, with undo
+3. Delivery cost or the way to know it
+4. Sum with tax
+5. One action to pay
+Why: Surprises in the sum are why people leave.
+Avoid: A voucher field above the total, which sends people away to look for one.
+Check: Is the final sum visible before any personal data is asked for?" aria-label="Kopiuj: Basket" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a></span></p></li>
+<li class="lib-card lib-pattern" id="checkout" data-words="checkout checkout page shop event stay contact delivery payment check and pay the order beside every step" lang="en"><h3>Checkout</h3><ol><li>Contact</li><li>Delivery</li><li>Payment</li><li>Check and pay</li><li>The order beside every step</li></ol>
+<p>Guest first; an account is offered after payment, when the data is already there.</p><p><b>Avoid:</b> Forced registration, and one long page without a sense of the end.</p><p><b>Check:</b> Can the order be finished with autofill and one hand?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Checkout. Parts, in this order:
+1. Contact
+2. Delivery
+3. Payment
+4. Check and pay
+5. The order beside every step
+Why: Guest first; an account is offered after payment, when the data is already there.
+Avoid: Forced registration, and one long page without a sense of the end.
+Check: Can the order be finished with autofill and one hand?" aria-label="Kopiuj: Checkout" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/autocomplete-valid/">a11y/autocomplete-valid</a>, <a href="/pl/rules/ux/current-location/">ux/current-location</a></span></p></li>
+<li class="lib-card lib-pattern" id="kpi-with-reason" data-words="number with its reason kpi-with-reason section dashboard money admin sport the number with unit and period change against a named period the largest part of the change link to the rows behind it" lang="en"><h3>Number with its reason</h3><ol><li>The number with unit and period</li><li>Change against a named period</li><li>The largest part of the change</li><li>Link to the rows behind it</li></ol>
+<p>A number alone asks a question; the reason beside it answers one.</p><p><b>Avoid:</b> Eight equal tiles, and arrows without saying &quot;against what&quot;.</p><p><b>Check:</b> Can a reader say what to do next after reading the block?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Number with its reason. Parts, in this order:
+1. The number with unit and period
+2. Change against a named period
+3. The largest part of the change
+4. Link to the rows behind it
+Why: A number alone asks a question; the reason beside it answers one.
+Avoid: Eight equal tiles, and arrows without saying &quot;against what&quot;.
+Check: Can a reader say what to do next after reading the block?" aria-label="Kopiuj: Number with its reason" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/design/one-primary/">design/one-primary</a></span></p></li>
+<li class="lib-card lib-pattern" id="overview-dashboard" data-words="overview overview-dashboard page dashboard freight admin what needs a person now one main trend with the target two or three breakdowns recent changes time of the data" lang="en"><h3>Overview</h3><ol><li>What needs a person now</li><li>One main trend with the target</li><li>Two or three breakdowns</li><li>Recent changes</li><li>Time of the data</li></ol>
+<p>Exceptions first, trend second, details on demand.</p><p><b>Avoid:</b> A wall of charts in equal sizes.</p><p><b>Check:</b> With everything normal, is the page calm?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Overview. Parts, in this order:
+1. What needs a person now
+2. One main trend with the target
+3. Two or three breakdowns
+4. Recent changes
+5. Time of the data
+Why: Exceptions first, trend second, details on demand.
+Avoid: A wall of charts in equal sizes.
+Check: With everything normal, is the page calm?" aria-label="Kopiuj: Overview" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/no-color-only/">a11y/no-color-only</a>, <a href="/pl/rules/ux/loading-state/">ux/loading-state</a></span></p></li>
+<li class="lib-card lib-pattern" id="filter-table" data-words="table with filters filter-table page admin dashboard money freight search and saved filters active filters as removable words table with sort in the header row actions at the end of the row count, page size, pages" lang="en"><h3>Table with filters</h3><ol><li>Search and saved filters</li><li>Active filters as removable words</li><li>Table with sort in the header</li><li>Row actions at the end of the row</li><li>Count, page size, pages</li></ol>
+<p>Daily work happens here; the filter state must survive a reload, so it lives in the URL.</p><p><b>Avoid:</b> Actions that appear only on hover, and filters that reset after an edit.</p><p><b>Check:</b> Does the address, sent to a colleague, show the same rows?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Table with filters. Parts, in this order:
+1. Search and saved filters
+2. Active filters as removable words
+3. Table with sort in the header
+4. Row actions at the end of the row
+5. Count, page size, pages
+Why: Daily work happens here; the filter state must survive a reload, so it lives in the URL.
+Avoid: Actions that appear only on hover, and filters that reset after an edit.
+Check: Does the address, sent to a colleague, show the same rows?" aria-label="Kopiuj: Table with filters" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/table-headers/">a11y/table-headers</a>, <a href="/pl/rules/ux/filters-visible/">ux/filters-visible</a></span></p></li>
+<li class="lib-card lib-pattern" id="record-page" data-words="record record-page page admin money freight property name, state and the main action facts in a list of terms what happened, newest first related records dangerous actions at the end" lang="en"><h3>Record</h3><ol><li>Name, state and the main action</li><li>Facts in a list of terms</li><li>What happened, newest first</li><li>Related records</li><li>Dangerous actions at the end</li></ol>
+<p>One place for one thing: state first, history last.</p><p><b>Avoid:</b> Tabs that hide the one field people need.</p><p><b>Check:</b> Can the state be told from the first line?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Record. Parts, in this order:
+1. Name, state and the main action
+2. Facts in a list of terms
+3. What happened, newest first
+4. Related records
+5. Dangerous actions at the end
+Why: One place for one thing: state first, history last.
+Avoid: Tabs that hide the one field people need.
+Check: Can the state be told from the first line?" aria-label="Kopiuj: Record" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/list-children/">a11y/list-children</a></span></p></li>
+<li class="lib-card lib-pattern" id="bulk-edit" data-words="edit many bulk-edit section admin shop select rows, or all that match how many are selected the actions that apply preview of the change undo" lang="en"><h3>Edit many</h3><ol><li>Select rows, or all that match</li><li>How many are selected</li><li>The actions that apply</li><li>Preview of the change</li><li>Undo</li></ol>
+<p>The number of rows is the risk, so it is always visible.</p><p><b>Avoid:</b> &quot;Select all&quot; that means only this page.</p><p><b>Check:</b> Before pressing, is it clear how many records change?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Edit many. Parts, in this order:
+1. Select rows, or all that match
+2. How many are selected
+3. The actions that apply
+4. Preview of the change
+5. Undo
+Why: The number of rows is the risk, so it is always visible.
+Avoid: &quot;Select all&quot; that means only this page.
+Check: Before pressing, is it clear how many records change?" aria-label="Kopiuj: Edit many" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/confirm-destructive/">ux/confirm-destructive</a></span></p></li>
+<li class="lib-card lib-pattern" id="docs-article" data-words="reference page docs-article page docs devtool what it does in one sentence the shortest working example options in a table errors and what they mean related pages" lang="en"><h3>Reference page</h3><ol><li>What it does in one sentence</li><li>The shortest working example</li><li>Options in a table</li><li>Errors and what they mean</li><li>Related pages</li></ol>
+<p>Readers copy first and read second.</p><p><b>Avoid:</b> A history of the feature before the example.</p><p><b>Check:</b> Does the first example run when pasted as it is?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Reference page. Parts, in this order:
+1. What it does in one sentence
+2. The shortest working example
+3. Options in a table
+4. Errors and what they mean
+5. Related pages
+Why: Readers copy first and read second.
+Avoid: A history of the feature before the example.
+Check: Does the first example run when pasted as it is?" aria-label="Kopiuj: Reference page" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/heading-order/">a11y/heading-order</a>, <a href="/pl/rules/a11y/scrollable-region-focusable/">a11y/scrollable-region-focusable</a></span></p></li>
+<li class="lib-card lib-pattern" id="docs-home" data-words="documentation home docs-home page docs devtool search start here, in three steps tasks, named with verbs reference what changed" lang="en"><h3>Documentation home</h3><ol><li>Search</li><li>Start here, in three steps</li><li>Tasks, named with verbs</li><li>Reference</li><li>What changed</li></ol>
+<p>New readers need a path, returning readers need search.</p><p><b>Avoid:</b> A grid of icons that repeats the menu.</p><p><b>Check:</b> Can a newcomer reach a running example in two clicks?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Documentation home. Parts, in this order:
+1. Search
+2. Start here, in three steps
+3. Tasks, named with verbs
+4. Reference
+5. What changed
+Why: New readers need a path, returning readers need search.
+Avoid: A grid of icons that repeats the menu.
+Check: Can a newcomer reach a running example in two clicks?" aria-label="Kopiuj: Documentation home" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/landmarks/">a11y/landmarks</a></span></p></li>
+<li class="lib-card lib-pattern" id="live-cover" data-words="cover with the real thing live-cover section launch devtool course one sentence: what it does for whom the product itself, working or drawn from real data one action what it costs or that it is free" lang="en"><h3>Cover with the real thing</h3><ol><li>One sentence: what it does for whom</li><li>The product itself, working or drawn from real data</li><li>One action</li><li>What it costs or that it is free</li></ol>
+<p>The product explains itself faster than an abstract picture.</p><p><b>Avoid:</b> A gradient, a badge &quot;new&quot;, two equal buttons and a screenshot in perspective.</p><p><b>Check:</b> Hide the logo: is it still clear what the page sells?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Cover with the real thing. Parts, in this order:
+1. One sentence: what it does for whom
+2. The product itself, working or drawn from real data
+3. One action
+4. What it costs or that it is free
+Why: The product explains itself faster than an abstract picture.
+Avoid: A gradient, a badge &quot;new&quot;, two equal buttons and a screenshot in perspective.
+Check: Hide the logo: is it still clear what the page sells?" aria-label="Kopiuj: Cover with the real thing" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/design/own-direction/">design/own-direction</a>, <a href="/pl/rules/design/one-primary/">design/one-primary</a></span></p></li>
+<li class="lib-card lib-pattern" id="how-it-works" data-words="three moments how-it-works section launch money course health before: the situation the reader knows the step they take what they have afterwards how long it takes" lang="en"><h3>Three moments</h3><ol><li>Before: the situation the reader knows</li><li>The step they take</li><li>What they have afterwards</li><li>How long it takes</li></ol>
+<p>A real sequence with times and results, not three icons.</p><p><b>Avoid:</b> Numbered circles for things that are not steps.</p><p><b>Check:</b> Does each step name something the reader can see or hold?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Three moments. Parts, in this order:
+1. Before: the situation the reader knows
+2. The step they take
+3. What they have afterwards
+4. How long it takes
+Why: A real sequence with times and results, not three icons.
+Avoid: Numbered circles for things that are not steps.
+Check: Does each step name something the reader can see or hold?" aria-label="Kopiuj: Three moments" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/design/own-direction/">design/own-direction</a></span></p></li>
+<li class="lib-card lib-pattern" id="price-table" data-words="prices price-table section launch money course sport what everybody gets plans by who they are for price with tax and period limits in numbers how to leave" lang="en"><h3>Prices</h3><ol><li>What everybody gets</li><li>Plans by who they are for</li><li>Price with tax and period</li><li>Limits in numbers</li><li>How to leave</li></ol>
+<p>Differences go in rows, so the eye compares across.</p><p><b>Avoid:</b> &quot;Most popular&quot; without data and &quot;contact us&quot; as a price.</p><p><b>Check:</b> Can the yearly cost for one concrete user be worked out?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Prices. Parts, in this order:
+1. What everybody gets
+2. Plans by who they are for
+3. Price with tax and period
+4. Limits in numbers
+5. How to leave
+Why: Differences go in rows, so the eye compares across.
+Avoid: &quot;Most popular&quot; without data and &quot;contact us&quot; as a price.
+Check: Can the yearly cost for one concrete user be worked out?" aria-label="Kopiuj: Prices" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a></span></p></li>
+<li class="lib-card lib-pattern" id="questions" data-words="real questions questions section launch health civic shop event questions people asked, in their words the answer in the first sentence a link when there is more" lang="en"><h3>Real questions</h3><ol><li>Questions people asked, in their words</li><li>The answer in the first sentence</li><li>A link when there is more</li></ol>
+<p>It takes load off support when the questions are real.</p><p><b>Avoid:</b> Advertising written as questions.</p><p><b>Check:</b> Did a customer really ask it?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Real questions. Parts, in this order:
+1. Questions people asked, in their words
+2. The answer in the first sentence
+3. A link when there is more
+Why: It takes load off support when the questions are real.
+Avoid: Advertising written as questions.
+Check: Did a customer really ask it?" aria-label="Kopiuj: Real questions" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/html/details-summary/">html/details-summary</a></span></p></li>
+<li class="lib-card lib-pattern" id="date-range" data-words="stay from and to date-range section stay property two dates with nights counted month with prices or free days guests total with all fees cancellation in one line" lang="en"><h3>Stay from and to</h3><ol><li>Two dates with nights counted</li><li>Month with prices or free days</li><li>Guests</li><li>Total with all fees</li><li>Cancellation in one line</li></ol>
+<p>Price depends on dates, so both are seen together.</p><p><b>Avoid:</b> A price &quot;from&quot; that no date gives.</p><p><b>Check:</b> Is the total the same on the next page?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Stay from and to. Parts, in this order:
+1. Two dates with nights counted
+2. Month with prices or free days
+3. Guests
+4. Total with all fees
+5. Cancellation in one line
+Why: Price depends on dates, so both are seen together.
+Avoid: A price &quot;from&quot; that no date gives.
+Check: Is the total the same on the next page?" aria-label="Kopiuj: Stay from and to" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a>, <a href="/pl/rules/html/input-type/">html/input-type</a></span></p></li>
+<li class="lib-card lib-pattern" id="place-page" data-words="place place-page page stay restaurant property event where it is, in words and on a map what it is like, with real pictures facts: size, access, hours how to get there without a car booking" lang="en"><h3>Place</h3><ol><li>Where it is, in words and on a map</li><li>What it is like, with real pictures</li><li>Facts: size, access, hours</li><li>How to get there without a car</li><li>Booking</li></ol>
+<p>People check if it suits them before they check the price.</p><p><b>Avoid:</b> Pictures without captions, and a map as the only address.</p><p><b>Check:</b> Would a wheelchair user know whether they can get in?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Place. Parts, in this order:
+1. Where it is, in words and on a map
+2. What it is like, with real pictures
+3. Facts: size, access, hours
+4. How to get there without a car
+5. Booking
+Why: People check if it suits them before they check the price.
+Avoid: Pictures without captions, and a map as the only address.
+Check: Would a wheelchair user know whether they can get in?" aria-label="Kopiuj: Place" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/seo/jsonld-required/">seo/jsonld-required</a></span></p></li>
+<li class="lib-card lib-pattern" id="lead-story" data-words="front page lead-story page editorial media one lead three to five seconds, smaller sections with their own lead most recent, by time corrections" lang="en"><h3>Front page</h3><ol><li>One lead</li><li>Three to five seconds, smaller</li><li>Sections with their own lead</li><li>Most recent, by time</li><li>Corrections</li></ol>
+<p>Size says what matters today.</p><p><b>Avoid:</b> Twelve equal cards.</p><p><b>Check:</b> Squint: is there one first thing?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Front page. Parts, in this order:
+1. One lead
+2. Three to five seconds, smaller
+3. Sections with their own lead
+4. Most recent, by time
+5. Corrections
+Why: Size says what matters today.
+Avoid: Twelve equal cards.
+Check: Squint: is there one first thing?" aria-label="Kopiuj: Front page" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/heading-order/">a11y/heading-order</a></span></p></li>
+<li class="lib-card lib-pattern" id="long-read" data-words="long read long-read page editorial docs cause heading, summary, author, date, reading time text in one column notes and sources beside the text figures with a sentence on what they show what to read next" lang="en"><h3>Long read</h3><ol><li>Heading, summary, author, date, reading time</li><li>Text in one column</li><li>Notes and sources beside the text</li><li>Figures with a sentence on what they show</li><li>What to read next</li></ol>
+<p>The page should be forgotten while reading.</p><p><b>Avoid:</b> Bars that follow the scroll and boxes between paragraphs.</p><p><b>Check:</b> Is the line between 45 and 75 characters on a laptop?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Long read. Parts, in this order:
+1. Heading, summary, author, date, reading time
+2. Text in one column
+3. Notes and sources beside the text
+4. Figures with a sentence on what they show
+5. What to read next
+Why: The page should be forgotten while reading.
+Avoid: Bars that follow the scroll and boxes between paragraphs.
+Check: Is the line between 45 and 75 characters on a laptop?" aria-label="Kopiuj: Long read" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/design/measure/">design/measure</a>, <a href="/pl/rules/a11y/text-spacing/">a11y/text-spacing</a></span></p></li>
+<li class="lib-card lib-pattern" id="project-index" data-words="index of work project-index page portfolio name, year, role, client or kind one line about the result a picture on the project page, not in the list contact as text" lang="en"><h3>Index of work</h3><ol><li>Name, year, role, client or kind</li><li>One line about the result</li><li>A picture on the project page, not in the list</li><li>Contact as text</li></ol>
+<p>A list shows range at once and loads fast.</p><p><b>Avoid:</b> A mosaic of pictures without names.</p><p><b>Check:</b> Can a visitor find the project closest to theirs in ten seconds?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Index of work. Parts, in this order:
+1. Name, year, role, client or kind
+2. One line about the result
+3. A picture on the project page, not in the list
+4. Contact as text
+Why: A list shows range at once and loads fast.
+Avoid: A mosaic of pictures without names.
+Check: Can a visitor find the project closest to theirs in ten seconds?" aria-label="Kopiuj: Index of work" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/link-text/">a11y/link-text</a></span></p></li>
+<li class="lib-card lib-pattern" id="case-page" data-words="one project case-page page portfolio launch the problem in two sentences what was made, large decisions with reasons result with numbers and their source who did what" lang="en"><h3>One project</h3><ol><li>The problem in two sentences</li><li>What was made, large</li><li>Decisions with reasons</li><li>Result with numbers and their source</li><li>Who did what</li></ol>
+<p>Decisions show skill better than pictures.</p><p><b>Avoid:</b> Mock-ups on marble.</p><p><b>Check:</b> Is any number there without a source? Remove it.</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="One project. Parts, in this order:
+1. The problem in two sentences
+2. What was made, large
+3. Decisions with reasons
+4. Result with numbers and their source
+5. Who did what
+Why: Decisions show skill better than pictures.
+Avoid: Mock-ups on marble.
+Check: Is any number there without a source? Remove it." aria-label="Kopiuj: One project" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/design/placeholder-copy/">design/placeholder-copy</a></span></p></li>
+<li class="lib-card lib-pattern" id="menu-card" data-words="menu menu-card page restaurant hours and whether it is open now dishes by course, with prices allergens as words or numbers with a key booking or a phone number address" lang="en"><h3>Menu</h3><ol><li>Hours and whether it is open now</li><li>Dishes by course, with prices</li><li>Allergens as words or numbers with a key</li><li>Booking or a phone number</li><li>Address</li></ol>
+<p>It is read on a phone, in the street, often in the sun.</p><p><b>Avoid:</b> A PDF.</p><p><b>Check:</b> Can the price of a dish be found with one thumb in three seconds?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Menu. Parts, in this order:
+1. Hours and whether it is open now
+2. Dishes by course, with prices
+3. Allergens as words or numbers with a key
+4. Booking or a phone number
+5. Address
+Why: It is read on a phone, in the street, often in the sun.
+Avoid: A PDF.
+Check: Can the price of a dish be found with one thumb in three seconds?" aria-label="Kopiuj: Menu" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/seo/jsonld-required/">seo/jsonld-required</a>, <a href="/pl/rules/a11y/contrast-literal/">a11y/contrast-literal</a></span></p></li>
+<li class="lib-card lib-pattern" id="lesson" data-words="lesson lesson page course goal in one sentence one idea an exercise with an answer at once what was wrong and why next, and where you are" lang="en"><h3>Lesson</h3><ol><li>Goal in one sentence</li><li>One idea</li><li>An exercise with an answer at once</li><li>What was wrong and why</li><li>Next, and where you are</li></ol>
+<p>An answer within seconds teaches more than a longer text.</p><p><b>Avoid:</b> Points and flames that reward opening the app.</p><p><b>Check:</b> After an error, does the learner know what to try?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Lesson. Parts, in this order:
+1. Goal in one sentence
+2. One idea
+3. An exercise with an answer at once
+4. What was wrong and why
+5. Next, and where you are
+Why: An answer within seconds teaches more than a longer text.
+Avoid: Points and flames that reward opening the app.
+Check: After an error, does the learner know what to try?" aria-label="Kopiuj: Lesson" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/status-message-live/">a11y/status-message-live</a>, <a href="/pl/rules/ux/error-recovery/">ux/error-recovery</a></span></p></li>
+<li class="lib-card lib-pattern" id="course-path" data-words="path of a course course-path section course docs where you are what is done the next lesson with its length what is locked and why" lang="en"><h3>Path of a course</h3><ol><li>Where you are</li><li>What is done</li><li>The next lesson with its length</li><li>What is locked and why</li></ol>
+<p>The next step is bigger than the past ones.</p><p><b>Avoid:</b> A map of badges.</p><p><b>Check:</b> Can the learner continue with one press from the first screen?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Path of a course. Parts, in this order:
+1. Where you are
+2. What is done
+3. The next lesson with its length
+4. What is locked and why
+Why: The next step is bigger than the past ones.
+Avoid: A map of badges.
+Check: Can the learner continue with one press from the first screen?" aria-label="Kopiuj: Path of a course" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/no-color-only/">a11y/no-color-only</a></span></p></li>
+<li class="lib-card lib-pattern" id="account-overview" data-words="account account-overview page money balance and what is available what will leave soon latest transactions by day transfer and other main tasks" lang="en"><h3>Account</h3><ol><li>Balance and what is available</li><li>What will leave soon</li><li>Latest transactions by day</li><li>Transfer and other main tasks</li></ol>
+<p>People open it to answer: can I pay for this?</p><p><b>Avoid:</b> Offers above the balance.</p><p><b>Check:</b> Are positive and negative amounts told apart without colour?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Account. Parts, in this order:
+1. Balance and what is available
+2. What will leave soon
+3. Latest transactions by day
+4. Transfer and other main tasks
+Why: People open it to answer: can I pay for this?
+Avoid: Offers above the balance.
+Check: Are positive and negative amounts told apart without colour?" aria-label="Kopiuj: Account" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/no-color-only/">a11y/no-color-only</a>, <a href="/pl/rules/i18n/intl-format/">i18n/intl-format</a></span></p></li>
+<li class="lib-card lib-pattern" id="money-form" data-words="send money money-form section money cause to whom, with recent names how much, with the fee when it arrives check, with the name of the receiver receipt" lang="en"><h3>Send money</h3><ol><li>To whom, with recent names</li><li>How much, with the fee</li><li>When it arrives</li><li>Check, with the name of the receiver</li><li>Receipt</li></ol>
+<p>The check step repeats the amount and the name in large type.</p><p><b>Avoid:</b> A confirmation that only says &quot;Are you sure?&quot;.</p><p><b>Check:</b> Would a wrong digit be noticed before sending?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Send money. Parts, in this order:
+1. To whom, with recent names
+2. How much, with the fee
+3. When it arrives
+4. Check, with the name of the receiver
+5. Receipt
+Why: The check step repeats the amount and the name in large type.
+Avoid: A confirmation that only says &quot;Are you sure?&quot;.
+Check: Would a wrong digit be noticed before sending?" aria-label="Kopiuj: Send money" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/confirm-destructive/">ux/confirm-destructive</a>, <a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a></span></p></li>
+<li class="lib-card lib-pattern" id="give" data-words="donation give section cause what one amount does, concretely three amounts and a free one once or monthly, with no default for monthly where the money goes, as a table" lang="en"><h3>Donation</h3><ol><li>What one amount does, concretely</li><li>Three amounts and a free one</li><li>Once or monthly, with no default for monthly</li><li>Where the money goes, as a table</li></ol>
+<p>A concrete effect beats a sad picture.</p><p><b>Avoid:</b> A monthly gift chosen in advance.</p><p><b>Check:</b> Is the way to stop a monthly gift written before paying?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Donation. Parts, in this order:
+1. What one amount does, concretely
+2. Three amounts and a free one
+3. Once or monthly, with no default for monthly
+4. Where the money goes, as a table
+Why: A concrete effect beats a sad picture.
+Avoid: A monthly gift chosen in advance.
+Check: Is the way to stop a monthly gift written before paying?" aria-label="Kopiuj: Donation" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a></span></p></li>
+<li class="lib-card lib-pattern" id="programme" data-words="programme programme page event media days hours down, rooms across what is on now my choice, kept on the device changes, with the time of the change" lang="en"><h3>Programme</h3><ol><li>Days</li><li>Hours down, rooms across</li><li>What is on now</li><li>My choice, kept on the device</li><li>Changes, with the time of the change</li></ol>
+<p>Conflicts between rooms are only visible in a grid; on a phone it becomes a list by hour.</p><p><b>Avoid:</b> Speakers in a grid of circles and times in a PDF.</p><p><b>Check:</b> At 14:10, can a guest find the next talk in one look?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Programme. Parts, in this order:
+1. Days
+2. Hours down, rooms across
+3. What is on now
+4. My choice, kept on the device
+5. Changes, with the time of the change
+Why: Conflicts between rooms are only visible in a grid; on a phone it becomes a list by hour.
+Avoid: Speakers in a grid of circles and times in a PDF.
+Check: At 14:10, can a guest find the next talk in one look?" aria-label="Kopiuj: Programme" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/table-headers/">a11y/table-headers</a>, <a href="/pl/rules/a11y/scrollable-region-focusable/">a11y/scrollable-region-focusable</a></span></p></li>
+<li class="lib-card lib-pattern" id="ticket-choice" data-words="tickets ticket-choice section event sport media kinds with price and what they include how many are left, only if true quantity sum with fees" lang="en"><h3>Tickets</h3><ol><li>Kinds with price and what they include</li><li>How many are left, only if true</li><li>Quantity</li><li>Sum with fees</li></ol>
+<p>All fees are in the first price.</p><p><b>Avoid:</b> A timer in the basket without need.</p><p><b>Check:</b> Is the first price also the last?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Tickets. Parts, in this order:
+1. Kinds with price and what they include
+2. How many are left, only if true
+3. Quantity
+4. Sum with fees
+Why: All fees are in the first price.
+Avoid: A timer in the basket without need.
+Check: Is the first price also the last?" aria-label="Kopiuj: Tickets" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a></span></p></li>
+<li class="lib-card lib-pattern" id="service-start" data-words="start of a service service-start page civic health money what the service is for who can use it what you need at hand how long it takes start" lang="en"><h3>Start of a service</h3><ol><li>What the service is for</li><li>Who can use it</li><li>What you need at hand</li><li>How long it takes</li><li>Start</li></ol>
+<p>It stops people who would fail at step six.</p><p><b>Avoid:</b> A login as the first screen.</p><p><b>Check:</b> Can someone tell in 20 seconds if this is for them?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Start of a service. Parts, in this order:
+1. What the service is for
+2. Who can use it
+3. What you need at hand
+4. How long it takes
+5. Start
+Why: It stops people who would fail at step six.
+Avoid: A login as the first screen.
+Check: Can someone tell in 20 seconds if this is for them?" aria-label="Kopiuj: Start of a service" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/plain-errors/">ux/plain-errors</a></span></p></li>
+<li class="lib-card lib-pattern" id="one-question" data-words="one question per page one-question section civic health money course the question as the heading help directly below the answer continue back that keeps the answer" lang="en"><h3>One question per page</h3><ol><li>The question as the heading</li><li>Help directly below</li><li>The answer</li><li>Continue</li><li>Back that keeps the answer</li></ol>
+<p>It works on small screens, with zoom and with stress.</p><p><b>Avoid:</b> Progress bars that jump.</p><p><b>Check:</b> Is the answer kept after going back?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="One question per page. Parts, in this order:
+1. The question as the heading
+2. Help directly below
+3. The answer
+4. Continue
+5. Back that keeps the answer
+Why: It works on small screens, with zoom and with stress.
+Avoid: Progress bars that jump.
+Check: Is the answer kept after going back?" aria-label="Kopiuj: One question per page" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/input-label/">a11y/input-label</a>, <a href="/pl/rules/ux/keep-input/">ux/keep-input</a></span></p></li>
+<li class="lib-card lib-pattern" id="check-answers" data-words="check your answers check-answers page civic shop money health answers as question and answer change beside each what happens after sending send" lang="en"><h3>Check your answers</h3><ol><li>Answers as question and answer</li><li>Change beside each</li><li>What happens after sending</li><li>Send</li></ol>
+<p>Mistakes are cheaper here than after.</p><p><b>Avoid:</b> A form that is only greyed out.</p><p><b>Check:</b> Does &quot;change&quot; return to the check, not through all steps?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Check your answers. Parts, in this order:
+1. Answers as question and answer
+2. Change beside each
+3. What happens after sending
+4. Send
+Why: Mistakes are cheaper here than after.
+Avoid: A form that is only greyed out.
+Check: Does &quot;change&quot; return to the check, not through all steps?" aria-label="Kopiuj: Check your answers" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a></span></p></li>
+<li class="lib-card lib-pattern" id="shipment-trail" data-words="trail of a shipment shipment-trail section freight shop where it is now, in words expected arrival with a range stops with times what to do when late" lang="en"><h3>Trail of a shipment</h3><ol><li>Where it is now, in words</li><li>Expected arrival with a range</li><li>Stops with times</li><li>What to do when late</li></ol>
+<p>The next event is more useful than the past.</p><p><b>Avoid:</b> A map with a moving truck and no time.</p><p><b>Check:</b> Does the first line answer &quot;when&quot;?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Trail of a shipment. Parts, in this order:
+1. Where it is now, in words
+2. Expected arrival with a range
+3. Stops with times
+4. What to do when late
+Why: The next event is more useful than the past.
+Avoid: A map with a moving truck and no time.
+Check: Does the first line answer &quot;when&quot;?" aria-label="Kopiuj: Trail of a shipment" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/no-color-only/">a11y/no-color-only</a></span></p></li>
+<li class="lib-card lib-pattern" id="board" data-words="status board board page freight event sport admin rows ordered by time state as a word and a shape late and changed rows marked time of the last update" lang="en"><h3>Status board</h3><ol><li>Rows ordered by time</li><li>State as a word and a shape</li><li>Late and changed rows marked</li><li>Time of the last update</li></ol>
+<p>It is read from three metres.</p><p><b>Avoid:</b> Pages that turn by themselves.</p><p><b>Check:</b> Can a late row be found in a black-and-white print?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Status board. Parts, in this order:
+1. Rows ordered by time
+2. State as a word and a shape
+3. Late and changed rows marked
+4. Time of the last update
+Why: It is read from three metres.
+Avoid: Pages that turn by themselves.
+Check: Can a late row be found in a black-and-white print?" aria-label="Kopiuj: Status board" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/no-color-only/">a11y/no-color-only</a>, <a href="/pl/rules/a11y/pause-auto-motion/">a11y/pause-auto-motion</a></span></p></li>
+<li class="lib-card lib-pattern" id="trace" data-words="trace of a request trace section devtool total time steps as bars on one time axis the slowest step marked input and output of a step" lang="en"><h3>Trace of a request</h3><ol><li>Total time</li><li>Steps as bars on one time axis</li><li>The slowest step marked</li><li>Input and output of a step</li></ol>
+<p>Length is time, so the slow part is seen before it is read.</p><p><b>Avoid:</b> A list of durations without a common axis.</p><p><b>Check:</b> Is the cause visible without opening a step?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Trace of a request. Parts, in this order:
+1. Total time
+2. Steps as bars on one time axis
+3. The slowest step marked
+4. Input and output of a step
+Why: Length is time, so the slow part is seen before it is read.
+Avoid: A list of durations without a common axis.
+Check: Is the cause visible without opening a step?" aria-label="Kopiuj: Trace of a request" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/chart-alternative/">a11y/chart-alternative</a></span></p></li>
+<li class="lib-card lib-pattern" id="plan-and-facts" data-words="plan with facts plan-and-facts section property stay floor plan with sizes area, floor, year, energy class price and monthly costs what is not included" lang="en"><h3>Plan with facts</h3><ol><li>Floor plan with sizes</li><li>Area, floor, year, energy class</li><li>Price and monthly costs</li><li>What is not included</li></ol>
+<p>A plan answers more than twenty pictures.</p><p><b>Avoid:</b> Pictures from corners with a wide lens.</p><p><b>Check:</b> Can a buyer tell if their table fits?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Plan with facts. Parts, in this order:
+1. Floor plan with sizes
+2. Area, floor, year, energy class
+3. Price and monthly costs
+4. What is not included
+Why: A plan answers more than twenty pictures.
+Avoid: Pictures from corners with a wide lens.
+Check: Can a buyer tell if their table fits?" aria-label="Kopiuj: Plan with facts" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/img-alt/">a11y/img-alt</a></span></p></li>
+<li class="lib-card lib-pattern" id="training-week" data-words="week of training training-week section sport health seven days with planned and done today, large change against last week rest is a plan too" lang="en"><h3>Week of training</h3><ol><li>Seven days with planned and done</li><li>Today, large</li><li>Change against last week</li><li>Rest is a plan too</li></ol>
+<p>A week is the unit people plan in.</p><p><b>Avoid:</b> Rings that punish a day off.</p><p><b>Check:</b> Does a missed day show what to do now?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Week of training. Parts, in this order:
+1. Seven days with planned and done
+2. Today, large
+3. Change against last week
+4. Rest is a plan too
+Why: A week is the unit people plan in.
+Avoid: Rings that punish a day off.
+Check: Does a missed day show what to do now?" aria-label="Kopiuj: Week of training" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/no-color-only/">a11y/no-color-only</a></span></p></li>
+<li class="lib-card lib-pattern" id="episode-list" data-words="episodes episode-list page media editorial course latest, with play title, length, date, one sentence transcript where else to listen" lang="en"><h3>Episodes</h3><ol><li>Latest, with play</li><li>Title, length, date, one sentence</li><li>Transcript</li><li>Where else to listen</li></ol>
+<p>Length decides what fits the bus ride.</p><p><b>Avoid:</b> A player that starts by itself.</p><p><b>Check:</b> Is there a transcript for every episode?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Episodes. Parts, in this order:
+1. Latest, with play
+2. Title, length, date, one sentence
+3. Transcript
+4. Where else to listen
+Why: Length decides what fits the bus ride.
+Avoid: A player that starts by itself.
+Check: Is there a transcript for every episode?" aria-label="Kopiuj: Episodes" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/media-alternative/">a11y/media-alternative</a>, <a href="/pl/rules/a11y/no-autoplay-audio/">a11y/no-autoplay-audio</a></span></p></li>
+<li class="lib-card lib-pattern" id="sign-in" data-words="sign in sign-in page admin money course shop dashboard email and password that a manager can fill passkey forgotten password create an account, as a link" lang="en"><h3>Sign in</h3><ol><li>Email and password that a manager can fill</li><li>Passkey</li><li>Forgotten password</li><li>Create an account, as a link</li></ol>
+<p>The shortest page of the product.</p><p><b>Avoid:</b> Blocking paste, and &quot;wrong data&quot; without saying what to do.</p><p><b>Check:</b> Does a password manager fill it at once?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Sign in. Parts, in this order:
+1. Email and password that a manager can fill
+2. Passkey
+3. Forgotten password
+4. Create an account, as a link
+Why: The shortest page of the product.
+Avoid: Blocking paste, and &quot;wrong data&quot; without saying what to do.
+Check: Does a password manager fill it at once?" aria-label="Kopiuj: Sign in" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/autocomplete-valid/">a11y/autocomplete-valid</a>, <a href="/pl/rules/html/password-autocomplete/">html/password-autocomplete</a></span></p></li>
+<li class="lib-card lib-pattern" id="settings" data-words="settings settings page admin dashboard money media launch groups named like the user thinks each setting with its effect saved at once, or one save per group export and delete account" lang="en"><h3>Settings</h3><ol><li>Groups named like the user thinks</li><li>Each setting with its effect</li><li>Saved at once, or one save per group</li><li>Export and delete account</li></ol>
+<p>Search beats a deep tree.</p><p><b>Avoid:</b> Mixing settings that save at once with some that need a button.</p><p><b>Check:</b> Is it always clear whether a change is saved?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Settings. Parts, in this order:
+1. Groups named like the user thinks
+2. Each setting with its effect
+3. Saved at once, or one save per group
+4. Export and delete account
+Why: Search beats a deep tree.
+Avoid: Mixing settings that save at once with some that need a button.
+Check: Is it always clear whether a change is saved?" aria-label="Kopiuj: Settings" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/confirm-destructive/">ux/confirm-destructive</a></span></p></li>
+<li class="lib-card lib-pattern" id="first-run" data-words="first run first-run section launch admin dashboard devtool one example the user can touch three tasks at most what is ready and what is missing a way to skip" lang="en"><h3>First run</h3><ol><li>One example the user can touch</li><li>Three tasks at most</li><li>What is ready and what is missing</li><li>A way to skip</li></ol>
+<p>An example with data teaches more than a tour.</p><p><b>Avoid:</b> Eight tooltips in a row.</p><p><b>Check:</b> Can it be skipped and found again?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="First run. Parts, in this order:
+1. One example the user can touch
+2. Three tasks at most
+3. What is ready and what is missing
+4. A way to skip
+Why: An example with data teaches more than a tour.
+Avoid: Eight tooltips in a row.
+Check: Can it be skipped and found again?" aria-label="Kopiuj: First run" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/ux/empty-state/">ux/empty-state</a></span></p></li>
+<li class="lib-card lib-pattern" id="site-footer" data-words="footer that works site-footer section shop launch cause civic restaurant event stay editorial property contact with hours what people look for at the end: returns, access, jobs legal links language" lang="en"><h3>Footer that works</h3><ol><li>Contact with hours</li><li>What people look for at the end: returns, access, jobs</li><li>Legal links</li><li>Language</li></ol>
+<p>People scroll down on purpose to find contact and conditions.</p><p><b>Avoid:</b> Forty links in five columns that repeat the menu.</p><p><b>Check:</b> Is there a phone number or an address a person answers?</p>
+<p class="lib-actions" lang="pl"><button type="button" class="copy-button" data-copy-value="Footer that works. Parts, in this order:
+1. Contact with hours
+2. What people look for at the end: returns, access, jobs
+3. Legal links
+4. Language
+Why: People scroll down on purpose to find contact and conditions.
+Avoid: Forty links in five columns that repeat the menu.
+Check: Is there a phone number or an address a person answers?" aria-label="Kopiuj: Footer that works" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj dla agenta</span></button><span>Reguły: <a href="/pl/rules/a11y/landmarks/">a11y/landmarks</a></span></p></li></ul></section>
+<section aria-labelledby="lib-texts"><h2 id="lib-texts">Komunikaty, które coś mówią (32)</h2><ul class="lib-rows"><li data-words="nothing yet empty-first empty message text what will be here how to make the first one" lang="en"><h3>Nothing yet</h3><p class="said">Your visits will appear here. Book the first one.</p><p class="not-said"><b>Not:</b> No data</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Your visits will appear here. Book the first one." aria-label="Kopiuj: Nothing yet" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="nothing found empty-search empty message text what was searched what can be changed a way back" lang="en"><h3>Nothing found</h3><p class="said">No lamps under 40 zł. Remove the price filter or see all lamps.</p><p class="not-said"><b>Not:</b> Oops! Nothing here.</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="No lamps under 40 zł. Remove the price filter or see all lamps." aria-label="Kopiuj: Nothing found" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="all done empty-done empty message text that it is finished when something new comes" lang="en"><h3>All done</h3><p class="said">No open requests. New ones arrive here by themselves.</p><p class="not-said"><b>Not:</b> You have no items.</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="No open requests. New ones arrive here by themselves." aria-label="Kopiuj: All done" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="not allowed empty-no-access empty message text what is behind it who can open it" lang="en"><h3>Not allowed</h3><p class="said">Only the owner sees invoices. Ask Marta for access.</p><p class="not-said"><b>Not:</b> 403</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Only the owner sees invoices. Ask Marta for access." aria-label="Kopiuj: Not allowed" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="field left empty error-field-missing error message text what to enter" lang="en"><h3>Field left empty</h3><p class="said">Enter your date of birth</p><p class="not-said"><b>Not:</b> This field is required</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Enter your date of birth" aria-label="Kopiuj: Field left empty" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="wrong format error-field-format error message text what is expected an example" lang="en"><h3>Wrong format</h3><p class="said">Enter the postcode as 5 digits, like 35-001</p><p class="not-said"><b>Not:</b> Invalid format</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Enter the postcode as 5 digits, like 35-001" aria-label="Kopiuj: Wrong format" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="out of range error-field-range error message text the limit what to do outside it" lang="en"><h3>Out of range</h3><p class="said">Up to 8 guests online. For more, call 17 000 00 00.</p><p class="not-said"><b>Not:</b> Value too high</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Up to 8 guests online. For more, call 17 000 00 00." aria-label="Kopiuj: Out of range" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="several errors error-summary error message text how many a link to each field" lang="en"><h3>Several errors</h3><p class="said">Two answers need a change: Date of visit, Phone number</p><p class="not-said"><b>Not:</b> Please correct the errors below</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Two answers need a change: Date of visit, Phone number" aria-label="Kopiuj: Several errors" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="our fault error-ours error message text what did not happen what is kept what to do" lang="en"><h3>Our fault</h3><p class="said">The order was not sent. Your basket is kept. Try again in a minute.</p><p class="not-said"><b>Not:</b> Something went wrong</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="The order was not sent. Your basket is kept. Try again in a minute." aria-label="Kopiuj: Our fault" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="no connection error-offline error message text the state what still works what happens later" lang="en"><h3>No connection</h3><p class="said">You are offline. You can go on writing; we save when the connection is back.</p><p class="not-said"><b>Not:</b> Network error</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="You are offline. You can go on writing; we save when the connection is back." aria-label="Kopiuj: No connection" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="page is gone error-not-found error message text that the address leads nowhere likely places" lang="en"><h3>Page is gone</h3><p class="said">There is no page at this address. It may have moved: try the timetable or search.</p><p class="not-said"><b>Not:</b> 404! Lost in space?</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="There is no page at this address. It may have moved: try the timetable or search." aria-label="Kopiuj: Page is gone" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="payment refused error-payment error message text no money was taken why, if known another way" lang="en"><h3>Payment refused</h3><p class="said">The bank refused the payment. Nothing was charged. Try another card or pay by transfer.</p><p class="not-said"><b>Not:</b> Transaction failed (code 05)</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="The bank refused the payment. Nothing was charged. Try another card or pay by transfer." aria-label="Kopiuj: Payment refused" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="short wait loading-short loading message text what is being fetched" lang="en"><h3>Short wait</h3><p class="said">Loading free times</p><p class="not-said"><b>Not:</b> Please wait...</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Loading free times" aria-label="Kopiuj: Short wait" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="long wait loading-long loading message text what happens how long whether one may leave" lang="en"><h3>Long wait</h3><p class="said">Making the report, about 2 minutes. You can close this page; we send it by email.</p><p class="not-said"><b>Not:</b> Processing...</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Making the report, about 2 minutes. You can close this page; we send it by email." aria-label="Kopiuj: Long wait" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="it worked success-done success message text what happened what comes next" lang="en"><h3>It worked</h3><p class="said">Visit booked for Tuesday, 14:30. We sent the address to your email.</p><p class="not-said"><b>Not:</b> Success!</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Visit booked for Tuesday, 14:30. We sent the address to your email." aria-label="Kopiuj: It worked" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="done, with a way back success-undo success message text what was done undo" lang="en"><h3>Done, with a way back</h3><p class="said">Invoice archived. Undo</p><p class="not-said"><b>Not:</b> Are you sure you want to archive?</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Invoice archived. Undo" aria-label="Kopiuj: Done, with a way back" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="deleting confirm-delete dialog message text what disappears whether it can come back buttons with verbs" lang="en"><h3>Deleting</h3><p class="said">Delete 3 photos? They cannot be restored. [Delete photos] [Keep them]</p><p class="not-said"><b>Not:</b> Are you sure? [Yes] [No]</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Delete 3 photos? They cannot be restored. [Delete photos] [Keep them]" aria-label="Kopiuj: Deleting" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="it will cost confirm-cost dialog message text the sum when it is charged how to stop" lang="en"><h3>It will cost</h3><p class="said">Pay 48 zł now and every month. Cancel any time in Settings.</p><p class="not-said"><b>Not:</b> Continue to unlock Premium</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Pay 48 zł now and every month. Cancel any time in Settings." aria-label="Kopiuj: It will cost" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="leaving with changes confirm-leave dialog message text what would be lost save first" lang="en"><h3>Leaving with changes</h3><p class="said">Your description is not saved. [Save and leave] [Leave without saving]</p><p class="not-said"><b>Not:</b> Changes you made may not be saved.</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Your description is not saved. [Save and leave] [Leave without saving]" aria-label="Kopiuj: Leaving with changes" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="button button-action control message text a verb its object" lang="en"><h3>Button</h3><p class="said">Book visit</p><p class="not-said"><b>Not:</b> Submit</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Book visit" aria-label="Kopiuj: Button" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="way out button-cancel control message text what is kept" lang="en"><h3>Way out</h3><p class="said">Keep appointment</p><p class="not-said"><b>Not:</b> Cancel (in a window about cancelling)</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Keep appointment" aria-label="Kopiuj: Way out" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="link link-purpose control message text what is behind it" lang="en"><h3>Link</h3><p class="said">See the opening hours in Rzeszów</p><p class="not-said"><b>Not:</b> Click here</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="See the opening hours in Rzeszów" aria-label="Kopiuj: Link" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="field label label-field form message text the thing, as a noun" lang="en"><h3>Field label</h3><p class="said">Email</p><p class="not-said"><b>Not:</b> Please type in your e-mail address below</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Email" aria-label="Kopiuj: Field label" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="why we ask hint-why form message text the use of the answer" lang="en"><h3>Why we ask</h3><p class="said">Phone: only if the doctor is late</p><p class="not-said"><b>Not:</b> Phone*</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Phone: only if the doctor is late" aria-label="Kopiuj: Why we ask" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="optional hint-optional form message text the word" lang="en"><h3>Optional</h3><p class="said">Message (optional)</p><p class="not-said"><b>Not:</b> Fields with * are required</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Message (optional)" aria-label="Kopiuj: Optional" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="consent consent form message text what is sent how often how to stop" lang="en"><h3>Consent</h3><p class="said">Send me new dates, at most once a month. A link in each email ends it.</p><p class="not-said"><b>Not:</b> I agree to receive marketing communication</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Send me new dates, at most once a month. A link in each email ends it." aria-label="Kopiuj: Consent" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="bad news status-late status message text the new fact the reason if known what the reader can do" lang="en"><h3>Bad news</h3><p class="said">Now arriving Thursday, not Wednesday: the ferry did not run. You can change the address.</p><p class="not-said"><b>Not:</b> Your parcel is experiencing delays</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Now arriving Thursday, not Wednesday: the ferry did not run. You can change the address." aria-label="Kopiuj: Bad news" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="how fresh status-time status message text when it was measured" lang="en"><h3>How fresh</h3><p class="said">Updated at 14:05</p><p class="not-said"><b>Not:</b> Live</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Updated at 14:05" aria-label="Kopiuj: How fresh" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="something changed notice-change notice message text what is different since when what to do" lang="en"><h3>Something changed</h3><p class="said">From 1 March visits start 15 minutes earlier. Your booked times stay.</p><p class="not-said"><b>Not:</b> We have updated our service to serve you better</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="From 1 March visits start 15 minutes earlier. Your booked times stay." aria-label="Kopiuj: Something changed" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="heading of a page heading-page page message text what can be done here for whom or where" lang="en"><h3>Heading of a page</h3><p class="said">Book a visit in Rzeszów</p><p class="not-said"><b>Not:</b> Welcome to our website</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="Book a visit in Rzeszów" aria-label="Kopiuj: Heading of a page" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="price price page message text sum with tax per what what is extra" lang="en"><h3>Price</h3><p class="said">320 zł per night for two, breakfast 35 zł</p><p class="not-said"><b>Not:</b> From only 199!</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="320 zł per night for two, breakfast 35 zł" aria-label="Kopiuj: Price" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li>
+<li data-words="numbers of people people page message text the figure what it counts the date" lang="en"><h3>Numbers of people</h3><p class="said">412 members, March 2026</p><p class="not-said"><b>Not:</b> Trusted by thousands</p><p lang="pl"><button type="button" class="copy-button" data-copy-value="412 members, March 2026" aria-label="Kopiuj: Numbers of people" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Kopiuj tekst</span></button></p></li></ul></section>
+<section aria-labelledby="lib-charts"><h2 id="lib-charts">Wykresy i pytania, na które odpowiadają (20)</h2><ul class="lib-rows"><li data-words="one number number chart kpi metric value total" lang="en"><h3>One number</h3><p>How much is it now?</p><p>A single value people know how to judge.</p><p><b>Not:</b> A gauge or a ring.</p></li>
+<li data-words="line line chart trend time series" lang="en"><h3>Line</h3><p>How did it change over time?</p><p>A continuous measure over at least six moments.</p><p><b>Not:</b> An area chart, which suggests a sum.</p></li>
+<li data-words="horizontal bars bar chart compare ranking category top" lang="en"><h3>Horizontal bars</h3><p>Which is larger?</p><p>Names with values, sorted.</p><p><b>Not:</b> A pie.</p></li>
+<li data-words="columns column chart month week period count" lang="en"><h3>Columns</h3><p>How much per period?</p><p>Counts in few, equal periods: months, weekdays.</p><p><b>Not:</b> A line through values that are not continuous.</p></li>
+<li data-words="stacked bar stacked-bar chart part whole composition share" lang="en"><h3>Stacked bar</h3><p>What does the whole consist of, for several wholes?</p><p>Two to four parts whose order has meaning.</p><p><b>Not:</b> Several pies side by side.</p></li>
+<li data-words="one divided bar share-bar chart share percentage budget split" lang="en"><h3>One divided bar</h3><p>What share does each part have?</p><p>Parts of one whole.</p><p><b>Not:</b> A ring chart.</p></li>
+<li data-words="small multiples small-multiples chart compare groups regions panels" lang="en"><h3>Small multiples</h3><p>Do the groups behave alike?</p><p>The same chart for 4 to 20 groups, on the same scale.</p><p><b>Not:</b> Ten lines in one chart.</p></li>
+<li data-words="slope slope chart before after change two" lang="en"><h3>Slope</h3><p>Who rose and who fell between two moments?</p><p>Two moments, up to twelve names.</p><p><b>Not:</b> Two bar charts to compare by eye.</p></li>
+<li data-words="dots with a range dot-range chart range spread percentile latency" lang="en"><h3>Dots with a range</h3><p>How wide is the spread?</p><p>Minimum, middle and maximum per group.</p><p><b>Not:</b> An average alone.</p></li>
+<li data-words="histogram histogram chart distribution frequency response time" lang="en"><h3>Histogram</h3><p>How are the values distributed?</p><p>Many single measurements.</p><p><b>Not:</b> A mean without the shape.</p></li>
+<li data-words="scatter scatter chart correlation relation outlier" lang="en"><h3>Scatter</h3><p>Are two measures related?</p><p>Pairs of values for many things.</p><p><b>Not:</b> Two lines on two axes.</p></li>
+<li data-words="heat map heatmap chart hour weekday density calendar activity" lang="en"><h3>Heat map</h3><p>When or where is it busiest?</p><p>Two orders, such as weekday and hour.</p><p><b>Not:</b> A 3D surface.</p></li>
+<li data-words="waterfall waterfall chart profit budget change cashflow" lang="en"><h3>Waterfall</h3><p>What led from the first sum to the last?</p><p>A start, additions, subtractions and an end.</p><p><b>Not:</b> A stacked bar.</p></li>
+<li data-words="bars on a time axis timeline chart gantt schedule trace shift project" lang="en"><h3>Bars on a time axis</h3><p>What overlaps, and what waits?</p><p>Tasks, requests or shifts with a start and an end.</p><p><b>Not:</b> A list of dates.</p></li>
+<li data-words="bar with a target bullet chart target goal plan progress" lang="en"><h3>Bar with a target</h3><p>Are we where we planned to be?</p><p>One measure with a target and a tolerable range.</p><p><b>Not:</b> A speedometer.</p></li>
+<li data-words="progress progress chart done remaining steps completion" lang="en"><h3>Progress</h3><p>How much is done?</p><p>A task with a known end.</p><p><b>Not:</b> A ring with a per cent inside.</p></li>
+<li data-words="line in a row spark chart sparkline table inline trend" lang="en"><h3>Line in a row</h3><p>Roughly, where is it going?</p><p>A hint in a table with many rows.</p><p><b>Not:</b> A full chart per row.</p></li>
+<li data-words="coloured areas map-areas chart map region choropleth country" lang="en"><h3>Coloured areas</h3><p>Where is the rate higher?</p><p>Rates per area, never raw counts.</p><p><b>Not:</b> A map for data where place does not matter.</p></li>
+<li data-words="points on a map map-points chart map places stores branches location" lang="en"><h3>Points on a map</h3><p>Where are they?</p><p>Places people will visit or manage.</p><p><b>Not:</b> A map as the only way to choose.</p></li>
+<li data-words="a table table chart exact values list lookup" lang="en"><h3>A table</h3><p>What exactly is the value?</p><p>Exact figures, several units, or fewer than about ten values.</p><p><b>Not:</b> A chart that people read back into numbers.</p></li></ul></section>
+</div></div>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-brand-col">
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p>Skille i słownik reguł dla agentów AI, które piszą kod front-endu.</p>
+<p>Darmowy i otwarty, na licencji MIT. Autor: <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
+</div>
+<nav class="footer-nav" aria-label="Więcej">
+<div class="footer-col"><h2>Przewodnik</h2><ul><li><a href="/pl/">Start</a></li><li><a href="/pl/studio/">Studio</a></li><li><a href="/pl/library/">Biblioteka</a></li><li><a href="/pl/check/">Sprawdź kod</a></li><li><a href="/pl/how-it-works/">Jak to działa</a></li><li><a href="/pl/commands/">Polecenia</a></li><li><a href="/pl/guides/">Poradniki</a></li><li><a href="/pl/faq/">Pytania</a></li></ul></div>
+<div class="footer-col"><h2>Słownik</h2><ul><li><a href="/pl/rules/">Wszystkie reguły</a></li><li><a href="/pl/rules/#area-a11y">Dostępność</a></li><li><a href="/pl/rules/#area-design">Projekt wizualny</a></li><li><a href="/pl/rules/#area-ux">Użyteczność (UX)</a></li><li><a href="/pl/rules/#area-perf">Wydajność</a></li><li><a href="/pl/rules/#area-html">HTML</a></li><li><a href="/pl/rules/#area-css">CSS</a></li></ul></div>
+<div class="footer-col"><h2>Skille</h2><ul><li><a href="/pl/skills/">Wszystkie skille</a></li><li><a href="/pl/skills/#sa-foundations">Podstawy</a></li><li><a href="/pl/skills/#sa-design">Projektowanie i UX</a></li><li><a href="/pl/skills/#sa-styling">Style</a></li><li><a href="/pl/skills/#sa-frameworks">Frameworki</a></li><li><a href="/pl/skills/#sa-accessibility">Dostępność</a></li><li><a href="/pl/skills/#sa-performance">Wydajność</a></li></ul></div>
+<div class="footer-col"><h2>Projekt</h2><ul><li><a href="https://github.com/dawidolko/frontend-skills">GitHub</a></li><li><a href="https://github.com/dawidolko/frontend-skills/issues">Zgłoś problem</a></li><li><a href="/pl/about/#licence">Licencja MIT</a></li><li><a href="/pl/about/">O projekcie</a></li><li><a href="https://dawidolko.pl">dawidolko.pl</a></li></ul></div>
+</nav>
+</div>
+<div class="wrap footer-support">
+<section class="sk-support" aria-labelledby="sk-support-lead">
+<p class="sk-support__lead" id="sk-support-lead">Podoba Ci się? Wesprzyj rozwój</p>
+<div class="sk-support__actions">
+<a class="sk-btn" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub Sponsors</span><svg class="sk-heart" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="sk-sr">(otwiera się w nowej karcie)</span></a>
+<a class="sk-btn" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span>Buy Coffee</span><span class="sk-sr">(otwiera się w nowej karcie)</span></a>
+<button type="button" class="sk-btn sk-install" data-pwa-install aria-controls="sk-support-hint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Zainstaluj aplikację</span></button>
+</div>
+<p class="sk-hint" id="sk-support-hint" data-pwa-hint hidden>Na iPhonie lub iPadzie stuknij Udostępnij, a potem „Do ekranu początkowego”.</p>
+</section>
+</div>
+<div class="wrap footer-legal">
+<p>Budowana z WCAG 2.2 AA jako celem. Automatyczne testy wykrywają tylko część problemów.</p>
+<p>Bez ciasteczek, bez analityki, bez zapytań do innych serwisów. Przycisk dostępności zapisuje ustawienia tylko na Twoim urządzeniu.</p>
+</div>
+</footer>
+<p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

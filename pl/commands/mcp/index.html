@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serwer MCP z regułami front-endu i projektowania · Frontend Skills</title>
+<meta name="description" content="mcp daje Claude Code, Codeksowi, Cursorowi i VS Code pięć narzędzi tylko do odczytu: search, explain, audit, contrast i design. Jak je dodać, z prawdziwym wynikiem.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d0d0f">
+<script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="canonical" href="https://skills.dawidolko.pl/pl/commands/mcp/">
+<link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/commands/mcp/">
+<link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/commands/mcp/">
+<link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/commands/mcp/">
+<link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=947baafee4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Frontend Skills">
+<meta property="og:title" content="Serwer MCP z regułami front-endu i projektowania">
+<meta property="og:description" content="mcp daje Claude Code, Codeksowi, Cursorowi i VS Code pięć narzędzi tylko do odczytu: search, explain, audit, contrast i design. Jak je dodać, z prawdziwym wynikiem.">
+<meta property="og:url" content="https://skills.dawidolko.pl/pl/commands/mcp/">
+<meta property="og:image" content="https://skills.dawidolko.pl/og-pl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strona główna Frontend Skills: hasło o skillach front-endowych dla każdego agenta AI, obok terminal z poleceniem init.">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Dawid Olko">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://skills.dawidolko.pl/pl/"},{"@type":"ListItem","position":2,"name":"Polecenia","item":"https://skills.dawidolko.pl/pl/commands/"},{"@type":"ListItem","position":3,"name":"mcp","item":"https://skills.dawidolko.pl/pl/commands/mcp/"}]}</script>
+<script src="/assets/site.js?v=a61464ec90" defer></script>
+<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
+<script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
+<script src="/pwa.js?v=45dedaf083" defer></script>
+<script src="/support/support-button.js?v=481d4a68e0" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+<div class="wrap-wide header-inner">
+<a class="brand" href="/pl/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<nav class="main-nav" aria-label="Główna"><ul><li><a href="/pl/studio/">Studio</a></li><li><a href="/pl/library/">Biblioteka</a></li><li><a href="/pl/check/">Sprawdź kod</a></li><li><a href="/pl/how-it-works/">Jak to działa</a></li><li><a href="/pl/rules/">Reguły</a></li><li><a href="/pl/skills/">Skille</a></li><li><a href="/pl/commands/" class="is-section">Polecenia</a></li><li><a href="/pl/faq/">Pytania</a></li></ul></nav>
+<div class="header-tools">
+<div class="nsup" data-nsup>
+<button type="button" class="nsup__btn" aria-expanded="false" aria-controls="nsup-panel" title="Wesprzyj"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="nsup__label">Wesprzyj</span></button>
+<div class="nsup__panel" id="nsup-panel" hidden>
+<p class="nsup__lead">Podoba Ci się? Wesprzyj rozwój</p>
+<a class="nsup__opt" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span><strong>GitHub Sponsors</strong><small>co miesiąc lub jednorazowo</small></span><span class="nsup__sr">(otwiera się w nowej karcie)</span></a>
+<a class="nsup__opt" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span><strong>Buy Coffee</strong><small>jednorazowo, BLIK lub kartą</small></span><span class="nsup__sr">(otwiera się w nowej karcie)</span></a>
+</div>
+</div>
+<div class="theme-switch" role="group" aria-label="Motyw kolorów" hidden><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Jasny motyw" title="Jasny motyw"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Motyw systemu" title="Motyw systemu"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#system"/></svg></button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Ciemny motyw" title="Ciemny motyw"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg></button></div>
+<a class="lang-switch" href="/commands/mcp/" hreflang="en" lang="en" title="This page in English">English</a>
+<a class="gh-link" href="https://github.com/dawidolko/frontend-skills" aria-label="Kod źródłowy na GitHubie"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#github"/></svg></a>
+</div>
+</div>
+</header>
+<div class="docs wrap-wide">
+<button type="button" class="docs-toggle" popovertarget="docs-nav" aria-controls="docs-nav"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg><span>Przewodnik</span></button>
+<nav id="docs-nav" class="docs-nav" popover aria-label="Przewodnik">
+<div class="docs-nav-head"><span>Przewodnik</span><button type="button" class="docs-close" popovertarget="docs-nav" popovertargetaction="hide" aria-label="Zamknij rozdziały"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div>
+<ul class="side-chapters side-guide"><li><a class="side-link" href="/pl/how-it-works/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg><span>Jak to działa</span></a></li><li><a class="side-link" href="/pl/commands/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg><span>Polecenia</span></a><ul class="side-sub"><li><a href="/pl/commands/init/"><code>init</code></a></li><li><a href="/pl/commands/design/"><code>design</code></a></li><li><a href="/pl/commands/audit/"><code>audit</code></a></li><li><a href="/pl/commands/review/"><code>review</code></a></li><li><a href="/pl/commands/contrast/"><code>contrast</code></a></li><li><a href="/pl/commands/search/"><code>search</code></a></li><li><a href="/pl/commands/explain/"><code>explain</code></a></li><li><a href="/pl/commands/list/"><code>list</code></a></li><li><a href="/pl/commands/learn/"><code>learn</code></a></li><li><a href="/pl/commands/doctor/"><code>doctor</code></a></li><li><a href="/pl/commands/update/"><code>update</code></a></li><li><a href="/pl/commands/uninstall/"><code>uninstall</code></a></li><li><a href="/pl/commands/tokens/"><code>tokens</code></a></li><li><a href="/pl/commands/mcp/" aria-current="page"><code>mcp</code></a></li><li><a href="/pl/commands/new/"><code>new</code></a></li></ul></li><li><a class="side-link" href="/pl/guides/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><span>Poradniki</span></a></li><li><a class="side-link" href="/pl/faq/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>Pytania</span></a></li><li><a class="side-link" href="/pl/about/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gift"/></svg><span>O projekcie</span></a></li></ul>
+<p class="side-cta"><a href="/pl/rules/"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>Wszystkie reguły</a><a href="/pl/skills/"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg>Wszystkie skille</a></p>
+</nav>
+<main id="main" tabindex="-1" class="docs-main">
+<div class="page-head">
+<nav class="breadcrumb" aria-label="Ścieżka nawigacji"><ol><li><a href="/pl/">Start</a></li><li><a href="/pl/commands/">Polecenia</a></li><li><span aria-current="page"><code>mcp</code></span></li></ol></nav>
+<h1>Serwer MCP z regułami front-endu i projektowania</h1>
+<p class="lead">Uruchamia serwer Model Context Protocol: agent może przeszukać reguły i bibliotekę, sprawdzić kod jeszcze przed zapisem, zmierzyć kontrast i zrobić system projektowy.</p>
+</div>
+<div class="command"><pre class="command-text"><code id="cmd-1">npx github:<wbr>dawidolko/<wbr>frontend-skills mcp</code></pre><button type="button" class="copy-button" data-copy="cmd-1" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." aria-label="Skopiuj polecenie" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Skopiuj</span></button></div>
+
+<div lang="en"><h2 id="c-add-it">Add it</h2>
+<p><strong>Claude Code</strong></p>
+<pre data-lang="sh" tabindex="0"><code class="language-sh">claude mcp add frontend-skills -- npx -y github:dawidolko/frontend-skills mcp</code></pre>
+<p>The <a href="https://github.com/dawidolko/frontend-skills/blob/main/docs/plugins.md">plugin</a> brings the server along, so you need only one of the two.</p>
+<p><strong>Codex</strong></p>
+<pre data-lang="sh" tabindex="0"><code class="language-sh">codex mcp add frontend-skills -- npx -y github:dawidolko/frontend-skills mcp</code></pre>
+<p><strong>VS Code</strong></p>
+<pre data-lang="sh" tabindex="0"><code class="language-sh">code --add-mcp '{&quot;name&quot;:&quot;frontend-skills&quot;,&quot;type&quot;:&quot;stdio&quot;,&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;github:dawidolko/frontend-skills&quot;,&quot;mcp&quot;]}'</code></pre>
+<p><strong>Cursor</strong>, in <code>.cursor/mcp.json</code> of the project</p>
+<pre data-lang="json" tabindex="0"><code class="language-json">{ &quot;mcpServers&quot;: { &quot;frontend-skills&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;github:dawidolko/frontend-skills&quot;, &quot;mcp&quot;] } } }</code></pre>
+<p>Any other client that starts a server on standard input and output takes the same command.</p>
+<h2 id="c-the-tools">The tools</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tool, Ask your agent, It gets"><table><thead><tr><th scope="col">Tool</th><th scope="col">Ask your agent</th><th scope="col">It gets</th></tr></thead><tbody><tr><td><code>search</code></td><td>&quot;which rules are there for dialogs?&quot;</td><td>ids and titles of rules, skills, palettes, type pairings, patterns</td></tr><tr><td><code>explain</code></td><td>&quot;why is that a problem?&quot;</td><td>why, fix, examples, WCAG criteria and sources of a rule; the values of a palette</td></tr><tr><td><code>audit</code></td><td>&quot;check what you changed&quot;</td><td>rule ids with the fix and <code>file:line</code>, for the project, a folder, changed files, or code that is not saved yet</td></tr><tr><td><code>contrast</code></td><td>&quot;is this grey readable?&quot;</td><td>the ratio and the nearest colour that passes</td></tr><tr><td><code>design</code></td><td>&quot;make a calm look for a clinic&quot;</td><td>a direction with reasons, and the text of <code>DESIGN.md</code>, the tokens, the components and the preview</td></tr></tbody></table></div>
+<p>Every tool is marked as read-only, so a client can run it without asking each time. The agent writes the files; to write a whole design system at once, use <a href="/pl/commands/design/"><code>design</code></a>.</p>
+<h2 id="c-which-project-it-reads">Which project it reads</h2>
+<p>The folder the agent starts the server in. Claude Code names the project itself. If your client starts servers somewhere else, add <code>--cwd &lt;project folder&gt;</code>. A path outside the project is refused, and in a home folder <code>audit</code> answers only for code that is passed to it.</p>
+<h2 id="c-the-protocol">The protocol</h2>
+<p>Messages follow the revision 2026-07-28 of the <a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol</a>, where each request carries its version. Clients that open with <code>initialize</code> (2025-11-25 and older) work too.</p>
+<pre data-lang="text" tabindex="0"><code class="language-text">$ npx github:dawidolko/frontend-skills mcp --help
+Usage: frontend-skills mcp [--cwd &lt;project folder&gt;]
+
+An MCP server with five tools that only read: search, explain, audit, contrast, design. Your agent starts it.
+
+  Claude Code   claude mcp add frontend-skills -- npx -y github:dawidolko/frontend-skills mcp
+  Codex         codex mcp add frontend-skills -- npx -y github:dawidolko/frontend-skills mcp
+  VS Code       code --add-mcp '{&quot;name&quot;:&quot;frontend-skills&quot;,&quot;type&quot;:&quot;stdio&quot;,&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;github:dawidolko/frontend-skills&quot;,&quot;mcp&quot;]}'
+  Cursor        in .cursor/mcp.json: {&quot;mcpServers&quot;:{&quot;frontend-skills&quot;:{&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;github:dawidolko/frontend-skills&quot;,&quot;mcp&quot;]}}}
+
+The project is the folder the agent starts the server in; --cwd names another one.</code></pre></div>
+<p class="source-link"><a href="https://github.com/dawidolko/frontend-skills/blob/main/docs/commands/mcp.md"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#github"/></svg>Ta strona na GitHubie</a></p>
+</main>
+<aside class="docs-outline"><nav aria-labelledby="outline-title"><h2 id="outline-title">Na tej stronie</h2><ol><li><a href="#c-add-it">Add it</a></li><li><a href="#c-the-tools">The tools</a></li><li><a href="#c-which-project-it-reads">Which project it reads</a></li><li><a href="#c-the-protocol">The protocol</a></li></ol></nav></aside>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-brand-col">
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p>Skille i słownik reguł dla agentów AI, które piszą kod front-endu.</p>
+<p>Darmowy i otwarty, na licencji MIT. Autor: <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
+</div>
+<nav class="footer-nav" aria-label="Więcej">
+<div class="footer-col"><h2>Przewodnik</h2><ul><li><a href="/pl/">Start</a></li><li><a href="/pl/studio/">Studio</a></li><li><a href="/pl/library/">Biblioteka</a></li><li><a href="/pl/check/">Sprawdź kod</a></li><li><a href="/pl/how-it-works/">Jak to działa</a></li><li><a href="/pl/commands/">Polecenia</a></li><li><a href="/pl/guides/">Poradniki</a></li><li><a href="/pl/faq/">Pytania</a></li></ul></div>
+<div class="footer-col"><h2>Słownik</h2><ul><li><a href="/pl/rules/">Wszystkie reguły</a></li><li><a href="/pl/rules/#area-a11y">Dostępność</a></li><li><a href="/pl/rules/#area-design">Projekt wizualny</a></li><li><a href="/pl/rules/#area-ux">Użyteczność (UX)</a></li><li><a href="/pl/rules/#area-perf">Wydajność</a></li><li><a href="/pl/rules/#area-html">HTML</a></li><li><a href="/pl/rules/#area-css">CSS</a></li></ul></div>
+<div class="footer-col"><h2>Skille</h2><ul><li><a href="/pl/skills/">Wszystkie skille</a></li><li><a href="/pl/skills/#sa-foundations">Podstawy</a></li><li><a href="/pl/skills/#sa-design">Projektowanie i UX</a></li><li><a href="/pl/skills/#sa-styling">Style</a></li><li><a href="/pl/skills/#sa-frameworks">Frameworki</a></li><li><a href="/pl/skills/#sa-accessibility">Dostępność</a></li><li><a href="/pl/skills/#sa-performance">Wydajność</a></li></ul></div>
+<div class="footer-col"><h2>Projekt</h2><ul><li><a href="https://github.com/dawidolko/frontend-skills">GitHub</a></li><li><a href="https://github.com/dawidolko/frontend-skills/issues">Zgłoś problem</a></li><li><a href="/pl/about/#licence">Licencja MIT</a></li><li><a href="/pl/about/">O projekcie</a></li><li><a href="https://dawidolko.pl">dawidolko.pl</a></li></ul></div>
+</nav>
+</div>
+<div class="wrap footer-support">
+<section class="sk-support" aria-labelledby="sk-support-lead">
+<p class="sk-support__lead" id="sk-support-lead">Podoba Ci się? Wesprzyj rozwój</p>
+<div class="sk-support__actions">
+<a class="sk-btn" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub Sponsors</span><svg class="sk-heart" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="sk-sr">(otwiera się w nowej karcie)</span></a>
+<a class="sk-btn" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span>Buy Coffee</span><span class="sk-sr">(otwiera się w nowej karcie)</span></a>
+<button type="button" class="sk-btn sk-install" data-pwa-install aria-controls="sk-support-hint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Zainstaluj aplikację</span></button>
+</div>
+<p class="sk-hint" id="sk-support-hint" data-pwa-hint hidden>Na iPhonie lub iPadzie stuknij Udostępnij, a potem „Do ekranu początkowego”.</p>
+</section>
+</div>
+<div class="wrap footer-legal">
+<p>Budowana z WCAG 2.2 AA jako celem. Automatyczne testy wykrywają tylko część problemów.</p>
+<p>Bez ciasteczek, bez analityki, bez zapytań do innych serwisów. Przycisk dostępności zapisuje ustawienia tylko na Twoim urządzeniu.</p>
+</div>
+</footer>
+<p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>
