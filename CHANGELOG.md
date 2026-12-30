@@ -16,6 +16,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added
 
+- **`design "<brief>"`** turns one line, such as "clinic booking, calm, for older people", into a design system: a direction with its reasons and two others to choose from, colours for light and dark, a type pairing, spacing, `DESIGN.md` for the agent, CSS variables, tokens as JSON, a Tailwind CSS 4 theme, components for CSS, React or Vue, and a preview page with real content and all its states. It works without a model or a network, the same brief gives the same files, every pair of text and background is measured before a file is written, and a file changed by hand is never replaced.
+- **A design library** behind it, readable with `search` and `explain`: 60 colour systems, 51 type pairings of free fonts whose files were checked for the Polish signs, 24 styles with when not to use them, 44 page and section patterns, 20 chart choices and 32 examples of text for states. See [docs/design-library.md](docs/design-library.md).
 - **Design and UX skills**: `fe-ui-craft`, `fe-typography`, `fe-color-system`, `fe-design-tokens`, `fe-ui-states`, `fe-form-ux`, `fe-navigation`, `fe-search-ux`, `fe-onboarding`, `fe-microcopy`, `fe-data-tables`, `fe-charts`, `fe-dashboards` and `fe-design-review`. They tell the agent to read the project's own screens first and to keep its look.
 - **Component libraries**: `fe-component-libraries` (Base UI, Radix and how to choose), `fe-shadcn`, `fe-bits-ui`, `fe-reka-ui` and `fe-kobalte`, installed only when the project uses them.
 - **Frameworks**: `fe-solid` (Solid 2, with a table for moving from Solid 1) and `fe-qwik`.

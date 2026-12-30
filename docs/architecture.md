@@ -33,6 +33,15 @@ engine/
   parse/css.mjs          rule blocks of CSS, SCSS, Less
   inventory.mjs          what `review` counts: sizes, distances, colours, radii, shadows, layers, durations, signs of a stock look
   browser.mjs            --url: Lighthouse and axe-core in the person's Chrome, fetched on demand
+design/
+  index.mjs              a brief in, a system and its files out; no file access, so the browser can run it too
+  brief.mjs              reads a brief with lists of words: product, moods, audience, colours, in English and Polish
+  system.mjs             scores the library against the reading, takes one direction and says why; sizes and spacing
+  palette.mjs            the roles of a colour system, both themes, and the measured pairs
+  data/*.mjs             the library: palettes, type, styles, patterns, charts, copy
+  library.mjs            the library as entries for `search` and `explain`
+  components.mjs, tokens-json.mjs, guide.mjs, stacks.mjs, preview.mjs   one writer per kind of file
+  scenes.mjs, signatures.mjs   sample content and the one typical picture per kind of product
 rules/<area>/<name>/
   rule.md                the dictionary entry (front matter + Why, Fix, Examples)
   check.mjs              the static check (only when check: static)
@@ -44,7 +53,7 @@ skills/<area>/<skill>/
   scripts/*.mjs          optional, zero dependencies, short output
 fixtures/showcase/        the form of the README, before and after
 fixtures/projects/<name>/ small projects for stack detection, adapters and end-to-end audits
-docs/                    this file, authoring.md, agents.md, tokens.md, roadmap.md, skills-plan.md
+docs/                    this file, authoring.md, agents.md, tokens.md, design-library.md, roadmap.md, skills-plan.md
   commands/<name>.md     a page per command, written by hand; the output blocks are filled by tools/docs.mjs
   skills/<name>.md       a page per skill, generated
   rules.md               every rule by area, generated

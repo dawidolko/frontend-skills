@@ -10,6 +10,8 @@ What the dictionary covers, what it lacked before 1.0.0, and what comes next. Th
 | [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills) | MIT (README) | Composition of components, view transitions in React, writing |
 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Apache-2.0 | One page per platform use case, with Baseline status |
 | [Impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | Design commands and a detector of overused looks |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | A design system from a request, chosen from lists of styles, colours, pairings, charts and page patterns by industry |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | MIT | Art direction before code, reference pictures, a check in the browser |
 | [Unslop](https://github.com/heydamir/unslop) | CC BY 4.0 | A pass over spacing, colour, copy, type, layout and motion |
 | [Anthropic frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | per folder | Choosing a direction before writing CSS |
 | [shadcn/ui skills](https://ui.shadcn.com/docs/skills) | MIT | Working with copied components and a registry |
@@ -21,6 +23,7 @@ What the dictionary covers, what it lacked before 1.0.0, and what comes next. Th
 | Area | What was thin or missing | 1.0.0 |
 | --- | --- | --- |
 | Visual design | Nothing on hierarchy, spacing, type, colour roles or the stock look of generated pages | Five skills, the `design` rules, `review` |
+| A direction | Skills said how to choose one, nothing helped to do it | `design` and the [design library](design-library.md): own data, chosen by a list of words, every colour pair measured |
 | States | Loading, empty, error and success were mentioned inside other skills | `fe-ui-states` and the `ux` rules |
 | UX of forms, search and navigation | Validity and accessibility only | `fe-form-ux`, `fe-search-ux`, `fe-navigation`, `fe-onboarding`, `fe-microcopy` |
 | Component libraries | None, although most new projects start from one | Base UI, Radix, shadcn/ui, Bits UI, Reka UI and Kobalte: five skills, the `ui` rules |

@@ -6,7 +6,7 @@
  * file a person wrote or edited, removes what is no longer planned, and uninstall() removes exactly what is recorded.
  * safeRelative: True when rel is a plain relative path: "/"-separated segments, no "..", ".", backslash,
  * drive or absolute path.
- * unsafe: The absolute path of a planned or recorded file. Refuses anything that could leave the project: a
+ * projectFile: The absolute path of a planned or recorded file. Refuses anything that could leave the project: a
  * path that is not plain, a symbolic link anywhere between the root and the file, or a real path outside the
  * root. A recorded path comes from a file in the repository, so it is treated as untrusted input.
  * planInstall: Builds the plan. options: { root, skills, agents (ids), format }. Returns { ops, dirs,
@@ -39,7 +39,7 @@ export const safeRelative = (rel) => typeof rel === 'string' && SAFE_PATH.test(r
 
 const unsafe = (message) => Object.assign(new Error(message), { code: 'EUNSAFE' })
 
-function abs(root, rel) {
+export function projectFile(root, rel) {
   if (!safeRelative(rel)) throw unsafe(`refusing a path that is not a plain project path: ${JSON.stringify(rel)}`)
   const base = realpathSync(root)
   let cur = base
@@ -125,14 +125,14 @@ export function planInstall({ root, skills, agents, format = 'both', helpers = {
   const hints = []
   for (const a of adapters)
     for (const x of a.extra ? a.extra({ root }) : []) {
-      if (existsSync(abs(root, x.path))) {
-        if (!/CONVENTIONS\.md/.test(readText(abs(root, x.path)) || '')) hints.push(`${a.label}: ${x.hint}`)
+      if (existsSync(projectFile(root, x.path))) {
+        if (!/CONVENTIONS\.md/.test(readText(projectFile(root, x.path)) || '')) hints.push(`${a.label}: ${x.hint}`)
       } else add({ type: 'createOnly', path: x.path, text: x.text, agents: [a.id], what: 'config' })
     }
 
   const notes = adapters.flatMap((a) => a.notes.map((n) => `${a.label}: ${n}`))
   if (adapters.some((a) => a.id === 'cline')) {
-    const cr = abs(root, '.clinerules')
+    const cr = projectFile(root, '.clinerules')
     if (existsSync(cr) && statSync(cr).isFile()) {
       for (let i = ops.length - 1; i >= 0; i--) if (ops[i].path.startsWith('.clinerules/')) ops.splice(i, 1)
     }
@@ -143,7 +143,7 @@ export function planInstall({ root, skills, agents, format = 'both', helpers = {
 export function readRecord(root) {
   let r
   try {
-    r = JSON.parse(readFileSync(abs(root, RECORD), 'utf8'))
+    r = JSON.parse(readFileSync(projectFile(root, RECORD), 'utf8'))
   } catch {
     return null
   }
@@ -156,13 +156,13 @@ export function readRecord(root) {
 }
 
 function writeRecord(root, record) {
-  const file = abs(root, RECORD)
+  const file = projectFile(root, RECORD)
   mkdirSync(path.dirname(file), { recursive: true })
   writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`)
 }
 
 function pruneDirs(root, rel) {
-  let dir = path.dirname(abs(root, rel))
+  let dir = path.dirname(projectFile(root, rel))
   const top = path.resolve(root)
   while (path.resolve(dir) !== top && path.resolve(dir).startsWith(top)) {
     try {
@@ -178,7 +178,7 @@ function pruneDirs(root, rel) {
 function removeEntry(root, rel, entry, dryRun) {
   let file
   try {
-    file = abs(root, rel)
+    file = projectFile(root, rel)
   } catch {
     return 'kept'
   }
@@ -207,7 +207,7 @@ export function applyPlan(root, plan, { dryRun = false, meta = {} } = {}) {
   const files = {}
   const res = { written: [], updated: [], unchanged: [], kept: [], conflicts: [], removed: [] }
   for (const op of plan.ops) {
-    const file = abs(root, op.path)
+    const file = projectFile(root, op.path)
     const current = readText(file)
     const rec = old.files[op.path]
     if (op.type === 'block') {
@@ -264,7 +264,7 @@ export function uninstall(root, { dryRun = false } = {}) {
     if (res.kept.length) writeRecord(root, { ...record, unsafe: undefined, files: Object.fromEntries(res.kept.map((k) => [k, record.files[k]])) })
     else {
       try {
-        unlinkSync(abs(root, RECORD))
+        unlinkSync(projectFile(root, RECORD))
       } catch {
         /* already gone */
       }

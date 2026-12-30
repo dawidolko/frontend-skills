@@ -4,6 +4,7 @@
  * today's date, and a usage error that the dispatcher turns into exit code 2.
  * parseArgs: Parses argv. booleans lists flags that never take a value.
  * confirm: Asks a yes/no question; false when not interactive.
+ * ask: Asks for a line of text; empty when not interactive.
  */
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -60,6 +61,16 @@ export async function choose(question, options, { input = process.stdin, output 
       .map((n) => options[Number(n) - 1])
       .filter(Boolean)
       .map((o) => o.value)
+  } finally {
+    rl.close()
+  }
+}
+
+export async function ask(question, { input = process.stdin, output = process.stdout } = {}) {
+  if (!interactive()) return ''
+  const rl = createInterface({ input, output })
+  try {
+    return (await rl.question(`${question} `)).trim()
   } finally {
     rl.close()
   }

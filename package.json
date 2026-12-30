@@ -17,6 +17,7 @@
   "files": [
     "cli",
     "engine",
+    "design",
     "adapters",
     "rules",
     "skills"

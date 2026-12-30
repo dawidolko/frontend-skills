@@ -12,10 +12,11 @@ const COMMANDS = {
   init: 'Detect the stack and the agents, install the matching skills, write the profile, run the first audit.',
   audit: 'Check the source against the rules (with --url, a running page too) and write the report.',
   review: 'Take stock of the look: sizes, distances, colours, stock habits, design rules.',
+  design: 'From a short brief to a design system: colours, type, tokens, DESIGN.md for the agent and a preview page.',
   learn: 'Refresh the profile after the stack changed, or record a confirmed lesson.',
   list: 'List the skills that fit this project (--all for every skill, --rules for the dictionary).',
-  search: 'Find rules and skills by words.',
-  explain: 'Explain a rule (why, fix, examples, sources) or a skill.',
+  search: 'Find rules, skills and parts of the design library by words.',
+  explain: 'Explain a rule (why, fix, examples, sources), a skill or a part of the design library.',
   contrast: 'The contrast ratio of two colours and the nearest pair that passes.',
   doctor: 'Check that every agent has its files and that they are current.',
   update: 'Re-install the recorded selection from this version.',
@@ -52,7 +53,7 @@ async function main(argv) {
     process.stdout.write(`${version()}\n`)
     return 0
   }
-  if (!(name in COMMANDS)) throw new UsageError(`unknown command "${printable(name)}". Run with --help.`)
+  if (!Object.hasOwn(COMMANDS, name)) throw new UsageError(`unknown command "${printable(name)}". Run with --help.`)
   const mod = await import(`./commands/${name}.mjs`)
   return mod.default(rest)
 }

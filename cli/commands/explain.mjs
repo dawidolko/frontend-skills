@@ -1,9 +1,10 @@
 /*
- * `explain <rule id | skill name> [--json]`: prints a rule from the dictionary (title, severity, check kind, WCAG criteria, why,
+ * `explain <rule id | skill name | library id> [--json]`: prints a rule from the dictionary (title, severity, check kind, WCAG criteria, why,
  * fix, examples, sources, owning skill). Inside a project, placeholders name the project's own helpers. A deprecated
  * id is followed to the rule that replaced it. With the name of a skill it prints what the skill is for, its rules
- * section and the rules it teaches.
+ * section and the rules it teaches; with a part of the design library (palette/spruce-paper) what it is for and its values.
  */
+import { details, ENTRIES, entry } from '../../design/library.mjs'
 import { findRule, loadRules, loadSkills } from '../lib/catalog.mjs'
 import { fillHelpers } from '../lib/conventions.mjs'
 import { parseArgs, rootOf, UsageError } from '../lib/io.mjs'
@@ -28,7 +29,7 @@ export default async function explain(argv) {
   const id = args._[0]
   if (args.help || !id) {
     if (!id && !args.help) throw new UsageError('name a rule or a skill, for example: explain a11y/img-alt (find one with: search alt text)')
-    out('Usage: frontend-skills explain <rule id | skill name> [--json]')
+    out('Usage: frontend-skills explain <rule id | skill name | library id> [--json]')
     return 0
   }
   const rules = loadRules()
@@ -37,10 +38,19 @@ export default async function explain(argv) {
     explainSkill(skill, rules, { asJson: args.json, out })
     return 0
   }
+  const part = entry(id)
+  if (part) {
+    const parts = details(part)
+    if (args.json) out(json({ id: part.id, name: part.name, ...Object.fromEntries(parts.map(([k, v]) => [k, v])) }))
+    else out([`${part.id}  ${part.name}`, ...parts.map(([k, v]) => `\n${k}\n${v}`)].join('\n'))
+    return 0
+  }
   const found = findRule(rules, id)
   if (!found) {
-    const near = rules.filter((r) => r.id.includes(id.split('/').pop())).map((r) => r.id)
-    throw new UsageError(`no rule or skill "${printable(id)}"${near.length ? `; did you mean ${near.slice(0, 5).join(', ')}?` : '; try: search <words>'}`)
+    const near = [...rules, ...ENTRIES].filter((r) => r.id.includes(id.split('/').pop())).map((r) => r.id)
+    throw new UsageError(
+      `no rule, skill or part of the library "${printable(id)}"${near.length ? `; did you mean ${near.slice(0, 5).join(', ')}?` : '; try: search <words>'}`
+    )
   }
   const r = found.rule
   const fill = (t) => fillHelpers(t, readProfile(rootOf(args))?.helpers || {})

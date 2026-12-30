@@ -57,8 +57,36 @@ Checked by
   design/colour-roles              manual  Each colour has a job; the accent marks what can be pressed, status colours mark status.
 ```
 
+With a part of the [design library](../design-library.md):
+
+<!-- run: explain pattern/slot-picker -->
+```text
+$ npx github:dawidolko/frontend-skills explain pattern/slot-picker
+pattern/slot-picker  Slot picker
+
+Parts, in this order
+1. Who or what the visit is for
+2. Days as a row, with weekday and date
+3. Free times under each day
+4. The next free slot, named in words
+5. What happens after choosing
+
+Why
+People choose a day first and a time second; showing both at once saves a screen.
+
+Avoid
+A month calendar where most days are empty, and times that look free until the last step.
+
+Check
+Can the first free slot be found in five seconds without scrolling?
+
+Rules
+- a11y/target-size
+- ux/current-location
+```
+
 In a project with a profile, the text names your own helpers: `rem-calc()` instead of "the rem function of the project". `--json` prints the same for a script. The names of old rules lead to the rule that replaced them.
 
 ## Exit codes
 
-`0` found, `2` no rule or skill has this name; the message proposes some.
+`0` found, `2` no rule, skill or part has this name; the message proposes some.

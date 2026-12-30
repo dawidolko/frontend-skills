@@ -4,6 +4,7 @@
     "includes": [
       "cli/**/*.mjs",
       "engine/**/*.mjs",
+      "design/**/*.mjs",
       "adapters/**/*.mjs",
       "rules/**/check.mjs",
       "tools/**/*.mjs",
