@@ -308,12 +308,7 @@ export function parseScriptStyles(text, lineOf) {
       i = skip(i)
       const start = i
       if (code[i] === '{') list.push(i)
-      else if (code[i] === '[' && partner.has(i))
-        list.push(
-          ...members(i)
-            .map((m) => m.start)
-            .filter((x) => code[x] === '{')
-        )
+      else if (code[i] === '[' && partner.has(i)) for (const m of members(i)) if (code[m.start] === '{') list.push(m.start)
       while (i < end && code[i] !== ',') {
         if (code[i] === '=' && code[i + 1] === '>') {
           const body = skip(i + 2)
@@ -354,7 +349,7 @@ export function parseScriptStyles(text, lineOf) {
   const readTemplate = (role, tag, t) => {
     const css = cssOf(t)
     const root = role === 'global' ? null : { prelude: role === 'keyframes' ? '@keyframes styles' : role === 'styled' ? tag : '.styles', at: t.start }
-    blocks.push(...parseCss(css, { offset: t.start + 1, lineOf, scss: true, root }).blocks)
+    for (const block of parseCss(css, { offset: t.start + 1, lineOf, scss: true, root }).blocks) blocks.push(block)
     kept.push([t.start + 1, css])
   }
 

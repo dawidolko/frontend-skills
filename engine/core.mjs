@@ -9,7 +9,7 @@
  * LARGEST: The size in bytes above which a file is not read; the audit names such files.
  * styleContext: What a rule for stylesheets sees of a script with styles in it (parse/script-styles.mjs): only those styles. A
  * script is read twice, once by the rules for components and once by the rules for CSS; the latter offer no automatic fix there.
- * A .ts file has no elements, so rules for components see its text only.
+ * A .ts file is given to the rules for components as kind jsx, without elements, so what they look for in the text is found.
  * activeChecks: The checks that apply to this project: not ignored, stack matches, every required helper
  * recorded.
  * runChecks: Runs loaded checks ([{ rule, impl, project }]) over files ([{ path, kind, size }]) read through
@@ -51,7 +51,7 @@ export function fileContext(file, text, profile) {
   }
   return {
     file: file.path,
-    kind: file.kind,
+    kind: file.kind === 'ts' ? 'jsx' : file.kind,
     text,
     profile,
     elements(name) {
@@ -156,7 +156,12 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
       imagesKeepRatio: () => facts.imagesKeepRatio?.() ?? false
     }
     run(Object.assign(fileContext(file, text, profile), shared), own, lines, true)
-    const styles = styling.length ? styleContext(file, text, profile) : null
+    let styles = null
+    try {
+      if (styling.length) styles = styleContext(file, text, profile)
+    } catch (err) {
+      unchecked(file.path, `The styles in this script were not checked: ${err.message}`)
+    }
     if (styles) run(Object.assign(styles, shared), styling, lines, false)
   }
 

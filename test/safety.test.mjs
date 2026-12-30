@@ -194,3 +194,37 @@ test('a check of the whole project that fails is named, and the other checks sti
   assert.match(found[0].message, /^a\/overflow failed: /)
   assert.match(found[1].message, /^a\/broken failed: /)
 })
+
+test('styles in a script are read to the end however many there are, by audit and review', () => {
+  const root = tempDir()
+  writeFileSync(path.join(root, 'a.ts'), `import styled from 'styled-components'\nexport const A = styled.a\`${'b{}'.repeat(200000)}\`\n`)
+  writeFileSync(path.join(root, 'b.ts'), `import { css } from '@emotion/css'\nexport const b = css([${'{},'.repeat(200000)}])\n`)
+  writeFileSync(path.join(root, 'c.html'), '<!doctype html><html lang="en"><head><title>C</title></head><body><img src="a.png"></body></html>')
+  const audit = run(['audit', '--json', '--no-report', '--cwd', root])
+  assert.equal(audit.stderr, '')
+  const { rules } = JSON.parse(audit.stdout)
+  assert.ok(rules['a11y/img-alt'])
+  assert.equal(rules['tooling/check-error'], undefined)
+  const review = run(['review', '--json', '--cwd', root])
+  assert.equal(review.stderr, '')
+  assert.equal(review.code, 0)
+})
+
+test('a script whose styles cannot be read is named, and the other files are still checked', () => {
+  const rule = { id: 'a/css', title: 'found', severity: 'minor', applies: ['css'] }
+  const checks = [{ rule, project: false, impl: { check: (ctx) => ctx.report(1) } }]
+  const files = [
+    { path: 'a.ts', kind: 'ts', size: 1 },
+    { path: 'b.css', kind: 'css', size: 1 }
+  ]
+  const read = (file) => (file === 'a.ts' ? { split: () => [''], toString: () => null.x } : 'a{}')
+  const found = runChecks({ files, read, checks })
+  assert.deepEqual(
+    found.map((f) => [f.id, f.file]),
+    [
+      ['tooling/check-error', 'a.ts'],
+      ['a/css', 'b.css']
+    ]
+  )
+  assert.match(found[0].message, /^The styles in this script were not checked: /)
+})

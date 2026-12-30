@@ -5,9 +5,11 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
+import { loadRules } from '../cli/lib/catalog.mjs'
+import { runAudit } from '../engine/index.mjs'
 import { copyFixture, run, tempDir } from './helpers.mjs'
 
 const json = (r) => JSON.parse(r.stdout)
@@ -144,4 +146,41 @@ test('the CSS rules read styles inside scripts, a .ts file is read, and a file o
   assert.deepEqual(json.rules['security/no-eval'].at, ['b.ts:1'])
   assert.deepEqual(json.unread, ['big.css'])
   assert.match(run(['audit', '--no-report'], { cwd: dir }).stdout, /Not read, over 2 MB \(1 file\): big\.css/)
+})
+
+test('a rule finds the same in a .ts file as in the .js or .tsx file it was written for', async () => {
+  const dir = tempDir()
+  const copies = {
+    'webc/lit-unsafe-html': 'webc',
+    'webc/host-hidden': 'webc',
+    'next/public-env-secret': 'next'
+  }
+  const rules = loadRules().filter((r) => copies[r.id])
+  const files = []
+  for (const rule of rules) {
+    const from = path.join(rule.dir, 'fixtures')
+    const bad = readdirSync(from).find((f) => /^bad.*\.(?:js|jsx|tsx)$/.test(f))
+    const name = `${rule.id.replace('/', '-')}.ts`
+    writeFileSync(path.join(dir, name), readFileSync(path.join(from, bad), 'utf8'))
+    files.push({ path: name, kind: 'ts', size: 1 })
+  }
+  const result = await runAudit({ root: dir, rules, stack: new Set(rules.flatMap((r) => r.stack)), files })
+  for (const id of Object.keys(copies))
+    assert.ok(
+      result.findings.some((f) => f.id === id && f.file === `${id.replace('/', '-')}.ts`),
+      id
+    )
+})
+
+test('server code of SvelteKit is found in .ts files outside the routes too', async () => {
+  const dir = tempDir()
+  const name = 'cart.server.ts'
+  writeFileSync(path.join(dir, name), 'const cart: string[] = []\nexport const add = (id: string) => {\n  cart.push(id)\n}\n')
+  const rules = loadRules().filter((r) => r.id === 'svelte/kit-shared-server-state')
+  const files = [{ path: name, kind: 'ts', size: 1 }]
+  const { findings } = await runAudit({ root: dir, rules, stack: new Set(rules[0].stack), files })
+  assert.deepEqual(
+    findings.map((f) => f.file),
+    [name]
+  )
 })

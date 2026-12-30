@@ -1,6 +1,6 @@
 /*
  * svelte/kit-shared-server-state: a project check over the server modules of a SvelteKit app: the +page.server,
- * +layout.server and +server files next to each route component, src/hooks.server, and any listed .js file whose
+ * +layout.server and +server files next to each route component, src/hooks.server, and any listed .js or .ts file whose
  * name marks it as server code. It reads .js and .ts by path, so TypeScript files are covered. It reports a
  * top-level let that a function reassigns, and a top-level array or object literal that a function pushes to or
  * writes a property of; writes at module level (filling a table in a top-level loop) are not per request. Maps and Sets (often deliberate caches or rate limiters) are left out.
@@ -10,7 +10,7 @@
 import { blank } from '../../js/source.mjs'
 
 const ROUTE = /^(.*\/)?(src\/routes\/(?:.*\/)?)\+(?:page|layout)(?:@[^/]*)?\.svelte$/
-const SERVER_JS = /(?:\.server|\/\+server|\/server\/[^/]+)\.js$/
+const SERVER_CODE = /(?:\.server|\/\+server|\/server\/[^/]+)\.[jt]s$/
 
 const NOT_FUNCTION = /(?:^|[^\w$.])(?:if|for|while|switch|catch|with)\s*$/
 
@@ -56,7 +56,7 @@ function candidates(files) {
       for (const base of ['+page.server', '+layout.server', '+server']) for (const ext of ['.js', '.ts']) out.add(`${dir}${base}${ext}`)
       for (const ext of ['.js', '.ts']) out.add(`${m[1] || ''}src/hooks.server${ext}`)
     }
-    if (f.kind === 'jsx' && SERVER_JS.test(f.path)) out.add(f.path)
+    if (SERVER_CODE.test(f.path)) out.add(f.path)
   }
   return out
 }
