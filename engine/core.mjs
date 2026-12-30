@@ -121,6 +121,16 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
       try {
         impl.check(ctx)
       } catch (err) {
+        if (err instanceof RangeError) {
+          findings.push({
+            id: 'tooling/check-error',
+            severity: 'minor',
+            file: file.path,
+            line: 1,
+            message: 'Not checked: the code is nested too deeply to read.'
+          })
+          break
+        }
         findings.push({ id: 'tooling/check-error', severity: 'minor', file: file.path, line: 1, message: `${rule.id} failed: ${err.message}` })
       }
     }

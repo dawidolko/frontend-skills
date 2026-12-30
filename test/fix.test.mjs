@@ -249,6 +249,15 @@ test('a page built to be slow does not hold up the audit either', () => {
   }
 })
 
+test('code nested too deeply to read is named once, not once per rule', () => {
+  const root = tempDir()
+  writeFileSync(path.join(root, 'package.json'), '{"dependencies":{"react":"19.0.0"}}')
+  writeFileSync(path.join(root, 'a.tsx'), '`${'.repeat(100000))
+  const out = JSON.parse(run(['audit', '--json', '--no-report', '--cwd', root]).stdout)
+  assert.deepEqual(out.rules['tooling/check-error'].at, ['a.tsx:1'])
+  assert.match(out.rules['tooling/check-error'].fix, /^Not checked/)
+})
+
 test('a picture gets its size only where the styles keep its shape', () => {
   const auto = 'height:auto'
   const cases = {
