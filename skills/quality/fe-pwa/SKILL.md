@@ -10,7 +10,7 @@ metadata:
   requires: pwa
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss **/manifest*.json **/*.webmanifest **/sw.* **/service-worker.*"
   rules: "tooling/manifest-complete tooling/sw-update tooling/offline-fallback ux/permission-on-gesture"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Installable web apps

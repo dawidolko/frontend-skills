@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/frontend-report.md **/.frontend-skills/**"
   rules: "tooling/ignore-with-reason tooling/use-project-scripts"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Fix findings

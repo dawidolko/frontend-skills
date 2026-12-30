@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "ux/first-run ux/permission-on-gesture ux/empty-state"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # First run and onboarding

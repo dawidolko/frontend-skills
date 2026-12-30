@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "ux/disabled-submit ux/validation-timing ux/keep-input ux/review-before-submit ux/no-reset-button a11y/paste-allowed a11y/form-errors html/required-select-placeholder"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Form design

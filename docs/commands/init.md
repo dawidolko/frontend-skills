@@ -23,7 +23,7 @@ Usage: frontend-skills init [options]
 <!-- run: init --agents claude --only accessibility,fe-react --dry-run | in: fixtures/projects/react-vite | lines: 22 -->
 ```text
 $ npx github:dawidolko/frontend-skills init --agents claude --only accessibility,fe-react --dry-run
-Stack (frontend-skills 1.0.0):
+Stack (frontend-skills 1.0.1):
   project: react 19.3.1, typescript 7.0.2, tailwind, vitest, testing-library
 
 Agents: Claude Code

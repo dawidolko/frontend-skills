@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/.frontend-skills/** **/package.json"
   rules: "tooling/use-project-scripts"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Learn the project

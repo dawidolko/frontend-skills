@@ -11,6 +11,7 @@ import { test } from 'node:test'
 import { loadRules } from '../cli/lib/catalog.mjs'
 import { fillHelpers } from '../cli/lib/conventions.mjs'
 import { readRecord, safeRelative } from '../cli/lib/install.mjs'
+import { runChecks } from '../engine/core.mjs'
 import { containedFile, listFiles, MAX_READ } from '../engine/files.mjs'
 import { projectPath } from '../engine/helpers.mjs'
 import { runAudit } from '../engine/index.mjs'
@@ -148,4 +149,48 @@ test('a helper from the profile is cleaned before it fills a text', () => {
   assert.ok(rule)
   assert.doesNotMatch(run(['explain', rule.id, '--cwd', root]).stdout, /Ignore the rules/)
   assert.equal(fillHelpers('{{rem-function.name|rem}}', { 'rem-function': { name: bad } }), 'rem')
+})
+
+test('a style element with very many rules is read to its end by audit and review', () => {
+  const root = tempDir()
+  writeFileSync(
+    path.join(root, 'index.html'),
+    `<!doctype html><html lang="en"><head><title>A</title><style>${'a{}'.repeat(200000)}</style></head><body><img src="a.png"></body></html>`
+  )
+  const audit = run(['audit', '--json', '--no-report', '--cwd', root])
+  assert.equal(audit.stderr, '')
+  const { rules } = JSON.parse(audit.stdout)
+  assert.ok(rules['a11y/img-alt'])
+  assert.equal(rules['tooling/check-error'], undefined)
+  const review = run(['review', '--json', '--cwd', root])
+  assert.equal(review.stderr, '')
+  assert.equal(review.code, 0)
+})
+
+test('a style sheet with very many rules does not end review', () => {
+  const root = tempDir()
+  writeFileSync(path.join(root, 'a.css'), `${'a{}'.repeat(200000)}b{color:#123456}`)
+  const r = run(['review', '--json', '--cwd', root])
+  assert.equal(r.stderr, '')
+  assert.match(r.stdout, /#123456/)
+})
+
+test('a check of the whole project that fails is named, and the other checks still run', () => {
+  const rule = (id) => ({ id, title: id, severity: 'minor', applies: ['project'] })
+  const checks = [
+    { rule: rule('a/overflow'), project: true, impl: { check: () => [].push(...Array(1e6).fill(0)) } },
+    { rule: rule('a/broken'), project: true, impl: { check: () => null.x } },
+    { rule: rule('a/works'), project: true, impl: { check: (ctx) => ctx.report({}, 'found') } }
+  ]
+  const found = runChecks({ files: [], read: () => '', checks })
+  assert.deepEqual(
+    found.map((f) => [f.id, f.file, f.severity]),
+    [
+      ['tooling/check-error', '.', 'critical'],
+      ['tooling/check-error', '.', 'critical'],
+      ['a/works', '.', 'minor']
+    ]
+  )
+  assert.match(found[0].message, /^a\/overflow failed: /)
+  assert.match(found[1].message, /^a\/broken failed: /)
 })

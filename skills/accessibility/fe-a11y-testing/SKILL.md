@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "test/keyboard-walkthrough test/axe-per-state"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Accessibility testing

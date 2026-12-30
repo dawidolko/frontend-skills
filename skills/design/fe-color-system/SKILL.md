@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "design/colour-roles a11y/contrast-literal css/color-scheme-dark a11y/no-color-only a11y/non-text-contrast css/light-dark-color-scheme"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Colour system

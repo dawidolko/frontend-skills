@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "design/one-primary design/spacing-scale design/type-scale design/own-direction ux/empty-state"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Design review

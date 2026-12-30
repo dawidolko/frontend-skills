@@ -47,7 +47,7 @@ export function applyEdits(text, groups) {
     const clash = fresh.some((e) => taken.some((t) => e.start < t.end && t.start < e.end) || !(e.start >= 0 && e.end >= e.start && e.end <= text.length))
     if (clash) skipped.push(group)
     else {
-      taken.push(...fresh)
+      for (const e of fresh) taken.push(e)
       done.push(group)
     }
   }
@@ -96,7 +96,8 @@ export function diffOf(text, edits, context = 2) {
       next += text.slice(index, Math.max(index, endOf(c.to)))
       const old = lines.slice(c.from, c.to + 1)
       const fresh = next.split('\n')
-      body.push(...old.map((l) => `-${l}`), ...fresh.map((l) => `+${l}`))
+      for (const l of old) body.push(`-${l}`)
+      for (const l of fresh) body.push(`+${l}`)
       less += old.length
       more += fresh.length
       at = c.to + 1

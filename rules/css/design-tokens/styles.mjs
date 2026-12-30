@@ -39,7 +39,7 @@ export function styleSources(ctx) {
       const blocks = []
       for (const st of m.styles) {
         if (!/^(css|scss|postcss|less)$/i.test(st.lang)) continue
-        blocks.push(...parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks)
+        for (const block of parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks) blocks.push(block)
       }
       out.push({ file: f.path, kind: f.kind, text, lineOf: m.line, blocks })
     }

@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.vue **/*.svelte **/*.astro"
   rules: "css/baseline-check css/nesting-no-concat css/light-dark-color-scheme css/limited-needs-supports css/has-argument css/property-descriptors"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Modern CSS features

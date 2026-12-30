@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "ux/empty-state ux/loading-state ux/error-recovery ux/success-feedback ux/confirm-destructive js/no-native-dialogs a11y/status-message-live a11y/progress-name"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Interface states

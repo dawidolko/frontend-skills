@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "design/one-primary design/spacing-scale design/own-direction design/placeholder-copy design/emoji-icon"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Visual craft

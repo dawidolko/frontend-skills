@@ -10,7 +10,7 @@ metadata:
   requires: "react vue svelte angular next nuxt"
   globs: "**/*.js **/*.jsx **/*.ts **/*.tsx **/*.vue **/*.svelte"
   rules: "state/server-state-cache state/query-key-deps state/query-object-syntax state/query-client-stable state/query-error-state state/fetch-effect-cleanup state/invalidate-after-mutation js/fetch-check-ok"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Data fetching

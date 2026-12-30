@@ -1,6 +1,6 @@
 {
   "name": "frontend-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Front-end skills and rules for AI coding agents (Claude Code, Codex, Cursor, Copilot, Gemini CLI): accessibility, UI and UX, performance, SEO, React, Vue, Svelte, Angular, Solid, Tailwind, shadcn/ui. One command fits them to your stack and audits your code.",
   "type": "module",
   "license": "MIT",

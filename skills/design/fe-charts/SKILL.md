@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "design/chart-type design/chart-direct-labels a11y/chart-alternative"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Charts

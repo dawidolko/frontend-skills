@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss package.json"
   rules: "perf/budget-in-ci"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Performance budgets

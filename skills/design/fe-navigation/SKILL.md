@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "ux/current-location ux/visible-navigation a11y/nav-label a11y/skip-link"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Navigation

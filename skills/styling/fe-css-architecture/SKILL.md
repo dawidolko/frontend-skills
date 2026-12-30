@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.vue **/*.svelte **/*.astro"
   rules: "css/design-tokens css/no-magic-numbers css/z-index-scale css/rem-helper css/rem-units css/unitless-line-height css/no-important css/no-id-selectors css/icon-from-set css/asset-url css/no-stale-prefixes css/import-first"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # CSS architecture and tokens

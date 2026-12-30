@@ -147,6 +147,6 @@ Write `fs-ignore <rule id>` in a comment on the line or the line above, with the
 
 ## Exit codes
 
-`0` nothing at or above `--fail-on` (default `serious`), `1` something is, `2` a wrong option, `3` the browser tools for `--url` are not available. A file that a rule could not read is a critical finding, `tooling/check-error`, so nothing passes the gate unread. `--lines` and the baseline keep it.
+`0` nothing at or above `--fail-on` (default `serious`), `1` something is, `2` a wrong option, `3` the browser tools for `--url` are not available. A file that a rule could not read, or a check of the whole project that failed, is a critical finding, `tooling/check-error`, so nothing passes the gate unread. `--lines` and the baseline keep it.
 
 Reports are written inside the project and never through a symbolic link of it (exit code `1`). To write a report elsewhere, give an absolute path.

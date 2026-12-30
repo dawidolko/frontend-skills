@@ -4,7 +4,8 @@
  * helpers match, and returns the findings. engine/index.mjs feeds it from disk for the command; the page at
  * skills.dawidolko.pl/check feeds it pasted code in the browser. It must import nothing from Node.js. A finding is
  * dropped when its line or the line above carries "fs-ignore <rule id>", or when the profile ignores the rule.
- * CHECK_ERROR: The id of a finding that says a file was not checked; no filter and no baseline may drop it.
+ * CHECK_ERROR: The id of a finding that says a file was not checked, or that a check of the whole project failed (then the
+ * file is "."); no filter and no baseline may drop it. A check that throws never ends the audit.
  * activeChecks: The checks that apply to this project: not ignored, stack matches, every required helper
  * recorded.
  * runChecks: Runs loaded checks ([{ rule, impl, project }]) over files ([{ path, kind, size }]) read through
@@ -67,7 +68,7 @@ export function fileContext(file, text, profile) {
         css = []
         for (const st of m.styles) {
           if (!/^(css|scss|postcss|less)$/i.test(st.lang)) continue
-          css.push(...parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks)
+          for (const block of parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks) css.push(block)
         }
       }
       return css
@@ -148,7 +149,11 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
         push(rule, at.file || '.', at.line || 1, message, at.file ? read(at.file).split('\n') : null)
       }
     }
-    impl.check(pctx)
+    try {
+      impl.check(pctx)
+    } catch (err) {
+      unchecked('.', `${rule.id} failed: ${err.message}`)
+    }
   }
   return sortFindings(findings)
 }

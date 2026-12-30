@@ -112,13 +112,13 @@ export function takeInventory({ files, read }) {
       found[group].set(value, v)
     }
     const lineOf = lineIndex(text)
-    const blocks = []
-    if (STYLES.has(file.kind)) blocks.push(...parseCss(text, { scss: file.kind !== 'css', lineOf }).blocks)
+    let blocks = []
+    if (STYLES.has(file.kind)) blocks = parseCss(text, { scss: file.kind !== 'css', lineOf }).blocks
     else {
       const m = parseMarkup(text, file.kind)
       for (const st of m.styles)
         if (/^(?:css|scss|postcss|less)$/i.test(st.lang))
-          blocks.push(...parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks)
+          for (const block of parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks) blocks.push(block)
       for (const el of m.elements) {
         const style = el.attrs.get('style')
         if (style && !style.dynamic)

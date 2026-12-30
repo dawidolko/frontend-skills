@@ -2,6 +2,13 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-31
+
+### Fixed
+
+- `audit` and `review` no longer stop with "Maximum call stack size exceeded" on a page whose `<style>` holds a very large number of rules, and `review` no longer does on such a style sheet.
+- A check that reads the whole project and fails is now reported as `tooling/check-error`, like a check of one file. Before, it ended the audit, so nothing was reported at all.
+
 ## [1.0.0] - 2026-12-30
 
 79 skills (52 before) and 379 rules (288 before). The new ones are mostly about what a linter cannot teach: how a screen looks, reads and behaves.

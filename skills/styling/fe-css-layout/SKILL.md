@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.vue **/*.svelte **/*.astro"
   rules: "css/no-float-layout css/no-fixed-height-text css/container-type-size css/container-query-container css/gap-over-margins css/logical-properties css/no-magic-numbers css/grid-areas-shape"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # CSS layout

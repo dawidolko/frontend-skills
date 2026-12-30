@@ -211,7 +211,7 @@ function workspaceDirs(root, pkg) {
       )
   }
   const lerna = readJson(path.join(root, 'lerna.json'))
-  if (Array.isArray(lerna?.packages)) globs.push(...lerna.packages)
+  if (Array.isArray(lerna?.packages)) for (const g of lerna.packages) globs.push(g)
   const tool = pnpm ? 'pnpm' : lerna ? 'lerna' : globs.length ? 'workspaces' : existsSync(path.join(root, 'nx.json')) ? 'nx' : null
   const out = new Set()
   for (const g of globs.filter((x) => !x.startsWith('!'))) {

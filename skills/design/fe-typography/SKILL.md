@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "design/type-scale design/measure design/tiny-text design/line-height a11y/justified-text a11y/font-size-relative"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Typography

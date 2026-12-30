@@ -10,7 +10,7 @@ metadata:
   requires: bits-ui
   globs: "**/*.svelte"
   rules: "ui/bits-child-props ui/dialog-title ui/keep-part-structure"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Bits UI

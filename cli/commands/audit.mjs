@@ -91,7 +91,7 @@ export async function runProjectAudit(
   if (url) {
     const { runBrowserAudit } = await import('../../engine/browser.mjs')
     browser = await runBrowserAudit({ url, rules, yes, log })
-    result.findings.push(...(browser.findings || []))
+    for (const finding of browser.findings || []) result.findings.push(finding)
     sortFindings(result.findings)
   }
   const recorded = baseline ? readBaseline(root) : null

@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/combobox-on-input a11y/popup-button-expanded a11y/option-no-interactive a11y/combobox-keyboard a11y/input-label a11y/status-message-live"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Combobox, listbox and custom select

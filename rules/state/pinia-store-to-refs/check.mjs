@@ -35,8 +35,7 @@ export default {
         const uses = []
         const word = new RegExp(`(?<![\\w$.])${name}(?![\\w$])`, 'g')
         for (const w of f.code.matchAll(word)) if (w.index < f.match.index || w.index >= end) uses.push(/^\s*\(/.test(f.code.slice(w.index + name.length)))
-        uses.push(...templateUses(ctx.text, name))
-        return uses.some((call) => !call)
+        return uses.concat(templateUses(ctx.text, name)).some((call) => !call)
       })
       if (values.length) ctx.report(ctx.lineOf(f.index), `${values.join(', ')} lose reactivity when destructured from the store; use storeToRefs().`)
     }

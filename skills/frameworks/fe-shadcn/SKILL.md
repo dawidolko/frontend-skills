@@ -10,7 +10,7 @@ metadata:
   requires: shadcn
   globs: "**/*.jsx **/*.tsx components.json"
   rules: "ui/icon-button-label ui/dialog-title ui/one-primitive-library design/own-direction"
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # shadcn/ui
