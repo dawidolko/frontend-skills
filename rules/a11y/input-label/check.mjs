@@ -8,7 +8,17 @@ import { staticValue } from '../../../engine/helpers.mjs'
 
 const SKIP_TYPES = new Set(['hidden', 'submit', 'button', 'reset', 'image'])
 
+function fixOf(el) {
+  const name = (staticValue(el, 'placeholder') || '').trim()
+  if (!name) return undefined
+  const id = staticValue(el, 'id') || staticValue(el, 'name') || 'field'
+  return {
+    suggest: `<label ${el.dialect === 'jsx' ? 'htmlFor' : 'for'}="${id}">${name}</label> before it and id="${id}" on it; the placeholder disappears while typing`
+  }
+}
+
 export default {
+  fix: 'suggest',
   check(ctx) {
     const labels = ctx.elements('label')
     const targets = new Set()
@@ -28,7 +38,7 @@ export default {
       if (el.ancestors.includes('label')) continue
       const id = el.attrs.get('id')
       if (id && (id.dynamic || targets.has(id.value) || dynamicFor)) continue
-      ctx.report(el, `<${el.name}${type ? ` type="${type}"` : ''}> has no label; add <label for>, wrap it in <label> or use aria-label.`)
+      ctx.report(el, `<${el.name}${type ? ` type="${type}"` : ''}> has no label; add <label for>, wrap it in <label> or use aria-label.`, fixOf(el))
     }
   }
 }

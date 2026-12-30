@@ -6,7 +6,8 @@
  * nothing else?"), which is what a static check can answer honestly. The indented Sass syntax is not read.
  * parseCss: Parses CSS text. offset is added to every index so embedded <style> blocks report lines of the
  * whole file; lineOf maps an index of the whole file to its line. Returns { blocks } where a block is {
- * prelude, parents, decls: [{ prop, value, important, line }], line, atRule }.
+ * prelude, parents, decls: [{ prop, value, important, line, start, end }], line, open, atRule }; start and end
+ * are the range of a declaration without its semicolon, open is the index after "{".
  * fullSelector: The selector a nested block resolves to, joining "&" with its parents; at-rules are left out.
  */
 
@@ -27,7 +28,8 @@ export function parseCss(text, { offset = 0, lineOf, scss = false } = {}) {
         let value = raw.slice(colon + 1).trim()
         const important = /!\s*important\s*$/i.test(value)
         if (important) value = value.replace(/!\s*important\s*$/i, '').trim()
-        if (/^[-\w$@]+$/.test(prop)) stack[stack.length - 1].decls.push({ prop, value, important, line: line(offset + bufStart) })
+        if (/^[-\w$@]+$/.test(prop))
+          stack[stack.length - 1].decls.push({ prop, value, important, line: line(offset + bufStart), start: offset + bufStart, end: offset + i })
       }
     }
     buf = ''
@@ -68,6 +70,7 @@ export function parseCss(text, { offset = 0, lineOf, scss = false } = {}) {
         parents: stack.map((b) => b.prelude),
         decls: [],
         line: line(offset + start),
+        open: offset + i + 1,
         atRule: prelude.startsWith('@') ? prelude.slice(1).split(/[\s(]/)[0].toLowerCase() : null
       }
       blocks.push(block)

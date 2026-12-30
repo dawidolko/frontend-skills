@@ -7,6 +7,7 @@
  * readerOf: read(path) for the files under a root, each read once, with LF line endings. It answers "" for everything
  * that is not a regular file inside the root, so a path a check took from the project's own source cannot reach
  * another part of the disk.
+ * factsOf: What a check may ask about the disk; see core.mjs.
  * runAudit: Runs the audit. options: { root, rules (from loadRules), profile, stack (Set of detected names),
  * changed (bool), lines (bool: only findings on changed lines, implies changed), base (git ref), scope (a
  * file or folder to limit the audit to), files (override list, for tests) }. Returns { findings, files,
@@ -19,6 +20,7 @@ import { pathToFileURL } from 'node:url'
 import { normalizeText } from '../cli/lib/frontmatter.mjs'
 import { globToRegExp } from '../cli/lib/glob.mjs'
 import { activeChecks, runChecks, sortFindings } from './core.mjs'
+import { imageSize } from './image-size.mjs'
 import { changedFiles, changedLines, containedFile, listFiles } from './files.mjs'
 
 export { sortFindings }
@@ -52,6 +54,31 @@ export function readerOf(root) {
   }
 }
 
+function factsOf(root, files, read, stack) {
+  let ratio = null
+  return {
+    imageSize(file, src) {
+      if (!src || /^(?:[a-z][a-z0-9+.-]*:|\/\/)|[{}$<]/i.test(src)) return null
+      let clean = src.replace(/[?#].*$/, '')
+      try {
+        clean = decodeURIComponent(clean)
+      } catch {
+        return null
+      }
+      const places = clean.startsWith('/')
+        ? ['public', 'static', '.'].map((d) => path.posix.join(d, clean))
+        : [path.posix.join(path.posix.dirname(file), clean)]
+      const found = [...new Set(places.map((p) => containedFile(root, p)).filter(Boolean))]
+      return found.length === 1 ? imageSize(new Uint8Array(readFileSync(found[0]))) : null
+    },
+    imagesKeepRatio() {
+      const auto = /(?:^|[,}/])\s*img\s*(?:,[^{}]*)?\{[^}]*\bheight\s*:\s*auto/m
+      ratio ??= stack.has('tailwind') || files.some((f) => /^(css|scss|less|html)$/.test(f.kind) && f.size < 2e6 && auto.test(read(f.path)))
+      return ratio
+    }
+  }
+}
+
 export async function runAudit({ root, rules, profile = null, stack = new Set(), changed = false, lines = false, base, scope = '', files } = {}) {
   const exclude = (profile?.audit?.exclude || []).map((g) => globToRegExp(g))
   const all = (files || listFiles(root)).filter((f) => !exclude.some((re) => re.test(f.path)))
@@ -59,7 +86,7 @@ export async function runAudit({ root, rules, profile = null, stack = new Set(),
   const only = scope || changedOnly ? (file) => (!scope || file === scope || file.startsWith(`${scope}/`)) && (!changedOnly || changedOnly.has(file)) : null
   const active = activeChecks(await loadChecks(rules), { profile, stack })
   const read = readerOf(root)
-  let findings = runChecks({ files: all, read, checks: active, only, profile, root })
+  let findings = runChecks({ files: all, read, checks: active, only, profile, root, facts: factsOf(root, all, read, stack) })
   const edited = lines && changedOnly ? changedLines(root, base) : null
   if (edited) findings = findings.filter((f) => edited.has(f.file, f.line))
   return {

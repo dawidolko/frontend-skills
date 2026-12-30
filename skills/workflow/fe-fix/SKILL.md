@@ -19,6 +19,7 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 ## Rules
 
+- Commit or stash first, then let `npx github:dawidolko/frontend-skills audit --fix` do what needs no decision; read its diff and decide on the ones it lists.
 - Work from the audit, by rule id: `npx github:dawidolko/frontend-skills audit --json`, then `explain <id>` for the fix and source.
 - Fix the cause in the shared component, layout or token, not each page that uses it.
 - Make the smallest change that fixes the rule; do not refactor or restyle around it.

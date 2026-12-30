@@ -10,7 +10,8 @@
  * read(path), which returns text with LF line endings. only(path), when given, limits the audit to part of
  * the project: file checks run on those files, while project checks still see every file (a token or a
  * container may be defined elsewhere) and report only inside the part. Returns the sorted findings [{ id,
- * severity, file, line, message }].
+ * severity, file, line, message, fix? }], where fix is what a check proposed (engine/fix.mjs). facts answers what only the
+ * disk knows: imageSize(file, src) and imagesKeepRatio(), whether the styles let an image keep its shape when it is scaled.
  */
 import { parseCss } from './parse/css.mjs'
 import { lineIndex, parseMarkup } from './parse/markup.mjs'
@@ -92,13 +93,13 @@ export function activeChecks(checks, { profile = null, stack = new Set() } = {})
   )
 }
 
-export function runChecks({ files, read, checks, only = null, profile = null, root = '.' }) {
+export function runChecks({ files, read, checks, only = null, profile = null, root = '.', facts = {} }) {
   const helpers = profile?.helpers || {}
   const findings = []
-  const push = (rule, file, line, message, lines) => {
+  const push = (rule, file, line, message, lines, fix) => {
     if (only && !only(file)) return
     if (lines && ignoredAt(lines, line, rule.id)) return
-    findings.push({ id: rule.id, severity: rule.severity, file, line, message: message || rule.title })
+    findings.push({ id: rule.id, severity: rule.severity, file, line, message: message || rule.title, ...(fix ? { fix } : {}) })
   }
 
   for (const file of files) {
@@ -110,10 +111,12 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
     const lines = text.split('\n')
     const ctx = makeFileContext(file, text, profile)
     ctx.helpers = helpers
+    ctx.imageSize = (src) => facts.imageSize?.(file.path, src) ?? null
+    ctx.imagesKeepRatio = () => facts.imagesKeepRatio?.() ?? false
     for (const { rule, impl } of fileChecks) {
-      ctx.report = (at, message) => {
+      ctx.report = (at, message, fix) => {
         const line = typeof at === 'number' ? at : at?.line || 1
-        push(rule, file.path, line, message, lines)
+        push(rule, file.path, line, message, lines, fix)
       }
       try {
         impl.check(ctx)

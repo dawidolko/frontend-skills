@@ -18,6 +18,10 @@ Usage: frontend-skills audit [path] [options]
   --sarif <file>      also write the findings as SARIF 2.1.0 (GitHub code scanning, editor viewers)
   --update-baseline   record today's findings in .frontend-skills/baseline.json; later audits report only new ones
   --no-baseline       report the recorded findings too
+  --fix               apply the fixes that need no decision, list the others; files with uncommitted changes are left alone
+  --dry-run           with --fix: show the changes, write nothing
+  --force             with --fix: also change files with uncommitted changes, or without git
+  --lang <tag>        with --fix: the language for pages without lang, for example --lang pl
   --yes               fetch the browser tools without asking (with --url)
 ```
 
@@ -34,6 +38,7 @@ $ npx github:dawidolko/frontend-skills audit
   critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)
   serious  a11y/contrast-literal  2× (first: newsletter.html:9)
   serious  a11y/html-lang  1× (first: newsletter.html:2)
+1 of them can be fixed without a decision: audit --fix (--dry-run shows the changes first).
 Report: frontend-report.md
 Explain a rule: frontend-skills explain a11y/img-alt
 Failed: findings at serious or above.
@@ -51,12 +56,72 @@ Passed: nothing at serious or above.
 
 `frontend-report.md` has every finding with the reason, the fix and the sources. For agents, `--json` prints one entry per rule and nothing twice.
 
+## Let it fix what needs no decision
+
+`--fix` changes the files where one edit is right without knowing more, then audits again. `--dry-run` shows the changes first:
+
+<!-- run: audit --fix --dry-run --force --lang en | in: fixtures/showcase/before -->
+```text
+$ npx github:dawidolko/frontend-skills audit --fix --dry-run --force --lang en
+--- newsletter.html
++++ newsletter.html
+@@ -1,8 +1,8 @@
+ <!doctype html>
+-<html>
++<html lang="en">
+   <head>
+     <meta charset="utf-8">
+     <title>Newsletter</title>
+-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
++    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <style>
+       .field { font-size: 14px; outline: none; }
+
+Would fix 2 findings in 1 file:
+  newsletter.html  a11y/zoom-not-blocked, a11y/html-lang
+Your decision:
+  newsletter.html:17  a11y/input-label  <label for="email">Email</label> before it and id="email" on it; the placeholder disappears while typing
+
+1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+  critical a11y/img-alt  1× (first: newsletter.html:15)
+  critical a11y/input-label  1× (first: newsletter.html:17)
+  critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)
+  serious  a11y/contrast-literal  2× (first: newsletter.html:9)
+  serious  a11y/html-lang  1× (first: newsletter.html:2)
+Report: frontend-report.md
+Explain a rule: frontend-skills explain a11y/img-alt
+Failed: findings at serious or above.
+```
+
+(`--force` is here because the example is a copy outside git.)
+
+A file with uncommitted changes is left alone, so `git diff` afterwards shows only this command's work and `git restore` takes it back. The same holds for a project without git, a symbolic link, a file that is not UTF-8 and a file with mixed line endings. Line endings stay as they are.
+
+| Applied | When |
+| --- | --- |
+| `html/button-type` | `type="submit"` for a button in a form without a handler of its own, which is what it does today; `type="button"` outside a form |
+| `a11y/html-lang` | the page names its language in `og:locale` or `content-language`, or you gave `--lang` |
+| `a11y/lang-valid` | `en_US` becomes `en-US` |
+| `a11y/zoom-not-blocked` | `user-scalable` and `maximum-scale` leave the viewport |
+| `a11y/autocomplete-valid` | a common name has one value in the standard: `zip` becomes `postal-code` |
+| `html/password-autocomplete` | the name of the field says that the password is new or the current one |
+| `perf/img-dimensions` | the size read from the file (PNG, JPEG, GIF, WebP, SVG), when the styles let images keep their shape |
+| `perf/iframe-lazy` | `loading="lazy"` on a known embed |
+| `perf/lcp-image-not-lazy`, `perf/lcp-image-priority` | `loading="lazy"` leaves an image that is marked as high priority |
+| `perf/font-display`, `perf/font-preload-crossorigin` | the missing descriptor, parameter or attribute |
+| `css/no-stale-prefixes` | the standard property is in the same block |
+| `security/window-open-noopener` | nothing uses the window that is returned |
+| `angular/banana-in-box`, `solid/native-attributes`, `test/no-focused-tests` | always |
+
+Everything else that has a likely answer is listed under "Your decision" and not touched: a label made from a placeholder (`a11y/input-label`), `a11y/positive-tabindex`, `html/doctype`, `responsive/viewport-meta`, `html/no-number-for-codes`, `i18n/dir-rtl`, and the cases of the table where the condition does not hold. With `--json` the same is under `fix`.
+
 ## In daily work
 
 ```sh
 npx github:dawidolko/frontend-skills audit src/components        # one folder
 npx github:dawidolko/frontend-skills audit --changed             # the files you changed
 npx github:dawidolko/frontend-skills audit --lines --base main   # only the lines of this branch
+npx github:dawidolko/frontend-skills audit --fix --dry-run       # what it could fix by itself
 npx github:dawidolko/frontend-skills audit --update-baseline     # accept what is there, fail on new findings
 npx github:dawidolko/frontend-skills audit --url http://localhost:5173
 ```

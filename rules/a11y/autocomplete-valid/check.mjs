@@ -3,6 +3,7 @@
  * sequence of tokens from the WHATWG list of autofill field names (with optional section-*, shipping/billing,
  * contact type and webauthn tokens). Bound values are not judged.
  */
+import { attrName, replaceAttr } from '../../../engine/fix.mjs'
 import { literal } from '../../../engine/helpers.mjs'
 
 export const FIELDS = new Set(
@@ -40,14 +41,53 @@ export function validAutocomplete(value) {
   return i === t.length
 }
 
+const MEANT = {
+  firstname: 'given-name',
+  'first-name': 'given-name',
+  lastname: 'family-name',
+  'last-name': 'family-name',
+  surname: 'family-name',
+  fullname: 'name',
+  'full-name': 'name',
+  mail: 'email',
+  'e-mail': 'email',
+  phone: 'tel',
+  telephone: 'tel',
+  'phone-number': 'tel',
+  address: 'street-address',
+  street: 'street-address',
+  city: 'address-level2',
+  state: 'address-level1',
+  zip: 'postal-code',
+  zipcode: 'postal-code',
+  'zip-code': 'postal-code',
+  postcode: 'postal-code',
+  company: 'organization',
+  birthday: 'bday',
+  otp: 'one-time-code',
+  newpassword: 'new-password',
+  currentpassword: 'current-password',
+  false: 'off',
+  none: 'off',
+  nope: 'off',
+  true: 'on'
+}
+
+function fixOf(ctx, el, a, v) {
+  const meant = MEANT[v.trim().toLowerCase()]
+  const fits = el.name === 'form' ? meant === 'on' || meant === 'off' : meant
+  return fits ? { edits: [replaceAttr(a, `${attrName(ctx, el, 'autocomplete')}="${meant}"`)] } : undefined
+}
+
 export default {
+  fix: 'edit',
   check(ctx) {
     for (const el of ctx.elements(['input', 'select', 'textarea', 'form'])) {
       const a = el.attrs.get('autocomplete')
       const v = literal(a)
       if (v === null) continue
       if (el.name === 'form' ? !['on', 'off'].includes(v.trim().toLowerCase()) : !validAutocomplete(v))
-        ctx.report(a.line, `autocomplete="${v}" is not a value from the HTML standard.`)
+        ctx.report(a.line, `autocomplete="${v}" is not a value from the HTML standard.`, fixOf(ctx, el, a, v))
     }
   }
 }

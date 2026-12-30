@@ -35,6 +35,7 @@ What the dictionary covers, what it lacked before 1.0.0, and what comes next. Th
 | Testing | Unit and end-to-end | Visual tests and accessibility tests as skills of their own |
 | Performance budgets | One manual rule | `fe-perf-budgets` |
 | Structured data | Validity of the JSON | Required properties per type |
+| Fixes | Every finding was fixed by hand | `audit --fix` for the findings with one right edit |
 | Finding things | `list` and `explain` with an exact id | `search`, `explain` for skills, a page per command and per skill |
 | Contributing | A long guide, files made by hand | `new rule` and `new skill` |
 
@@ -51,6 +52,5 @@ Ordered by how often the gap would be felt. A date is given only when work has s
 7. **Email templates.** HTML for mail clients follows rules of its own.
 8. **An editor extension.** SARIF viewers show the findings today; a language server would show them while typing.
 9. **Translations of the dictionary.** The site has Polish pages; the rules are in English only.
-10. **Fixes that apply themselves.** `audit --fix` for the findings with one safe edit, such as `type="button"` or `loading="lazy"`.
 
 A wish that is not here belongs in an [issue](https://github.com/dawidolko/frontend-skills/issues).

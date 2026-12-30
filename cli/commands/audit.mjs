@@ -11,16 +11,18 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { buildDirs } from '../../engine/files.mjs'
+import { diffOf } from '../../engine/fix.mjs'
 import { runAudit, sortFindings } from '../../engine/index.mjs'
 import { applyBaseline, BASELINE_PATH, readBaseline, writeBaseline } from '../lib/baseline.mjs'
 import { loadRules, loadSkills, SEVERITIES } from '../lib/catalog.mjs'
 import { detectHelpers, sanitizeHelpers } from '../lib/conventions.mjs'
 import { detectStack } from '../lib/detect.mjs'
+import { isLang, planFixes, writeFixes } from '../lib/fix.mjs'
 import { parseArgs, rootOf, today, UsageError } from '../lib/io.mjs'
 import { matchSkills, readProfile } from '../lib/profile.mjs'
 import { toJson, toMarkdown, toSummary } from '../lib/report.mjs'
 import { toSarif } from '../lib/sarif.mjs'
-import { complain, json, say } from '../lib/text.mjs'
+import { complain, json, printable, say } from '../lib/text.mjs'
 
 const HELP = `Usage: frontend-skills audit [path] [options]
 
@@ -35,6 +37,10 @@ const HELP = `Usage: frontend-skills audit [path] [options]
   --sarif <file>      also write the findings as SARIF 2.1.0 (GitHub code scanning, editor viewers)
   --update-baseline   record today's findings in ${BASELINE_PATH}; later audits report only new ones
   --no-baseline       report the recorded findings too
+  --fix               apply the fixes that need no decision, list the others; files with uncommitted changes are left alone
+  --dry-run           with --fix: show the changes, write nothing
+  --force             with --fix: also change files with uncommitted changes, or without git
+  --lang <tag>        with --fix: the language for pages without lang, for example --lang pl
   --yes               fetch the browser tools without asking (with --url)
 `
 
@@ -103,8 +109,42 @@ export async function runProjectAudit(
   return { ...result, rulesRun: result.rules, rules, helpers, manual, browser, baseline: known, build: buildSummary(root), failOn: effectiveFailOn }
 }
 
+const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`
+
+function tellFixes({ files, suggestions, blocked }, dry) {
+  const n = files.reduce((sum, f) => sum + f.done.length, 0)
+  if (dry)
+    for (const f of files) {
+      say(`--- ${printable(f.file)}\n+++ ${printable(f.file)}`)
+      for (const l of diffOf(f.text, f.edits)) say(l.length > 300 ? `${l.slice(0, 299)}…` : l)
+      say('')
+    }
+  say(n ? `${dry ? 'Would fix' : 'Fixed'} ${plural(n, 'finding')} in ${plural(files.length, 'file')}:` : 'Nothing to fix without a decision.')
+  for (const f of files) {
+    const ids = new Map()
+    for (const d of f.done) ids.set(d.id, (ids.get(d.id) || 0) + 1)
+    say(`  ${printable(f.file)}  ${[...ids].map(([id, count]) => (count > 1 ? `${id} ${count}×` : id)).join(', ')}`)
+    if (f.later) say(`  ${printable(f.file)}  ${plural(f.later, 'finding')} touch a place that was just changed: run the command again`)
+  }
+  for (const b of blocked) {
+    const way = /git|uncommitted/.test(b.why) ? '; commit first, or use --force' : ''
+    say(`Left alone, ${b.why}: ${printable(b.file)} (${plural(b.n, 'finding')}${way})`)
+  }
+  if (suggestions.length) say('Your decision:')
+  for (const s of suggestions.slice(0, 20)) say(`  ${printable(s.file)}:${s.line}  ${s.id}  ${printable(s.text)}`)
+  if (suggestions.length > 20) say(`  … and ${suggestions.length - 20} more (--json lists them)`)
+  say('')
+}
+
+const fixesJson = ({ files, suggestions, blocked }, dry) => ({
+  dryRun: dry,
+  fixed: files.flatMap((f) => f.done.map((d) => ({ id: d.id, at: `${d.file}:${d.line}` }))),
+  suggestions: suggestions.map((s) => ({ id: s.id, at: `${s.file}:${s.line}`, text: s.text })),
+  leftAlone: blocked.map((b) => ({ file: b.file, why: b.why }))
+})
+
 export default async function audit(argv) {
-  const args = parseArgs(argv, ['json', 'changed', 'lines', 'update-baseline', 'yes', 'help'])
+  const args = parseArgs(argv, ['json', 'changed', 'lines', 'update-baseline', 'yes', 'help', 'fix', 'dry-run', 'force'])
   if (args.help) {
     process.stdout.write(HELP)
     return 0
@@ -115,7 +155,10 @@ export default async function audit(argv) {
   if (update && (args._[0] || args.changed || args.lines || args.url))
     throw new UsageError('--update-baseline records the whole project; run it without a path, --changed, --lines or --url')
   if (args.sarif === true) throw new UsageError('--sarif needs a file name, for example --sarif frontend.sarif')
-  const res = await runProjectAudit(root, {
+  for (const only of ['dry-run', 'force', 'lang']) if (args[only] && !args.fix) throw new UsageError(`--${only} works with --fix`)
+  if (args.fix && (update || args.url)) throw new UsageError('--fix works on the source: run it without --url and --update-baseline')
+  if (args.lang !== undefined && !(typeof args.lang === 'string' && isLang(args.lang))) throw new UsageError('--lang needs a language tag such as pl or en-GB')
+  const options = {
     scope: args._[0] || null,
     changed: !!args.changed,
     lines: !!args.lines,
@@ -125,7 +168,14 @@ export default async function audit(argv) {
     url: typeof args.url === 'string' ? args.url : null,
     yes: !!args.yes,
     log
-  })
+  }
+  let res = await runProjectAudit(root, options)
+  const fixes = args.fix ? planFixes(root, res.findings, { lang: args.lang, force: !!args.force }) : null
+  if (fixes?.files.length && !args['dry-run']) {
+    writeFixes(fixes.files)
+    res = await runProjectAudit(root, options)
+  }
+  if (fixes && !args.json) tellFixes(fixes, !!args['dry-run'])
   if (res.browser?.unavailable) {
     complain(`frontend-skills: ${res.browser.unavailable}`)
     return 3
@@ -162,8 +212,12 @@ export default async function audit(argv) {
     const skipped = res.findings.filter((f) => !f.line).length
     if (skipped) log(`${skipped} finding(s) of the running page are not in ${args.sarif}: SARIF results need a file.`)
   }
-  const extra = { ...(res.baseline ? { baseline: res.baseline } : {}), ...(reportPath ? { report: reportPath } : {}) }
+  const extra = {
+    ...(fixes ? { fix: fixesJson(fixes, !!args['dry-run']) } : {}),
+    ...(res.baseline ? { baseline: res.baseline } : {}),
+    ...(reportPath ? { report: reportPath } : {})
+  }
   if (args.json) say(json(toJson({ findings: res.findings, rules: res.rules, failOn: res.failOn, helpers: res.helpers, extra })))
-  else say(toSummary({ findings: res.findings, failOn: res.failOn, reportPath, stats }))
+  else say(toSummary({ findings: res.findings, failOn: res.failOn, reportPath, stats, fixable: fixes ? 0 : res.findings.filter((f) => f.fix?.edits).length }))
   return toJson({ findings: res.findings, rules: res.rules, failOn: res.failOn }).failed ? 1 : 0
 }

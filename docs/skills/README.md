@@ -119,6 +119,6 @@
 | [`fe-audit`](fe-audit.md) | Audit the project | any front end | 83 | 826 |
 | [`fe-component`](fe-component.md) | Build a component | any front end | 84 | 972 |
 | [`fe-design-review`](fe-design-review.md) | Design review | any front end | 76 | 671 |
-| [`fe-fix`](fe-fix.md) | Fix findings | any front end | 90 | 689 |
+| [`fe-fix`](fe-fix.md) | Fix findings | any front end | 90 | 724 |
 | [`fe-learn`](fe-learn.md) | Learn the project | any front end | 80 | 748 |
 | [`fe-review`](fe-review.md) | Review a change | any front end | 80 | 808 |

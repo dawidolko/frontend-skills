@@ -51,6 +51,7 @@ $ npx github:dawidolko/frontend-skills audit
   critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)
   serious  a11y/contrast-literal  2× (first: newsletter.html:9)
   serious  a11y/html-lang  1× (first: newsletter.html:2)
+1 of them can be fixed without a decision: audit --fix (--dry-run shows the changes first).
 Report: frontend-report.md
 Explain a rule: frontend-skills explain a11y/img-alt
 Failed: findings at serious or above.

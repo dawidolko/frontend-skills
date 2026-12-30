@@ -4,6 +4,8 @@
  * id is followed to the rule that replaced it. With the name of a skill it prints what the skill is for, its rules
  * section and the rules it teaches; with a part of the design library (palette/spruce-paper) what it is for and its values.
  */
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { details, ENTRIES, entry } from '../../design/library.mjs'
 import { findRule, loadRules, loadSkills } from '../lib/catalog.mjs'
 import { fillHelpers } from '../lib/conventions.mjs'
@@ -78,6 +80,10 @@ export default async function explain(argv) {
   out(fill(r.title))
   out(`\nWhy\n${fill(r.why)}`)
   out(`\nFix\n${fill(r.fix)}`)
+  if (r.hasCheck) {
+    const { default: impl } = await import(pathToFileURL(path.join(r.dir, 'check.mjs')).href)
+    if (impl.fix) out(`\naudit --fix ${impl.fix === 'edit' ? 'applies it where no decision is needed' : 'proposes a change for you to decide'}.`)
+  }
   if (r.examples) out(`\nExamples\n${r.examples}`)
   out(`\nSources\n${r.sources.map((s) => `- ${s.title}: ${s.url}`).join('\n')}`)
   if (r.requires.length) out(`\nRuns only in projects with: ${r.requires.join(', ')}`)

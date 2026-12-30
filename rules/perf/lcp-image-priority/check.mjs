@@ -4,6 +4,7 @@
  * priority or preload) that also has loading="lazy", and the first <img> of a whole HTML document when it has
  * loading="lazy". Which image is the LCP is only certain on a rendered page; audit --url confirms it.
  */
+import { removeAttr } from '../../../engine/fix.mjs'
 import { isDocument, literal } from '../../../engine/helpers.mjs'
 
 const IMAGE_COMPONENT = /^(Image|Picture|NuxtImg|NuxtPicture|Img)$/
@@ -14,10 +15,14 @@ const marked = (el) =>
   (el.attrs.has('preload') && literal(el.attrs.get('preload')) !== 'false')
 
 export default {
+  fix: 'edit',
   check(ctx) {
     const images = ctx.elements().filter((el) => (!el.component && el.name === 'img') || (el.component && IMAGE_COMPONENT.test(el.name)))
     for (const el of images)
-      if (lazy(el) && marked(el)) ctx.report(el, 'This image is marked as the priority (LCP) image but is lazy-loaded; remove loading="lazy".')
+      if (lazy(el) && marked(el))
+        ctx.report(el, 'This image is marked as the priority (LCP) image but is lazy-loaded; remove loading="lazy".', {
+          edits: [removeAttr(ctx, el.attrs.get('loading'))]
+        })
     if (!isDocument(ctx)) return
     const first = images.find((el) => !el.component && !el.ancestors.includes('noscript') && !el.ancestors.includes('template'))
     if (first && lazy(first) && !marked(first))

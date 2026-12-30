@@ -111,7 +111,24 @@ test('css: nesting, comments, strings, SCSS comments and interpolation', () => {
     ]
   )
   assert.equal(fullSelector(blocks[1]), '.a:focus')
-  assert.deepEqual(blocks[3].decls[0], { prop: 'height', value: '100vh', important: true, line: 8 })
+  const { start, end, ...decl } = blocks[3].decls[0]
+  assert.deepEqual(decl, { prop: 'height', value: '100vh', important: true, line: 8 })
+  assert.equal(css.slice(start, end).trim(), 'height: 100vh !important')
+  assert.equal(css.slice(blocks[3].open - 4, blocks[3].open), '.c {')
+})
+
+test('markup: an attribute knows where its source begins and ends, in every dialect', () => {
+  const at = (text, kind, name) => {
+    const a = parseMarkup(text, kind).elements[0].attrs.get(name)
+    return text.slice(a.start, a.end)
+  }
+  assert.equal(at('<img alt = "a b" src=x>', 'html', 'alt'), 'alt = "a b"')
+  assert.equal(at('<img alt="a" src=x>', 'html', 'src'), 'src=x')
+  assert.equal(at('<input disabled class="a">', 'html', 'disabled'), 'disabled')
+  assert.equal(at('const a = <b className={x ? "a" : "b"} id="c" />', 'jsx', 'class'), 'className={x ? "a" : "b"}')
+  assert.equal(at('const a = <b hidden id="c" />', 'jsx', 'hidden'), 'hidden')
+  assert.equal(at('<a {href} title="{t} x">', 'svelte', 'href'), '{href}')
+  assert.equal(at('<template>\n<a :href="u" id="x">y</a>\n</template>', 'vue', 'href'), ':href="u"')
 })
 
 test('markup: contentStart and end frame the content; JSX in an attribute belongs to the element that receives it', () => {

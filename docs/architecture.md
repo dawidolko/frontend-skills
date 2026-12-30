@@ -28,6 +28,8 @@ engine/
   index.mjs              the runner of the command: reads the project from disk and calls core.mjs
   files.mjs              which files are read and their kind
   helpers.mjs            shared helpers for checks
+  fix.mjs                edits a check can propose, how they are applied, and the diff
+  image-size.mjs         width and height from the bytes of a picture
   colour.mjs             colour maths: contrast, OKLCH, the nearest colour that passes
   parse/markup.mjs       elements and attributes of HTML, JSX, Vue, Svelte, Astro, Angular templates
   parse/css.mjs          rule blocks of CSS, SCSS, Less
@@ -124,7 +126,7 @@ export default {
 }
 ```
 
-File checks receive `ctx.file`, `ctx.kind`, `ctx.helpers` (the profile's helpers), `ctx.text` (LF line endings), `ctx.elements(name?)` (native elements: `{ name, attrs: Map, spread, ancestors, parent, line, index, contentStart, end, component }`; attribute names normalised to HTML: `className` → `class`, `onClick` → `onclick`, `:alt` → `alt`, `(click)` → `onclick`), `ctx.doctype`, `ctx.css()` (blocks: `{ prelude, parents, decls: [{ prop, value, important, line }], line, atRule }`), `ctx.lineOf(index)`, `ctx.profile` (its `projects` are detected even without a profile file, so `majorOf(ctx, 'solid')` from `engine/helpers.mjs` tells the version a file runs on) and `ctx.report(elementOrLine, message?)`. Project checks (`applies: [project]`) receive `ctx.files` (`{ path, kind, size }`), `ctx.read(path)` and `ctx.report({ file, line }, message?)`.
+File checks receive `ctx.file`, `ctx.kind`, `ctx.helpers` (the profile's helpers), `ctx.text` (LF line endings), `ctx.elements(name?)` (native elements: `{ name, attrs: Map, spread, ancestors, parent, line, index, contentStart, end, component }`; attribute names normalised to HTML: `className` → `class`, `onClick` → `onclick`, `:alt` → `alt`, `(click)` → `onclick`), `ctx.doctype`, `ctx.css()` (blocks: `{ prelude, parents, decls: [{ prop, value, important, line }], line, atRule }`), `ctx.lineOf(index)`, `ctx.profile` (its `projects` are detected even without a profile file, so `majorOf(ctx, 'solid')` from `engine/helpers.mjs` tells the version a file runs on) and `ctx.report(elementOrLine, message?, fix?)`. `fix` is for `audit --fix`: `{ edits: [{ start, end, text }] }` when one edit is right without knowing more, `{ suggest: 'text' }` when a person decides; the helpers are in `engine/fix.mjs`, every attribute and declaration knows its range (`start`, `end`), and `ctx.imageSize(src)` and `ctx.imagesKeepRatio()` answer from the disk (null and false in the browser). A check that uses it says `fix: 'edit'` or `fix: 'suggest'` beside `check`, and `test/fix.test.mjs` applies every edit to the fixtures. Project checks (`applies: [project]`) receive `ctx.files` (`{ path, kind, size }`), `ctx.read(path)` and `ctx.report({ file, line }, message?)`.
 
 A check imports nothing from Node.js: the same modules run in the browser on skills.dawidolko.pl/check, bundled with `engine/core.mjs`. A project check always sees every file, also with `--changed` or a path, because a token or a container may be defined in a file that did not change; its findings are then kept only inside the part that was asked for.
 

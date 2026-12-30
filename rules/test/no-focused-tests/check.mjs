@@ -29,10 +29,20 @@ function codeOnly(s) {
 
 const RE = /\b(?:describe|it|test|context|suite)\.only\s*\(|\b(?:fit|fdescribe)\s*\(/g
 
+function fixOf(text, start) {
+  const at = start + text.indexOf('.only')
+  return { edits: [text.includes('.only') ? { start: at, end: at + 5, text: '' } : { start, end: start + 1, text: '' }] }
+}
+
 export default {
+  fix: 'edit',
   check(ctx) {
     const code = codeOnly(ctx.text)
     for (const m of code.matchAll(RE))
-      ctx.report(ctx.lineOf(m.index), `${m[0].replace(/\s*\($/, '')} runs only this test and silently skips the rest; remove it before committing.`)
+      ctx.report(
+        ctx.lineOf(m.index),
+        `${m[0].replace(/\s*\($/, '')} runs only this test and silently skips the rest; remove it before committing.`,
+        fixOf(m[0], m.index)
+      )
   }
 }

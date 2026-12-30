@@ -29,10 +29,25 @@ function codeOnly(s) {
 
 const RE = /\bwindow\.open\(\s*[^,()]+(?:\([^()]*\))?[^,()]*,\s*['"`]_blank['"`]\s*\)/g
 
+function fixOf(code, m) {
+  const before = /(?:^|[;{}>)\n])\s*$/.test(code.slice(0, m.index))
+  const quote = /['"`](?=_blank)/.exec(m[0])[0]
+  const at = m.index + m[0].length - 1
+  const text = `, ${quote}noopener,noreferrer${quote}`
+  return before
+    ? { edits: [{ start: at, end: at, text }] }
+    : { suggest: `${text.slice(2)} as the third argument; window.open then returns null, so check what uses the result` }
+}
+
 export default {
+  fix: 'edit',
   check(ctx) {
     const code = codeOnly(ctx.text)
     for (const m of code.matchAll(RE))
-      ctx.report(ctx.lineOf(m.index), 'window.open(url, "_blank") gives the new page access to window.opener; add "noopener,noreferrer" as the third argument.')
+      ctx.report(
+        ctx.lineOf(m.index),
+        'window.open(url, "_blank") gives the new page access to window.opener; add "noopener,noreferrer" as the third argument.',
+        fixOf(code, m)
+      )
   }
 }

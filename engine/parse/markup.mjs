@@ -12,7 +12,7 @@
  * parseJsx: Parses one JSX element at s[i] === "<"; returns the index after it, or -1 when it is not valid
  * JSX.
  * parseMarkup: Parses a file. kind is one of html, angular, vue, svelte, astro, jsx. Returns { elements,
- * styles, doctype, line } where styles are { start, end, lang } ranges of embedded CSS for the CSS scanner.
+ * styles, doctype, line } where an attribute carries start and end, the range of its whole source, and where styles are { start, end, lang } ranges of embedded CSS for the CSS scanner.
  */
 
 export const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'keygen', 'link', 'meta', 'param', 'source', 'track', 'wbr'])
@@ -112,10 +112,11 @@ class Scan {
     return el
   }
 
-  addAttr(el, raw, value, dynamic, index) {
+  addAttr(el, raw, value, dynamic, index, end) {
     const n = normalizeAttr(raw, el.dialect)
     if (!n.name) return
-    if (!el.attrs.has(n.name)) el.attrs.set(n.name, { name: n.name, raw, value, dynamic: dynamic || n.dynamic, event: n.event, line: this.line(index) })
+    if (!el.attrs.has(n.name))
+      el.attrs.set(n.name, { name: n.name, raw, value, dynamic: dynamic || n.dynamic, event: n.event, line: this.line(index), start: index, end })
   }
 
   skipString(i, q) {
@@ -298,7 +299,7 @@ class Scan {
       let j = i
       while (WS.test(s[j] || '')) j++
       if (s[j] !== '=') {
-        this.addAttr(el, name, '', false, at)
+        this.addAttr(el, name, '', false, at, i)
         continue
       }
       j++
@@ -306,16 +307,16 @@ class Scan {
       if (s[j] === '"' || s[j] === "'") {
         const e = s.indexOf(s[j], j + 1)
         if (e === -1) return -1
-        this.addAttr(el, name, s.slice(j + 1, e), false, at)
+        this.addAttr(el, name, s.slice(j + 1, e), false, at, e + 1)
         i = e + 1
       } else if (s[j] === '{') {
         const e = this.scanJs(j + 1, true, [...stack, el])
-        this.addAttr(el, name, s.slice(j + 1, e - 1).trim(), true, at)
+        this.addAttr(el, name, s.slice(j + 1, e - 1).trim(), true, at, e)
         i = e
       } else if (s[j] === '<') {
         const e = this.parseJsx(j, [...stack, el])
         if (e < 0) return -1
-        this.addAttr(el, name, '', true, at)
+        this.addAttr(el, name, '', true, at, e)
         i = e
       } else return -1
     }
@@ -450,7 +451,7 @@ class Scan {
         const e = this.skipBalanced(i)
         const inner = s.slice(i + 1, e - 1).trim()
         if (inner.startsWith('...')) el.spread = true
-        else if (/^[\w$]+$/.test(inner)) this.addAttr(el, inner, inner, true, i)
+        else if (/^[\w$]+$/.test(inner)) this.addAttr(el, inner, inner, true, i, e)
         i = e
         continue
       }
@@ -465,7 +466,7 @@ class Scan {
       while (j < end && WS.test(s[j])) j++
       if (s[j] !== '=') {
         if ((dialect === 'vue' && (name === 'v-bind' || name === 'v-bind:')) || name === '{...$$restProps}') el.spread = true
-        this.addAttr(el, name, '', false, at)
+        this.addAttr(el, name, '', false, at, i)
         continue
       }
       j++
@@ -490,7 +491,7 @@ class Scan {
         i = k
       }
       if (dialect === 'vue' && (name === 'v-bind' || name === ':')) el.spread = true
-      this.addAttr(el, name, value, dynamic, at)
+      this.addAttr(el, name, value, dynamic, at, i)
     }
     if (VOID.has(el.name)) return i
     if (RAW_TEXT.has(el.name)) {

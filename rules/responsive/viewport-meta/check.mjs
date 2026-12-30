@@ -5,13 +5,17 @@
 import { staticValue } from '../../../engine/helpers.mjs'
 
 export default {
+  fix: 'suggest',
   check(ctx) {
     const all = ctx.elements()
     for (const head of ctx.elements('head')) {
       const inside = all.filter((e) => e.ancestors.includes('head') && e.index > head.index && (head.end === undefined || e.index < head.end))
       if (inside.some((e) => e.component || e.name === 'slot')) continue
       const vp = inside.find((e) => e.name === 'meta' && (staticValue(e, 'name') || '').toLowerCase() === 'viewport')
-      if (!vp) ctx.report(head, 'The document has no viewport meta tag.')
+      if (!vp)
+        ctx.report(head, 'The document has no viewport meta tag.', {
+          suggest: '<meta name="viewport" content="width=device-width, initial-scale=1"> in <head>, then look at the page on a phone'
+        })
       else if (!/width\s*=\s*device-width/i.test(staticValue(vp, 'content') || 'width=device-width'))
         ctx.report(vp, 'The viewport meta tag does not set width=device-width.')
     }

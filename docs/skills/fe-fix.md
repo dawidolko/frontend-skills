@@ -9,11 +9,12 @@ Fixes front-end audit findings by rule id - smallest correct change first, share
 | Area | Workflow |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/frontend-report.md` `**/.frontend-skills/**` |
-| Size (estimated tokens) | 90 always, 689 when used, 814 for the reference |
+| Size (estimated tokens) | 90 always, 724 when used, 814 for the reference |
 | Source | [SKILL.md](../../skills/workflow/fe-fix/SKILL.md), [fixing.md](../../skills/workflow/fe-fix/references/fixing.md) |
 
 ## What it tells the agent
 
+- Commit or stash first, then let `npx github:dawidolko/frontend-skills audit --fix` do what needs no decision; read its diff and decide on the ones it lists.
 - Work from the audit, by rule id: `npx github:dawidolko/frontend-skills audit --json`, then `explain <id>` for the fix and source.
 - Fix the cause in the shared component, layout or token, not each page that uses it.
 - Make the smallest change that fixes the rule; do not refactor or restyle around it.

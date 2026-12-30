@@ -133,7 +133,7 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
   return L.join('\n')
 }
 
-export function toSummary({ findings, failOn, reportPath, stats }) {
+export function toSummary({ findings, failOn, reportPath, stats, fixable = 0 }) {
   const { counts, failed } = summarize(findings, failOn)
   const L = [
     `${stats.files} ${stats.files === 1 ? 'file' : 'files'}, ${stats.rules} rules: ${counts.critical} critical, ${counts.serious} serious, ${counts.moderate} moderate, ${counts.minor} minor.`
@@ -141,6 +141,7 @@ export function toSummary({ findings, failOn, reportPath, stats }) {
   const top = groupByRule(findings).slice(0, 5)
   for (const g of top) L.push(`  ${g.severity.padEnd(8)} ${g.id}  ${g.items.length}× (first: ${printable(loc(g.items[0]))})`)
   if (stats.baseline) L.push(baselineNote(stats.baseline))
+  if (fixable) L.push(`${fixable} of them can be fixed without a decision: audit --fix (--dry-run shows the changes first).`)
   if (reportPath) L.push(`Report: ${printable(reportPath)}`)
   if (top.length) L.push(`Explain a rule: frontend-skills explain ${top[0].id}`)
   L.push(failOn === 'none' ? 'No threshold (--fail-on none).' : failed ? `Failed: findings at ${failOn} or above.` : `Passed: nothing at ${failOn} or above.`)
