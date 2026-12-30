@@ -11,7 +11,6 @@ Lipowa Clinic: Quiet care, in Spruce paper, set in Every letter different
   type     Letters that are easy to mix up (I, l, 1, O, 0) have different shapes, which matters most to people with low vision.
   reading  For older or low-vision readers: text from 20 px, controls from 52 px, and 7:1 contrast for running text (WCAG AAA) instead of 4.5:1.
   contrast 80 pairs of text and background measured in light and dark, all pass level AAA; the closest is 7.06:1 where 7:1 is needed
-  note     Not used from the brief: booking
 
 Directions (take another with --pick):
   1 * Quiet care, Spruce paper, Every letter different                 style/quiet-care palette/spruce-paper type/hyperlegible
@@ -20,7 +19,6 @@ Directions (take another with --pick):
 
 Wrote 6 files: design-system/DESIGN.md, design-system/tokens.css, design-system/components.css, design-system/theme.css, design-system/tokens.json, design-system/preview.html
 Open design-system/preview.html in a browser, and tell your agent to read design-system/DESIGN.md before it builds a page.
-```text
 ```
 
 Words the command did not understand are listed, so you see what had no effect. Without a brief it asks three questions on a terminal; in a script it stops with exit code 2.

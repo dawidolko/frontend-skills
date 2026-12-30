@@ -10,11 +10,12 @@
  */
 export const PRODUCTS = {
   health:
-    'clinic doctor dentist dental hospital medical health patient therap physio pharmac vet veterinar nurse psycholog przychodni lekarz dentyst stomatolog szpital medycz zdrow pacjent terapi fizjo gabinet aptek weterynar psycholog',
+    'clinic doctor dentist dental hospital medical health patient therap physio pharmac vet veterinar nurse psycholog przychodni lekarz dentyst stomatolog szpital medycz zdrow pacjent terapi fizjo gabinet aptek weterynar psycholog ~booking ~appointment ~visit ~rezerwac ~wizyt',
   restaurant:
     'restaurant cafe coffee bakery bistro pizzeria pizza bar ~menu food ~kitchen catering brewery restaurac kawiarni piekarni jedzeni kuchni bistro browar kebab',
   stay: 'hotel hostel guesthouse cabin lodge apartment-rental holiday vacation travel ~trip ~tour camping stay hotelow nocleg pensjonat domek wakacj podroz wycieczk agroturyst kemping',
-  property: 'property real-estate estate realtor flat ~apartment ~house mortgage-broker developer-homes nieruchomos mieszkani ~dom osiedl deweloper',
+  property:
+    'property real-estate estate realtor flat ~apartment ~house mortgage-broker developer-homes nieruchomos mieszkani ~dom osiedl deweloper ~rent ~wynaj',
   money:
     'bank finance financial budget invoice accounting insurance invest payment loan tax wallet expense ksiegow finans budzet faktur ubezpiecz podat kredyt wydatk portfel',
   course:
@@ -30,10 +31,11 @@ export const PRODUCTS = {
   docs: 'documentation docs manual reference handbook knowledge-base wiki guide-for-developers dokumentac podrecznik instrukc baza-wiedzy',
   devtool:
     'developer programmer tracing debugg profiler devtool ~api sdk cli terminal deploy monitoring log observability database hosting open-source programist narzedzi-dla-programist baza-danych',
-  dashboard: 'dashboard analytics ~metric ~report ~statistic insight kpi monitoring-panel pulpit analityk statystyk raport wskaznik',
+  dashboard:
+    'dashboard analytics ~metric ~report ~statistic insight kpi monitoring-panel pulpit analityk statystyk raport wskaznik ~panel ~sprzedaz ~sales ~trading ~kokpit',
   admin: 'admin back-office crm erp inventory internal-tool backoffice ~staff ticketing helpdesk hr magazyn-towar zaplecz panel-administ kadr zgloszeni',
   freight:
-    'logistics freight shipping transport delivery courier warehouse fleet truck ~tracking spedyc logistyk transport dostaw kurier flot ciezarow przesylk',
+    'logistics freight shipping transport delivery courier warehouse fleet truck ~tracking spedyc logistyk transport dostaw kurier flot ciezarow przesylk ~dispatch',
   shop: 'shop store ecommerce e-commerce ~product cart fashion furniture jewel ceramic clothes sklep produkt koszyk mod mebl bizuter ceramik ubran',
   launch:
     'landing ~startup saas ~planning ~planner ~schedul ~shift ~rota ~planowani ~grafik ~app ~launch waitlist ~software ~tool ~platform ~mobile-app ~start-up ~aplikac ~oprogramowani ~platform premier'
@@ -147,7 +149,7 @@ const plain = (text) =>
 
 const NOT = new Set(['not', 'no', 'without', 'never', 'avoid', 'nie', 'bez', 'non'])
 const SMALL = new Set(
-  'a an the and or for of with in on to by at as is it that this very really more most we our their from i w z na dla do o oraz lub ze jest ma byc sie jako bardzo people person ludzi osob website site page web strona witryna'.split(
+  'a an the and or for of with in on to by at as is it that this very really more most we our their from i w z na dla do o oraz lub ze jest ma byc sie jako bardzo people person ludzi osob company firm firma firmy website site page web strona witryna'.split(
     ' '
   )
 )
