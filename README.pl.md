@@ -2,16 +2,22 @@
   <a href="https://skills.dawidolko.pl/pl/"><img src="docs/media/banner.svg" alt="Frontend Skills: dopasowuje dostępny, responsywny i szybki front-end do Twojego stosu, dla każdego agenta kodującego" width="100%"></a>
 </p>
 
+<h1 align="center">Frontend Skills dla agentów AI</h1>
+
 <p align="center">
-  <strong>Jedna komenda poznaje Twój projekt front-endowy, instaluje pasujące skille w każdym agencie, którego używasz, i mówi, co poprawić: z regułą, linią i źródłem.</strong>
+  <strong>Claude Code, Codex, Cursor, Copilot, Gemini CLI i 12 innych agentów poznaje Twój projekt, buduje dostępne, spójne i szybkie interfejsy i sprawdza własną pracę: z regułą, linią i źródłem.</strong>
 </p>
+
+```sh
+npx github:dawidolko/frontend-skills init
+```
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-8a00ad" alt="Licencja: MIT"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-8a00ad" alt="Node.js 20 lub nowszy">
   <img src="https://img.shields.io/badge/zale%C5%BCno%C5%9Bci-0-8a00ad" alt="Zależności w działaniu: 0">
-  <a href="https://skills.dawidolko.pl/pl/skills/"><img src="https://img.shields.io/badge/skille-52-2a1733" alt="52 skille"></a>
-  <a href="https://skills.dawidolko.pl/pl/rules/"><img src="https://img.shields.io/badge/regu%C5%82y-288-2a1733" alt="288 reguł"></a>
+  <a href="https://skills.dawidolko.pl/pl/skills/"><img src="https://img.shields.io/badge/skille-79-2a1733" alt="79 skilli"></a>
+  <a href="https://skills.dawidolko.pl/pl/rules/"><img src="https://img.shields.io/badge/regu%C5%82y-379-2a1733" alt="379 reguł"></a>
   <a href="#obsługiwani-agenci"><img src="https://img.shields.io/badge/agenci-17-2a1733" alt="17 agentów kodujących"></a>
 </p>
 
@@ -19,15 +25,65 @@
   <a href="https://skills.dawidolko.pl/pl/"><b>Strona</b></a> ·
   <a href="https://skills.dawidolko.pl/pl/check/"><b>Sprawdź kod w przeglądarce</b></a> ·
   <a href="https://skills.dawidolko.pl/pl/rules/"><b>Słownik reguł</b></a> ·
+  <a href="docs/commands/README.md">Komendy</a> ·
   <a href="https://skills.dawidolko.pl/pl/how-it-works/">Jak to działa</a> ·
   <a href="README.md">English</a>
 </p>
 
 ---
 
-Frontend Skills to darmowy, otwarty słownik **skilli** (instrukcji, które agent kodujący wczytuje, gdy ich potrzebuje) i **reguł** (każda w jednym zdaniu, ze stałym identyfikatorem, wagą i publicznym źródłem) dla HTML, CSS, JavaScriptu i frameworków na nich zbudowanych. Komenda dopasowuje ten słownik do Twojego projektu: czyta stos, instaluje tylko to, co pasuje, w formacie, który czyta każdy z Twoich agentów, i sprawdza kod źródłowy, żebyś Ty i Twój agent wiedzieli, co zmienić.
+**Przed.** Zwykły formularz, jaki pisze generator ([cały plik](fixtures/showcase/before/newsletter.html)):
 
-Pomaga pracować w kierunku WCAG 2.2 AA, dobrych wyników w Lighthouse i układów, które trzymają się od 320 px w górę. Automatyczne testy znajdują tylko część problemów; raport mówi, które części wymagają człowieka.
+```html
+<img src="workshop.jpg">
+<input class="field" type="email" name="email" placeholder="Email">
+<p class="hint">One letter a month.</p>                              <!-- #9ca3af on white, 11px -->
+<div class="send" onclick="this.closest('form').submit()">Submit</div>
+<p>Read our <a href="/privacy">here</a>.</p>
+```
+
+<!-- run: audit | in: fixtures/showcase/before -->
+```text
+$ npx github:dawidolko/frontend-skills audit
+1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+  critical a11y/img-alt  1× (first: newsletter.html:15)
+  critical a11y/input-label  1× (first: newsletter.html:17)
+  critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)
+  serious  a11y/contrast-literal  2× (first: newsletter.html:9)
+  serious  a11y/html-lang  1× (first: newsletter.html:2)
+Report: frontend-report.md
+Explain a rule: frontend-skills explain a11y/img-alt
+Failed: findings at serious or above.
+```
+
+**Po.** Ten sam formularz po poprawkach ([cały plik](fixtures/showcase/after/newsletter.html)):
+
+```html
+<img src="workshop.jpg" alt="Two people repair a wooden chair" width="640" height="400">
+<label for="email">Email</label>
+<input class="field" id="email" type="email" name="email" autocomplete="email" aria-describedby="hint" required>
+<p class="hint" id="hint">One letter a month.</p>                    <!-- #4b5563 on white, 14px -->
+<button class="send" type="submit">Send me the letter</button>
+<p>Read our <a href="/privacy">privacy notice</a>.</p>
+```
+
+<!-- run: audit | in: fixtures/showcase/after -->
+```text
+$ npx github:dawidolko/frontend-skills audit
+1 file, 155 rules: 0 critical, 0 serious, 0 moderate, 0 minor.
+Report: frontend-report.md
+Passed: nothing at serious or above.
+```
+
+Wynik jest prawdziwy; `npm run docs` uruchamia go na nowo przy każdej zmianie. [Wklej własny kod](https://skills.dawidolko.pl/pl/check/), żeby wypróbować silnik w przeglądarce, bez instalowania i bez wysyłania czegokolwiek.
+
+**Co dostaje Twój agent**
+
+- **Skille** do konkretnego zadania: [79](docs/skills/README.md), od [hierarchii wizualnej](docs/skills/fe-ui-craft.md), [UX formularzy](docs/skills/fe-form-ux.md) i [stanów pustych i błędów](docs/skills/fe-ui-states.md) po [okna dialogowe](docs/skills/fe-a11y-dialog.md), [Core Web Vitals](docs/skills/fe-core-web-vitals.md) i [dane strukturalne](docs/skills/fe-structured-data.md); dla React, Next.js, Vue, Nuxt, Angulara, Svelte, Astro, Solid, Qwik, Tailwinda, shadcn/ui, Base UI, Radix, Bits UI, Reka UI i Kobalte.
+- **Reguły** z identyfikatorem, powodem, poprawką i publicznym źródłem: [379](docs/rules.md), z czego 255 sprawdzanych w kodzie bez przeglądarki.
+- **Najpierw Twoje zasady**: Twoja funkcja `rem()`, font z ikonami, tokeny i potwierdzone lekcje wygrywają z każdym skillem.
+
+Projekt jest darmowy, na licencji MIT, nie ma zależności w działaniu i niczego nie wysyła. Pomaga pracować w kierunku WCAG 2.2 AA, dobrych wyników w Lighthouse i układów, które trzymają się od 320 px w górę. Automatyczne testy znajdują tylko część problemów; raport mówi, które części wymagają człowieka.
 
 Skille i reguły są po angielsku, bo czytają je agenci; wszystko wokół nich (strona, ten plik) jest też po polsku.
 
@@ -69,18 +125,18 @@ Od tej chwili agent czyta profil i skille, zanim napisze kod front-endu, urucham
 
 Prawdziwe sesje na [`fixtures/projects/react-vite`](fixtures/projects/react-vite), małym projekcie React, TypeScript i Tailwind z kilkoma typowymi błędami. Nagrane skryptem, który uruchamia komendę, zachowuje jej prawdziwy wynik i czas, i rysuje go jako animowany SVG (przy ograniczonym ruchu widać od razu ostatni ekran).
 
-**`init`**: wykrywa React 19, TypeScript i Tailwind, znajduje Claude Code i Cursora, instaluje 43 z 52 skilli w jednym folderze, który czytają oba, i uruchamia pierwszy audyt.
+**`init`**: wykrywa React 19, TypeScript i Tailwind, znajduje Claude Code i Cursora, instaluje 61 z 79 skilli w jednym folderze, który czytają oba, i uruchamia pierwszy audyt.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://skills.dawidolko.pl/media/init.png">
-  <img src="https://skills.dawidolko.pl/media/init.svg" alt="Terminal: frontend-skills init wykrywa react 19.3.1, typescript 7.0.2, tailwind, vitest i testing-library, instaluje 43 skille dla Claude Code i Cursora w .claude/skills, zapisuje 173 pliki, aktualizuje CLAUDE.md i uruchamia pierwszy audyt: 2 krytyczne, 3 poważne, 4 umiarkowane i 5 drobnych znalezisk." width="100%">
+  <img src="https://skills.dawidolko.pl/media/init.svg" alt="Terminal: frontend-skills init wykrywa react 19.3.1, typescript 7.0.2, tailwind, vitest i testing-library, instaluje 61 skilli dla Claude Code i Cursora w .claude/skills, zapisuje 245 plików, aktualizuje CLAUDE.md i uruchamia pierwszy audyt: 2 krytyczne, 3 poważne, 4 umiarkowane i 5 drobnych znalezisk." width="100%">
 </picture>
 
 **`audit`**: liczby według wagi, najczęstsze reguły, gdzie jest raport. Kod wyjścia to 1, bo coś ma wagę `serious` lub wyższą, więc CI może się na tym zatrzymać.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://skills.dawidolko.pl/media/audit.png">
-  <img src="https://skills.dawidolko.pl/media/audit.svg" alt="Terminal: frontend-skills audit czyta 3 pliki 131 regułami i zgłasza a11y/img-alt i a11y/input-label jako krytyczne, a11y/focus-visible i a11y/no-click-on-static jako poważne, js/asset-import jako umiarkowane, każde z pierwszym plikiem i linią." width="100%">
+  <img src="https://skills.dawidolko.pl/media/audit.svg" alt="Terminal: frontend-skills audit czyta 3 pliki 179 regułami i zgłasza a11y/img-alt i a11y/input-label jako krytyczne, a11y/focus-visible i a11y/no-click-on-static jako poważne, js/asset-import jako umiarkowane, każde z pierwszym plikiem i linią." width="100%">
 </picture>
 
 **`explain a11y/img-alt`**: cała reguła, ten sam tekst, którego używają raport, agenci i strona.
@@ -99,7 +155,7 @@ Fragment pliku `frontend-report.md`, który zapisało powyższe nagranie (raport
 ````markdown
 # Front-end report
 
-Project: `shop` · 2026-11-11 · 3 files read, 131 static rules run.
+Project: `shop` · 2026-12-30 · 3 files read, 179 static rules run.
 
 | critical | serious | moderate | minor |
 | ---: | ---: | ---: | ---: |
@@ -167,7 +223,7 @@ Gdy kilku agentów czyta ten sam folder, jedna kopia służy wszystkim; gdy dupl
 
 Każda reguła ma identyfikator, na przykład `a11y/img-alt`, `css/rem-helper` albo `perf/lcp-image-priority`, jedno zdanie, wagę (`critical`, `serious`, `moderate`, `minor`, ta sama skala co w axe-core) i co najmniej jedno źródło: WCAG 2.2 z numerem kryterium sukcesu, WAI-ARIA Authoring Practices, specyfikacje WHATWG i W3C, MDN, web.dev, dokumentację frameworka albo przewodniki stylu W3Schools. Tekst jest nasz własny; źródło jest podlinkowane. Ten sam identyfikator pojawia się w skillach, znaleziskach, `explain`, code review i w [słowniku na stronie](https://skills.dawidolko.pl/pl/rules/), więc człowiek i agent zawsze mówią o tym samym.
 
-Dziś: **288 reguł** w 23 obszarach (208 sprawdzanych w kodzie, 19 w przeglądarce, 61 do przejrzenia przez człowieka albo agenta) i **52 skille**: dostępność (podstawy, ARIA, klawiatura, formularze, okna dialogowe, menu, zakładki i akordeony, comboboxy, tabele, multimedia, karuzele i powiadomienia, warstwa wizualna), podstawy (HTML, formularze, popovery i nakładki, JavaScript, TypeScript, układy responsywne), stylowanie (architektura CSS, layout, nowoczesny CSS, Sass, Tailwind, ikony, animacje), wydajność (Core Web Vitals, Lighthouse, dostarczanie, fonty, obrazy, przejścia między stronami i prerendering), jakość (bezpieczeństwo, metadane SEO, internacjonalizacja, testy, narzędzia), frameworki (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, web components, pobieranie danych, stan) i praca (audyt, poprawki, review, nauka projektu, komponenty).
+Dziś: **379 reguł** w 28 obszarach (255 sprawdzanych w kodzie, 20 w przeglądarce, 104 do przejrzenia przez człowieka albo agenta; [wszystkie](docs/rules.md)) i **79 skilli** ([wszystkie](docs/skills/README.md)): projektowanie i UX (warstwa wizualna, typografia, kolor, tokeny, stany, formularze, nawigacja, wyszukiwanie, pierwsze kroki, teksty interfejsu, tabele danych, wykresy, pulpity), dostępność (podstawy, ARIA, klawiatura, formularze, okna dialogowe, menu, zakładki i akordeony, comboboxy, tabele, multimedia, karuzele i powiadomienia, warstwa wizualna, testowanie), podstawy (HTML, formularze, popovery i nakładki, JavaScript, TypeScript, układy responsywne, urządzenia mobilne), stylowanie (architektura CSS, layout, nowoczesny CSS, Sass, Tailwind, ikony, animacje), wydajność (Core Web Vitals, Lighthouse, dostarczanie, fonty, obrazy, przejścia między stronami i prerendering, budżety), jakość (bezpieczeństwo, metadane SEO, dane strukturalne, internacjonalizacja, testy, testy wizualne, aplikacje instalowane, narzędzia), frameworki (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components, biblioteki komponentów, pobieranie danych, stan) i praca (audyt, poprawki, review, przegląd projektu wizualnego, nauka projektu, komponenty).
 
 **Reguły używają narzędzi Twojego projektu.** `init` zapisuje znalezione helpery, a reguły, które od nich zależą, podają je w poprawce. Na [`fixtures/projects/scss-helpers`](fixtures/projects/scss-helpers), gdzie jest funkcja Sass `rem-calc()` i font z ikonami z Fantasticona z prefiksem `ico-`, blok wczytywany przez każdego agenta dostaje:
 
@@ -202,19 +258,23 @@ Punkt odniesienia to jeden plik, `.frontend-skills/baseline.json`, który commit
 
 ## Komendy
 
-Każda komenda przyjmuje `--cwd <katalog>` i `--help`; wynik jest domyślnie krótki, a `--json` daje wynik dla maszyn tam, gdzie ma to sens.
+Każda ma [stronę z prawdziwym wynikiem](docs/commands/README.md) (po angielsku), przyjmuje `--cwd <katalog>` i `--help`, a `--json` daje wynik dla maszyn tam, gdzie ma to sens.
 
 | Komenda | Co robi |
 | --- | --- |
-| `init` | Wykrywa stos i agentów, zapisuje profil, pokazuje plan, instaluje, uruchamia pierwszy audyt. `--agents a,b`, `--format skills\|rules\|both`, `--dry-run`, `--yes`. |
-| `audit [ścieżka]` | Sprawdza kod i zapisuje `frontend-report.md`. `--changed` (tylko pliki zmienione względem `--base`), `--lines` (tylko znaleziska w liniach, które dodałeś albo zmieniłeś), `--update-baseline`, `--sarif <plik>`, `--json`, `--fail-on <waga>`, `--url <adres>` dla Lighthouse i axe-core na działającej stronie (pobierane dopiero po Twojej zgodzie). |
-| `explain <id reguły>` | Reguła: powód, poprawka, przykłady, źródła i skill, który jej uczy. |
-| `list` | Skille pasujące do projektu z kosztem w tokenach; `--all` dla wszystkich, `--rules` dla słownika. |
-| `learn` | Wykrywa stos ponownie po zmianie albo zapisuje potwierdzoną lekcję przez `--lesson`. |
-| `doctor` | Dla każdego agenta: które pliki są, czy są aktualne, duplikaty. Kod wyjścia 1, gdy czegoś brakuje albo jest nieaktualne. |
-| `update` | Instaluje zapisany wybór z bieżącej wersji; pliki, które zmieniłeś, zostają i są wypisane. |
-| `uninstall` | Usuwa dokładnie to, co jest w zapisie instalacji; plik, który edytowałeś, zostaje. |
-| `tokens` | Szacowany koszt w tokenach tego, co jest zainstalowane. |
+| [`init`](docs/commands/init.md) | Wykrywa stos i agentów, zapisuje profil, pokazuje plan, instaluje, uruchamia pierwszy audyt. `--agents a,b`, `--only design,fe-react`, `--without <obszar>`, `--format skills\|rules\|both`, `--dry-run`, `--yes`. |
+| [`audit [ścieżka]`](docs/commands/audit.md) | Sprawdza kod i zapisuje `frontend-report.md`. `--changed` (tylko pliki zmienione względem `--base`), `--lines` (tylko znaleziska w liniach, które dodałeś albo zmieniłeś), `--update-baseline`, `--sarif <plik>`, `--json`, `--fail-on <waga>`, `--url <adres>` dla Lighthouse i axe-core na działającej stronie (pobierane dopiero po Twojej zgodzie). |
+| [`review [ścieżka]`](docs/commands/review.md) | Spis wyglądu: używane rozmiary pisma, odstępy, kolory, promienie, cienie, warstwy i czasy, prawie równe kolory, oznaki szablonowego wyglądu i pytania dla człowieka. |
+| [`contrast <tekst> <tło>`](docs/commands/contrast.md) | Kontrast WCAG dwóch kolorów i najbliższa para, która przechodzi. |
+| [`search <słowa>`](docs/commands/search.md) | Szuka reguł i skilli, gdy nie znasz identyfikatora. |
+| [`explain <reguła lub skill>`](docs/commands/explain.md) | Reguła: powód, poprawka, przykłady, źródła. Albo skill: co mówi agentowi. |
+| [`list`](docs/commands/list.md) | Skille pasujące do projektu z kosztem w tokenach; `--all` dla wszystkich, `--rules` dla słownika. |
+| [`learn`](docs/commands/learn.md) | Wykrywa stos ponownie po zmianie albo zapisuje potwierdzoną lekcję przez `--lesson`. |
+| [`doctor`](docs/commands/doctor.md) | Dla każdego agenta: które pliki są, czy są aktualne, duplikaty. Kod wyjścia 1, gdy czegoś brakuje albo jest nieaktualne. |
+| [`update`](docs/commands/update.md) | Instaluje zapisany wybór z bieżącej wersji; pliki, które zmieniłeś, zostają i są wypisane. |
+| [`uninstall`](docs/commands/uninstall.md) | Usuwa dokładnie to, co jest w zapisie instalacji; plik, który edytowałeś, zostaje. |
+| [`tokens`](docs/commands/tokens.md) | Szacowany koszt w tokenach tego, co jest zainstalowane. |
+| [`new rule`, `new skill`](docs/commands/new.md) | Dla współtwórców: tworzy szkielet plików. |
 
 Kody wyjścia `audit`: `0` nic na poziomie `--fail-on` lub wyżej (domyślnie `serious`), `1` coś jest, `2` błąd użycia, `3` potrzebne narzędzie jest niedostępne.
 
@@ -222,17 +282,18 @@ Kody wyjścia `audit`: `0` nic na poziomie `--fail-on` lub wyżej (domyślnie `s
 
 Agent zawsze płaci za listę nazw i opisów skilli oraz blok instrukcji; treść skilla jest wczytywana dopiero, gdy agent go używa, a plik referencyjny dopiero, gdy potrzebuje go konkretny krok. Budżety pilnuje `npm run check`: najwyżej 400 znaków na opis, 1800 tokenów na `SKILL.md`, 250 tokenów na blok instrukcji.
 
-Zmierzone 22 grudnia 2026 na `fixtures/projects/react-vite` po `init` (Claude Code i Cursor, 43 skille) komendą `npx github:dawidolko/frontend-skills tokens`:
+Zmierzone 30 grudnia 2026 na `fixtures/projects/react-vite` po `init` (Claude Code i Cursor, 61 skilli) komendą `npx github:dawidolko/frontend-skills tokens`:
 
 | Co | Kiedy jest wczytywane | Tokeny |
 | --- | --- | ---: |
-| 43 opisy skilli + blok instrukcji | zawsze, w każdym agencie | ~3817 (~3682 + ~135) |
-| jeden plik reguł ograniczony do plików | gdy otwarty jest pasujący plik | ~460 |
-| treść jednego skilla | gdy agent używa skilla | od ~689 do ~1157 |
-| jeden plik referencyjny | gdy potrzebuje go krok | od ~731 do ~2711 |
-| opisy wszystkich 52 skilli | gdyby zainstalować wszystkie | ~4381 |
+| 61 opisów skilli + blok instrukcji | zawsze, w każdym agencie | ~5217 (~5082 + ~135) |
+| to samo z `--without design` (48 skilli) | zawsze, w każdym agencie | ~4217 |
+| jeden plik reguł ograniczony do plików | gdy otwarty jest pasujący plik | ~433 |
+| treść jednego skilla | gdy agent używa skilla | od ~587 do ~1157 |
+| jeden plik referencyjny | gdy potrzebuje go krok | od ~712 do ~2711 |
+| opisy wszystkich 79 skilli | gdyby zainstalować wszystkie | ~6498 |
 
-Liczby pochodzą z estymatora samej komendy, skalibrowanego na tokenizerze o200k (łączny błąd 3,9% na Markdownie tego repozytorium; metoda w [`docs/tokens.md`](docs/tokens.md)). Tokenizery innych modeli liczą trochę inaczej, więc służą do porównań, nie do przewidywania rachunku. `tokens --all` wypisuje koszt każdego skilla w pakiecie; `--format skills` to najtańsza instalacja.
+Liczby pochodzą z estymatora samej komendy, skalibrowanego na tokenizerze o200k (łączny błąd 3,2% na Markdownie tego repozytorium; metoda w [`docs/tokens.md`](docs/tokens.md)). Tokenizery innych modeli liczą trochę inaczej, więc służą do porównań, nie do przewidywania rachunku. `tokens --all` wypisuje koszt każdego skilla w pakiecie; `--only` i `--without` pomijają to, czego nie potrzebujesz.
 
 ## Czego automatyczne testy nie zrobią
 
@@ -240,7 +301,7 @@ Audyt statyczny zgłasza tylko to, czego dowodzi kod źródłowy; fałszywy alar
 
 | Znalezione w kodzie (`audit`) | Potrzebują wyrenderowanej strony (`audit --url`) | Potrzebują człowieka |
 | --- | --- | --- |
-| Brak `alt`, `lang`, tytułu, viewportu; zablokowany zoom; dodatni `tabindex`; obsługa kliknięcia na elementach statycznych; pola bez etykiet; usunięty obrys fokusu; obrazy bez wymiarów; skrypty blokujące renderowanie; fonty bez `font-display`; za duże obrazy | Kontrast kolorów, nazwy liczone przez komponenty, landmarki i nagłówki w końcowym DOM, kolejność fokusu, rozmiar celu, wydajność w Lighthouse (LCP, CLS, TBT), SEO i dobre praktyki | Czy tekst alternatywny mówi to, co trzeba, komunikaty błędów, kolejność czytania, pułapki klawiatury we własnych widżetach, co odczytuje czytnik ekranu, obciążenie poznawcze |
+| Brak `alt`, `lang`, tytułu, viewportu; zablokowany zoom; dodatni `tabindex`; obsługa kliknięcia na elementach statycznych; pola bez etykiet; usunięty obrys fokusu; obrazy bez wymiarów; skrypty blokujące renderowanie; fonty bez `font-display`; za duże obrazy; kontrast kolorów ustawionych w jednej regule CSS | Kontrast przez kaskadę, nazwy liczone przez komponenty, landmarki i nagłówki w końcowym DOM, kolejność fokusu, rozmiar celu, wydajność w Lighthouse (LCP, CLS, TBT), SEO i dobre praktyki | Czy tekst alternatywny mówi to, co trzeba, komunikaty błędów, kolejność czytania, pułapki klawiatury we własnych widżetach, co odczytuje czytnik ekranu, obciążenie poznawcze |
 
 Czysty audyt nie znaczy, że strona jest zgodna z WCAG. Raport wypisuje ręczne kontrole zainstalowanych skilli, żeby o nich nie zapomnieć.
 
@@ -253,7 +314,7 @@ Nie. Nie ma telemetrii ani połączeń sieciowych poza tymi, które sam uruchami
 Nie. Wspólne pliki, takie jak `AGENTS.md`, dostają jeden blok między `<!-- frontend-skills:start -->` a `<!-- frontend-skills:end -->`; tekst poza nim nie jest ruszany. Każdy zapisany plik jest zapamiętany z hashem, `update` pomija pliki, które zmieniłeś, a `uninstall` usuwa tylko to, co się nadal zgadza.
 
 **Jakie projekty rozumie?**
-React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, web components i zwykłe strony HTML; CSS, Sass, Less i Tailwind; pakiety npm, pnpm, Yarn, Lerna i Nx. Folder bez `package.json` jest traktowany jak zwykła strona.
+React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components i zwykłe strony HTML; Base UI, Radix, shadcn/ui, Bits UI, Reka UI i Kobalte; CSS, Sass, Less i Tailwind; pakiety npm, pnpm, Yarn, Lerna i Nx. Folder bez `package.json` jest traktowany jak zwykła strona.
 
 **Czy mogę wyciszyć znalezisko?**
 Napisz `fs-ignore <id reguły>` w komentarzu w tej linii albo linię wyżej, albo dodaj identyfikator do `audit.ignore` w profilu (ścieżki do `audit.exclude`).
@@ -263,6 +324,12 @@ Tak: `npx github:dawidolko/frontend-skills audit --changed --base origin/main --
 
 **Dlaczego agent pokazuje skill dwa razy?**
 Niektórzy agenci czytają więcej niż jeden folder skilli. Instalator wybiera najmniej folderów i ostrzega, gdy duplikatu nie da się uniknąć; mniej agentów w `--agents` albo `--format rules` go usuwa.
+
+**Czy zmieni wygląd mojego projektu?**
+Nie. Skille projektowe każą agentowi najpierw przeczytać dwa Twoje ekrany i zachować Twoje tokeny, rozmiary i słowa. O nowy kierunek trzeba poprosić.
+
+**Czym to się różni od lintera?**
+Linter sprawdza to, co napisano. Tu agent dowiaduje się też, jak pisać, w formacie 17 agentów; to, czego żaden linter nie zobaczy (stany, słowa, hierarchia, ścieżki klawiatury), dostaje jako pytania do przeglądu, i nie trzeba niczego konfigurować. ESLint, Biome czy Stylelint zostaw obok.
 
 **Czy to jest darmowe?**
 Tak, na licencji MIT, bez konta.
@@ -280,12 +347,14 @@ node cli/index.mjs --help
 **Dodanie reguły** (szczegóły i szablony w [`docs/authoring.md`](docs/authoring.md), po angielsku):
 
 1. Najpierw poszukaj istniejącego identyfikatora: `node cli/index.mjs list --rules`.
-2. Utwórz `rules/<obszar>/<nazwa>/rule.md` z `id`, `title` (jedno zdanie), `severity`, `check`, `applies`, co najmniej jednym źródłem z publicznego standardu albo dokumentacji producenta i `skill`, który jej uczy; potem `## Why`, `## Fix` i `## Examples` własnymi słowami.
+2. `node cli/index.mjs new rule <obszar>/<nazwa> --static` tworzy pliki. Uzupełnij `rule.md`: `id`, `title` (jedno zdanie), `severity`, `check`, `applies`, co najmniej jednym źródłem z publicznego standardu albo dokumentacji producenta i `skill`, który jej uczy; potem `## Why`, `## Fix` i `## Examples` własnymi słowami.
 3. Dla `check: static` dodaj `check.mjs` (zgłaszaj tylko to, czego dowodzi kod) oraz `fixtures/bad.<rozszerzenie>` i `fixtures/good.<rozszerzenie>`; dobry plik zawiera trudne przypadki, które test musi przepuścić.
 4. Dodaj identyfikator do `metadata.rules` skilla, który jest jej właścicielem, a jeśli jest dość ważna, do jego sekcji `## Rules`.
 5. Uruchom `npm run check` i nigdy nie podnoś budżetu ani nie osłabiaj testu, żeby przeszedł.
 
-Jak to jest zbudowane: [`docs/architecture.md`](docs/architecture.md).
+Jak to jest zbudowane: [`docs/architecture.md`](docs/architecture.md). Czego brakuje i co dalej: [`docs/roadmap.md`](docs/roadmap.md).
+
+Jeśli projekt Ci pomógł, gwiazdka ułatwi innym znalezienie go.
 
 ## Licencja
 

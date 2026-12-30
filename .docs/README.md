@@ -14,6 +14,10 @@ Pages:
 - [How coding agents read skills and rules](../docs/agents.md)
 - [Architecture](../docs/architecture.md)
 - [Writing skills and rules](../docs/authoring.md)
+- [Commands, a page each](../docs/commands/README.md)
+- [Skills, a page each](../docs/skills/README.md)
+- [Every rule](../docs/rules.md)
+- [Roadmap and gap list](../docs/roadmap.md)
 - [Skills plan](../docs/skills-plan.md)
 - [How token cost is measured](../docs/tokens.md)
 <!-- standard:end -->

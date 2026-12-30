@@ -1,12 +1,13 @@
 # Frontend Skills
 
-Front-end skills and 275 sourced rules for every AI coding agent. Built with Node.js, JavaScript, Markdown, Biome. Live at https://skills.dawidolko.pl.
+79 front-end skills and 379 sourced rules for every AI coding agent. Built with Node.js, JavaScript, Markdown, Biome. Live at https://skills.dawidolko.pl.
 
 ## Commands
 
 - `npm ci`
-- `npm run check`: `biome check . && node tools/validate.mjs && node tools/check-headers.mjs && node tools/check-links.mjs && node tools/calibrate-tokens.mjs --check && node --test --test-concurrency=4 "test/*.test.mjs"`
+- `npm run check`: `biome check . && node tools/validate.mjs && node tools/check-headers.mjs && node tools/check-links.mjs && node tools/calibrate-tokens.mjs --check && node tools/docs.mjs --check && node --test --test-concurrency=4 "test/*.test.mjs"`
 - `npm run lint`: `biome check .`
+- `npm run docs`: `node tools/docs.mjs`, after a change to a skill, a rule or the output of a command
 - `npm run test`: `node --test --test-concurrency=4 "test/*.test.mjs"`
 
 The steps in full, with what they need, are under Getting Started in [README.md](README.md).

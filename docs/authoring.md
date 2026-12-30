@@ -12,6 +12,15 @@ This is the guide for everyone who adds to the dictionary. Read `docs/architectu
 - **Project first.** The first line after the title tells the agent to read the profile and lessons; lessons win.
 - **Honest.** "helps you work to WCAG 2.2 AA as a target"; never "compliant", "accessible by default" or "guaranteed".
 
+## Start from a scaffold
+
+```sh
+node cli/index.mjs new skill design/fe-empty-states
+node cli/index.mjs new rule ux/dialog-title --static
+```
+
+The [`new`](commands/new.md) command writes the files of the templates below and says what to fill in. `npm run docs` then writes the page of the skill, the rule index and the real output in the docs; `npm run check` fails when that was forgotten.
+
 ## Skill template
 
 ```markdown
@@ -22,12 +31,12 @@ license: MIT
 compatibility: Any agent that reads Agent Skills. The audit command needs Node.js 20 or newer.
 metadata:
   title: <Human title, at most 40 characters>
-  area: <foundations | styling | frameworks | accessibility | performance | quality | workflow>
+  area: <foundations | design | styling | frameworks | accessibility | performance | quality | workflow>
   lane: <A | B | C | W>
   requires: "<stack keys, space-separated; web = every front-end project>"
   globs: "<globs of the files this skill is about, space-separated>"
   rules: "<rule ids this skill teaches, space-separated>"
-  version: 0.1.0
+  version: <the version in package.json>
 ---
 
 # <Title>
@@ -84,7 +93,7 @@ stack:
 requires:
   - <helper id>        (only when the rule follows a project helper: rem-function, icon-classes…)
 skill: fe-<topic>
-since: 0.1.0
+since: <the version that will ship it>
 sources:
   - title: <Publisher, page title (section)>
     url: <the URL of that page>

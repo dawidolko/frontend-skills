@@ -31,6 +31,7 @@ engine/
   colour.mjs             colour maths: contrast, OKLCH, the nearest colour that passes
   parse/markup.mjs       elements and attributes of HTML, JSX, Vue, Svelte, Astro, Angular templates
   parse/css.mjs          rule blocks of CSS, SCSS, Less
+  inventory.mjs          what `review` counts: sizes, distances, colours, radii, shadows, layers, durations, signs of a stock look
   browser.mjs            --url: Lighthouse and axe-core in the person's Chrome, fetched on demand
 rules/<area>/<name>/
   rule.md                the dictionary entry (front matter + Why, Fix, Examples)
@@ -41,10 +42,14 @@ skills/<area>/<skill>/
   SKILL.md               the skill (Agent Skills format)
   references/*.md        depth, loaded on demand
   scripts/*.mjs          optional, zero dependencies, short output
+fixtures/showcase/        the form of the README, before and after
 fixtures/projects/<name>/ small projects for stack detection, adapters and end-to-end audits
-docs/                    this file, authoring.md, agents.md, skills-plan.md, sources/
+docs/                    this file, authoring.md, agents.md, tokens.md, roadmap.md, skills-plan.md
+  commands/<name>.md     a page per command, written by hand; the output blocks are filled by tools/docs.mjs
+  skills/<name>.md       a page per skill, generated
+  rules.md               every rule by area, generated
 test/                    node:test suites
-tools/                   repository checks: skill validator, link checker, token counter, headers
+tools/                   repository checks: skill validator, link checker, token counter, headers, and docs.mjs, which generates the pages above
 site/                    the site's source (its own agent)
 ```
 
@@ -125,8 +130,8 @@ Suppression: `fs-ignore <rule id>` in a comment on the line or the line above (a
 ```json
 {
   "version": 1,
-  "tool": "frontend-skills 0.2.0",
-  "updated": "2026-11-11",
+  "tool": "frontend-skills 1.0.0",
+  "updated": "2026-12-30",
   "packageManager": "pnpm",
   "monorepo": { "tool": "pnpm", "packages": ["apps/web", "packages/ui"] },
   "projects": [
@@ -152,11 +157,12 @@ Suppression: `fs-ignore <rule id>` in a comment on the line or the line above (a
   },
   "agents": ["claude", "cursor"],
   "skills": ["fe-html", "fe-react", "fe-a11y-forms"],
+  "choice": { "without": ["design"] },
   "audit": { "failOn": "serious", "ignore": [], "exclude": [], "budgets": { "imageKB": 250 } }
 }
 ```
 
-`stack` is the union of the keys skills and rules match on. `helpers` records the project's own conventions (next section). Versions are read from the installed package (`node_modules/<name>/package.json`) when present, else the range in `package.json` with its prefix removed. The `audit` object belongs to the person: `learn` and `update` keep it.
+`stack` is the union of the keys skills and rules match on. `helpers` records the project's own conventions (next section). `choice` holds what the person passed to `init --only` or `--without` (skill names or areas); it is absent when every matching skill is wanted, and `learn` and `update` respect it. Versions are read from the installed package (`node_modules/<name>/package.json`) when present, else the range in `package.json` with its prefix removed. The `audit` object belongs to the person: `learn` and `update` keep it.
 
 ### Project helpers
 
@@ -192,6 +198,10 @@ The kinds are `convention`, `command` and `pitfall`. A lesson is one line of at 
 ### Install record
 
 `.frontend-skills/install.json` lists every file and block the command wrote, with its SHA-256 at write time. `uninstall` removes a file only when its hash still matches (otherwise it keeps the file and says so), removes our marked blocks from shared files, and removes folders it created that are now empty. `update` rewrites only recorded files whose hash still matches.
+
+### Reading files
+
+Every read of the audit goes through `containedFile()` in `engine/files.mjs`: the real path must lie inside the project, be a regular file and be at most 8 MB. A check may ask for a path it found in the source, such as the `href` of a manifest, so a `../` in a page or a symbolic link that leaves the project never opens anything outside it.
 
 ### Baseline
 

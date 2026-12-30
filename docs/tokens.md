@@ -9,7 +9,7 @@ The command must run with no dependencies and no network, and Claude's tokenizer
 ## Method
 
 - Reference tokenizer: o200k_base, through the `gpt-tokenizer` dev dependency (MIT).
-- Corpus: this repository's own Markdown under `skills/`, `rules/` and `docs/`.
+- Corpus: this repository's own Markdown under `skills/`, `rules/` and `docs/`, without the pages `tools/docs.mjs` fills (`docs/commands/`, `docs/skills/`, `docs/rules.md`): they repeat the corpus or show terminal output, which no agent loads.
 - Fit: least squares over the five counts, no intercept, by `node tools/calibrate-tokens.mjs`.
 - Check: `node tools/calibrate-tokens.mjs --check` is part of `npm run check` and fails when the total error is above 10% or any file of 200 tokens or more is off by more than 25%.
 
@@ -20,7 +20,7 @@ The command must run with no dependencies and no network, and Claude's tokenizer
 | Markdown (fitted on) | 33 | 27,051 | 27,176 | +0.5% | 3.0% | −6.9% |
 | JavaScript under `cli/` (not fitted on) | | | | +2.4% | 3.2% | |
 
-For 0.2.0 (421 files, 2026-12-22) `node tools/calibrate-tokens.mjs --check` gives a total error of 3.9% and a worst file of 20.9%, inside the limits above.
+For 1.0.0 (568 files, 2026-12-30) `node tools/calibrate-tokens.mjs --check` gives a total error of 3.2% and a worst file of 20.9%, inside the limits above.
 
 Commands: `node tools/calibrate-tokens.mjs`, and for the second row a one-off script that ran the same estimator on `cli/**/*.mjs`.
 
@@ -36,14 +36,24 @@ Other models' tokenizers count differently (Claude's typically somewhat more tok
 
 `npx github:dawidolko/frontend-skills tokens` prints these for a project; `tokens --all` for every skill in the package.
 
-## The reference skills today
+## Three skills as an example
 
-From `node cli/index.mjs tokens --all` on 2026-11-11:
+From `node cli/index.mjs tokens --all` on 2026-12-30:
 
 | Skill | Listing | Body | Reference |
 | --- | ---: | ---: | ---: |
-| `fe-a11y-forms` | ~92 | ~875 | `forms.md` ~1,223 |
-| `fe-html` | ~76 | ~869 | `document.md` ~1,289 |
+| `fe-html` | ~76 | ~900 | `document.md` ~1,289 |
 | `fe-react` | ~83 | ~794 | `react.md` ~1,070 |
+| `fe-ui-craft` | ~78 | ~761 | `craft.md` ~1,387 |
 
-On the React fixture project with Claude Code and Cursor (43 matching skills on 2026-12-22), each agent always loads about 3,817 tokens (43 skill listings ~3,682 and the instruction block ~135); a glob rule file adds about 460 when a matching file is open (`tokens` on `fixtures/projects/react-vite` after `init`). The listings of all 52 skills come to ~4,381 (`tokens --all`).
+## What a project pays
+
+On the React fixture project with Claude Code and Cursor (`tokens` on `fixtures/projects/react-vite` after `init`, 2026-12-30):
+
+| Install | Skills | Always loaded, per agent |
+| --- | ---: | ---: |
+| `init` | 61 | ~5,217 (listings ~5,082, instruction block ~135) |
+| `init --without design` | 48 | ~4,217 |
+| `init --without design,workflow` | 42 | ~3,724 |
+
+A glob rule file adds about 433 when a matching file is open. The listings of all 79 skills come to ~6,498 (`tokens --all`). Version 0.2.0 installed 43 skills in the same project and loaded about 3,817.
