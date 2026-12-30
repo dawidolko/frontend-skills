@@ -128,6 +128,20 @@ test('a hostile brief or name stays text', () => {
   assert.ok(JSON.parse(files['tokens.json']))
 })
 
+test('no name or brief can end or open a comment, also when characters fall away', () => {
+  const plain = designFiles('clinic', { name: 'x' }).files
+  const marks = (text) => (text.match(/\/\*|\*\//g) || []).join(' ')
+  for (const evil of ['*|/', '*</', '**//', '/<*', '*<>/', '*`/', '*[/', '*\\/', '*\u0007/', '//**', '*/', '/*']) {
+    const { system, files } = designFiles(`clinic ${evil} body{} ${evil}`, { name: `a${evil}b` })
+    for (const text of [system.name, system.brief]) assert.doesNotMatch(text, /[*/`<>|[\]\\]/, evil)
+    for (const name of ['tokens.css', 'components.css', 'theme.css', 'preview.html']) assert.equal(marks(files[name]), marks(plain[name]), `${name} ${evil}`)
+  }
+  const { system, files } = designFiles('clinic [p](http://e.test) | x', { name: 'UI/UX  studio' })
+  assert.equal(system.name, 'UI UX studio')
+  assert.doesNotMatch(files['DESIGN.md'], /\[p\]\(/)
+  assert.equal(designFiles('clinic', { name: `${'a'.repeat(59)}/b` }).system.name, 'a'.repeat(59))
+})
+
 test('the command writes the files, and our own audit finds nothing in them', () => {
   const root = tempDir()
   const at = ['--cwd', root]

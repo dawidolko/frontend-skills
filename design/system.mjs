@@ -5,6 +5,8 @@
  * choose: The best direction and, with it, others that share neither style, colours nor pairing.
  * buildSystem: Everything the files need for one direction. options: style, palette, type (ids), brand (a colour), name,
  * scheme ("light" or "dark").
+ * clean: The name and the brief go into comments, HTML, JSON and Markdown. Every character that could begin or end something
+ * there becomes a space; nothing is deleted, because what stands around a deleted character could join into a new mark.
  * LIBRARY: The parts by kind, for search and for the commands.
  */
 import { parseColour, toHex } from '../engine/colour.mjs'
@@ -94,10 +96,10 @@ const rank = (list, score, text) =>
 
 const clean = (text, max) =>
   String(text)
-    .replace(/[\p{Cc}\s]+/gu, ' ')
-    .replace(/\*\/|\/\*|[`<>|]/g, '')
+    .replace(/[\p{Cc}\s*/`<>|[\]\\]+/gu, ' ')
     .trim()
     .slice(0, max)
+    .trimEnd()
 
 const byId = (list, id, what) => {
   const found = list.find((x) => x.id === id)
