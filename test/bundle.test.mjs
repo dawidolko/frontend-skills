@@ -12,7 +12,8 @@ import { loadRules } from '../cli/lib/catalog.mjs'
 import { kindOf } from '../engine/files.mjs'
 import { runAudit } from '../engine/index.mjs'
 import { STACKS } from '../engine/snippet.mjs'
-import { bundleEngine } from '../tools/bundle-engine.mjs'
+import { designFiles } from '../design/index.mjs'
+import { bundleDesign, bundleEngine } from '../tools/bundle-engine.mjs'
 
 const context = vm.createContext({})
 vm.runInContext(`globalThis.self = globalThis;\n${bundleEngine()}`, context)
@@ -50,4 +51,15 @@ test('a pasted file never runs rules that need the project', () => {
   )
   assert.ok(r.needProject > 0)
   assert.equal(web.audit({ text: '', kind: 'html' }).findings.length, 0)
+})
+
+test('the design engine makes the same files in the browser as in the command', () => {
+  const page = vm.createContext({})
+  vm.runInContext(`globalThis.self = globalThis;\n${bundleDesign()}`, page)
+  const { designFiles: inPage, directions: three, STACKS: stacks } = page.frontendDesign
+  for (const [i, brief] of ['clinic booking, calm, for older people', 'sklep z ceramiką, ciepły', 'trading dashboard, dark, dense'].entries()) {
+    const options = { stack: stacks[i] }
+    assert.deepEqual({ ...inPage(brief, options).files }, designFiles(brief, options).files)
+    assert.equal(three(brief, {}).length, 3)
+  }
 })
