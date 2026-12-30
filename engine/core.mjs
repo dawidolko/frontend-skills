@@ -4,6 +4,7 @@
  * helpers match, and returns the findings. engine/index.mjs feeds it from disk for the command; the page at
  * skills.dawidolko.pl/check feeds it pasted code in the browser. It must import nothing from Node.js. A finding is
  * dropped when its line or the line above carries "fs-ignore <rule id>", or when the profile ignores the rule.
+ * CHECK_ERROR: The id of a finding that says a file was not checked; no filter and no baseline may drop it.
  * activeChecks: The checks that apply to this project: not ignored, stack matches, every required helper
  * recorded.
  * runChecks: Runs loaded checks ([{ rule, impl, project }]) over files ([{ path, kind, size }]) read through
@@ -22,6 +23,8 @@ export const STYLE_KINDS = ['css', 'scss', 'less']
 const IGNORE = /fs-ignore(?![\w-])([^\n]*)/
 
 const ORDER = ['critical', 'serious', 'moderate', 'minor']
+
+export const CHECK_ERROR = 'tooling/check-error'
 
 export function sortFindings(findings) {
   const order = (s) => ORDER.indexOf(s)
@@ -102,7 +105,7 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
     findings.push({ id: rule.id, severity: rule.severity, file, line, message: message || rule.title, ...(fix ? { fix } : {}) })
   }
 
-  const unchecked = (file, message) => findings.push({ id: 'tooling/check-error', severity: 'critical', file, line: 1, message })
+  const unchecked = (file, message) => findings.push({ id: CHECK_ERROR, severity: 'critical', file, line: 1, message })
 
   for (const file of files) {
     if (only && !only(file.path)) continue

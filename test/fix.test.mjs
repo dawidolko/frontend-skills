@@ -9,6 +9,7 @@ import { mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from
 import path from 'node:path'
 import { test } from 'node:test'
 import { loadRules } from '../cli/lib/catalog.mjs'
+import { fingerprint } from '../cli/lib/baseline.mjs'
 import { runChecks } from '../engine/core.mjs'
 import { kindOf } from '../engine/files.mjs'
 import { applyEdits, diffOf, insertAttr, replaceAttr } from '../engine/fix.mjs'
@@ -262,6 +263,29 @@ test('code nested too deeply is named once, fails the gate, and the other rules 
   assert.match(out.rules['tooling/check-error'].fix, /^Not checked by \d+ rules?: /)
   assert.equal(r.code, 1)
   assert.ok(out.rules['a11y/img-alt'])
+})
+
+const unread = `const a = 1\n${'`${'.repeat(100000)}`
+
+test('an unchecked file stays in the result when only changed lines count', () => {
+  const root = project({ 'a.tsx': 'const a = 1\n' })
+  writeFileSync(path.join(root, 'a.tsx'), unread)
+  const r = run(['audit', '--json', '--no-report', '--lines', '--cwd', root])
+  assert.deepEqual(Object.keys(JSON.parse(r.stdout).rules), ['tooling/check-error'])
+  assert.equal(r.code, 1)
+})
+
+test('the baseline neither records nor hides an unchecked file', () => {
+  const root = project({ 'a.tsx': unread })
+  run(['audit', '--update-baseline', '--no-report', '--cwd', root])
+  const file = path.join(root, '.frontend-skills/baseline.json')
+  const recorded = JSON.parse(readFileSync(file, 'utf8'))
+  assert.equal(recorded.findings['tooling/check-error'], undefined)
+  const { print } = fingerprint({ id: 'tooling/check-error', file: 'a.tsx', line: 1 }, () => unread)
+  writeFileSync(file, JSON.stringify({ ...recorded, findings: { 'tooling/check-error': { 'a.tsx': { [print]: 9 } } } }))
+  const r = run(['audit', '--json', '--no-report', '--cwd', root])
+  assert.ok(JSON.parse(r.stdout).rules['tooling/check-error'])
+  assert.equal(r.code, 1)
 })
 
 test('no text of a file can switch the audit off for the rest of it', () => {

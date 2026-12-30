@@ -19,7 +19,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { normalizeText } from '../cli/lib/frontmatter.mjs'
 import { globToRegExp } from '../cli/lib/glob.mjs'
-import { activeChecks, fileContext, runChecks, sortFindings } from './core.mjs'
+import { activeChecks, CHECK_ERROR, fileContext, runChecks, sortFindings } from './core.mjs'
 import { imageSize } from './image-size.mjs'
 import { changedFiles, changedLines, containedFile, listFiles } from './files.mjs'
 
@@ -97,7 +97,7 @@ export async function runAudit({ root, rules, profile = null, stack = new Set(),
   const read = readerOf(root)
   let findings = runChecks({ files: all, read, checks: active, only, profile, root, facts: factsOf(root, all, read, stack) })
   const edited = lines && changedOnly ? changedLines(root, base) : null
-  if (edited) findings = findings.filter((f) => edited.has(f.file, f.line))
+  if (edited) findings = findings.filter((f) => f.id === CHECK_ERROR || edited.has(f.file, f.line))
   return {
     findings,
     files: only ? all.filter((f) => only(f.path)).length : all.length,

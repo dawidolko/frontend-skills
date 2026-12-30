@@ -2,7 +2,8 @@
  * The baseline: the findings a project already had when it adopted the audit, kept in .frontend-skills/baseline.json
  * and committed with the project, so an old code base fails only on new problems. A finding is remembered by its
  * rule, its file and a hash of the text of its line (white space collapsed), not by the line number, so moving code
- * around does not bring old findings back, and editing the line does. The same line twice counts twice.
+ * around does not bring old findings back, and editing the line does. The same line twice counts twice. An
+ * unchecked file (CHECK_ERROR) is never recorded and never covered.
  * fingerprint: The stable identity of a finding: { rule, file, print }. read(file) returns the file's text.
  * readBaseline: The recorded findings as { rule: { file: { print: count } } }, or null when the project has
  * no baseline.
@@ -13,6 +14,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { CHECK_ERROR } from '../../engine/core.mjs'
 import { projectFile } from './install.mjs'
 import { today, UsageError, version } from './io.mjs'
 
@@ -38,7 +40,8 @@ export function readBaseline(root) {
   return data.findings
 }
 
-export function writeBaseline(root, findings, read) {
+export function writeBaseline(root, all, read) {
+  const findings = all.filter((f) => f.id !== CHECK_ERROR)
   const out = {}
   for (const f of findings) {
     const { rule, file, print } = fingerprint(f, read)
@@ -61,7 +64,7 @@ export function applyBaseline(findings, baseline, read) {
   for (const f of findings) {
     const { rule, file, print } = fingerprint(f, read)
     const files = left[rule]?.[file]
-    if (files?.[print] > 0) {
+    if (rule !== CHECK_ERROR && files?.[print] > 0) {
       files[print]--
       known++
     } else fresh.push(f)
