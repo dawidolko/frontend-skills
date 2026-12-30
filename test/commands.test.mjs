@@ -9,6 +9,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { loadRules, loadSkills } from '../cli/lib/catalog.mjs'
 import { choiceProblem, matchSkills } from '../cli/lib/profile.mjs'
+import { kindOf } from '../engine/files.mjs'
 import { nearColours, takeInventory, toPx } from '../engine/inventory.mjs'
 import { copyFixture, run, snapshot, tempDir } from './helpers.mjs'
 
@@ -53,6 +54,36 @@ test('review reads <style> blocks, style attributes and literal Tailwind classes
   ])
 })
 
+const project = (files) =>
+  takeInventory({
+    files: Object.entries(files).map(([name, text]) => ({ path: name, kind: kindOf(name), size: text.length })),
+    read: (name) => files[name]
+  }).groups
+
+test('review resolves the named classes of Tailwind through the theme of the project', () => {
+  const v4 = project({
+    'app.css': '@import "tailwindcss";\n:root { --p: #0b5fff }\n@theme { --color-brand: var(--p); --text-tiny: 0.6875rem; --radius-card: 1.25rem }',
+    'a.tsx': '<p className="md:p-4 text-tiny bg-brand/20 rounded-card text-sm text-blue-500 text-center text-[13px]" />'
+  })
+  assert.deepEqual(values(v4.fontSizes), { '11px': 1, '13px': 1, '14px': 1 })
+  assert.deepEqual([v4.fontSizes.uses, v4.fontSizes.tokens], [1, 2])
+  assert.deepEqual(values(v4.distances), { '16px': 1 })
+  assert.deepEqual(values(v4.radii), { '20px': 1 })
+  assert.deepEqual(values(v4.colours), { '#0b5fff': 2, 'blue-500': 1 })
+  const v3 = project({
+    'tailwind.config.ts':
+      "export default { theme: { spacing: { 4: '1.1rem' }, extend: { colors: { brand: { DEFAULT: '#0b5fff' } }, fontSize: { tiny: ['0.7rem', {}] } } } } satisfies Config",
+    'a.jsx': '<p className="p-4 text-tiny bg-brand rounded-sm" />'
+  })
+  assert.deepEqual([v3.distances, v3.fontSizes, v3.colours, v3.radii].map(values), [{ '17.6px': 1 }, { '11.2px': 1 }, { '#0b5fff': 1 }, { '2px': 1 }])
+  assert.deepEqual(values(project({ 'a.jsx': '<p className="p-4 text-sm" />' }).distances), {})
+})
+
+test('review counts the styles inside scripts', () => {
+  const g = project({ 'a.ts': "import { style } from '@vanilla-extract/css'\nexport const a = style({ fontSize: 13, color: '#123456' })" })
+  assert.deepEqual([g.fontSizes, g.colours].map(values), [{ '13px': 1 }, { '#123456': 1 }])
+})
+
 test('review names habits of a stock look and stays quiet about a plain page', () => {
   const ids = (r) => r.signals.map((s) => s.id)
   const css = `h1 { background: linear-gradient(90deg, #6366f1, #a855f7); -webkit-background-clip: text; font-family: Inter, sans-serif }
@@ -93,7 +124,7 @@ test('the review command reports, writes nothing and gives JSON to agents', () =
   assert.ok(json.questions.length > 10)
   assert.deepEqual(snapshot(root), before)
   assert.equal(run(['review', 'nowhere', '--cwd', root]).code, 2)
-  assert.match(run(['review', '--cwd', copyFixture('react-vite')]).stdout, /read\.\n\nNo sizes, distances or colours are written/)
+  assert.match(run(['review', '--cwd', copyFixture('react-vite')]).stdout, /files\.\n\nNo sizes, distances or colours are written/)
 })
 
 test('contrast tells the ratio, the nearest passing colour and an exit code', () => {

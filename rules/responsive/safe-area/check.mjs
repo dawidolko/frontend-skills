@@ -10,7 +10,9 @@ export default {
       const text = ctx.read(f.path)
       if (/safe-area-(?:max-)?inset-|\b(?:p|m)[tblrxy]?-safe\b/.test(text)) return
       const at =
-        cover || !['html', 'jsx', 'vue', 'astro', 'svelte'].includes(f.kind) ? -1 : text.search(/viewport-fit\s*=\s*cover|viewportFit\s*:\s*["']cover["']/)
+        cover || !['html', 'jsx', 'ts', 'vue', 'astro', 'svelte'].includes(f.kind)
+          ? -1
+          : text.search(/viewport-fit\s*=\s*cover|viewportFit\s*:\s*["']cover["']/)
       if (at !== -1) cover = { file: f.path, line: text.slice(0, at).split('\n').length }
     }
     if (cover) ctx.report(cover, 'viewport-fit=cover puts the page under the notch and the home indicator, and nothing uses env(safe-area-inset-*).')

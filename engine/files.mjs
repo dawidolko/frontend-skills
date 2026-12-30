@@ -66,6 +66,7 @@ const KINDS = [
   [/\.html?$/i, 'html'],
   [/\.(jsx|tsx)$/i, 'jsx'],
   [/\.js$/i, 'jsx'],
+  [/(?<!\.d)\.ts$/i, 'ts'],
   [/\.vue$/i, 'vue'],
   [/\.svelte$/i, 'svelte'],
   [/\.astro$/i, 'astro'],

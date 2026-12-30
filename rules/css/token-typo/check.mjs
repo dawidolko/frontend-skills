@@ -5,7 +5,7 @@
  */
 import { styleSources } from '../design-tokens/styles.mjs'
 
-const READ_KINDS = new Set(['css', 'scss', 'less', 'jsx', 'vue', 'svelte', 'astro', 'html', 'angular'])
+const READ_KINDS = new Set(['css', 'scss', 'less', 'jsx', 'ts', 'vue', 'svelte', 'astro', 'html', 'angular'])
 
 export function distance(a, b, max = 2) {
   if (Math.abs(a.length - b.length) > max) return max + 1

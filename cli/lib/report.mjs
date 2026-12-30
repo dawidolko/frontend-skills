@@ -34,6 +34,8 @@ const firstSentence = (text) => {
   return (m ? m[1] : plain).slice(0, 240)
 }
 
+const unreadNote = (list) => `Not read, over 2 MB (${list.length} ${list.length === 1 ? 'file' : 'files'})`
+
 export function toJson({ findings, rules, failOn, helpers = {}, extra = {} }) {
   const byId = new Map(rules.map((r) => [r.id, r]))
   const { counts, failed } = summarize(findings, failOn)
@@ -71,6 +73,8 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
   L.push(failed ? `**Result: findings at \`${failOn}\` or above.**` : `Result: nothing at \`${failOn}\` or above.`, '')
   const known = baselineNote(stats.baseline)
   if (known) L.push(known, '')
+  if (stats.unread?.length)
+    L.push(`${unreadNote(stats.unread)}: ${stats.unread.slice(0, 20).map(code).join(', ')}${stats.unread.length > 20 ? ' and others' : ''}`, '')
   L.push('Automated checks find only part of the problems; the checklist at the end needs a person.', '')
   if (browser?.scores) {
     L.push(
@@ -130,6 +134,8 @@ export function toSummary({ findings, failOn, reportPath, stats, fixable = 0 }) 
   ]
   const top = groupByRule(findings).slice(0, 5)
   for (const g of top) L.push(`  ${g.severity.padEnd(8)} ${g.id}  ${g.items.length}× (first: ${printable(loc(g.items[0]))})`)
+  if (stats.unread?.length)
+    L.push(`${unreadNote(stats.unread)}: ${stats.unread.slice(0, 3).map(printable).join(', ')}${stats.unread.length > 3 ? ' and others' : ''}`)
   if (stats.baseline) L.push(baselineNote(stats.baseline))
   if (fixable) L.push(`${fixable} of them can be fixed without a decision: audit --fix (--dry-run shows the changes first).`)
   if (reportPath) L.push(`Report: ${printable(reportPath)}`)

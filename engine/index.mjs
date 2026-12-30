@@ -11,7 +11,7 @@
  * runAudit: Runs the audit. options: { root, rules (from loadRules), profile, stack (Set of detected names),
  * changed (bool), lines (bool: only findings on changed lines, implies changed), base (git ref), scope (a
  * file or folder to limit the audit to), files (override list, for tests) }. Returns { findings, files,
- * rules, changedOnly, linesOnly, read }.
+ * rules, changedOnly, linesOnly, unread, read }, where unread names the files over LARGEST.
  */
 
 import { readFileSync } from 'node:fs'
@@ -19,11 +19,13 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { normalizeText } from '../cli/lib/frontmatter.mjs'
 import { globToRegExp } from '../cli/lib/glob.mjs'
-import { activeChecks, CHECK_ERROR, fileContext, runChecks, sortFindings } from './core.mjs'
+import { activeChecks, CHECK_ERROR, fileContext, LARGEST, MARKUP_KINDS, runChecks, SCRIPT_KINDS, sortFindings, STYLE_KINDS } from './core.mjs'
 import { imageSize } from './image-size.mjs'
 import { changedFiles, changedLines, containedFile, listFiles } from './files.mjs'
 
 export { sortFindings }
+
+const CODE = new Set([...MARKUP_KINDS, ...STYLE_KINDS, ...SCRIPT_KINDS])
 
 export async function loadChecks(rules) {
   const out = []
@@ -104,6 +106,7 @@ export async function runAudit({ root, rules, profile = null, stack = new Set(),
     rules: active.length,
     changedOnly: changedOnly ? changedOnly.size : null,
     linesOnly: Boolean(edited),
+    unread: all.filter((f) => f.size > LARGEST && CODE.has(f.kind) && (!only || only(f.path))).map((f) => f.path),
     read
   }
 }

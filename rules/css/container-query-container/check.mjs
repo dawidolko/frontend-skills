@@ -36,7 +36,7 @@ export default {
     const sized = queries.filter((q) => SIZE.test(q.prelude))
     if (!sized.length) return
     for (const f of ctx.files) {
-      if (!['jsx', 'vue', 'svelte', 'astro', 'html', 'angular'].includes(f.kind)) continue
+      if (!['jsx', 'ts', 'vue', 'svelte', 'astro', 'html', 'angular'].includes(f.kind)) continue
       const text = ctx.read(f.path)
       for (const m of text.matchAll(/(?<![-\w])@container(?:-size)?(?:\/([-\w]+))?(?=[\s"'`])(?!\s*(?:[-\w]+\s*)?\()/g)) {
         containers = true

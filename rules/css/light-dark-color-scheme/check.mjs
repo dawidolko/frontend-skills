@@ -17,7 +17,7 @@ export default {
         }
     if (!first) return
     for (const f of ctx.files) {
-      if (!['html', 'jsx', 'vue', 'svelte', 'astro', 'angular'].includes(f.kind)) continue
+      if (!['html', 'jsx', 'ts', 'vue', 'svelte', 'astro', 'angular'].includes(f.kind)) continue
       const text = ctx.read(f.path)
       if (/name=["']color-scheme["']|\bcolorScheme\s*:/.test(text)) return
     }

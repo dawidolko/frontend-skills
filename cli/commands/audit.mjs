@@ -187,7 +187,7 @@ export default async function audit(argv) {
     else say(`Recorded ${n} finding(s) in ${BASELINE_PATH}. Commit it; from now on audit reports only new ones (--no-baseline shows all).`)
     return 0
   }
-  const stats = { files: res.files, rules: res.rulesRun, changedOnly: res.changedOnly, linesOnly: res.linesOnly, baseline: res.baseline }
+  const stats = { files: res.files, rules: res.rulesRun, changedOnly: res.changedOnly, linesOnly: res.linesOnly, baseline: res.baseline, unread: res.unread }
   let reportPath = null
   if (args.report !== false) {
     reportPath = typeof args.report === 'string' ? args.report : 'frontend-report.md'
@@ -215,6 +215,7 @@ export default async function audit(argv) {
   }
   const extra = {
     ...(fixes ? { fix: fixesJson(fixes, !!args['dry-run']) } : {}),
+    ...(res.unread.length ? { unread: res.unread } : {}),
     ...(res.baseline ? { baseline: res.baseline } : {}),
     ...(reportPath ? { report: reportPath } : {})
   }

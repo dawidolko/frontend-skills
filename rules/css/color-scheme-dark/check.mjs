@@ -20,7 +20,7 @@ export default {
       if (block) first = { file: src.file, line: block.line }
     }
     if (!first) return
-    for (const f of ctx.files) if (['html', 'jsx', 'vue', 'svelte', 'astro'].includes(f.kind) && SETS_SCHEME.test(ctx.read(f.path))) return
+    for (const f of ctx.files) if (['html', 'jsx', 'ts', 'vue', 'svelte', 'astro'].includes(f.kind) && SETS_SCHEME.test(ctx.read(f.path))) return
     ctx.report(first, 'This dark theme never sets color-scheme, so form controls and scrollbars stay light; add color-scheme: light dark to :root.')
   }
 }

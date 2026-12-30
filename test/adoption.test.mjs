@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
-import { copyFixture, run } from './helpers.mjs'
+import { copyFixture, run, tempDir } from './helpers.mjs'
 
 const json = (r) => JSON.parse(r.stdout)
 const gitIn =
@@ -128,4 +128,20 @@ test('a project check sees the whole project with --changed, so a definition in 
   )
   const got = json(run(['audit', '--cwd', root, '--json', '--changed', '--no-report']))
   assert.deepEqual(got.rules['css/container-query-container'].at, ['src/card.css:2'])
+})
+
+test('the CSS rules read styles inside scripts, a .ts file is read, and a file over 2 MB is named', () => {
+  const dir = tempDir('scripts')
+  writeFileSync(
+    path.join(dir, 'a.tsx'),
+    "import styled from 'styled-components'\nexport const A = styled.a`\n  &:focus { outline: none }\n`\nexport const B = styled.a`\n  /* fs-ignore a11y/focus-visible the parent shows it */\n  &:focus { outline: none }\n`\n"
+  )
+  writeFileSync(path.join(dir, 'b.ts'), 'export const run = (code: string) => eval(code)\n')
+  writeFileSync(path.join(dir, 'big.css'), `a { color: red }\n${' '.repeat(2 * 1024 * 1024)}`)
+  const r = run(['audit', '--no-report', '--json'], { cwd: dir })
+  const json = JSON.parse(r.stdout)
+  assert.deepEqual(json.rules['a11y/focus-visible'].at, ['a.tsx:3'])
+  assert.deepEqual(json.rules['security/no-eval'].at, ['b.ts:1'])
+  assert.deepEqual(json.unread, ['big.css'])
+  assert.match(run(['audit', '--no-report'], { cwd: dir }).stdout, /Not read, over 2 MB \(1 file\): big\.css/)
 })

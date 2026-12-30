@@ -1,21 +1,26 @@
 /*
  * Takes stock of the visual values a project uses, for `frontend-skills review`: font sizes, distances, colours, radii,
  * shadows, layers, durations, breakpoints and font families, each with how often and where first. It reads
- * stylesheets, <style> blocks, style attributes and literal Tailwind classes; styles written in JavaScript are not
- * read. Nothing here judges: a number is a reason to look, and the signals name habits that make pages look alike.
+ * stylesheets, <style> blocks, style attributes, styles written in scripts (parse/script-styles.mjs) and Tailwind classes, whose
+ * names are resolved through the project's theme (tailwind-theme.mjs). Nothing here judges: a number is a reason to look, and the signals name habits that make pages look alike.
  * It must import nothing from Node.js.
  * takeInventory: { groups, signals } for files read through read(path). groups is { <name>: { values: [{ value,
- * uses, at }], uses, tokens } }, most used first; tokens counts the uses that go through a variable.
+ * uses, at }], uses, tokens } }, most used first; tokens counts the uses that go through a
+ * variable or a named class; the value behind a named class is listed too, so uses is what is written by hand.
  * toPx: A px, rem or pt length as a number of pixels with the browser's default root size, or null.
  * nearColours: Pairs of colours a person can hardly tell apart, as [hex, hex, distance in OKLab].
  */
 import { parseColour, toHex, toOklch } from './colour.mjs'
+import { LARGEST } from './core.mjs'
 import { literal } from './helpers.mjs'
 import { parseCss } from './parse/css.mjs'
 import { lineIndex, parseMarkup } from './parse/markup.mjs'
+import { parseScriptStyles } from './parse/script-styles.mjs'
+import { tailwindTheme } from './tailwind-theme.mjs'
 
 const STYLES = new Set(['css', 'scss', 'less'])
 const MARKUP = new Set(['html', 'angular', 'vue', 'svelte', 'astro', 'jsx'])
+const SCRIPTS = new Set(['jsx', 'ts'])
 export const GROUPS = ['fontSizes', 'distances', 'colours', 'radii', 'shadows', 'layers', 'durations', 'breakpoints', 'fonts']
 
 const LENGTH = /(?<![\w.#-])-?\d*\.?\d+(?:px|rem|pt)\b/g
@@ -61,7 +66,7 @@ function readDeclaration(d, add) {
     if (VARIABLE.test(value)) add(group, null)
     for (const m of value.matchAll(LENGTH)) if (toPx(m[0]) !== 0) add(group, `${Math.abs(toPx(m[0]))}px`)
   }
-  for (const m of value.replace(/url\([^)]*\)/g, '').matchAll(COLOUR)) if (plainColour(m[0])) add('colours', plainColour(m[0]), defines)
+  for (const m of value.replace(/url\([^)]*\)/g, '').matchAll(COLOUR)) if (plainColour(m[0])) add('colours', plainColour(m[0]))
   if (defines) return
   if (/^(?:color|background|background-color|fill|stroke|outline-color|border(?:-\w+)*-color|border)$/.test(prop) && VARIABLE.test(value)) add('colours', null)
   if (prop === 'font-size') {
@@ -97,24 +102,26 @@ const cool = (h) => h !== null && h >= 255 && h <= 325
 export function takeInventory({ files, read }) {
   const found = Object.fromEntries(GROUPS.map((g) => [g, new Map()]))
   const tokens = Object.fromEntries(GROUPS.map((g) => [g, 0]))
+  const handled = Object.fromEntries(GROUPS.map((g) => [g, 0]))
   const seen = { gradientText: [], coolGradient: [], glass: [], hoverScale: [], eyebrow: [], stockTheme: [] }
+  const theme = tailwindTheme({ files, read })
   for (const file of files) {
-    if (file.size > 2 * 1024 * 1024 || !(STYLES.has(file.kind) || MARKUP.has(file.kind))) continue
+    if (file.size > LARGEST || !(STYLES.has(file.kind) || MARKUP.has(file.kind) || SCRIPTS.has(file.kind))) continue
     const text = read(file.path)
     const at = (line) => `${file.path}:${line}`
-    const adder = (line) => (group, value) => {
-      if (value === null) {
-        tokens[group]++
-        return
-      }
+    const adder = (line) => (group, value, named) => {
+      if (value === null || named) tokens[group]++
+      if (value === null) return
       const v = found[group].get(value) || { value, uses: 0, at: at(line) }
       v.uses++
+      if (named) handled[group]++
       found[group].set(value, v)
     }
     const lineOf = lineIndex(text)
     let blocks = []
     if (STYLES.has(file.kind)) blocks = parseCss(text, { scss: file.kind !== 'css', lineOf }).blocks
-    else {
+    else if (SCRIPTS.has(file.kind)) blocks = parseScriptStyles(text, lineOf)?.blocks ?? []
+    if (MARKUP.has(file.kind)) {
       const m = parseMarkup(text, file.kind)
       for (const st of m.styles)
         if (/^(?:css|scss|postcss|less)$/i.test(st.lang))
@@ -127,7 +134,7 @@ export function takeInventory({ files, read }) {
             if (d) readDeclaration({ prop: d[1].toLowerCase(), value: d[2] }, adder(style.line))
           }
         const names = literal(el.attrs.get('class'))
-        if (names) readClasses(names.split(/\s+/).filter(Boolean), adder(el.line), at(el.line), seen)
+        if (names) readClasses(names.split(/\s+/).filter(Boolean), adder(el.line), at(el.line), seen, theme)
       }
     }
     for (const b of blocks) {
@@ -144,13 +151,13 @@ export function takeInventory({ files, read }) {
   const groups = Object.fromEntries(
     GROUPS.map((g) => {
       const values = [...found[g].values()].sort((a, b) => b.uses - a.uses || (a.value < b.value ? -1 : 1))
-      return [g, { values, uses: values.reduce((n, v) => n + v.uses, 0), tokens: tokens[g] }]
+      return [g, { values, uses: values.reduce((n, v) => n + v.uses, 0) - handled[g], tokens: tokens[g] }]
     })
   )
   return { groups, signals: signalsOf(seen, groups) }
 }
 
-function readClasses(names, add, at, seen) {
+function readClasses(names, add, at, seen, theme) {
   const bare = names.map((n) => n.replace(/^(?:[\w-]+(?:\[[^\]]*\])?:)+/, ''))
   for (const n of bare)
     for (const [group, re] of Object.entries(TAILWIND)) {
@@ -158,6 +165,11 @@ function readClasses(names, add, at, seen) {
       if (!m) continue
       const value = group === 'colours' ? plainColour(m[1]) : (toPx(m[1]) ?? m[1])
       if (value !== null) add(group, typeof value === 'number' ? `${Math.abs(value)}px` : value)
+    }
+  if (theme)
+    for (const n of bare) {
+      const hit = theme(n)
+      if (hit) add(hit.group, hit.value, true)
     }
   if (bare.includes('bg-clip-text')) seen.gradientText.push(at)
   if (bare.some((n) => /^from-(?:indigo|violet|purple|blue|fuchsia)-/.test(n)) && bare.some((n) => /^to-(?:indigo|violet|purple|blue|fuchsia|pink)-/.test(n)))
@@ -205,7 +217,7 @@ function signalsOf(seen, groups) {
 
 export function nearColours(values, limit = 0.02) {
   const list = values
-    .filter((v) => v.value.length === 7)
+    .filter((v) => /^#[0-9a-f]{6}$/.test(v.value))
     .map((v) => {
       const { l, c, h } = toOklch(parseColour(v.value))
       const turn = (h * Math.PI) / 180

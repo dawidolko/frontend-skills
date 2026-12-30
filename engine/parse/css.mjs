@@ -6,7 +6,8 @@
  * nothing else?"), which is what a static check can answer honestly. The indented Sass syntax is not read.
  * Blocks nested deeper than 32 levels are passed over, and siblings share one list of parents, so a file built to be slow is not.
  * parseCss: Parses CSS text. offset is added to every index so embedded <style> blocks report lines of the
- * whole file; lineOf maps an index of the whole file to its line. Returns { blocks } where a block is {
+ * whole file; lineOf maps an index of the whole file to its line. root, { prelude, at }, is the block that
+ * declarations outside every other block belong to, for the CSS of a component written in a script. Returns { blocks } where a block is {
  * prelude, parents, decls: [{ prop, value, important, line, start, end }], line, open, atRule }; start and end
  * are the range of a declaration without its semicolon, open is the index after "{".
  * fullSelector: The selector a nested block resolves to, joining "&" with its parents; at-rules are left out.
@@ -14,11 +15,17 @@
 
 const DEEPEST = 32
 
-export function parseCss(text, { offset = 0, lineOf, scss = false } = {}) {
+export function parseCss(text, { offset = 0, lineOf, scss = false, root = null } = {}) {
   const line = lineOf || ((i) => text.slice(0, i).split('\n').length)
   const blocks = []
   const stack = []
   const inside = new Map()
+  if (root) {
+    const atRule = root.prelude.startsWith('@') ? root.prelude.slice(1).split(/[\s(]/)[0].toLowerCase() : null
+    const block = { prelude: root.prelude, parents: [], decls: [], line: line(root.at), open: offset, atRule }
+    blocks.push(block)
+    stack.push(block)
+  }
   let buf = ''
   let bufStart = -1
   const s = text
@@ -102,6 +109,7 @@ export function parseCss(text, { offset = 0, lineOf, scss = false } = {}) {
     if (bufStart >= 0) buf += c
     i++
   }
+  if (root) flushDecl()
   return { blocks }
 }
 

@@ -6,6 +6,10 @@
  * dropped when its line or the line above carries "fs-ignore <rule id>", or when the profile ignores the rule.
  * CHECK_ERROR: The id of a finding that says a file was not checked, or that a check of the whole project failed (then the
  * file is "."); no filter and no baseline may drop it. A check that throws never ends the audit.
+ * LARGEST: The size in bytes above which a file is not read; the audit names such files.
+ * styleContext: What a rule for stylesheets sees of a script with styles in it (parse/script-styles.mjs): only those styles. A
+ * script is read twice, once by the rules for components and once by the rules for CSS; the latter offer no automatic fix there.
+ * A .ts file has no elements, so rules for components see its text only.
  * activeChecks: The checks that apply to this project: not ignored, stack matches, every required helper
  * recorded.
  * runChecks: Runs loaded checks ([{ rule, impl, project }]) over files ([{ path, kind, size }]) read through
@@ -17,15 +21,18 @@
  */
 import { parseCss } from './parse/css.mjs'
 import { lineIndex, parseMarkup } from './parse/markup.mjs'
+import { parseScriptStyles } from './parse/script-styles.mjs'
 
 export const MARKUP_KINDS = ['html', 'angular', 'vue', 'svelte', 'astro', 'jsx']
 export const STYLE_KINDS = ['css', 'scss', 'less']
+export const SCRIPT_KINDS = ['jsx', 'ts']
 
 const IGNORE = /fs-ignore(?![\w-])([^\n]*)/
 
 const ORDER = ['critical', 'serious', 'moderate', 'minor']
 
 export const CHECK_ERROR = 'tooling/check-error'
+export const LARGEST = 2 * 1024 * 1024
 
 export function sortFindings(findings) {
   const order = (s) => ORDER.indexOf(s)
@@ -76,6 +83,13 @@ export function fileContext(file, text, profile) {
   }
 }
 
+function styleContext(file, text, profile) {
+  const lineOf = lineIndex(text)
+  const styles = parseScriptStyles(text, lineOf)
+  if (!styles) return null
+  return { file: file.path, kind: 'scss', text: styles.text, profile, inScript: true, elements: () => [], doctype: false, lineOf, css: () => styles.blocks }
+}
+
 function ignoredAt(lines, line, id) {
   for (const l of [line, line - 1]) {
     const m = IGNORE.exec(lines[l - 1] || '')
@@ -108,34 +122,42 @@ export function runChecks({ files, read, checks, only = null, profile = null, ro
 
   const unchecked = (file, message) => findings.push({ id: CHECK_ERROR, severity: 'critical', file, line: 1, message })
 
-  for (const file of files) {
-    if (only && !only(file.path)) continue
-    const fileChecks = checks.filter(({ rule, project }) => !project && rule.applies.includes(file.kind))
-    if (fileChecks.length === 0) continue
-    if (file.size > 2 * 1024 * 1024) continue
-    const text = read(file.path)
-    const lines = text.split('\n')
-    const ctx = fileContext(file, text, profile)
-    ctx.helpers = helpers
-    ctx.imageSize = (src) => facts.imageSize?.(file.path, src) ?? null
-    ctx.imagesKeepRatio = () => facts.imagesKeepRatio?.() ?? false
+  const run = (ctx, list, lines, fixes) => {
     const deep = []
-    for (const { rule, impl } of fileChecks) {
+    for (const { rule, impl } of list) {
       ctx.report = (at, message, fix) => {
         const line = typeof at === 'number' ? at : at?.line || 1
-        push(rule, file.path, line, message, lines, fix)
+        push(rule, ctx.file, line, message, lines, fixes ? fix : undefined)
       }
       try {
         impl.check(ctx)
       } catch (err) {
         if (err instanceof RangeError && /call stack/i.test(err.message)) deep.push(rule.id)
-        else unchecked(file.path, `${rule.id} failed: ${err.message}`)
+        else unchecked(ctx.file, `${rule.id} failed: ${err.message}`)
       }
     }
     if (deep.length) {
       const named = `${deep.slice(0, 3).join(', ')}${deep.length > 3 ? ' and others' : ''}`
-      unchecked(file.path, `Not checked by ${deep.length} rule${deep.length === 1 ? '' : 's'}: the code is nested too deeply to read (${named}).`)
+      unchecked(ctx.file, `Not checked by ${deep.length} rule${deep.length === 1 ? '' : 's'}: the code is nested too deeply to read (${named}).`)
     }
+  }
+
+  const perFile = checks.filter((c) => !c.project)
+  for (const file of files) {
+    if (only && !only(file.path)) continue
+    const own = perFile.filter(({ rule }) => rule.applies.includes(file.kind === 'ts' ? 'jsx' : file.kind))
+    const styling = SCRIPT_KINDS.includes(file.kind) ? perFile.filter(({ rule }) => rule.applies.includes('css')) : []
+    if (own.length + styling.length === 0 || file.size > LARGEST) continue
+    const text = read(file.path)
+    const lines = text.split('\n')
+    const shared = {
+      helpers,
+      imageSize: (src) => facts.imageSize?.(file.path, src) ?? null,
+      imagesKeepRatio: () => facts.imagesKeepRatio?.() ?? false
+    }
+    run(Object.assign(fileContext(file, text, profile), shared), own, lines, true)
+    const styles = styling.length ? styleContext(file, text, profile) : null
+    if (styles) run(Object.assign(styles, shared), styling, lines, false)
   }
 
   for (const { rule, impl } of checks.filter((c) => c.project)) {

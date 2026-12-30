@@ -16,9 +16,9 @@ Usage: frontend-skills review [path] [--json]
 <!-- run: review | in: fixtures/showcase/before -->
 ```text
 $ npx github:dawidolko/frontend-skills review
-Design review of 1 file. Styles written in JavaScript are not read.
+Design review of 1 file.
 
-                    different    uses  by variable
+                    different by hand     by token
   Font sizes                2       2           0%
   Colours                   3       4           0%
 
@@ -52,7 +52,7 @@ The numbers do not judge. The skill fe-design-review says how to read them.
 | many font sizes, several used once | there is no type scale | [`fe-typography`](../skills/fe-typography.md) |
 | distances off a 2px step | placed by eye | [`fe-ui-craft`](../skills/fe-ui-craft.md) |
 | nearly equal colours | copied values instead of tokens | [`fe-design-tokens`](../skills/fe-design-tokens.md) |
-| a low share "by variable" | tokens exist and are not used | [`css/design-tokens`](../../rules/css/design-tokens/rule.md) |
+| a low share "by token" | tokens exist and are not used | [`css/design-tokens`](../../rules/css/design-tokens/rule.md) |
 | large layers | stacking by force | [`ui/portal-stacking`](../../rules/ui/portal-stacking/rule.md) |
 | signals of a stock look | the defaults of a generator were kept | [`design/own-direction`](../../rules/design/own-direction/rule.md) |
 
@@ -60,7 +60,7 @@ Ask your agent for a design review: the skill [`fe-design-review`](../skills/fe-
 
 ## What it reads
 
-Stylesheets, `<style>` blocks, `style` attributes and arbitrary Tailwind values such as `text-[13px]`. Named Tailwind classes come from your theme and are not counted; styles written in JavaScript are not read. `rem` is shown in pixels at the default size of 16.
+Stylesheets, `<style>` blocks, `style` attributes, the styles inside scripts (styled-components, Emotion, Linaria, Goober, Lit, vanilla-extract and StyleX) and Tailwind classes. A named class such as `p-4` or `text-brand` is resolved through your `@theme` or `tailwind.config`, and counts as "by token"; an arbitrary value such as `text-[13px]` counts as "by hand". `rem` is shown in pixels at the default size of 16.
 
 ## Exit codes
 

@@ -2,6 +2,18 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - Unreleased
+
+### Added
+
+- **Styles inside scripts are audited**: styled-components, Emotion, Linaria, Goober, Lit, vanilla-extract and StyleX, as templates and as objects. The rules for CSS read them like a stylesheet, contrast included; a value decided at run time is never reported.
+- **`.ts` files are read** by the rules that look at code, so stores, hooks and modules are no longer skipped.
+- **`review` resolves Tailwind**: `p-4`, `text-tiny` or `bg-brand` count with the value your `@theme` or `tailwind.config` gives them, apart from what is written by hand.
+
+### Changed
+
+- The audit names the files over 2 MB that it did not read, in the summary, the report and the JSON output. Before, it passed them in silence.
+
 ## [1.0.1] - 2026-12-31
 
 ### Fixed

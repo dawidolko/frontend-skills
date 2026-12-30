@@ -6,7 +6,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { FrontMatterError, parseFrontMatter, stringifyFrontMatter } from '../cli/lib/frontmatter.mjs'
 import { fullSelector, parseCss } from '../engine/parse/css.mjs'
-import { parseMarkup } from '../engine/parse/markup.mjs'
+import { lineIndex, parseMarkup } from '../engine/parse/markup.mjs'
+import { parseScriptStyles } from '../engine/parse/script-styles.mjs'
 import { blank } from '../rules/js/source.mjs'
 
 const names = (r) => r.elements.map((e) => `${e.line}:${e.name}`)
@@ -145,4 +146,83 @@ test('markup: contentStart and end frame the content; JSX in an attribute belong
 test('scripts: a slash in a closing tag is not the start of a regular expression', () => {
   assert.equal(blank('<li>{a}</li>; b = /x{y/'), '<li>{a}</li>; b = /   /')
   assert.equal(blank('<i a={b} />; c'), '<i a={b} />; c')
+})
+
+const styles = (text) => parseScriptStyles(text, lineIndex(text))
+const flat = (r) => r.blocks.flatMap((b) => b.decls.map((d) => `${d.line} ${[...b.parents, b.prelude].join(' ')} { ${d.prop}: ${d.value} }`))
+
+test('styles in scripts: tagged templates of styled-components, with interpolations as variables', () => {
+  const src = `import styled, { css as c, keyframes } from 'styled-components'
+const quote = /['"\`]/
+const fade = keyframes\`from { opacity: 0 }\`
+const B = styled.button.attrs({ type: 'button' })<{ $w: boolean }>\`
+  color: \${(p) => p.theme.ink};
+  \${({ $w }) => $w && c\`width: 100vw;\`}
+  padding: 13px;
+  &:hover { outline: none }
+\`
+const L = styled(Link)\`margin: 1px\`
+const app = <p>don't {fade}</p>
+`
+  const r = styles(src)
+  assert.deepEqual(
+    flat(r).filter((l) => !l.includes('$')),
+    [
+      '3 @keyframes styles from { opacity: 0 }',
+      '7 button { padding: 13px }',
+      '6 .styles { width: 100vw }',
+      '8 button &:hover { outline: none }',
+      '10 .Link { margin: 1px }'
+    ]
+  )
+  assert.match(flat(r)[1], /^5 button \{ color: \$x+ \}$/)
+  assert.equal(r.text.length, src.length)
+  assert.ok(!r.text.includes('const'))
+})
+
+test('styles in scripts: objects of Emotion, vanilla-extract and StyleX', () => {
+  assert.deepEqual(
+    flat(
+      styles(
+        "import styled from '@emotion/styled'\nconst A = styled('nav')({ zIndex: 3, marginTop: 4, WebkitLineClamp: 2 }, (p) => ({\n  color: p.c, '&:focus': { outline: 0 } }))"
+      )
+    ),
+    ['2 nav { z-index: 3 }', '2 nav { margin-top: 4px }', '2 nav { -webkit-line-clamp: 2 }', '3 nav { color: $value }', '3 nav &:focus { outline: 0 }']
+  )
+  assert.deepEqual(flat(styles("import { css } from '@emotion/react'\nconst a = <p css={{ color: 'red' }} />")), ['2 .styles { color: red }'])
+  assert.deepEqual(
+    flat(
+      styles(
+        "import { style, globalStyle } from '@vanilla-extract/css'\nexport const a = style({ selectors: { '&:focus': { outline: 'none' } }, '@media': { '(width > 1px)': { gap: 2 } } })\nglobalStyle('html', { height: '100vh' })"
+      )
+    ),
+    ['2 .styles &:focus { outline: none }', '2 .styles @media (width > 1px) { gap: 2px }', '3 html { height: 100vh }']
+  )
+  assert.deepEqual(
+    flat(styles("import * as stylex from '@stylexjs/stylex'\nconst s = stylex.create({ root: { color: { default: 'red', ':hover': 'blue' } } })")),
+    ['2 .root { color: red }', '2 .root &:hover { color: blue }']
+  )
+})
+
+test('styles in scripts: a function of your own called css is not read', () => {
+  assert.equal(styles("import { css } from './mine'\nconst a = css`outline: none`"), null)
+  assert.equal(styles("import x from 'styled-components'\nimport { css } from './mine'\nconst a = css`outline: none`"), null)
+})
+
+test('styles in scripts: a file built to be slow is read in time', () => {
+  const head = "import styled, { css } from 'styled-components'\n"
+  const n = 200_000
+  const cases = {
+    nested: head + 'css`${'.repeat(n) + '}`'.repeat(n),
+    calls: head + 'styled('.repeat(n) + ')'.repeat(n),
+    objects: head + 'css({a:'.repeat(n) + '})'.repeat(n),
+    regex: head + '=/['.repeat(n),
+    escapes: `${head}"${'\\"'.repeat(n)}`,
+    imports: `import${' '.repeat(n)}from 'lit'`
+  }
+  for (const [name, text] of Object.entries(cases)) {
+    const from = performance.now()
+    styles(text)
+    assert.ok(performance.now() - from < 5000, name)
+  }
 })

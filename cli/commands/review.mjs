@@ -84,11 +84,10 @@ export default async function review(argv) {
     return 0
   }
 
-  out(`Design review of ${files.length} ${files.length === 1 ? 'file' : 'files'}. Styles written in JavaScript are not read.\n`)
-  if (!GROUPS.some((g) => groups[g].uses + groups[g].tokens))
-    out('No sizes, distances or colours are written in these files. Named classes, such as those of Tailwind, come from your theme and are not counted.')
+  out(`Design review of ${files.length} ${files.length === 1 ? 'file' : 'files'}.\n`)
+  if (!GROUPS.some((g) => groups[g].uses + groups[g].tokens)) out('No sizes, distances or colours are written in these files.')
   else {
-    out(`  ${''.padEnd(18)}${'different'.padStart(9)}${'uses'.padStart(8)}${'by variable'.padStart(13)}`)
+    out(`  ${''.padEnd(18)}${'different'.padStart(9)}${'by hand'.padStart(8)}${'by token'.padStart(13)}`)
     for (const g of GROUPS)
       if (groups[g].uses + groups[g].tokens)
         out(`  ${LABELS[g].padEnd(18)}${String(groups[g].values.length).padStart(9)}${String(groups[g].uses).padStart(8)}${share(groups[g]).padStart(13)}`)
