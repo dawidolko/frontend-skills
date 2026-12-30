@@ -1,0 +1,53 @@
+<!--
+  The page of fixtures/showcase-page/before with the same facts, built on two of the files that
+  `design "clinic booking, calm, for older people"` writes. Nobody edited them; test/design.test.mjs compares.
+  The picture in the README was taken with the typeface installed.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lipowa Clinic: see a doctor this week</title>
+<meta name="description" content="Book a visit at Lipowa Clinic without an account, and move it until the evening before.">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/components.css">
+<style>
+.page { inline-size: min(68rem, 100% - 2 * var(--space-5)); margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); align-items: center; padding-block: var(--space-2); }
+.top p { margin: 0 auto 0 0; font: var(--weight-heading) var(--text-lg) / 1.2 var(--font-heading); }
+.top ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; padding: 0; list-style: none; }
+.top a { display: inline-flex; align-items: center; min-block-size: var(--target); color: inherit; }
+.start { background: var(--soft); color: var(--on-soft); padding-block: var(--space-6); }
+.start .page { display: grid; gap: var(--space-6); align-items: center; }
+.start h1 { margin: 0 0 var(--space-4); font: var(--weight-heading) var(--text-display) / 1.05 var(--font-heading); letter-spacing: var(--tracking-heading); text-wrap: balance; }
+.start p { margin: 0 0 var(--space-4); max-inline-size: 34ch; }
+.start form { padding: var(--space-5); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.start h2 { margin: 0 0 var(--space-4); font-size: var(--text-xl); }
+.doctors { padding-block: var(--space-6); }
+.doctors h2 { margin: 0 0 var(--space-4); font: var(--weight-heading) var(--text-2xl) / 1.2 var(--font-heading); }
+@media (min-width: 48rem) {
+  .start .page { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="page top"><p>Lipowa Clinic</p>
+<nav aria-label="Main"><ul><li><a href="#visit" aria-current="page">Book a visit</a></li><li><a href="#doctors">Doctors</a></li><li><a href="/prices">Prices</a></li></ul></nav></header>
+<main>
+<section class="start"><div class="page">
+<div><h1>See a doctor this week</h1><p>You need no account, and you can move the visit until the evening before.</p></div>
+<form id="visit" action="/visits" method="post"><h2>Book a visit</h2>
+<div class="field"><label for="name">Name</label><input class="input" id="name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="phone">Phone</label><span class="hint" id="phone-hint">We call only when the time changes.</span><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint" required></div>
+<button class="button" type="submit">Choose a time</button></form>
+</div></section>
+<section class="page doctors" id="doctors"><h2>First free visits</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="First free visits"><table><thead><tr><th scope="col">Doctor</th><th scope="col">For</th><th scope="col">Room</th><th scope="col">First free</th></tr></thead><tbody>
+<tr><th scope="row">Anna Wolska</th><td>Family doctor</td><td>4</td><td>Tuesday 9:40</td></tr>
+<tr><th scope="row">Piotr Zając</th><td>Heart and blood pressure</td><td>7</td><td>Thursday 14:20</td></tr>
+<tr><th scope="row">Ewa Śliwa</th><td>Skin</td><td>2</td><td>Friday 13:40</td></tr>
+</tbody></table></div></section>
+</main>
+</body>
+</html>

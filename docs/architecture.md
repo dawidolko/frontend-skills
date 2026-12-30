@@ -56,14 +56,15 @@ skills/<area>/<skill>/
   SKILL.md               the skill (Agent Skills format)
   references/*.md        depth, loaded on demand
   scripts/*.mjs          optional, zero dependencies, short output
-fixtures/showcase/        the form of the README, before and after
+fixtures/showcase/        a form before and after, the example of `audit --fix`
+fixtures/showcase-page/   the page of the README, before and after; a test counts its findings
 fixtures/projects/<name>/ small projects for stack detection, adapters and end-to-end audits
-docs/                    this file, authoring.md, agents.md, plugins.md, tokens.md, design-library.md, roadmap.md, skills-plan.md
+docs/                    this file, reference.md and reference.pl.md (the long reference of the README), authoring.md, agents.md, plugins.md, tokens.md, design-library.md, roadmap.md, skills-plan.md
   commands/<name>.md     a page per command, written by hand; the output blocks are filled by tools/docs.mjs
   skills/<name>.md       a page per skill, generated
   rules.md               every rule by area, generated
 test/                    node:test suites
-tools/                   repository checks: skill validator, link checker, token counter, headers, and docs.mjs, which generates the pages above
+tools/                   repository checks: skill validator, link checker, token counter, headers, docs.mjs, which generates the pages above, pictures.mjs, which draws the moving pictures of the README from the design engine, and bundle-engine.mjs, which packs the audit or the design engine for a browser
 site/                    the site's source (its own agent)
 ```
 

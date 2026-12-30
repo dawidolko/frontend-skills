@@ -1,59 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Frontend Skills: skills and a rule dictionary for AI coding agents that write front-end code">
-<title>Frontend Skills</title>
-<defs>
-<radialGradient id="glow" cx="0.18" cy="0.2" r="0.9">
-<stop offset="0" stop-color="#a800d1" stop-opacity="0.38"/>
-<stop offset="0.55" stop-color="#a800d1" stop-opacity="0.06"/>
-<stop offset="1" stop-color="#a800d1" stop-opacity="0"/>
-</radialGradient>
-<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-<circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity="0.07"/>
-</pattern>
-<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#d264f5" stop-opacity="0.7"/>
-<stop offset="1" stop-color="#3a3442" stop-opacity="0.5"/>
-</linearGradient>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="Frontend Skills: design systems, 79 skills and 379 rules for coding agents that write front-end code">
+<title>Frontend Skills: design systems, 79 skills and 379 rules for coding agents that write front-end code</title>
 <style>
 .sans{font-family:"Open Sans","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+@keyframes p0{0%{opacity:0}2.33%,18.33%{opacity:1}20%,100%{opacity:0}}.p0{opacity:1;animation:p0 15s linear infinite}
+@keyframes p1{0%,20%{opacity:0}22.33%,38.33%{opacity:1}40%,100%{opacity:0}}.p1{opacity:0;animation:p1 15s linear infinite}
+@keyframes p2{0%,40%{opacity:0}42.33%,58.33%{opacity:1}60%,100%{opacity:0}}.p2{opacity:0;animation:p2 15s linear infinite}
+@keyframes p3{0%,60%{opacity:0}62.33%,78.33%{opacity:1}80%,100%{opacity:0}}.p3{opacity:0;animation:p3 15s linear infinite}
+@keyframes p4{0%,80%{opacity:0}82.33%,98.33%{opacity:1}100%{opacity:0}}.p4{opacity:0;animation:p4 15s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect width="1280" height="360" rx="20" fill="#0d0d0f"/>
-<rect width="1280" height="360" rx="20" fill="url(#dots)"/>
-<rect width="1280" height="360" rx="20" fill="url(#glow)"/>
-<rect x="1" y="1" width="1278" height="358" rx="19" fill="none" stroke="url(#edge)" stroke-width="2"/>
-
-<g transform="translate(64 64) scale(2.5)">
-<rect width="32" height="32" rx="8" fill="#d77cf6"/>
-<path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="#0d0d0f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<text class="sans" x="164" y="114" font-size="58" font-weight="800" fill="#f0f0f0" letter-spacing="-1">Frontend Skills</text>
-<text class="sans" x="64" y="192" font-size="25" fill="#c4bdcb">Fits accessible, responsive and fast front-end</text>
-<text class="sans" x="64" y="226" font-size="25" fill="#c4bdcb">practice to your stack, for every coding agent.</text>
-
-<g class="sans" font-size="17" font-weight="700">
-<rect x="64" y="262" width="112" height="38" rx="19" fill="#2a1733" stroke="#d264f5" stroke-opacity="0.55"/>
-<text x="120" y="287" text-anchor="middle" fill="#f3d0ff">79 skills</text>
-<rect x="188" y="262" width="118" height="38" rx="19" fill="#2a1733" stroke="#d264f5" stroke-opacity="0.55"/>
-<text x="247" y="287" text-anchor="middle" fill="#f3d0ff">379 rules</text>
-<rect x="318" y="262" width="122" height="38" rx="19" fill="#2a1733" stroke="#d264f5" stroke-opacity="0.55"/>
-<text x="379" y="287" text-anchor="middle" fill="#f3d0ff">17 agents</text>
-<rect x="452" y="262" width="186" height="38" rx="19" fill="none" stroke="#857c90"/>
-<text x="545" y="287" text-anchor="middle" fill="#c4bdcb">free · MIT · no deps</text>
-</g>
-
-<g transform="translate(724 58)">
-<rect width="492" height="244" rx="14" fill="#16151a" stroke="#3a3442"/>
-<path d="M0 14a14 14 0 0 1 14-14h464a14 14 0 0 1 14 14v22H0z" fill="#1b1920"/>
-<circle cx="22" cy="18" r="5" fill="#ff5f57"/><circle cx="40" cy="18" r="5" fill="#febc2e"/><circle cx="58" cy="18" r="5" fill="#28c840"/>
-<text class="mono" x="246" y="23" font-size="13" fill="#a9a1b2" text-anchor="middle">frontend-skills audit</text>
-<g class="mono" font-size="16">
-<text x="22" y="70"><tspan fill="#ff8a8a" font-weight="700">critical</tspan><tspan fill="#e7a6ff" dx="10">a11y/img-alt</tspan></text>
-<text x="44" y="96" fill="#8fd3ff">src/App.tsx:8</text>
-<text x="44" y="122" fill="#f0f0f0">fix: alt="Team at the 2026 meetup"</text>
-<text x="22" y="160"><tspan fill="#ffb26b" font-weight="700">serious</tspan><tspan fill="#e7a6ff" dx="10">a11y/focus-visible</tspan></text>
-<text x="44" y="186" fill="#8fd3ff">src/app.css:9</text>
-<text x="44" y="220" fill="#a9a1b2" font-size="14">WCAG 2.2 · 1.1.1 · 2.4.7 · MDN · web.dev</text>
-</g>
+<rect width="1280" height="440" rx="16" fill="#0d0d0f"/>
+<clipPath id="page"><rect width="200" height="150" rx="4"/></clipPath>
+<g class="sans">
+<g transform="translate(64 60) scale(2.25)"><rect width="32" height="32" rx="8" fill="#d77cf6"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="#0d0d0f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="156" y="113" font-size="54" font-weight="800" letter-spacing="-1" fill="#f0f0f0">Frontend Skills</text>
+<text x="64" y="194" font-size="27" fill="#f0f0f0">Write one sentence. Your coding agent gets a design,</text>
+<text x="64" y="232" font-size="27" fill="#f0f0f0">the skills to build it and an audit that checks it.</text>
+<text x="64" y="308" font-size="27" fill="#c4bdcb">79 skills and 379 rules with a source</text>
+<text x="64" y="344" font-size="27" fill="#c4bdcb">60 colour systems and 51 type pairings</text>
+<text x="64" y="380" font-size="27" fill="#c4bdcb">Free, no dependencies, nothing leaves your machine</text>
+<g class="p0"><g transform="translate(792 48) scale(2.12)" clip-path="url(#page)"><rect x="0" y="0" width="200" height="150" fill="#f6fbfa"/><rect x="0" y="0" width="200" height="20" fill="#d4eae4"/><rect x="12" y="7" width="34" height="6" rx="1" fill="#142221"/><rect x="134" y="8" width="22" height="4" rx="1" fill="#142221"/><rect x="164" y="8" width="22" height="4" rx="1" fill="#142221"/><rect x="12" y="34" width="104" height="10" rx="1" fill="#142221"/><rect x="12" y="50" width="76" height="4" rx="1" fill="#515e5d"/><rect x="12" y="58" width="60" height="4" rx="1" fill="#515e5d"/><rect x="12" y="72" width="46" height="16" rx="3" fill="#005e55"/><rect x="20" y="78" width="30" height="4" rx="1" fill="#f8fdfb"/><rect x="64.5" y="72.5" width="45" height="15" rx="3" fill="none" stroke="#7e8988"/><rect x="72" y="78" width="30" height="4" rx="1" fill="#142221"/><rect x="130" y="34" width="58" height="54" rx="3" fill="#d4eeea"/><rect x="138" y="42" width="28" height="5" rx="1" fill="#083631"/><rect x="138" y="72" width="24" height="8" rx="2" fill="#dc5a3a"/><rect x="12.5" y="102.5" width="84" height="36" rx="3" fill="#fcfffe" stroke="#d4ddda"/><rect x="103.5" y="102.5" width="84" height="36" rx="3" fill="#fcfffe" stroke="#d4ddda"/><rect x="20" y="112" width="40" height="5" rx="1" fill="#142221"/><rect x="20" y="123" width="58" height="4" rx="1" fill="#515e5d"/><rect x="111" y="112" width="34" height="5" rx="1" fill="#005e55"/><rect x="111" y="123" width="50" height="4" rx="1" fill="#515e5d"/></g><text x="792" y="400" font-size="23" fill="#c4bdcb">Spruce paper, light</text></g>
+<g class="p1"><g transform="translate(792 48) scale(2.12)" clip-path="url(#page)"><rect x="0" y="0" width="200" height="150" fill="#fcd732"/><rect x="0" y="0" width="200" height="20" fill="#19160b"/><rect x="12" y="7" width="34" height="6" rx="1" fill="#fefcf4"/><rect x="134" y="8" width="22" height="4" rx="1" fill="#fefcf4"/><rect x="164" y="8" width="22" height="4" rx="1" fill="#fefcf4"/><rect x="12" y="34" width="104" height="10" rx="1" fill="#19160b"/><rect x="12" y="50" width="76" height="4" rx="1" fill="#5c5950"/><rect x="12" y="58" width="60" height="4" rx="1" fill="#5c5950"/><rect x="12" y="72" width="46" height="16" rx="3" fill="#221f14"/><rect x="20" y="78" width="30" height="4" rx="1" fill="#fefcf4"/><rect x="64.5" y="72.5" width="45" height="15" rx="3" fill="none" stroke="#7c7a72"/><rect x="72" y="78" width="30" height="4" rx="1" fill="#19160b"/><rect x="130" y="34" width="58" height="54" rx="3" fill="#d3c89b"/><rect x="138" y="42" width="28" height="5" rx="1" fill="#302e27"/><rect x="138" y="72" width="24" height="8" rx="2" fill="#cc2823"/><rect x="12.5" y="102.5" width="84" height="36" rx="3" fill="#fbebb1" stroke="#dcb800"/><rect x="103.5" y="102.5" width="84" height="36" rx="3" fill="#fbebb1" stroke="#dcb800"/><rect x="20" y="112" width="40" height="5" rx="1" fill="#19160b"/><rect x="20" y="123" width="58" height="4" rx="1" fill="#5c5950"/><rect x="111" y="112" width="34" height="5" rx="1" fill="#221f14"/><rect x="111" y="123" width="50" height="4" rx="1" fill="#5c5950"/></g><text x="792" y="400" font-size="23" fill="#c4bdcb">Tram yellow, light</text></g>
+<g class="p2"><g transform="translate(792 48) scale(2.12)" clip-path="url(#page)"><rect x="0" y="0" width="200" height="150" fill="#172323"/><rect x="0" y="0" width="200" height="20" fill="#223131"/><rect x="12" y="7" width="34" height="6" rx="1" fill="#f4fefe"/><rect x="134" y="8" width="22" height="4" rx="1" fill="#f4fefe"/><rect x="164" y="8" width="22" height="4" rx="1" fill="#f4fefe"/><rect x="12" y="34" width="104" height="10" rx="1" fill="#e6f3f4"/><rect x="12" y="50" width="76" height="4" rx="1" fill="#97a1a1"/><rect x="12" y="58" width="60" height="4" rx="1" fill="#97a1a1"/><rect x="12" y="72" width="46" height="16" rx="3" fill="#8ae7c7"/><rect x="20" y="78" width="30" height="4" rx="1" fill="#02140d"/><rect x="64.5" y="72.5" width="45" height="15" rx="3" fill="none" stroke="#6e7475"/><rect x="72" y="78" width="30" height="4" rx="1" fill="#e6f3f4"/><rect x="130" y="34" width="58" height="54" rx="3" fill="#243d34"/><rect x="138" y="42" width="28" height="5" rx="1" fill="#c1f6e2"/><rect x="138" y="72" width="24" height="8" rx="2" fill="#f0b04f"/><rect x="12.5" y="102.5" width="84" height="36" rx="3" fill="#1f2c2c" stroke="#2c3d3d"/><rect x="103.5" y="102.5" width="84" height="36" rx="3" fill="#1f2c2c" stroke="#2c3d3d"/><rect x="20" y="112" width="40" height="5" rx="1" fill="#e6f3f4"/><rect x="20" y="123" width="58" height="4" rx="1" fill="#97a1a1"/><rect x="111" y="112" width="34" height="5" rx="1" fill="#8ae7c7"/><rect x="111" y="123" width="50" height="4" rx="1" fill="#97a1a1"/></g><text x="792" y="400" font-size="23" fill="#c4bdcb">Control room, dark</text></g>
+<g class="p3"><g transform="translate(792 48) scale(2.12)" clip-path="url(#page)"><rect x="0" y="0" width="200" height="150" fill="#f5d6d3"/><rect x="0" y="0" width="200" height="20" fill="#e4a9a6"/><rect x="12" y="7" width="34" height="6" rx="1" fill="#2c1d1f"/><rect x="134" y="8" width="22" height="4" rx="1" fill="#2c1d1f"/><rect x="164" y="8" width="22" height="4" rx="1" fill="#2c1d1f"/><rect x="12" y="34" width="104" height="10" rx="1" fill="#2c1d1f"/><rect x="12" y="50" width="76" height="4" rx="1" fill="#655658"/><rect x="12" y="58" width="60" height="4" rx="1" fill="#655658"/><rect x="12" y="72" width="46" height="16" rx="3" fill="#462529"/><rect x="20" y="78" width="30" height="4" rx="1" fill="#fff9f8"/><rect x="64.5" y="72.5" width="45" height="15" rx="3" fill="none" stroke="#867a7b"/><rect x="72" y="78" width="30" height="4" rx="1" fill="#2c1d1f"/><rect x="130" y="34" width="58" height="54" rx="3" fill="#e2c3c6"/><rect x="138" y="42" width="28" height="5" rx="1" fill="#3b282a"/><rect x="138" y="72" width="24" height="8" rx="2" fill="#007277"/><rect x="12.5" y="102.5" width="84" height="36" rx="3" fill="#fbeceb" stroke="#d9b5b2"/><rect x="103.5" y="102.5" width="84" height="36" rx="3" fill="#fbeceb" stroke="#d9b5b2"/><rect x="20" y="112" width="40" height="5" rx="1" fill="#2c1d1f"/><rect x="20" y="123" width="58" height="4" rx="1" fill="#655658"/><rect x="111" y="112" width="34" height="5" rx="1" fill="#462529"/><rect x="111" y="123" width="50" height="4" rx="1" fill="#655658"/></g><text x="792" y="400" font-size="23" fill="#c4bdcb">Cinder rose, light</text></g>
+<g class="p4"><g transform="translate(792 48) scale(2.12)" clip-path="url(#page)"><rect x="0" y="0" width="200" height="150" fill="#0f285a"/><rect x="0" y="0" width="200" height="20" fill="#183773"/><rect x="12" y="7" width="34" height="6" rx="1" fill="#f8fcff"/><rect x="134" y="8" width="22" height="4" rx="1" fill="#f8fcff"/><rect x="164" y="8" width="22" height="4" rx="1" fill="#f8fcff"/><rect x="12" y="34" width="104" height="10" rx="1" fill="#ebf0fa"/><rect x="12" y="50" width="76" height="4" rx="1" fill="#9b9fa5"/><rect x="12" y="58" width="60" height="4" rx="1" fill="#9b9fa5"/><rect x="12" y="72" width="46" height="16" rx="3" fill="#ead793"/><rect x="20" y="78" width="30" height="4" rx="1" fill="#130f02"/><rect x="64.5" y="72.5" width="45" height="15" rx="3" fill="none" stroke="#797c81"/><rect x="72" y="78" width="30" height="4" rx="1" fill="#ebf0fa"/><rect x="130" y="34" width="58" height="54" rx="3" fill="#4c4219"/><rect x="138" y="42" width="28" height="5" rx="1" fill="#f3e8c0"/><rect x="138" y="72" width="24" height="8" rx="2" fill="#e7d17c"/><rect x="12.5" y="102.5" width="84" height="36" rx="3" fill="#153166" stroke="#23427e"/><rect x="103.5" y="102.5" width="84" height="36" rx="3" fill="#153166" stroke="#23427e"/><rect x="20" y="112" width="40" height="5" rx="1" fill="#ebf0fa"/><rect x="20" y="123" width="58" height="4" rx="1" fill="#9b9fa5"/><rect x="111" y="112" width="34" height="5" rx="1" fill="#ead793"/><rect x="111" y="123" width="50" height="4" rx="1" fill="#9b9fa5"/></g><text x="792" y="400" font-size="23" fill="#c4bdcb">Blueprint, dark</text></g>
 </g>
 </svg>

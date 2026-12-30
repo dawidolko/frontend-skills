@@ -23,6 +23,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - **`mcp`**, a server for the Model Context Protocol without dependencies: an agent can search the rules and the library, read them, audit the project or code that is not saved yet, measure contrast and make a design system. It only reads. One line adds it to Claude Code, Codex, VS Code or Cursor; see [docs/commands/mcp.md](docs/commands/mcp.md).
 - **Claude Code plugins**: `/plugin install frontend-skills --marketplace dawidolko/frontend-skills`. Eight plugins hold all skills, so you load only the ones you need.
 - **A GitHub Action** that audits a pull request and writes SARIF and the summary of the job. See [docs/plugins.md](docs/plugins.md).
+- **The Studio** at [skills.dawidolko.pl/studio](https://skills.dawidolko.pl/studio/): type a brief and get the preview and the files in the browser, with nothing sent anywhere. The [library](https://skills.dawidolko.pl/library/) shows every colour system, type pairing and pattern with copy buttons.
 - **Design and UX skills**: `fe-ui-craft`, `fe-typography`, `fe-color-system`, `fe-design-tokens`, `fe-ui-states`, `fe-form-ux`, `fe-navigation`, `fe-search-ux`, `fe-onboarding`, `fe-microcopy`, `fe-data-tables`, `fe-charts`, `fe-dashboards` and `fe-design-review`. They tell the agent to read the project's own screens first and to keep its look.
 - **Component libraries**: `fe-component-libraries` (Base UI, Radix and how to choose), `fe-shadcn`, `fe-bits-ui`, `fe-reka-ui` and `fe-kobalte`, installed only when the project uses them.
 - **Frameworks**: `fe-solid` (Solid 2, with a table for moving from Solid 1) and `fe-qwik`.
@@ -37,7 +38,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Changed
 
-- The README opens with one form before and after an audit. Both files are in `fixtures/showcase/`.
+- The README shows results first: six pages made by `design` from six briefs, a short film of the command, and one page written the usual way beside the same page on a design system. The pages are in `fixtures/showcase-page/`, a test counts their findings, and `tools/pictures.mjs` draws the moving pictures from the design engine. The long reference moved to [docs/reference.md](docs/reference.md) and [docs/reference.pl.md](docs/reference.pl.md).
 - Baseline support notes refreshed on 2026-12-30.
 - The report and the commands say "1 file", not "1 files".
 

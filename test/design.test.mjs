@@ -18,7 +18,8 @@ import { SCENES } from '../design/scenes.mjs'
 import { SIGNATURES } from '../design/signatures.mjs'
 import { LIBRARY } from '../design/system.mjs'
 import { parseColour } from '../engine/colour.mjs'
-import { run, tempDir } from './helpers.mjs'
+import { banner, film } from '../tools/pictures.mjs'
+import { REPO, run, tempDir } from './helpers.mjs'
 
 const failing = (palette, level = 'AA') =>
   Object.entries(resolvePalette(palette, level)).flatMap(([theme, roles]) =>
@@ -224,4 +225,22 @@ test('search and explain know the library', () => {
   assert.match(run(['explain', 'chart/line']).stdout, /It answers/)
   assert.match(run(['explain', 'palette/spruce-paper']).stdout, /all pass level AA/)
   assert.equal(run(['explain', 'palette/none']).code, 2)
+})
+
+test('the page in the README stands on files the command writes, and the audit agrees with its picture', () => {
+  const { files } = designFiles('clinic booking, calm, for older people', { stack: 'css' })
+  const page = (part) => path.join(REPO, 'fixtures/showcase-page', part)
+  for (const name of ['tokens.css', 'components.css']) assert.equal(readFileSync(page(`after/design-system/${name}`), 'utf8'), files[name])
+  const count = (part) => JSON.parse(run(['audit', '--json', '--no-report', '--cwd', page(part)]).stdout).counts
+  assert.deepEqual(count('after'), { critical: 0, serious: 0, moderate: 0, minor: 0 })
+  const before = Object.values(count('before')).reduce((a, b) => a + b, 0)
+  for (const readme of ['README.md', 'README.pl.md']) assert.match(readFileSync(path.join(REPO, readme), 'utf8'), new RegExp(`\\b${before}\\b[^\\n]*\\b0\\b`))
+})
+
+test('the moving pictures of the README are drawn from the library as it is', () => {
+  for (const [name, draw] of [
+    ['banner', banner],
+    ['design', film]
+  ])
+    assert.ok(readFileSync(path.join(REPO, `docs/media/${name}.svg`), 'utf8') === draw(), `docs/media/${name}.svg is out of date, run node tools/pictures.mjs`)
 })

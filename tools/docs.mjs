@@ -14,6 +14,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { packageCost } from '../cli/commands/tokens.mjs'
 import { loadRules, loadSkills, PACKAGE_ROOT } from '../cli/lib/catalog.mjs'
+import { LIBRARY } from '../design/system.mjs'
 
 const CHECK = process.argv.includes('--check')
 const NPX = 'npx github:dawidolko/frontend-skills'
@@ -182,6 +183,7 @@ for (const f of readdirSync(path.join(PACKAGE_ROOT, 'docs/skills')))
     if (!CHECK) rmSync(path.join(PACKAGE_ROOT, 'docs/skills', f))
   }
 for (const f of readdirSync(path.join(PACKAGE_ROOT, 'docs/commands'))) fill(`docs/commands/${f}`)
+for (const f of ['docs/reference.md', 'docs/reference.pl.md']) fill(f)
 const wrong = []
 for (const [rel, words] of [
   ['README.md', ['skills', 'rules']],
@@ -194,6 +196,10 @@ for (const [rel, words] of [
     [words[1], rules.length]
   ])
     if (!text.includes(`badge/${what}-${number}-`)) wrong.push(`${rel}: the badge must say ${number} ${what}`)
+  for (const [kind, items] of Object.entries(LIBRARY))
+    if (!new RegExp(`design-library\\.md\\)[^\\n]*\\b${items.length}\\b`).test(text)) wrong.push(`${rel}: the library has ${items.length} of ${kind}`)
+  const checked = rules.filter((r) => r.check === 'static').length
+  if (!text.includes(` ${checked} `)) wrong.push(`${rel}: ${checked} rules are checked in the source`)
 }
 if (wrong.length || (CHECK && stale.length)) {
   process.stdout.write(`${[...wrong, ...(CHECK ? stale.map((f) => `${f}: out of date, run npm run docs`) : [])].join('\n')}\n`)
