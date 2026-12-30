@@ -1,0 +1,14 @@
+.badge {
+  font-size: 0.75rem;
+}
+.row {
+  font-size: 0;
+}
+.price sup {
+  font-size: 10px;
+}
+@media print {
+  .legal {
+    font-size: 8pt;
+  }
+}
