@@ -1,12 +1,15 @@
 /*
  * What the commands print about a hostile project: file names, values, versions, helpers and recorded paths that hold
- * escape sequences or line breaks must reach the terminal without them, in the summary, the report and the JSON.
+ * escape sequences or line breaks must reach the terminal without them, in the summary, the report and the JSON. Windows
+ * refuses such file names, so only the folder is plain there. In the Markdown report nothing of the project may become a
+ * link, a picture, a tag or a table cell.
  */
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
-import { json, printable } from '../cli/lib/text.mjs'
+import { toMarkdown } from '../cli/lib/report.mjs'
+import { code, json, printable, prose } from '../cli/lib/text.mjs'
 import { run, tempDir } from './helpers.mjs'
 
 const ESC = '\u001b[2J\u009b31m\u0007'
@@ -26,17 +29,48 @@ test('json escapes the control characters JSON.stringify leaves, and loses nothi
   assert.deepEqual(JSON.parse(text), value)
 })
 
+test('code and prose keep Markdown of the project as text', () => {
+  assert.equal(code('src/a.css:4'), '`src/a.css:4`')
+  assert.equal(code('a`b``c'), '``` a`b``c ```')
+  assert.equal(code('a|b', { cell: true }), '`a\\|b`')
+  assert.equal(prose('![x](http://e.test) <img src=x> a|b `c`'), '!\\[x\\](http://e.test) &lt;img src=x&gt; a\\|b \\`c\\`')
+})
+
+test('the Markdown report shows hostile names, messages and helpers as text', () => {
+  const evil = 'a`<img src=x>![p](http://e.test)|b.css'
+  const md = toMarkdown({
+    findings: [{ id: 'css/rem-helper', severity: 'serious', file: evil, line: 1, message: evil }],
+    rules: [{ id: 'css/rem-helper', title: 'T', why: 'W.', fix: 'Use `{{rem-function.call}}` here.', sources: [] }],
+    failOn: 'serious',
+    root: evil,
+    date: '2026-12-30',
+    stats: { files: 1, rules: 1, changedOnly: null },
+    build: [{ file: evil, size: 1000, gzip: 1000 }],
+    helpers: { 'rem-function': { call: evil } }
+  })
+  const outside = md.replace(/\\`/g, '').replace(/(`+)(?!`)[\s\S]*?[^`]\1(?!`)/g, '')
+  assert.doesNotMatch(outside, /<img|(?<!\\)\[p/)
+  assert.equal(
+    md
+      .split('\n')
+      .find((l) => l.includes('1 KB'))
+      .match(/(?<!\\)\|/g).length,
+    4
+  )
+})
+
 function hostile() {
   const root = tempDir()
   const name = `evil${ESC}\n${FORGED}`
-  mkdirSync(path.join(root, name))
+  const folder = process.platform === 'win32' ? 'evil' : name
+  mkdirSync(path.join(root, folder))
   writeFileSync(path.join(root, 'package.json'), JSON.stringify({ name, dependencies: { react: `19.0.0${ESC}\n${FORGED}`, tailwindcss: '4.0.0' } }))
   writeFileSync(
-    path.join(root, name, 'a.css'),
+    path.join(root, folder, 'a.css'),
     `:root { --a: 1px }\n.x { color: #999; background: #fff; font-size: calc(9px${ESC}); font-family: "Bad${ESC}"; margin: 3px 5px; box-shadow: 0 0 ${ESC} red; outline: 0 }\n.x:focus { outline: none }`
   )
   writeFileSync(
-    path.join(root, name, 'a.html'),
+    path.join(root, folder, 'a.html'),
     `<html><body><img src="x${ESC}.png"><div onclick="go()">🚀 lorem ipsum</div><input type="email"></body></html>`
   )
   return root

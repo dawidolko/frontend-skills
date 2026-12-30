@@ -2,11 +2,12 @@
  * Turns audit findings into the three outputs of `audit`: the short terminal summary, frontend-report.md (grouped by
  * severity, then rule, with why, sources, fix and every location) and the condensed JSON for agents (one entry per
  * rule, locations as file:line). Also decides the exit code from the severity threshold.
+ * quiet: Helper values of a project before they fill a sentence of the report: no backtick, bracket or tag.
  * baselineNote: What the project's baseline left out, in one sentence; empty without a baseline.
  */
 import { SEVERITIES } from './catalog.mjs'
 import { fillHelpers } from './conventions.mjs'
-import { printable } from './text.mjs'
+import { code, printable, prose } from './text.mjs'
 
 export const loc = (f) => (f.line ? `${f.file}:${f.line}` : f.file)
 
@@ -50,13 +51,22 @@ function baselineNote(b) {
   return `Baseline: ${b.known} known finding(s) left out (--no-baseline shows them).${gone}`
 }
 
-export function toMarkdown({ findings, rules, failOn, root, date, stats, manual = [], browser = null, build = null, helpers = {} }) {
+const quiet = (helpers) =>
+  Object.fromEntries(
+    Object.entries(helpers).map(([id, fields]) => [
+      id,
+      Object.fromEntries(Object.entries(fields ?? {}).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/[`<>[\]]/g, '?') : v]))
+    ])
+  )
+
+export function toMarkdown({ findings, rules, failOn, root, date, stats, manual = [], browser = null, build = null, helpers: given = {} }) {
+  const helpers = quiet(given)
   const byId = new Map(rules.map((r) => [r.id, r]))
   const { counts, failed } = summarize(findings, failOn)
   const L = []
   L.push('# Front-end report', '')
   L.push(
-    `Project: \`${printable(root)}\` · ${date} · ${stats.files} ${stats.files === 1 ? 'file' : 'files'} read, ${stats.rules} static rules run${stats.changedOnly === null ? '' : stats.linesOnly ? ' (changed lines only)' : ' (changed files only)'}${browser ? ` · page: ${printable(browser.url)}` : ''}.`,
+    `Project: ${code(root)} · ${date} · ${stats.files} ${stats.files === 1 ? 'file' : 'files'} read, ${stats.rules} static rules run${stats.changedOnly === null ? '' : stats.linesOnly ? ' (changed lines only)' : ' (changed files only)'}${browser ? ` · page: ${code(browser.url)}` : ''}.`,
     ''
   )
   L.push(
@@ -71,7 +81,7 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
   L.push('Automated checks find only part of the problems; the checklist at the end needs a person.', '')
   if (browser?.scores) {
     L.push(
-      `Page \`${printable(browser.url)}\`: Lighthouse ${Object.entries(browser.scores)
+      `Page ${code(browser.url)}: Lighthouse ${Object.entries(browser.scores)
         .map(([k, v]) => `${k} ${v ?? '–'}`)
         .join(', ')}.`
     )
@@ -94,14 +104,14 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
       if (r?.fix) L.push(`Fix: ${fillHelpers(r.fix, helpers).replace(/\n+/g, ' ')}`, '')
       if (r?.sources.length) L.push(`Sources: ${r.sources.map((s) => `[${s.title}](${s.url})`).join(' · ')}`, '')
       const shown = g.items.slice(0, 50)
-      for (const f of shown) L.push(`- \`${printable(loc(f))}\`${f.message && f.message !== r?.title ? ` ${printable(f.message)}` : ''}`)
+      for (const f of shown) L.push(`- ${code(loc(f))}${f.message && f.message !== r?.title ? ` ${prose(f.message)}` : ''}`)
       if (g.items.length > shown.length) L.push(`- … and ${g.items.length - shown.length} more (see \`--json\`)`)
       L.push('')
     }
   }
   if (build?.length) {
     L.push('## Build output', '', '| File | Size | Gzip |', '| --- | ---: | ---: |')
-    for (const b of build) L.push(`| \`${printable(b.file)}\` | ${Math.round(b.size / 1000)} KB | ${Math.round(b.gzip / 1000)} KB |`)
+    for (const b of build) L.push(`| ${code(b.file, { cell: true })} | ${Math.round(b.size / 1000)} KB | ${Math.round(b.gzip / 1000)} KB |`)
     L.push('')
   }
   if (!browser)
