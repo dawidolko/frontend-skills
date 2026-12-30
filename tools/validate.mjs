@@ -69,6 +69,7 @@ export function validate(root = PACKAGE_ROOT) {
   }
   const ruleIds = new Set(rules.map((r) => r.id))
   const skillNames = new Set()
+  const known = new Set(skills.map((s) => s.name))
 
   for (const s of skills) {
     const f = s.file
@@ -115,6 +116,7 @@ export function validate(root = PACKAGE_ROOT) {
       for (const id of sec.rules.matchAll(/\(([a-z][a-z0-9]*\/[a-z0-9-]+)(?:, [a-z][a-z0-9]*\/[a-z0-9-]+)*\)/g))
         for (const x of id[0].slice(1, -1).split(', ')) if (!ruleIds.has(x)) bad(f, `## Rules cites unknown rule ${x}`)
     }
+    for (const x of s.body.matchAll(/`(fe-[a-z0-9-]+)`/g)) if (!known.has(x[1])) bad(f, `names unknown skill ${x[1]}`)
     const linked = new Set([...s.body.matchAll(/\]\((references\/[^)#]+)\)/g)].map((x) => x[1]))
     for (const l of linked) if (!existsSync(path.join(s.dir, ...l.split('/')))) bad(f, `link to missing ${l}`)
     const refDir = path.join(s.dir, 'references')
@@ -127,6 +129,7 @@ export function validate(root = PACKAGE_ROOT) {
         }
         if (!linked.has(`references/${e.name}`)) bad(rf, 'not linked from SKILL.md')
         const t = readFileSync(rf, 'utf8')
+        for (const x of t.matchAll(/`(fe-[a-z0-9-]+)`/g)) if (!known.has(x[1])) bad(rf, `names unknown skill ${x[1]}`)
         if (t.split('\n').length > BUDGETS.refLines) bad(rf, `${t.split('\n').length} lines (budget ${BUDGETS.refLines})`)
         if (estimateTokens(t) > BUDGETS.refTokens) bad(rf, `~${estimateTokens(t)} tokens (budget ${BUDGETS.refTokens})`)
         if (!/^## Sources$/m.test(t)) bad(rf, 'must end with a "## Sources" list')

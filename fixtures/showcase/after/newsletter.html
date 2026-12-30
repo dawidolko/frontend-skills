@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Newsletter of the workshop</title>
+    <meta name="description" content="One letter a month about what we build and repair in the workshop.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      .field { font-size: 1rem; }
+      .field:focus-visible { outline: 2px solid #5b21b6; outline-offset: 2px; }
+      .hint { color: #4b5563; background: #ffffff; font-size: 0.875rem; }
+      .send { background: #5b21b6; color: #ffffff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>News from the workshop</h1>
+      <img src="workshop.jpg" alt="Two people repair a wooden chair" width="640" height="400">
+      <form action="/subscribe" method="post">
+        <label for="email">Email</label>
+        <input class="field" id="email" type="email" name="email" autocomplete="email" aria-describedby="hint" required>
+        <p class="hint" id="hint">One letter a month.</p>
+        <button class="send" type="submit">Send me the letter</button>
+      </form>
+      <p>Read our <a href="/privacy">privacy notice</a>.</p>
+    </main>
+  </body>
+</html>

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /*
  * Calibrates the dependency-free token estimator (cli/lib/tokens.mjs) against the public o200k tokenizer (the
- * gpt-tokenizer dev dependency) on this repository's own Markdown: skills, references, rules and docs. It fits the
+ * gpt-tokenizer dev dependency) on this repository's own Markdown: skills, references, rules and docs, without the pages
+ * that tools/docs.mjs fills, which repeat the skills and rules or show terminal output no agent loads. It fits the
  * five weights by least squares and prints them; with --check it fails when the current estimator's error on the
  * corpus exceeds 10% in total or 25% on any file of 200 tokens or more. Method and numbers: docs/tokens.md.
  * Usage: node tools/calibrate-tokens.mjs [--check] [--json]
@@ -13,12 +14,15 @@ import { countTokens } from 'gpt-tokenizer'
 import { PACKAGE_ROOT } from '../cli/lib/catalog.mjs'
 import { estimateTokens } from '../cli/lib/tokens.mjs'
 
+const FILLED = ['docs/commands', 'docs/skills', 'docs/rules.md'].map((f) => path.join(PACKAGE_ROOT, f))
+
 function corpus() {
   const out = []
   const walk = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       if (e.name === 'node_modules' || e.name.startsWith('.')) continue
       const p = path.join(d, e.name)
+      if (FILLED.includes(p)) continue
       if (e.isDirectory()) walk(p)
       else if (e.name.endsWith('.md')) out.push(p)
     }
