@@ -9,8 +9,8 @@ metadata:
   lane: A
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.vue **/*.svelte **/*.astro"
-  rules: "css/no-float-layout css/no-fixed-height-text css/container-type-size css/container-query-container css/gap-over-margins css/logical-properties css/no-magic-numbers"
-  version: 0.2.0
+  rules: "css/no-float-layout css/no-fixed-height-text css/container-type-size css/container-query-container css/gap-over-margins css/logical-properties css/no-magic-numbers css/grid-areas-shape"
+  version: 1.0.0
 ---
 
 # CSS layout

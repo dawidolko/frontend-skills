@@ -9,8 +9,8 @@ metadata:
   lane: C
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.js **/*.vue **/*.svelte **/*.astro **/*.css"
-  rules: "perf/render-blocking-script perf/third-party-async perf/css-no-import perf/no-whole-library-import perf/code-split perf/third-party-cost perf/cache-static-assets perf/no-legacy-javascript"
-  version: 0.2.0
+  rules: "perf/render-blocking-script perf/third-party-async perf/css-no-import perf/no-whole-library-import perf/code-split perf/third-party-cost perf/cache-static-assets perf/no-legacy-javascript perf/preload-as perf/iframe-lazy"
+  version: 1.0.0
 ---
 
 # JavaScript, CSS and asset delivery

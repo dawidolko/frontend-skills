@@ -2,6 +2,42 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-30
+
+79 skills (52 before) and 379 rules (288 before). The new ones are mostly about what a linter cannot teach: how a screen looks, reads and behaves.
+
+### Moving from 0.2.0
+
+- Nothing was removed or renamed: every command, option, rule id and file format of 0.2.0 still works, and an old profile needs no change.
+- **`init` installs more skills.** On the React sample project it is 61 where it was 43, and the listings an agent always loads grow from about 3,682 to about 5,082 tokens. `init --without design` leaves the design and UX skills out; `init --only fe-react,accessibility` takes only what you name.
+- `update` renews the skills you already have. Run `learn` or `init` to get the new ones.
+- **New rules can report old code.** To fail only on new findings, run `audit --update-baseline` once after the update and commit the file.
+- The `solid` rules are written for Solid 2; those that would be wrong on Solid 1 stay quiet there.
+
+### Added
+
+- **Design and UX skills**: `fe-ui-craft`, `fe-typography`, `fe-color-system`, `fe-design-tokens`, `fe-ui-states`, `fe-form-ux`, `fe-navigation`, `fe-search-ux`, `fe-onboarding`, `fe-microcopy`, `fe-data-tables`, `fe-charts`, `fe-dashboards` and `fe-design-review`. They tell the agent to read the project's own screens first and to keep its look.
+- **Component libraries**: `fe-component-libraries` (Base UI, Radix and how to choose), `fe-shadcn`, `fe-bits-ui`, `fe-reka-ui` and `fe-kobalte`, installed only when the project uses them.
+- **Frameworks**: `fe-solid` (Solid 2, with a table for moving from Solid 1) and `fe-qwik`.
+- **Quality**: `fe-structured-data`, `fe-pwa`, `fe-visual-testing`, `fe-a11y-testing`, `fe-perf-budgets` and `fe-mobile`.
+- **`review`** takes stock of the look: every font size, distance, colour, radius, shadow, layer and duration in use, nearly equal colours, signs of a stock look, and the questions a person should answer.
+- **`contrast <text> <background>`** gives the WCAG ratio of two colours in any CSS notation the engine reads, and the nearest pair that passes.
+- **`search <words>`** finds rules and skills without an exact id, and **`explain`** now takes the name of a skill too.
+- **`new rule`** and **`new skill`** create the files for a contribution.
+- **`init --only` and `--without`** choose skills by name or area. The choice is kept in the profile; `learn` and `update` respect it.
+- 91 rules in the new areas `design`, `ux`, `ui`, `solid` and `qwik` and in the existing ones; 47 of them are checked in the source, each with bad and good fixtures. Among them: contrast of colours that one CSS rule sets together (`a11y/contrast-literal`), typing errors in token and animation names (`css/token-typo`, `css/keyframes-typo`), nested interactive elements, duplicate ids, fields that make iOS zoom, emoji used as icons, placeholder text left in a page, and the properties Google requires per type of structured data.
+- A page per [command](docs/commands/README.md) with real output, a page per [skill](docs/skills/README.md), an [index of every rule](docs/rules.md) and a [roadmap](docs/roadmap.md) with the gap list. `npm run docs` writes them and `npm run check` fails when they are out of date.
+
+### Changed
+
+- The README opens with one form before and after an audit. Both files are in `fixtures/showcase/`.
+- Baseline support notes refreshed on 2026-12-30.
+- The report and the commands say "1 file", not "1 files".
+
+### Security
+
+- The audit reads only regular files whose real path lies inside the project, up to 8 MB each. Before, a symbolic link in the project or a path in a configuration file could make it open a file outside the project. Nothing read this way was sent anywhere.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added

@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/frontend-report.md **/.frontend-skills/**"
   rules: "a11y/control-name a11y/input-label a11y/img-alt a11y/color-contrast perf/lcp-image"
-  version: 0.2.0
+  version: 1.0.0
 ---
 
 # Audit the project

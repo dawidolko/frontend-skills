@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.js **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "perf/speculation-rules-valid perf/speculation-rules-unsafe-url css/view-transition-name-unique perf/bfcache-no-unload css/reduced-motion a11y/focus-route-change"
-  version: 0.2.0
+  version: 1.0.0
 ---
 
 # Page transitions and prerendering

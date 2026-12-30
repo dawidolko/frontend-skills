@@ -1,7 +1,7 @@
 {
   "name": "frontend-skills",
-  "version": "0.2.0",
-  "description": "Skills and a rule dictionary for AI coding agents that write front-end code, fitted to your project's stack and checked by a static audit.",
+  "version": "1.0.0",
+  "description": "Front-end skills and rules for AI coding agents (Claude Code, Codex, Cursor, Copilot, Gemini CLI): accessibility, UI and UX, performance, SEO, React, Vue, Svelte, Angular, Solid, Tailwind, shadcn/ui. One command fits them to your stack and audits your code.",
   "type": "module",
   "license": "MIT",
   "author": "Dawid Olko (https://dawidolko.pl)",
@@ -31,9 +31,10 @@
     "links": "node tools/check-links.mjs",
     "links:online": "node tools/check-links.mjs --online",
     "tokens": "node tools/calibrate-tokens.mjs",
+    "docs": "node tools/docs.mjs",
     "format": "biome format --write .",
     "lint": "biome check .",
-    "check": "biome check . && node tools/validate.mjs && node tools/check-headers.mjs && node tools/check-links.mjs && node tools/calibrate-tokens.mjs --check && node --test --test-concurrency=4 \"test/*.test.mjs\""
+    "check": "biome check . && node tools/validate.mjs && node tools/check-headers.mjs && node tools/check-links.mjs && node tools/calibrate-tokens.mjs --check && node tools/docs.mjs --check && node --test --test-concurrency=4 \"test/*.test.mjs\""
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
@@ -41,14 +42,35 @@
   },
   "keywords": [
     "agent-skills",
-    "accessibility",
-    "wcag",
-    "lighthouse",
-    "frontend",
+    "skills",
+    "ai-coding-agent",
     "claude-code",
+    "claude-skills",
     "codex",
     "cursor",
+    "cursor-rules",
     "copilot",
-    "gemini-cli"
+    "gemini-cli",
+    "agents-md",
+    "frontend",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "ui",
+    "ux",
+    "design-system",
+    "design-tokens",
+    "core-web-vitals",
+    "lighthouse",
+    "seo",
+    "react",
+    "nextjs",
+    "vue",
+    "svelte",
+    "angular",
+    "solidjs",
+    "tailwindcss",
+    "shadcn-ui",
+    "linter"
   ]
 }

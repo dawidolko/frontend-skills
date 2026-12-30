@@ -9,8 +9,8 @@ metadata:
   lane: C
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
-  rules: "a11y/dialog-native a11y/dialog-name a11y/dialog-focus a11y/aria-hidden-focusable a11y/no-keyboard-trap"
-  version: 0.2.0
+  rules: "a11y/dialog-native a11y/dialog-name a11y/dialog-focus a11y/aria-hidden-focusable a11y/no-keyboard-trap js/no-native-dialogs"
+  version: 1.0.0
 ---
 
 # Dialogs and modals

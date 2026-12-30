@@ -10,7 +10,7 @@ metadata:
   requires: "react vue svelte angular"
   globs: "**/*.js **/*.jsx **/*.ts **/*.tsx **/*.vue **/*.svelte"
   rules: "state/selector-stable-result state/immer-mutate-or-return state/pinia-store-to-refs state/redux-toolkit state/no-server-state-in-store state/url-state"
-  version: 0.2.0
+  version: 1.0.0
 ---
 
 # State and stores

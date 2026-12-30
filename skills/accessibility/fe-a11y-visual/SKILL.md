@@ -9,8 +9,8 @@ metadata:
   lane: C
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
-  rules: "a11y/color-contrast a11y/non-text-contrast a11y/no-color-only a11y/target-size a11y/reflow a11y/text-spacing a11y/font-size-relative a11y/hover-content-dismissible"
-  version: 0.2.0
+  rules: "a11y/color-contrast a11y/non-text-contrast a11y/no-color-only a11y/target-size a11y/reflow a11y/text-spacing a11y/font-size-relative a11y/hover-content-dismissible a11y/focus-forced-colors"
+  version: 1.0.0
 ---
 
 # Contrast, colour, size and reflow

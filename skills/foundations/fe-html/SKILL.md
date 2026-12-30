@@ -9,8 +9,8 @@ metadata:
   lane: A
   requires: web
   globs: "**/*.html **/*.htm **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
-  rules: "html/doctype html/button-type a11y/html-lang a11y/page-title a11y/img-alt perf/render-blocking-script"
-  version: 0.2.0
+  rules: "html/doctype html/button-type a11y/html-lang a11y/page-title a11y/img-alt perf/render-blocking-script a11y/heading-order a11y/list-children html/details-summary html/valid-nesting html/duplicate-id"
+  version: 1.0.0
 ---
 
 # HTML documents and semantics
