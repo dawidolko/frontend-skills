@@ -2,7 +2,9 @@
  * The project profile (.frontend-skills/profile.json) and the confirmed lessons (.frontend-skills/lessons.md):
  * building a profile from detection while keeping the person's own `audit` settings, choosing the skills that match
  * the stack, and reading, checking and adding lessons (one line each, no secrets). Shapes: docs/architecture.md.
- * matchSkills: The skills whose `requires` matches the stack, sorted by area then name.
+ * matchSkills: The skills whose `requires` matches the stack, sorted by area then name. choice narrows them:
+ * { only: [...], without: [...] }, each entry a skill area or a skill name.
+ * choiceProblem: The entries of a choice that are neither an area nor a skill, as a message, or null.
  * lessonProblem: Why a lesson cannot be stored, or null.
  * addLesson: Appends a lesson; returns { added } or { problem }. Duplicates are not added twice.
  * ensureLessons: Creates an empty lessons file when none exists.
@@ -32,12 +34,21 @@ export function writeProfile(root, profile) {
   writeFileSync(file(root, PROFILE), `${JSON.stringify(profile, null, 2)}\n`)
 }
 
-export function matchSkills(skills, stack) {
+export function matchSkills(skills, stack, choice = null) {
   const keys = new Set(stack)
-  return skills.filter((s) => s.requires.some((r) => keys.has(r)))
+  const named = (list, s) => list.includes(s.area) || list.includes(s.name)
+  return skills.filter(
+    (s) => s.requires.some((r) => keys.has(r)) && (!choice?.only?.length || named(choice.only, s)) && !(choice?.without?.length && named(choice.without, s))
+  )
 }
 
-export function buildProfile({ detected, helpers = {}, agents, skills, previous, version, today }) {
+export function choiceProblem(skills, choice) {
+  const known = new Set(skills.flatMap((s) => [s.area, s.name]))
+  const wrong = [...(choice?.only || []), ...(choice?.without || [])].filter((x) => !known.has(x))
+  return wrong.length ? `no skill or area named ${wrong.join(', ')}; the areas are ${[...new Set(skills.map((s) => s.area))].join(', ')}` : null
+}
+
+export function buildProfile({ detected, helpers = {}, agents, skills, choice = null, previous, version, today }) {
   return {
     version: 1,
     tool: `frontend-skills ${version}`,
@@ -48,6 +59,7 @@ export function buildProfile({ detected, helpers = {}, agents, skills, previous,
     stack: detected.stack,
     helpers: mergeHelpers(helpers, previous?.helpers),
     agents,
+    ...(choice?.only?.length || choice?.without?.length ? { choice } : {}),
     skills: skills.map((s) => s.name),
     audit: { ...DEFAULT_AUDIT, ...(previous?.audit || {}), budgets: { ...DEFAULT_AUDIT.budgets, ...(previous?.audit?.budgets || {}) } }
   }

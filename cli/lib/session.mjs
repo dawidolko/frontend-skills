@@ -2,7 +2,8 @@
  * Steps several commands share: detecting a project into a fresh profile, turning a profile and a list of agents into
  * an install plan, and printing that plan (what will be written, updated, kept, refused; duplicates and notes) in a
  * few readable lines.
- * detectProject: Detects the project and returns { profile, previous, skills } without writing anything.
+ * detectProject: Detects the project and returns { profile, previous, skills } without writing anything. choice (see
+ * matchSkills) defaults to the one recorded in the profile.
  */
 import { adapter } from '../../adapters/index.mjs'
 import { loadSkills } from './catalog.mjs'
@@ -13,12 +14,13 @@ import { today, version } from './io.mjs'
 import { buildProfile, matchSkills, readProfile } from './profile.mjs'
 import { estimateTokens } from './tokens.mjs'
 
-export function detectProject(root, agents) {
+export function detectProject(root, agents, wanted) {
   const previous = readProfile(root)
+  const choice = wanted ?? previous?.choice ?? null
   const detected = detectStack(root)
   const helpers = detectHelpers(root)
-  const skills = matchSkills(loadSkills(), detected.stack)
-  const profile = buildProfile({ detected, helpers, agents, skills, previous, version: version(), today: today() })
+  const skills = matchSkills(loadSkills(), detected.stack, choice)
+  const profile = buildProfile({ detected, helpers, agents, skills, choice, previous, version: version(), today: today() })
   return { profile, previous, skills }
 }
 

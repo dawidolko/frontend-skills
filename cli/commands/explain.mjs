@@ -1,27 +1,45 @@
 /*
- * `explain <rule id> [--json]`: prints a rule from the dictionary (title, severity, check kind, WCAG criteria, why,
+ * `explain <rule id | skill name> [--json]`: prints a rule from the dictionary (title, severity, check kind, WCAG criteria, why,
  * fix, examples, sources, owning skill). Inside a project, placeholders name the project's own helpers. A deprecated
- * id is followed to the rule that replaced it.
+ * id is followed to the rule that replaced it. With the name of a skill it prints what the skill is for, its rules
+ * section and the rules it teaches.
  */
-import { findRule, loadRules } from '../lib/catalog.mjs'
+import { findRule, loadRules, loadSkills } from '../lib/catalog.mjs'
 import { fillHelpers } from '../lib/conventions.mjs'
 import { parseArgs, rootOf, UsageError } from '../lib/io.mjs'
 import { readProfile } from '../lib/profile.mjs'
+
+function explainSkill(s, rules, { json, out }) {
+  const own = rules.filter((r) => s.rules.includes(r.id))
+  if (json) {
+    out(JSON.stringify({ name: s.name, title: s.title, area: s.area, requires: s.requires, description: s.description, rules: own.map((r) => r.id) }))
+    return
+  }
+  out(`${s.name}  (${s.area}, for projects with: ${s.requires.join(', ')})`)
+  out(s.description)
+  out(`\nRules\n${/^## Rules\n+([\s\S]*?)\n+(?=## )/m.exec(s.body)?.[1] || ''}`)
+  out(`\nChecked by\n${own.map((r) => `  ${r.id.padEnd(32)} ${r.check.padEnd(7)} ${r.title}`).join('\n')}`)
+}
 
 export default async function explain(argv) {
   const args = parseArgs(argv, ['json', 'help'])
   const out = (s) => process.stdout.write(`${s}\n`)
   const id = args._[0]
   if (args.help || !id) {
-    if (!id && !args.help) throw new UsageError('name a rule id, for example: explain a11y/img-alt (list them with: list --rules)')
-    out('Usage: frontend-skills explain <rule id> [--json]')
+    if (!id && !args.help) throw new UsageError('name a rule or a skill, for example: explain a11y/img-alt (find one with: search alt text)')
+    out('Usage: frontend-skills explain <rule id | skill name> [--json]')
     return 0
   }
   const rules = loadRules()
+  const skill = id.includes('/') ? null : loadSkills().find((s) => s.name === id || s.name === `fe-${id}`)
+  if (skill) {
+    explainSkill(skill, rules, { json: args.json, out })
+    return 0
+  }
   const found = findRule(rules, id)
   if (!found) {
     const near = rules.filter((r) => r.id.includes(id.split('/').pop())).map((r) => r.id)
-    throw new UsageError(`no rule "${id}"${near.length ? `; did you mean ${near.slice(0, 5).join(', ')}?` : ''}`)
+    throw new UsageError(`no rule or skill "${id}"${near.length ? `; did you mean ${near.slice(0, 5).join(', ')}?` : '; try: search <words>'}`)
   }
   const r = found.rule
   const fill = (t) => fillHelpers(t, readProfile(rootOf(args))?.helpers || {})

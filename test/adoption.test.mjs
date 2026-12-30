@@ -54,7 +54,7 @@ test('--lines --base compares with the point where the branch left the base', ()
   assert.deepEqual(Object.keys(got.rules), ['a11y/focus-visible'])
   assert.equal(got.rules['a11y/focus-visible'].at.length, 1)
   const summary = run(['audit', '--cwd', root, '--changed', '--base', 'main', '--no-report']).stdout
-  assert.match(summary, /^1 files,/, "main's own later change is not this branch's")
+  assert.match(summary, /^1 file,/, "main's own later change is not this branch's")
 })
 
 test('a baseline keeps known findings out until their line is edited', () => {

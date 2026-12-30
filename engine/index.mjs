@@ -3,8 +3,10 @@
  * (rules/<area>/<name>/check.mjs), reads each file at most once and hands them to engine/core.mjs, which runs the
  * checks. The profile can ignore rules and exclude files. With changed it reads only the files changed against a git
  * ref; with lines it keeps only the findings on lines that were added or edited there. The context a check receives
- * is described in docs/architecture.md. read() answers "" for everything that is not a regular file inside the root,
- * so a path a check took from the project's own source cannot reach another part of the disk.
+ * is described in docs/architecture.md.
+ * readerOf: read(path) for the files under a root, each read once, with LF line endings. It answers "" for everything
+ * that is not a regular file inside the root, so a path a check took from the project's own source cannot reach
+ * another part of the disk.
  * runAudit: Runs the audit. options: { root, rules (from loadRules), profile, stack (Set of detected names),
  * changed (bool), lines (bool: only findings on changed lines, implies changed), base (git ref), scope (a
  * file or folder to limit the audit to), files (override list, for tests) }. Returns { findings, files,
@@ -33,14 +35,9 @@ export async function loadChecks(rules) {
   return out
 }
 
-export async function runAudit({ root, rules, profile = null, stack = new Set(), changed = false, lines = false, base, scope = '', files } = {}) {
-  const exclude = (profile?.audit?.exclude || []).map((g) => globToRegExp(g))
-  const all = (files || listFiles(root)).filter((f) => !exclude.some((re) => re.test(f.path)))
-  const changedOnly = changed || lines ? changedFiles(root, base) : null
-  const only = scope || changedOnly ? (file) => (!scope || file === scope || file.startsWith(`${scope}/`)) && (!changedOnly || changedOnly.has(file)) : null
-  const active = activeChecks(await loadChecks(rules), { profile, stack })
+export function readerOf(root) {
   const texts = new Map()
-  const read = (rel) => {
+  return (rel) => {
     if (!texts.has(rel)) {
       let t = ''
       const file = containedFile(root, rel)
@@ -53,6 +50,15 @@ export async function runAudit({ root, rules, profile = null, stack = new Set(),
     }
     return texts.get(rel)
   }
+}
+
+export async function runAudit({ root, rules, profile = null, stack = new Set(), changed = false, lines = false, base, scope = '', files } = {}) {
+  const exclude = (profile?.audit?.exclude || []).map((g) => globToRegExp(g))
+  const all = (files || listFiles(root)).filter((f) => !exclude.some((re) => re.test(f.path)))
+  const changedOnly = changed || lines ? changedFiles(root, base) : null
+  const only = scope || changedOnly ? (file) => (!scope || file === scope || file.startsWith(`${scope}/`)) && (!changedOnly || changedOnly.has(file)) : null
+  const active = activeChecks(await loadChecks(rules), { profile, stack })
+  const read = readerOf(root)
   let findings = runChecks({ files: all, read, checks: active, only, profile, root })
   const edited = lines && changedOnly ? changedLines(root, base) : null
   if (edited) findings = findings.filter((f) => edited.has(f.file, f.line))

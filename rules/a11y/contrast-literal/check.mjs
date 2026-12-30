@@ -27,7 +27,7 @@ function pairProblem(decls, resolve) {
   const needed = size !== null && (size >= 24 || (bold && size >= 18.66)) ? 3 : 4.5
   const ratio = contrast(fg, bg)
   if (ratio >= needed) return null
-  const [text2, back2] = [nearestPassing(fg, bg, needed), nearestPassing(bg, fg, needed)]
+  const [text2, back2] = [nearestPassing(fg, bg, needed), nearestPassing(bg, fg, needed, 0.35)]
   const fixes = [text2 && `${text2} as text`, back2 && fg.a === 1 && `${back2} as background`].filter(Boolean)
   const shown = Math.floor(ratio * 100) / 100
   return {

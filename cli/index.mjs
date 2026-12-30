@@ -10,13 +10,17 @@ import { UsageError, version } from './lib/io.mjs'
 const COMMANDS = {
   init: 'Detect the stack and the agents, install the matching skills, write the profile, run the first audit.',
   audit: 'Check the source against the rules (with --url, a running page too) and write the report.',
+  review: 'Take stock of the look: sizes, distances, colours, stock habits, design rules.',
   learn: 'Refresh the profile after the stack changed, or record a confirmed lesson.',
   list: 'List the skills that fit this project (--all for every skill, --rules for the dictionary).',
-  explain: 'Explain a rule: why, fix, examples and sources.',
+  search: 'Find rules and skills by words.',
+  explain: 'Explain a rule (why, fix, examples, sources) or a skill.',
+  contrast: 'The contrast ratio of two colours and the nearest pair that passes.',
   doctor: 'Check that every agent has its files and that they are current.',
   update: 'Re-install the recorded selection from this version.',
   uninstall: 'Remove everything this tool wrote.',
-  tokens: 'Show the estimated token cost of what is installed.'
+  tokens: 'Show the estimated token cost of what is installed.',
+  new: 'For contributors: scaffold a rule or a skill in a clone of the repository.'
 }
 
 const HELP = `frontend-skills ${version()}

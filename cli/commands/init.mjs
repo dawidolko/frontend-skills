@@ -1,16 +1,17 @@
 /*
- * `init [--agents a,b] [--format both|skills|rules] [--yes] [--dry-run] [--no-audit]`: detects the stack, the project
- * helpers and the coding agents, shows what it will write, asks (or takes --yes), writes the profile, the lessons
+ * `init [--agents a,b] [--only x,y] [--without x,y] [--format both|skills|rules] [--yes] [--dry-run] [--no-audit]`:
+ * detects the stack, the project helpers and the coding agents, shows what it will write, asks (or takes --yes), writes the profile, the lessons
  * file and each agent's files, records them for uninstall, then runs the first audit. Never overwrites a file a
  * person wrote; shared instruction files get a marked block only.
  */
 import { writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { ADAPTERS, resolveAgents } from '../../adapters/index.mjs'
+import { loadSkills } from '../lib/catalog.mjs'
 import { detectAgents } from '../lib/detect.mjs'
 import { applyPlan, FORMATS } from '../lib/install.mjs'
 import { choose, confirm, interactive, list, parseArgs, rootOf, today, UsageError, version } from '../lib/io.mjs'
-import { ensureLessons, writeProfile } from '../lib/profile.mjs'
+import { choiceProblem, ensureLessons, writeProfile } from '../lib/profile.mjs'
 import { toMarkdown, toSummary } from '../lib/report.mjs'
 import { describeProfile, detectProject, makePlan, showPlan } from '../lib/session.mjs'
 import { runProjectAudit } from './audit.mjs'
@@ -18,6 +19,8 @@ import { runProjectAudit } from './audit.mjs'
 const HELP = `Usage: frontend-skills init [options]
 
   --agents <ids>     comma-separated: ${ADAPTERS.map((a) => a.id).join(', ')} (windsurf = devin)
+  --only <x,y>       install only these areas or skills, for example accessibility,fe-react
+  --without <x,y>    leave these areas or skills out, for example design (both are remembered)
   --format <f>       both (default: skills plus glob-scoped rule files), skills, rules
   --dry-run          show the plan and write nothing
   --yes, -y          write without asking (for scripts)
@@ -34,6 +37,11 @@ export default async function init(argv) {
   const root = rootOf(args)
   const format = typeof args.format === 'string' ? args.format : 'both'
   if (!FORMATS.includes(format)) throw new UsageError(`--format must be one of ${FORMATS.join(', ')}`)
+
+  if (args.only === true || args.without === true) throw new UsageError('--only and --without need names, for example --without design')
+  const choice = args.only !== undefined || args.without !== undefined ? { only: list(args.only), without: list(args.without) } : undefined
+  const wrong = choiceProblem(loadSkills(), choice)
+  if (wrong) throw new UsageError(wrong)
 
   let agents
   if (typeof args.agents === 'string') {
@@ -56,7 +64,8 @@ export default async function init(argv) {
     if (!agents.length) throw new UsageError('no agent chosen')
   }
 
-  const { profile, skills } = detectProject(root, agents)
+  const { profile, skills } = detectProject(root, agents, choice)
+  if (!skills.length) throw new UsageError('no skill is left for this stack with that choice')
   out(`Stack (frontend-skills ${version()}):`)
   for (const l of describeProfile(profile)) out(l)
   const plan = makePlan(root, { profile, agents, format })

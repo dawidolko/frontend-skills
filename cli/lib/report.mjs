@@ -55,7 +55,7 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
   const L = []
   L.push('# Front-end report', '')
   L.push(
-    `Project: \`${root}\` · ${date} · ${stats.files} files read, ${stats.rules} static rules run${stats.changedOnly === null ? '' : stats.linesOnly ? ' (changed lines only)' : ' (changed files only)'}${browser ? ` · page: ${browser.url}` : ''}.`,
+    `Project: \`${root}\` · ${date} · ${stats.files} ${stats.files === 1 ? 'file' : 'files'} read, ${stats.rules} static rules run${stats.changedOnly === null ? '' : stats.linesOnly ? ' (changed lines only)' : ' (changed files only)'}${browser ? ` · page: ${browser.url}` : ''}.`,
     ''
   )
   L.push(
@@ -122,7 +122,7 @@ export function toMarkdown({ findings, rules, failOn, root, date, stats, manual 
 export function toSummary({ findings, failOn, reportPath, stats }) {
   const { counts, failed } = summarize(findings, failOn)
   const L = [
-    `${stats.files} files, ${stats.rules} rules: ${counts.critical} critical, ${counts.serious} serious, ${counts.moderate} moderate, ${counts.minor} minor.`
+    `${stats.files} ${stats.files === 1 ? 'file' : 'files'}, ${stats.rules} rules: ${counts.critical} critical, ${counts.serious} serious, ${counts.moderate} moderate, ${counts.minor} minor.`
   ]
   const top = groupByRule(findings).slice(0, 5)
   for (const g of top) L.push(`  ${g.severity.padEnd(8)} ${g.id}  ${g.items.length}× (first: ${loc(g.items[0])})`)
