@@ -1,4 +1,4 @@
-/* frontend-skills 1.0.0, the audit engine for the browser. MIT, https://github.com/dawidolko/frontend-skills */
+/* frontend-skills 1.0.1, the audit engine for the browser. MIT, https://github.com/dawidolko/frontend-skills */
 (() => { 'use strict';
 const m = [];
 m[0] = (() => { const e = {};
@@ -689,7 +689,7 @@ function fileContext(file, text, profile) {
         css = []
         for (const st of m.styles) {
           if (!/^(css|scss|postcss|less)$/i.test(st.lang)) continue
-          css.push(...parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks)
+          for (const block of parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks) css.push(block)
         }
       }
       return css
@@ -770,7 +770,11 @@ function runChecks({ files, read, checks, only = null, profile = null, root = '.
         push(rule, at.file || '.', at.line || 1, message, at.file ? read(at.file).split('\n') : null)
       }
     }
-    impl.check(pctx)
+    try {
+      impl.check(pctx)
+    } catch (err) {
+      unchecked('.', `${rule.id} failed: ${err.message}`)
+    }
   }
   return sortFindings(findings)
 }
@@ -1059,7 +1063,7 @@ function applyEdits(text, groups) {
     const clash = fresh.some((e) => taken.some((t) => e.start < t.end && t.start < e.end) || !(e.start >= 0 && e.end >= e.start && e.end <= text.length))
     if (clash) skipped.push(group)
     else {
-      taken.push(...fresh)
+      for (const e of fresh) taken.push(e)
       done.push(group)
     }
   }
@@ -1108,7 +1112,8 @@ function diffOf(text, edits, context = 2) {
       next += text.slice(index, Math.max(index, endOf(c.to)))
       const old = lines.slice(c.from, c.to + 1)
       const fresh = next.split('\n')
-      body.push(...old.map((l) => `-${l}`), ...fresh.map((l) => `+${l}`))
+      for (const l of old) body.push(`-${l}`)
+      for (const l of fresh) body.push(`+${l}`)
       less += old.length
       more += fresh.length
       at = c.to + 1
@@ -2123,7 +2128,7 @@ function styleSources(ctx) {
       const blocks = []
       for (const st of m.styles) {
         if (!/^(css|scss|postcss|less)$/i.test(st.lang)) continue
-        blocks.push(...parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks)
+        for (const block of parseCss(text.slice(st.start, st.end), { offset: st.start, lineOf: m.line, scss: st.lang !== 'css' }).blocks) blocks.push(block)
       }
       out.push({ file: f.path, kind: f.kind, text, lineOf: m.line, blocks })
     }
@@ -6823,8 +6828,7 @@ e.default = {
         const uses = []
         const word = new RegExp(`(?<![\\w$.])${name}(?![\\w$])`, 'g')
         for (const w of f.code.matchAll(word)) if (w.index < f.match.index || w.index >= end) uses.push(/^\s*\(/.test(f.code.slice(w.index + name.length)))
-        uses.push(...templateUses(ctx.text, name))
-        return uses.some((call) => !call)
+        return uses.concat(templateUses(ctx.text, name)).some((call) => !call)
       })
       if (values.length) ctx.report(ctx.lineOf(f.index), `${values.join(', ')} lose reactivity when destructured from the store; use storeToRefs().`)
     }
@@ -9020,5 +9024,5 @@ const checks = [
 { rule: {"id":"webc/no-customized-builtins","title":"Build autonomous custom elements that wrap a native element; do not extend built-ins with is=, which Safari does not support.","severity":"moderate","applies":["jsx","html","vue","svelte","astro","angular"],"stack":[],"requires":[],"fix":"Define an autonomous element (`\u003cfancy-button>`) and put a real `\u003cbutton>` inside its shadow root, or keep the native element and add the behaviour with a small script or a framework directive. If you depend on `is=`, load a polyfill and test in Safari.","source":{"title":"MDN, Using custom elements (types of custom element)","url":"https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"}}, impl: m[269].default, project: false },
 { rule: {"id":"webc/valid-name","title":"A custom element name is lowercase, starts with a letter, contains a hyphen and is not a reserved name, or define() throws.","severity":"serious","applies":["jsx","html","vue","svelte","astro"],"stack":[],"requires":[],"fix":"Use a lowercase name with a hyphen, ideally with a project prefix: `acme-button`, `x-date-picker`. Avoid the reserved names `annotation-xml`, `color-profile`, `font-face`, `font-face-src`, `font-face-uri`, `font-face-format`, `font-face-name` and `missing-glyph`.","source":{"title":"HTML Standard, Custom elements (valid custom element name)","url":"https://html.spec.whatwg.org/multipage/custom-elements.html"}}, impl: m[270].default, project: false }
 ];
-self.frontendSkills = { version: "1.0.0", audit: m[3].snippetAudit(checks), rules: checks.map((c) => c.rule) };
+self.frontendSkills = { version: "1.0.1", audit: m[3].snippetAudit(checks), rules: checks.map((c) => c.rule) };
 })();
