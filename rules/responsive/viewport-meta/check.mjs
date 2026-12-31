@@ -1,12 +1,15 @@
 /*
  * responsive/viewport-meta: reports a <head> with no viewport meta tag, and a viewport meta tag whose content does
- * not set width=device-width. A head that renders a component is skipped, since the component may add the tag.
+ * not set width=device-width. A head that renders a component is skipped, since the component may add the tag, and so is the
+ * source of an email.
  */
 import { staticValue } from '../../../engine/helpers.mjs'
+import { isEmail } from '../../email/mail.mjs'
 
 export default {
   fix: 'suggest',
   check(ctx) {
+    if (isEmail(ctx)) return
     const all = ctx.elements()
     for (const head of ctx.elements('head')) {
       const inside = all.filter((e) => e.ancestors.includes('head') && e.index > head.index && (head.end === undefined || e.index < head.end))

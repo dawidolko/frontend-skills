@@ -14,6 +14,8 @@ stack:
   - bits-ui
   - reka-ui
   - kobalte
+  - ark-ui
+  - headlessui
 skill: fe-component-libraries
 since: 1.0.0
 sources:
@@ -21,6 +23,10 @@ sources:
     url: https://www.radix-ui.com/primitives/docs/components/dialog#title
   - title: Base UI, Dialog
     url: https://base-ui.com/react/components/dialog
+  - title: Ark UI, Dialog
+    url: https://ark-ui.com/docs/components/dialog
+  - title: Headless UI, Dialog
+    url: https://headlessui.com/react/dialog
   - title: ARIA Authoring Practices Guide, Dialog (Modal) pattern
     url: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 ---

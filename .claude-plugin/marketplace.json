@@ -29,7 +29,7 @@
     {
       "name": "frontend-html-css",
       "source": "./",
-      "description": "HTML, forms, popovers, responsive and mobile pages, JavaScript and TypeScript, CSS architecture, layout, modern CSS, motion, icons, Sass and Tailwind CSS.",
+      "description": "HTML, forms, popovers, responsive and mobile pages, JavaScript and TypeScript, CSS architecture, layout, modern CSS, motion, icons, Sass, Tailwind CSS and HTML for email.",
       "homepage": "https://skills.dawidolko.pl",
       "repository": "https://github.com/dawidolko/frontend-skills",
       "license": "MIT",
@@ -51,7 +51,7 @@
     {
       "name": "frontend-react",
       "source": "./",
-      "description": "React, Next.js, shadcn/ui, component libraries, state and data fetching.",
+      "description": "React, Next.js, React Native, shadcn/ui, React Aria, Headless UI, Ark UI, state and data fetching.",
       "homepage": "https://skills.dawidolko.pl",
       "repository": "https://github.com/dawidolko/frontend-skills",
       "license": "MIT",
@@ -63,19 +63,23 @@
         "./skills/frameworks/fe-shadcn/",
         "./skills/frameworks/fe-component-libraries/",
         "./skills/frameworks/fe-state/",
-        "./skills/frameworks/fe-data-fetching/"
+        "./skills/frameworks/fe-data-fetching/",
+        "./skills/frameworks/fe-react-aria/",
+        "./skills/frameworks/fe-headless-ui/",
+        "./skills/frameworks/fe-ark-ui/",
+        "./skills/frameworks/fe-react-native/"
       ]
     },
     {
       "name": "frontend-vue",
       "source": "./",
-      "description": "Vue 3, Nuxt and Reka UI.",
+      "description": "Vue 3, Nuxt, Reka UI, PrimeVue and Vuetify.",
       "homepage": "https://skills.dawidolko.pl",
       "repository": "https://github.com/dawidolko/frontend-skills",
       "license": "MIT",
       "category": "development",
       "keywords": ["vue", "nuxt", "reka-ui"],
-      "skills": ["./skills/frameworks/fe-vue/", "./skills/frameworks/fe-nuxt/", "./skills/frameworks/fe-reka-ui/"]
+      "skills": ["./skills/frameworks/fe-vue/", "./skills/frameworks/fe-nuxt/", "./skills/frameworks/fe-reka-ui/", "./skills/frameworks/fe-primevue/", "./skills/frameworks/fe-vuetify/"]
     },
     {
       "name": "frontend-svelte",
@@ -91,7 +95,7 @@
     {
       "name": "frontend-more-frameworks",
       "source": "./",
-      "description": "Angular, Astro, Solid with Kobalte, Qwik and web components.",
+      "description": "Angular and Angular Aria, Astro, Solid with Kobalte, Qwik and web components.",
       "homepage": "https://skills.dawidolko.pl",
       "repository": "https://github.com/dawidolko/frontend-skills",
       "license": "MIT",
@@ -99,6 +103,7 @@
       "keywords": ["angular", "astro", "solidjs", "qwik", "web-components"],
       "skills": [
         "./skills/frameworks/fe-angular/",
+        "./skills/frameworks/fe-angular-aria/",
         "./skills/frameworks/fe-astro/",
         "./skills/frameworks/fe-solid/",
         "./skills/frameworks/fe-kobalte/",

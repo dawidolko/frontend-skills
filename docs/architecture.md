@@ -55,6 +55,7 @@ rules/<area>/<name>/
 skills/<area>/<skill>/
   SKILL.md               the skill (Agent Skills format)
   references/*.md        depth, loaded on demand
+  references/example.md  a worked example: bad, good, why and a checklist; `test/examples.test.mjs` runs the audit on both blocks
   scripts/*.mjs          optional, zero dependencies, short output
 fixtures/showcase/        a form before and after, the example of `audit --fix`
 fixtures/showcase-page/   the page of the README, before and after; a test counts its findings
@@ -69,7 +70,7 @@ site/                    the site's source (its own agent)
 ```
 
 Skill areas (folders under `skills/`): `foundations`, `design`, `styling`, `frameworks`, `accessibility`, `performance`, `quality`, `workflow`.
-Rule areas (the first part of a rule id): `html`, `css`, `design`, `ux`, `ui`, `responsive`, `a11y`, `perf`, `seo`, `i18n`, `security`, `js`, `ts`, `test`, `tooling`, `react`, `next`, `vue`, `nuxt`, `angular`, `svelte`, `astro`, `solid`, `qwik`, `webc`, `tailwind`, `sass`, `state`. A new area is added to `RULE_AREAS` in `cli/lib/catalog.mjs` and here, in the same commit.
+Rule areas (the first part of a rule id): `html`, `css`, `design`, `ux`, `ui`, `responsive`, `a11y`, `perf`, `seo`, `i18n`, `security`, `js`, `ts`, `test`, `tooling`, `react`, `next`, `vue`, `nuxt`, `angular`, `svelte`, `astro`, `solid`, `qwik`, `webc`, `tailwind`, `sass`, `state`, `native`, `email`. A new area is added to `RULE_AREAS` in `cli/lib/catalog.mjs` and here, in the same commit.
 
 ## Data model
 

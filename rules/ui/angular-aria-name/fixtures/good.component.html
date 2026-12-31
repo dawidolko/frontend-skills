@@ -1,0 +1,9 @@
+<div ngToolbar aria-label="Text formatting">
+  <button type="button" ngToolbarWidget value="bold">Bold</button>
+</div>
+<h3 id="size">Size</h3>
+<ul ngListbox aria-labelledby="size" [(value)]="size">
+  <li ngOption value="s">Small</li>
+</ul>
+<ul ngListbox [attr.aria-label]="label()"></ul>
+<ul ngListbox ngComboboxWidget></ul>

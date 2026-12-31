@@ -1,13 +1,14 @@
 /*
- * ui/dialog-title: reports a DialogContent, AlertDialogContent, SheetContent, DrawerContent, Dialog.Content or
- * Dialog.Popup that holds no part ending in "Title" and has no aria-label or aria-labelledby. It stays silent when
+ * ui/dialog-title: reports a DialogContent, AlertDialogContent, SheetContent, DrawerContent, DialogPanel, Dialog.Content
+ * or Dialog.Popup that holds no part ending in "Title" and has no aria-label or aria-labelledby. It stays silent when
  * the content is decided at run time or holds a component of the project whose name does not say that it is
  * something else, because the title may be inside.
  */
 import { inner, insideOf, mayHave } from '../../../engine/helpers.mjs'
 
-const CONTENT = /^(?:(?:Alert)?Dialog|Sheet|Drawer)(?:\.)?(?:Content|Popup)$/
-const NO_TITLE_INSIDE = /^(?:Alert)?Dialog|^(?:Sheet|Drawer)|(?:Icon|Button|Input|Label|Image|Link|Form|Separator|Spinner|Textarea|Checkbox|Close)$/
+const CONTENT = /^(?:(?:Alert)?Dialog|Sheet|Drawer)(?:\.)?(?:Content|Popup)$|^DialogPanel$/
+const NO_TITLE_INSIDE =
+  /^(?:Alert)?Dialog|^(?:Sheet|Drawer|Field|Fieldset)|(?:Icon|Button|Input|Label|Image|Link|Form|Separator|Spinner|Textarea|Checkbox|Close)$/
 
 export default {
   check(ctx) {

@@ -46,7 +46,9 @@ export const RULE_AREAS = [
   'webc',
   'tailwind',
   'sass',
-  'state'
+  'state',
+  'native',
+  'email'
 ]
 export const SKILL_AREAS = ['foundations', 'design', 'styling', 'frameworks', 'accessibility', 'performance', 'quality', 'workflow']
 export const APPLIES = ['html', 'angular', 'vue', 'svelte', 'astro', 'jsx', 'css', 'scss', 'less', 'image', 'svg', 'font', 'project', 'page']

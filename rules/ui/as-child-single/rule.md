@@ -8,9 +8,12 @@ applies:
 stack:
   - radix
   - shadcn
+  - ark-ui
 skill: fe-component-libraries
 since: 1.0.0
 sources:
+  - title: Ark UI, Composition
+    url: https://ark-ui.com/docs/guides/composition
   - title: Radix Primitives, Composition
     url: https://www.radix-ui.com/primitives/docs/guides/composition
   - title: Radix Primitives, Slot
