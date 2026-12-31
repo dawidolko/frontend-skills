@@ -10,7 +10,7 @@ metadata:
   requires: react-aria
   globs: "**/*.jsx **/*.tsx"
   rules: "ui/field-label-part ui/keep-part-structure a11y/control-name i18n/intl-format"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # React Aria Components

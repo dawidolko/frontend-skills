@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "ux/button-verb ux/plain-errors a11y/link-text"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Interface text

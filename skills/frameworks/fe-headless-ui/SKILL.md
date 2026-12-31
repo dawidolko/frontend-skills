@@ -10,7 +10,7 @@ metadata:
   requires: headlessui
   globs: "**/*.jsx **/*.tsx **/*.vue"
   rules: "ui/dialog-title ui/keep-part-structure ui/one-primitive-library a11y/input-label"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Headless UI

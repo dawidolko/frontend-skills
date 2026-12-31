@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "design/numeric-align perf/virtualize-long-lists a11y/table-headers"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Data tables

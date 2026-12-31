@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html **/*.css **/*.scss"
   rules: "a11y/no-click-on-static a11y/link-is-link a11y/positive-tabindex a11y/focus-visible a11y/focus-not-obscured a11y/scroll-padding-sticky a11y/skip-link a11y/no-keyboard-trap a11y/focus-route-change a11y/scrollable-region-focusable"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Keyboard access and focus

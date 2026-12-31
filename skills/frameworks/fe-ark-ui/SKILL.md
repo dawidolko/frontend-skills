@@ -10,7 +10,7 @@ metadata:
   requires: ark-ui
   globs: "**/*.jsx **/*.tsx **/*.vue **/*.svelte"
   rules: "ui/as-child-single ui/dialog-title ui/field-label-part ui/keep-part-structure ui/portal-stacking"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Ark UI

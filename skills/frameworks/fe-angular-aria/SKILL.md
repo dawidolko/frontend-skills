@@ -10,7 +10,7 @@ metadata:
   requires: angular-aria
   globs: "**/*.component.html **/*.html **/*.ts"
   rules: "ui/angular-aria-name a11y/prefer-native-element angular/for-track-id a11y/state-exposed"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Angular Aria

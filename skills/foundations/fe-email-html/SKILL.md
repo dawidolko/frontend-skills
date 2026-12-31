@@ -10,7 +10,7 @@ metadata:
   requires: email
   globs: "**/emails/** **/*.mjml **/*email*"
   rules: "email/no-flex-grid email/layout-table-role email/absolute-urls email/style-in-head email/works-without-pictures a11y/html-lang a11y/img-alt"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # HTML email

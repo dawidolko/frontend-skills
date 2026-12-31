@@ -10,7 +10,7 @@ metadata:
   requires: primevue
   globs: "**/*.vue"
   rules: "ui/primevue-old-names ui/library-icon-button-name ui/keep-part-structure ui/one-primitive-library css/design-tokens"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # PrimeVue

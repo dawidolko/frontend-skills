@@ -10,7 +10,7 @@ metadata:
   requires: react-native
   globs: "**/*.jsx **/*.tsx **/*.ts"
   rules: "native/pressable-name native/pressable-role native/text-in-view native/virtualized-list native/safe-area native/font-scaling native/platform-habits react/no-array-index-key"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # React Native

@@ -10,7 +10,7 @@ metadata:
   requires: base-ui radix shadcn bits-ui reka-ui kobalte
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "ui/one-primitive-library ui/portal-stacking ui/keep-part-structure ui/dialog-title ui/as-child-single ui/base-ui-render"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Component libraries

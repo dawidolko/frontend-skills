@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.js **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "tooling/ignore-with-reason a11y/no-keyboard-trap a11y/status-message-live a11y/focus-not-obscured test/no-focused-tests"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Review a change

@@ -10,7 +10,7 @@ metadata:
   requires: playwright storybook cypress
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "test/visual-states test/visual-determinism"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Visual tests

@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "a11y/table-headers a11y/table-caption a11y/table-sort a11y/scrollable-region-focusable a11y/reflow"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Data tables

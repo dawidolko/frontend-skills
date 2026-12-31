@@ -10,7 +10,7 @@ metadata:
   requires: kobalte
   globs: "**/*.jsx **/*.tsx"
   rules: "ui/dialog-title ui/keep-part-structure solid/no-destructured-props"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Kobalte

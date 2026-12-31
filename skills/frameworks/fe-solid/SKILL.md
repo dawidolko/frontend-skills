@@ -10,7 +10,7 @@ metadata:
   requires: solid
   globs: "**/*.jsx **/*.tsx"
   rules: "solid/no-destructured-props solid/effect-split solid/no-removed-api solid/for-over-map solid/native-attributes solid/async-boundaries"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Solid components

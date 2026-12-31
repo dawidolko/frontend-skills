@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html **/*.css **/*.scss"
   rules: "css/closed-overlay-display html/invoker-target css/starting-style-order css/discrete-transition css/limited-needs-supports"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Popovers and overlays

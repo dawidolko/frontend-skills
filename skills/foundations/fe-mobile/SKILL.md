@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.css **/*.scss"
   rules: "responsive/input-zoom responsive/safe-area a11y/drag-alternative a11y/target-size"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Mobile ergonomics

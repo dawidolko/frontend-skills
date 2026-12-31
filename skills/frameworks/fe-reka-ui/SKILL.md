@@ -10,7 +10,7 @@ metadata:
   requires: reka-ui
   globs: "**/*.vue"
   rules: "ui/as-child-single ui/dialog-title ui/keep-part-structure"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Reka UI

@@ -10,7 +10,7 @@ metadata:
   requires: vuetify
   globs: "**/*.vue"
   rules: "ui/library-icon-button-name ui/portal-stacking a11y/heading-order css/no-important css/design-tokens"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Vuetify

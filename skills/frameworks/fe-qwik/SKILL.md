@@ -10,7 +10,7 @@ metadata:
   requires: qwik
   globs: "**/*.jsx **/*.tsx"
   rules: "qwik/dollar-handlers qwik/visible-task qwik/serializable-state"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Qwik components

@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro **/*.component.html"
   rules: "html/input-type html/no-number-for-codes html/password-autocomplete html/constraint-attr-type html/required-select-placeholder html/form-submit a11y/input-label a11y/autocomplete-valid html/button-type html/nested-form"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Native forms and validation

@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "css/animate-composited css/reduced-motion css/pause-auto-motion css/limited-needs-supports css/animation-timeline-order css/keyframes-typo js/motion-reduced js/view-transition-guard"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Motion and animation

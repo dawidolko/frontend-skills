@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.js **/*.vue **/*.svelte **/*.astro **/*.component.html **/*.css **/*.scss"
   rules: "perf/lcp-image perf/lcp-image-not-lazy perf/layout-shift perf/yield-long-tasks perf/inp-not-fid perf/bfcache-no-unload perf/img-dimensions perf/render-blocking-script perf/font-display"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Core Web Vitals

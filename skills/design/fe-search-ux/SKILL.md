@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.html **/*.jsx **/*.tsx **/*.vue **/*.svelte **/*.astro"
   rules: "ux/search-suggestions ux/no-results ux/filters-visible"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Search and filters

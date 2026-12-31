@@ -10,7 +10,7 @@ metadata:
   requires: web
   globs: "**/*.css **/*.scss **/*.less **/*.tokens.json **/*.tokens"
   rules: "css/token-tiers css/token-typo css/design-tokens css/z-index-scale"
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Design tokens
