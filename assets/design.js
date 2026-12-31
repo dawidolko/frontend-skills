@@ -1,4 +1,4 @@
-/* frontend-skills 1.0.1, the design engine for the browser. MIT, https://github.com/dawidolko/frontend-skills */
+/* frontend-skills 1.1.0, the design engine for the browser. MIT, https://github.com/dawidolko/frontend-skills */
 (() => { 'use strict';
 const m = [];
 m[0] = (() => { const e = {};
@@ -6286,5 +6286,5 @@ const { details, ENTRIES } = m[19];
 const { resolvePalette, paletteFromBrand } = m[1];
 const { LIBRARY } = m[16];
 const { STACKS } = m[10];
-self.frontendDesign = { version: "1.0.1", designFiles, directions, details, ENTRIES, resolvePalette, paletteFromBrand, LIBRARY, STACKS };
+self.frontendDesign = { version: "1.1.0", designFiles, directions, details, ENTRIES, resolvePalette, paletteFromBrand, LIBRARY, STACKS };
 })();

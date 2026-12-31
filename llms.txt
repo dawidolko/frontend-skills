@@ -1,6 +1,6 @@
 # Frontend Skills
 
-> 79 free skills and 379 sourced rules that teach Claude Code, Codex, Cursor and Copilot to write accessible, consistent, fast interfaces. One command.
+> 87 free skills and 395 sourced rules that teach Claude Code, Codex, Cursor and Copilot to write accessible, consistent, fast interfaces. One command.
 
 Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node.js 20 or newer). Free and open source under the MIT licence; source: https://github.com/dawidolko/frontend-skills. Every rule has a stable id; `npx github:dawidolko/frontend-skills explain <id>` prints it. Automated checks find only part of the accessibility problems.
 
@@ -55,6 +55,8 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [fe-a11y-testing](https://skills.dawidolko.pl/skills/fe-a11y-testing/): Accessibility testing
 - [fe-a11y-visual](https://skills.dawidolko.pl/skills/fe-a11y-visual/): Contrast, colour, size and reflow
 - [fe-angular](https://skills.dawidolko.pl/skills/fe-angular/): Angular components
+- [fe-angular-aria](https://skills.dawidolko.pl/skills/fe-angular-aria/): Angular Aria
+- [fe-ark-ui](https://skills.dawidolko.pl/skills/fe-ark-ui/): Ark UI
 - [fe-astro](https://skills.dawidolko.pl/skills/fe-astro/): Astro sites and islands
 - [fe-audit](https://skills.dawidolko.pl/skills/fe-audit/): Audit the project
 - [fe-bits-ui](https://skills.dawidolko.pl/skills/fe-bits-ui/): Bits UI
@@ -71,10 +73,12 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [fe-data-tables](https://skills.dawidolko.pl/skills/fe-data-tables/): Data tables
 - [fe-design-review](https://skills.dawidolko.pl/skills/fe-design-review/): Design review
 - [fe-design-tokens](https://skills.dawidolko.pl/skills/fe-design-tokens/): Design tokens
+- [fe-email-html](https://skills.dawidolko.pl/skills/fe-email-html/): HTML email
 - [fe-fix](https://skills.dawidolko.pl/skills/fe-fix/): Fix findings
 - [fe-fonts](https://skills.dawidolko.pl/skills/fe-fonts/): Web fonts
 - [fe-form-ux](https://skills.dawidolko.pl/skills/fe-form-ux/): Form design
 - [fe-forms](https://skills.dawidolko.pl/skills/fe-forms/): Native forms and validation
+- [fe-headless-ui](https://skills.dawidolko.pl/skills/fe-headless-ui/): Headless UI
 - [fe-html](https://skills.dawidolko.pl/skills/fe-html/): HTML documents and semantics
 - [fe-i18n](https://skills.dawidolko.pl/skills/fe-i18n/): Internationalisation
 - [fe-icons](https://skills.dawidolko.pl/skills/fe-icons/): Icons
@@ -94,9 +98,12 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [fe-perf-budgets](https://skills.dawidolko.pl/skills/fe-perf-budgets/): Performance budgets
 - [fe-perf-delivery](https://skills.dawidolko.pl/skills/fe-perf-delivery/): JavaScript, CSS and asset delivery
 - [fe-popovers](https://skills.dawidolko.pl/skills/fe-popovers/): Popovers and overlays
+- [fe-primevue](https://skills.dawidolko.pl/skills/fe-primevue/): PrimeVue
 - [fe-pwa](https://skills.dawidolko.pl/skills/fe-pwa/): Installable web apps
 - [fe-qwik](https://skills.dawidolko.pl/skills/fe-qwik/): Qwik components
 - [fe-react](https://skills.dawidolko.pl/skills/fe-react/): React components
+- [fe-react-aria](https://skills.dawidolko.pl/skills/fe-react-aria/): React Aria Components
+- [fe-react-native](https://skills.dawidolko.pl/skills/fe-react-native/): React Native
 - [fe-reka-ui](https://skills.dawidolko.pl/skills/fe-reka-ui/): Reka UI
 - [fe-responsive](https://skills.dawidolko.pl/skills/fe-responsive/): Responsive design
 - [fe-review](https://skills.dawidolko.pl/skills/fe-review/): Review a change
@@ -119,6 +126,7 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [fe-ui-states](https://skills.dawidolko.pl/skills/fe-ui-states/): Interface states
 - [fe-visual-testing](https://skills.dawidolko.pl/skills/fe-visual-testing/): Visual tests
 - [fe-vue](https://skills.dawidolko.pl/skills/fe-vue/): Vue components
+- [fe-vuetify](https://skills.dawidolko.pl/skills/fe-vuetify/): Vuetify
 - [fe-web-components](https://skills.dawidolko.pl/skills/fe-web-components/): Web components and Lit
 
 ## Rules
@@ -418,14 +426,30 @@ Start in a project folder with `npx github:dawidolko/frontend-skills init` (Node
 - [webc/lit-unsafe-html](https://skills.dawidolko.pl/rules/webc/lit-unsafe-html/): Lit's unsafeHTML, unsafeSVG and unsafeStatic only receive strings the developer wrote or sanitized, never data.
 - [webc/no-customized-builtins](https://skills.dawidolko.pl/rules/webc/no-customized-builtins/): Build autonomous custom elements that wrap a native element; do not extend built-ins with is=, which Safari does not support.
 - [webc/valid-name](https://skills.dawidolko.pl/rules/webc/valid-name/): A custom element name is lowercase, starts with a letter, contains a hyphen and is not a reserved name, or define() throws.
+- [native/font-scaling](https://skills.dawidolko.pl/rules/native/font-scaling/): Text grows with the text size of the system: allowFontScaling stays on and no fixed height cuts it.
+- [native/platform-habits](https://skills.dawidolko.pl/rules/native/platform-habits/): The app follows the habits of each platform: back gesture, haptics, share sheet, date picker, permissions.
+- [native/pressable-name](https://skills.dawidolko.pl/rules/native/pressable-name/): A pressable that shows only an icon or an image has an accessibility label.
+- [native/pressable-role](https://skills.dawidolko.pl/rules/native/pressable-role/): A pressable says what it is: role='button', 'link', 'checkbox' or another role.
+- [native/safe-area](https://skills.dawidolko.pl/rules/native/safe-area/): The safe area comes from react-native-safe-area-context, not from the deprecated SafeAreaView.
+- [native/text-in-view](https://skills.dawidolko.pl/rules/native/text-in-view/): Text stands inside a Text component, never directly inside a View.
+- [native/virtualized-list](https://skills.dawidolko.pl/rules/native/virtualized-list/): A long list is a FlatList or SectionList, not .map() inside a ScrollView.
+- [email/absolute-urls](https://skills.dawidolko.pl/rules/email/absolute-urls/): Images and links in an email have a full https address.
+- [email/layout-table-role](https://skills.dawidolko.pl/rules/email/layout-table-role/): A table that only makes the layout of an email has role='presentation'.
+- [email/no-flex-grid](https://skills.dawidolko.pl/rules/email/no-flex-grid/): The layout of an email uses tables and inline-block, not flexbox, grid or positioning.
+- [email/style-in-head](https://skills.dawidolko.pl/rules/email/style-in-head/): The style blocks of an email stand in the head and stay under 16,384 characters together.
+- [email/works-without-pictures](https://skills.dawidolko.pl/rules/email/works-without-pictures/): An email says what it is about with pictures off, in plain text and in the preview line.
+- [ui/angular-aria-name](https://skills.dawidolko.pl/rules/ui/angular-aria-name/): A listbox, toolbar, tree, grid or tab list of Angular Aria has a name.
 - [ui/as-child-single](https://skills.dawidolko.pl/rules/ui/as-child-single/): A part with asChild has exactly one element as its child.
 - [ui/base-ui-render](https://skills.dawidolko.pl/rules/ui/base-ui-render/): Base UI parts are composed with the render prop; asChild does nothing there.
 - [ui/bits-child-props](https://skills.dawidolko.pl/rules/ui/bits-child-props/): A child snippet of Bits UI spreads the props it receives on its element.
 - [ui/dialog-title](https://skills.dawidolko.pl/rules/ui/dialog-title/): The content of a library dialog has its Title part, visible or visually hidden.
+- [ui/field-label-part](https://skills.dawidolko.pl/rules/ui/field-label-part/): A field of a component library has its Label part, or an aria-label.
 - [ui/icon-button-label](https://skills.dawidolko.pl/rules/ui/icon-button-label/): A Button with an icon size has a name in aria-label or visually hidden text.
 - [ui/keep-part-structure](https://skills.dawidolko.pl/rules/ui/keep-part-structure/): Wrappers around library parts pass on the ref, all props and the state attributes.
+- [ui/library-icon-button-name](https://skills.dawidolko.pl/rules/ui/library-icon-button-name/): An icon button of Vuetify or PrimeVue has an aria-label.
 - [ui/one-primitive-library](https://skills.dawidolko.pl/rules/ui/one-primitive-library/): A project builds its dialogs, menus and popovers on one library of primitives.
 - [ui/portal-stacking](https://skills.dawidolko.pl/rules/ui/portal-stacking/): Portalled layers stand above the page without z-index battles: the app root has its own stacking context.
+- [ui/primevue-old-names](https://skills.dawidolko.pl/rules/ui/primevue-old-names/): PrimeVue components are imported by their present names.
 - [tailwind/components-over-apply](https://skills.dawidolko.pl/rules/tailwind/components-over-apply/): Remove repeated class lists with a component, a loop or a partial; keep @apply for small cases and third-party markup.
 - [tailwind/conflicting-utilities](https://skills.dawidolko.pl/rules/tailwind/conflicting-utilities/): One element never carries two utilities that set the same property under the same variant (p-2 p-4, flex grid).
 - [tailwind/hover-only-reveal](https://skills.dawidolko.pl/rules/tailwind/hover-only-reveal/): Content or controls revealed with hover: are also revealed on focus (focus-within:, group-focus-within:), never on hover alone.

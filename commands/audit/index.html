@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/commands/audit/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/commands/audit/">
 <link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=1aff318374">
+<link rel="stylesheet" href="/assets/styles.css?v=3ab686ffed">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skills.dawidolko.pl/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://skills.dawidolko.pl/commands/"},{"@type":"ListItem","position":3,"name":"audit","item":"https://skills.dawidolko.pl/commands/audit/"}]}</script>
-<script src="/assets/site.js?v=a61464ec90" defer></script>
+<script src="/assets/site.js?v=6c553cc116" defer></script>
 <script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
@@ -75,7 +75,8 @@
 <p class="lead">Checks the source against the rules and writes <code>frontend-report.md</code>. <code>--changed</code> checks only the files you changed and <code>--lines</code> only the lines; <code>--update-baseline</code> accepts what is there today, so only new findings fail; <code>--sarif &lt;file&gt;</code> writes the format of code scanning tools; <code>--url</code> also checks a running page in your Chrome; <code>--json</code> prints the condensed output for agents.</p>
 </div>
 <div class="command"><pre class="command-text"><code id="cmd-1">npx github:<wbr>dawidolko/<wbr>frontend-skills audit</code></pre><button type="button" class="copy-button" data-copy="cmd-1" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." aria-label="Copy the command" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
-<figure class="recording"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/audit.png" width="842" height="284"><img src="/media/audit.svg" width="842" height="284" alt="Terminal recording: audit lists findings by severity with rule ids and file:line, and fails at serious." data-still="/media/audit.png" loading="lazy" decoding="async"></picture><figcaption><code>audit</code>: counts by severity, each rule with its first location, the exit code.</figcaption></figure>
+<figure class="recording"><img src="/media/audit-still.svg" data-still="/media/audit-still.svg" data-moving="/media/audit.svg" width="842" height="304" alt="Terminal recording: audit lists findings by severity with rule ids and file:line, and fails at serious." loading="lazy" decoding="async">
+<figcaption><code>audit</code>: counts by severity, each rule with its first location, the exit code.</figcaption><p class="recording-go" hidden><button type="button" class="button button-ghost button-small" data-play data-stop="Show the result">Play the recording</button></p></figure>
 <div><pre data-lang="text" tabindex="0"><code class="language-text">$ npx github:dawidolko/frontend-skills audit --help
 Usage: frontend-skills audit [path] [options]
 
@@ -98,7 +99,7 @@ Usage: frontend-skills audit [path] [options]
 <h2 id="c-example">Example</h2>
 <p><a href="https://github.com/dawidolko/frontend-skills/blob/main/fixtures/showcase/before/newsletter.html"><code>fixtures/showcase/before/newsletter.html</code></a> is a page of 24 lines:</p>
 <pre data-lang="text" tabindex="0"><code class="language-text">$ npx github:dawidolko/frontend-skills audit
-1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+1 file, 159 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
   critical a11y/img-alt  1× (first: newsletter.html:15)
   critical a11y/input-label  1× (first: newsletter.html:17)
   critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)
@@ -110,7 +111,7 @@ Explain a rule: frontend-skills explain a11y/img-alt
 Failed: findings at serious or above.</code></pre>
 <p>The <a href="https://github.com/dawidolko/frontend-skills/blob/main/fixtures/showcase/after/newsletter.html">corrected page</a>:</p>
 <pre data-lang="text" tabindex="0"><code class="language-text">$ npx github:dawidolko/frontend-skills audit
-1 file, 155 rules: 0 critical, 0 serious, 0 moderate, 0 minor.
+1 file, 159 rules: 0 critical, 0 serious, 0 moderate, 0 minor.
 Report: frontend-report.md
 Passed: nothing at serious or above.</code></pre>
 <p><code>frontend-report.md</code> has every finding with the reason, the fix and the sources. For agents, <code>--json</code> prints one entry per rule and nothing twice.</p>
@@ -136,7 +137,7 @@ Would fix 2 findings in 1 file:
 Your decision:
   newsletter.html:17  a11y/input-label  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt; before it and id=&quot;email&quot; on it; the placeholder disappears while typing
 
-1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+1 file, 159 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
   critical a11y/img-alt  1× (first: newsletter.html:15)
   critical a11y/input-label  1× (first: newsletter.html:17)
   critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)
@@ -167,7 +168,7 @@ npx github:dawidolko/frontend-skills audit --url http://localhost:5173</code></p
 <h2 id="c-silencing-a-finding">Silencing a finding</h2>
 <p>Write <code>fs-ignore &lt;rule id&gt;</code> in a comment on the line or the line above, with the reason. For the whole project use <code>audit.ignore</code> and <code>audit.exclude</code> in the profile.</p>
 <h2 id="c-exit-codes">Exit codes</h2>
-<p><code>0</code> nothing at or above <code>--fail-on</code> (default <code>serious</code>), <code>1</code> something is, <code>2</code> a wrong option, <code>3</code> the browser tools for <code>--url</code> are not available. A file that a rule could not read, or a check of the whole project that failed, is a critical finding, <code>tooling/check-error</code>, so nothing passes the gate unread. <code>--lines</code> and the baseline keep it.</p>
+<p><code>0</code> nothing at or above <code>--fail-on</code> (default <code>serious</code>), <code>1</code> something is, <code>2</code> a wrong option, <code>3</code> the browser tools for <code>--url</code> are not available. A file that a rule could not read, or a check of the whole project that failed, is a critical finding, <code>tooling/check-error</code>, so nothing passes the gate unread. A file over 2 MB is not read and is named in the summary. <code>--lines</code> and the baseline keep it.</p>
 <p>Reports are written inside the project and never through a symbolic link of it (exit code <code>1</code>). To write a report elsewhere, give an absolute path.</p></div>
 <p class="source-link"><a href="https://github.com/dawidolko/frontend-skills/blob/main/docs/commands/audit.md"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#github"/></svg>This page on GitHub</a></p>
 </main>

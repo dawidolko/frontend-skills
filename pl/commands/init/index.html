@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/commands/init/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/commands/init/">
 <link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=1aff318374">
+<link rel="stylesheet" href="/assets/styles.css?v=3ab686ffed">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://skills.dawidolko.pl/pl/"},{"@type":"ListItem","position":2,"name":"Polecenia","item":"https://skills.dawidolko.pl/pl/commands/"},{"@type":"ListItem","position":3,"name":"init","item":"https://skills.dawidolko.pl/pl/commands/init/"}]}</script>
-<script src="/assets/site.js?v=a61464ec90" defer></script>
+<script src="/assets/site.js?v=6c553cc116" defer></script>
 <script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
@@ -75,7 +75,8 @@
 <p class="lead">Wykrywa stack i agentów, zapisuje profil, planuje pliki dla każdego agenta, pokazuje plan, pyta, zapisuje, rejestruje każdy plik i uruchamia pierwszy audyt. Gdy nie znajdzie żadnego agenta, pyta, których użyć. <code>--only</code> i <code>--without</code> wybierają skille po nazwie albo obszarze.</p>
 </div>
 <div class="command"><pre class="command-text"><code id="cmd-1">npx github:<wbr>dawidolko/<wbr>frontend-skills init</code></pre><button type="button" class="copy-button" data-copy="cmd-1" data-done="Skopiowano do schowka." data-fail="Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie." aria-label="Skopiuj polecenie" hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Skopiuj</span></button></div>
-<figure class="recording"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/init.png" width="842" height="584"><img src="/media/init.svg" width="842" height="584" alt="Nagranie terminala: init poznaje projekt React z Tailwindem, instaluje pasujące skille dla Claude Code, zapisuje profil i uruchamia pierwszy audyt." data-still="/media/init.png" loading="lazy" decoding="async"></picture><figcaption><code>init</code> na przykładowym projekcie: wykryty stack, zaplanowane skille i pliki, pierwszy audyt.</figcaption></figure>
+<figure class="recording"><img src="/media/init-still.svg" data-still="/media/init-still.svg" data-moving="/media/init.svg" width="842" height="584" alt="Nagranie terminala: init poznaje projekt React z Tailwindem, instaluje pasujące skille dla Claude Code, zapisuje profil i uruchamia pierwszy audyt." loading="lazy" decoding="async">
+<figcaption><code>init</code> na przykładowym projekcie: wykryty stack, zaplanowane skille i pliki, pierwszy audyt.</figcaption><p class="recording-go" hidden><button type="button" class="button button-ghost button-small" data-play data-stop="Pokaż wynik">Odtwórz nagranie</button></p></figure>
 <div lang="en"><pre data-lang="text" tabindex="0"><code class="language-text">$ npx github:dawidolko/frontend-skills init --help
 Usage: frontend-skills init [options]
 
@@ -89,28 +90,28 @@ Usage: frontend-skills init [options]
 <h2 id="c-example">Example</h2>
 <p><code>--dry-run</code> shows the plan and writes nothing:</p>
 <pre data-lang="text" tabindex="0"><code class="language-text">$ npx github:dawidolko/frontend-skills init --agents claude --only accessibility,fe-react --dry-run
-Stack (frontend-skills 1.0.1):
+Stack (frontend-skills 1.1.0):
   project: react 19.3.1, typescript 7.0.2, tailwind, vitest, testing-library
 
 Agents: Claude Code
-Skills (14): fe-a11y-aria (~1080 tokens), fe-a11y-carousel-toast (~791 tokens), fe-a11y-combobox (~872 tokens), fe-a11y-core (~1097 tokens), fe-a11y-dialog (~858 tokens), fe-a11y-forms (~875 tokens), fe-a11y-keyboard (~1157 tokens), fe-a11y-media (~781 tokens), fe-a11y-menus (~872 tokens), fe-a11y-tables (~864 tokens), fe-a11y-tabs-accordion (~821 tokens), fe-a11y-testing (~621 tokens), fe-a11y-visual (~1009 tokens), fe-react (~794 tokens)
+Skills (14): fe-a11y-aria (~1128 tokens), fe-a11y-carousel-toast (~838 tokens), fe-a11y-combobox (~917 tokens), fe-a11y-core (~1144 tokens), fe-a11y-dialog (~902 tokens), fe-a11y-forms (~921 tokens), fe-a11y-keyboard (~1204 tokens), fe-a11y-media (~825 tokens), fe-a11y-menus (~918 tokens), fe-a11y-tables (~910 tokens), fe-a11y-tabs-accordion (~866 tokens), fe-a11y-testing (~670 tokens), fe-a11y-visual (~1056 tokens), fe-react (~840 tokens)
 Skills folders: .claude/skills
-New files (42):
+New files (56):
   .claude/skills/fe-a11y-aria/SKILL.md
   .claude/skills/fe-a11y-aria/references/aria.md
+  .claude/skills/fe-a11y-aria/references/example.md
   .claude/skills/fe-a11y-carousel-toast/SKILL.md
   .claude/skills/fe-a11y-carousel-toast/references/carousel-toast.md
+  .claude/skills/fe-a11y-carousel-toast/references/example.md
   .claude/skills/fe-a11y-combobox/SKILL.md
   .claude/skills/fe-a11y-combobox/references/combobox.md
+  .claude/skills/fe-a11y-combobox/references/example.md
   .claude/skills/fe-a11y-core/SKILL.md
+  .claude/skills/fe-a11y-core/references/example.md
   .claude/skills/fe-a11y-core/references/wcag-map.md
   .claude/skills/fe-a11y-dialog/SKILL.md
   .claude/skills/fe-a11y-dialog/references/dialog.md
-  .claude/skills/fe-a11y-forms/SKILL.md
-  .claude/skills/fe-a11y-forms/references/forms.md
-  .claude/skills/fe-a11y-keyboard/SKILL.md
-  .claude/skills/fe-a11y-keyboard/references/keyboard.md
-  .claude/skills/fe-a11y-media/SKILL.md
+  .claude/skills/fe-a11y-dialog/references/example.md
 [… 31 more lines]</code></pre>
 <h2 id="c-what-it-writes">What it writes</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="File, For"><table><thead><tr><th scope="col">File</th><th scope="col">For</th></tr></thead><tbody><tr><td><code>.claude/skills/</code>, <code>.agents/skills/</code> and others</td><td>the skills, in the folders your agents read (<a href="https://github.com/dawidolko/frontend-skills/blob/main/docs/agents.md">list</a>)</td></tr><tr><td>rule files such as <code>.cursor/rules/*.mdc</code></td><td>a short digest that is loaded while a matching file is open</td></tr><tr><td>a marked block in <code>CLAUDE.md</code>, <code>AGENTS.md</code> or <code>GEMINI.md</code></td><td>the pointer every session reads</td></tr><tr><td><code>.frontend-skills/profile.json</code></td><td>stack, helpers and settings; commit it</td></tr><tr><td><code>.frontend-skills/lessons.md</code></td><td>conventions that a person confirmed</td></tr><tr><td><code>.frontend-skills/install.json</code></td><td>what was written, with hashes, so that <a href="/pl/commands/uninstall/"><code>uninstall</code></a> is exact</td></tr><tr><td><code>frontend-report.md</code></td><td>the first <a href="/pl/commands/audit/">audit</a></td></tr></tbody></table></div>

@@ -110,21 +110,33 @@
     update();
   });
 
-  /* Recordings show their still frame while the accessibility panel has animations turned off. */
-  var stills = Array.prototype.slice.call(document.querySelectorAll("img[data-still]"));
-  if (stills.length) {
-    var syncStills = function () {
-      var still = root.classList.contains("a11yp-motion");
-      stills.forEach(function (img) {
-        if (!img.hasAttribute("data-moving")) img.setAttribute("data-moving", img.getAttribute("src"));
-        var want = still ? img.getAttribute("data-still") : img.getAttribute("data-moving");
-        if (img.getAttribute("src") !== want) img.setAttribute("src", want);
-        var source = img.parentNode.tagName === "PICTURE" ? img.parentNode.querySelector("source") : null;
-        if (source) source.media = still ? "not all" : "(prefers-reduced-motion: reduce)";
+  /* A recording shows its finished screen; the button plays it, and is there only while animations are welcome. */
+  var plays = Array.prototype.slice.call(document.querySelectorAll("[data-play]"));
+  if (plays.length) {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var play = function (button, on) {
+      var img = button.closest("figure").querySelector("img");
+      if (!button.dataset.start) button.dataset.start = button.textContent;
+      if (img.hasAttribute("data-playing") === on) return;
+      img.toggleAttribute("data-playing", on);
+      img.src = img.getAttribute(on ? "data-moving" : "data-still");
+      button.textContent = on ? button.dataset.stop : button.dataset.start;
+    };
+    var syncPlays = function () {
+      var still = calm.matches || root.classList.contains("a11yp-motion");
+      plays.forEach(function (button) {
+        button.parentNode.hidden = still;
+        if (still) play(button, false);
       });
     };
-    new MutationObserver(syncStills).observe(root, { attributes: true, attributeFilter: ["class"] });
-    syncStills();
+    plays.forEach(function (button) {
+      button.addEventListener("click", function () {
+        play(button, button.textContent !== button.dataset.stop);
+      });
+    });
+    new MutationObserver(syncPlays).observe(root, { attributes: true, attributeFilter: ["class"] });
+    calm.addEventListener("change", syncPlays);
+    syncPlays();
   }
 
   /* The chapter drawer closes when a link in it is followed. */

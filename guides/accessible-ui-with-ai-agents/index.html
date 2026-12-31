@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/guides/accessible-ui-with-ai-agents/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/guides/accessible-ui-with-ai-agents/">
 <link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=1aff318374">
+<link rel="stylesheet" href="/assets/styles.css?v=3ab686ffed">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -34,7 +34,7 @@
 <meta name="author" content="Dawid Olko">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skills.dawidolko.pl/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://skills.dawidolko.pl/guides/"},{"@type":"ListItem","position":3,"name":"How to make Claude Code and Cursor write accessible UI","item":"https://skills.dawidolko.pl/guides/accessible-ui-with-ai-agents/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to make a coding agent write accessible interfaces","description":"Coding agents write divs with click handlers and inputs without labels. Give them rules, a check they can run and a short list for a person, with real output.","inLanguage":"en","url":"https://skills.dawidolko.pl/guides/accessible-ui-with-ai-agents/","image":"https://skills.dawidolko.pl/og-en.png","author":{"@type":"Person","name":"Dawid Olko","url":"https://dawidolko.pl"}}</script>
-<script src="/assets/site.js?v=a61464ec90" defer></script>
+<script src="/assets/site.js?v=6c553cc116" defer></script>
 <script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
@@ -82,7 +82,7 @@
 <h2 id="s2">2. Give it a check it can run itself</h2>
 <p>An agent corrects what it can see. This is an ordinary newsletter form, and what the audit says about it:</p>
 <pre data-lang="text" tabindex="0"><code class="language-text">$ npx github:dawidolko/frontend-skills audit
-1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+1 file, 159 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
   critical a11y/img-alt  1× (first: newsletter.html:15)
   critical a11y/input-label  1× (first: newsletter.html:17)
   critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)
@@ -94,7 +94,7 @@ Explain a rule: frontend-skills explain a11y/img-alt
 Failed: findings at serious or above.</code></pre>
 <p>Every line has an id. <code>explain a11y/input-label</code> prints the reason, the fix and the source, so the agent does not have to guess. After the correction:</p>
 <pre data-lang="text" tabindex="0"><code class="language-text">$ npx github:dawidolko/frontend-skills audit
-1 file, 155 rules: 0 critical, 0 serious, 0 moderate, 0 minor.
+1 file, 159 rules: 0 critical, 0 serious, 0 moderate, 0 minor.
 Report: frontend-report.md
 Passed: nothing at serious or above.</code></pre>
 <p>Ask for it in words: &quot;Run the audit on the files you changed and fix what it finds.&quot; The skill <a href="/skills/fe-fix/">fe-fix</a> does the same step by step.</p>
