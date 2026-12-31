@@ -9,8 +9,8 @@ Designs every state of a view, not only the happy one - empty, loading, partial,
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 81 always, 778 when used, 1362 for the reference |
-| Source | [SKILL.md](../../skills/design/fe-ui-states/SKILL.md), [states.md](../../skills/design/fe-ui-states/references/states.md) |
+| Size (estimated tokens) | 81 always, 824 when used, 535 and 1362 for the reference |
+| Source | [SKILL.md](../../skills/design/fe-ui-states/SKILL.md), [example.md](../../skills/design/fe-ui-states/references/example.md), [states.md](../../skills/design/fe-ui-states/references/states.md) |
 
 ## What it tells the agent
 

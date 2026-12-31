@@ -9,8 +9,8 @@ Loads web fonts fast and without layout shift - self-hosted WOFF2, font-display,
 | Area | Performance |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.css` `**/*.scss` `**/*.less` `**/*.html` `**/*.jsx` `**/*.tsx` and more |
-| Size (estimated tokens) | 75 always, 875 when used, 1339 for the reference |
-| Source | [SKILL.md](../../skills/performance/fe-fonts/SKILL.md), [fonts.md](../../skills/performance/fe-fonts/references/fonts.md) |
+| Size (estimated tokens) | 75 always, 920 when used, 525 and 1339 for the reference |
+| Source | [SKILL.md](../../skills/performance/fe-fonts/SKILL.md), [example.md](../../skills/performance/fe-fonts/references/example.md), [fonts.md](../../skills/performance/fe-fonts/references/fonts.md) |
 
 ## What it tells the agent
 

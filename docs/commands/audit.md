@@ -32,7 +32,7 @@ Usage: frontend-skills audit [path] [options]
 <!-- run: audit | in: fixtures/showcase/before -->
 ```text
 $ npx github:dawidolko/frontend-skills audit
-1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+1 file, 159 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
   critical a11y/img-alt  1× (first: newsletter.html:15)
   critical a11y/input-label  1× (first: newsletter.html:17)
   critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)
@@ -49,7 +49,7 @@ The [corrected page](../../fixtures/showcase/after/newsletter.html):
 <!-- run: audit | in: fixtures/showcase/after -->
 ```text
 $ npx github:dawidolko/frontend-skills audit
-1 file, 155 rules: 0 critical, 0 serious, 0 moderate, 0 minor.
+1 file, 159 rules: 0 critical, 0 serious, 0 moderate, 0 minor.
 Report: frontend-report.md
 Passed: nothing at serious or above.
 ```
@@ -82,7 +82,7 @@ Would fix 2 findings in 1 file:
 Your decision:
   newsletter.html:17  a11y/input-label  <label for="email">Email</label> before it and id="email" on it; the placeholder disappears while typing
 
-1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+1 file, 159 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
   critical a11y/img-alt  1× (first: newsletter.html:15)
   critical a11y/input-label  1× (first: newsletter.html:17)
   critical a11y/zoom-not-blocked  1× (first: newsletter.html:6)

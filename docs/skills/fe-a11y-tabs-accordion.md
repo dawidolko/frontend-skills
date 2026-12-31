@@ -9,8 +9,8 @@ Builds tabs, accordions and FAQ sections with the right roles, states and keyboa
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 79 always, 821 when used, 1218 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-tabs-accordion/SKILL.md), [tabs-accordion.md](../../skills/accessibility/fe-a11y-tabs-accordion/references/tabs-accordion.md) |
+| Size (estimated tokens) | 79 always, 866 when used, 350 and 1218 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-tabs-accordion/SKILL.md), [example.md](../../skills/accessibility/fe-a11y-tabs-accordion/references/example.md), [tabs-accordion.md](../../skills/accessibility/fe-a11y-tabs-accordion/references/tabs-accordion.md) |
 
 ## What it tells the agent
 

@@ -9,8 +9,8 @@ Ships less and earlier - JavaScript and CSS delivery, code splitting, hydration 
 | Area | Performance |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.js` `**/*.vue` `**/*.svelte` and more |
-| Size (estimated tokens) | 81 always, 845 when used, 1443 for the reference |
-| Source | [SKILL.md](../../skills/performance/fe-perf-delivery/SKILL.md), [delivery.md](../../skills/performance/fe-perf-delivery/references/delivery.md) |
+| Size (estimated tokens) | 81 always, 889 when used, 1443 and 548 for the reference |
+| Source | [SKILL.md](../../skills/performance/fe-perf-delivery/SKILL.md), [delivery.md](../../skills/performance/fe-perf-delivery/references/delivery.md), [example.md](../../skills/performance/fe-perf-delivery/references/example.md) |
 
 ## What it tells the agent
 

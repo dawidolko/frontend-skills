@@ -9,8 +9,8 @@ Writes and reviews TypeScript for front-end apps (TypeScript 7, React, Vue, Svel
 | Area | Foundations |
 | Installed when the project has | `typescript` |
 | Loaded for files like | `**/*.ts` `**/*.tsx` `**/*.mts` `**/*.cts` `**/tsconfig*.json` |
-| Size (estimated tokens) | 87 always, 1016 when used, 2090 for the reference |
-| Source | [SKILL.md](../../skills/foundations/fe-typescript/SKILL.md), [typescript.md](../../skills/foundations/fe-typescript/references/typescript.md) |
+| Size (estimated tokens) | 87 always, 1046 when used, 419 and 2090 for the reference |
+| Source | [SKILL.md](../../skills/foundations/fe-typescript/SKILL.md), [example.md](../../skills/foundations/fe-typescript/references/example.md), [typescript.md](../../skills/foundations/fe-typescript/references/typescript.md) |
 
 ## What it tells the agent
 

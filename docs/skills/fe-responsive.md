@@ -9,8 +9,8 @@ Makes pages and components work from 320 CSS px phones to wide screens and at 40
 | Area | Foundations |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.css` `**/*.scss` `**/*.less` `**/*.jsx` `**/*.tsx` and more |
-| Size (estimated tokens) | 93 always, 1080 when used, 1971 for the reference |
-| Source | [SKILL.md](../../skills/foundations/fe-responsive/SKILL.md), [responsive.md](../../skills/foundations/fe-responsive/references/responsive.md) |
+| Size (estimated tokens) | 93 always, 1125 when used, 456 and 1971 for the reference |
+| Source | [SKILL.md](../../skills/foundations/fe-responsive/SKILL.md), [example.md](../../skills/foundations/fe-responsive/references/example.md), [responsive.md](../../skills/foundations/fe-responsive/references/responsive.md) |
 
 ## What it tells the agent
 

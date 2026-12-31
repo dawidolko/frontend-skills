@@ -9,8 +9,8 @@ Audits a front-end project with frontend-skills - runs the static audit (and the
 | Area | Workflow |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/frontend-report.md` `**/.frontend-skills/**` |
-| Size (estimated tokens) | 83 always, 826 when used, 731 for the reference |
-| Source | [SKILL.md](../../skills/workflow/fe-audit/SKILL.md), [report.md](../../skills/workflow/fe-audit/references/report.md) |
+| Size (estimated tokens) | 83 always, 872 when used, 432 and 731 for the reference |
+| Source | [SKILL.md](../../skills/workflow/fe-audit/SKILL.md), [example.md](../../skills/workflow/fe-audit/references/example.md), [report.md](../../skills/workflow/fe-audit/references/report.md) |
 
 ## What it tells the agent
 

@@ -9,8 +9,8 @@ Writes reliable front-end tests with the project's own runner - unit and compone
 | Area | Quality |
 | Installed when the project has | `vitest`, `jest`, `playwright`, `cypress`, `testing-library` |
 | Loaded for files like | `**/*.test.*` `**/*.spec.*` `**/__tests__/**` `**/e2e/**` `**/tests/**` `**/cypress/**` and more |
-| Size (estimated tokens) | 91 always, 955 when used, 1636 for the reference |
-| Source | [SKILL.md](../../skills/quality/fe-testing/SKILL.md), [testing.md](../../skills/quality/fe-testing/references/testing.md) |
+| Size (estimated tokens) | 91 always, 1001 when used, 436 and 1636 for the reference |
+| Source | [SKILL.md](../../skills/quality/fe-testing/SKILL.md), [example.md](../../skills/quality/fe-testing/references/example.md), [testing.md](../../skills/quality/fe-testing/references/testing.md) |
 
 ## What it tells the agent
 

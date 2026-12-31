@@ -9,8 +9,8 @@ Keeps visual design readable and usable to WCAG 2.2 AA as a target - text and UI
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.css` `**/*.scss` `**/*.less` `**/*.html` `**/*.jsx` `**/*.tsx` and more |
-| Size (estimated tokens) | 94 always, 1009 when used, 1747 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-visual/SKILL.md), [visual.md](../../skills/accessibility/fe-a11y-visual/references/visual.md) |
+| Size (estimated tokens) | 94 always, 1056 when used, 469 and 1747 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-visual/SKILL.md), [example.md](../../skills/accessibility/fe-a11y-visual/references/example.md), [visual.md](../../skills/accessibility/fe-a11y-visual/references/visual.md) |
 
 ## What it tells the agent
 

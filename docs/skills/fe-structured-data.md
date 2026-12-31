@@ -9,8 +9,8 @@ Adds JSON-LD that matches the page - Organization, Article, Product, BreadcrumbL
 | Area | Quality |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 85 always, 627 when used, 1315 for the reference |
-| Source | [SKILL.md](../../skills/quality/fe-structured-data/SKILL.md), [structured-data.md](../../skills/quality/fe-structured-data/references/structured-data.md) |
+| Size (estimated tokens) | 85 always, 672 when used, 422 and 1315 for the reference |
+| Source | [SKILL.md](../../skills/quality/fe-structured-data/SKILL.md), [example.md](../../skills/quality/fe-structured-data/references/example.md), [structured-data.md](../../skills/quality/fe-structured-data/references/structured-data.md) |
 
 ## What it tells the agent
 

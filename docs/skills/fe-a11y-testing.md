@@ -9,8 +9,8 @@ Plans and runs accessibility tests - axe in component and end-to-end tests for e
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 85 always, 621 when used, 1136 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-testing/SKILL.md), [a11y-testing.md](../../skills/accessibility/fe-a11y-testing/references/a11y-testing.md) |
+| Size (estimated tokens) | 85 always, 670 when used, 1136 and 527 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-testing/SKILL.md), [a11y-testing.md](../../skills/accessibility/fe-a11y-testing/references/a11y-testing.md), [example.md](../../skills/accessibility/fe-a11y-testing/references/example.md) |
 
 ## What it tells the agent
 

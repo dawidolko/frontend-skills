@@ -12,8 +12,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-8a00ad" alt="Licence: MIT"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-8a00ad" alt="Node.js 20 or newer">
   <img src="https://img.shields.io/badge/runtime%20deps-0-8a00ad" alt="Runtime dependencies: 0">
-  <a href="https://skills.dawidolko.pl/skills/"><img src="https://img.shields.io/badge/skills-79-2a1733" alt="79 skills"></a>
-  <a href="https://skills.dawidolko.pl/rules/"><img src="https://img.shields.io/badge/rules-379-2a1733" alt="379 rules"></a>
+  <a href="https://skills.dawidolko.pl/skills/"><img src="https://img.shields.io/badge/skills-87-2a1733" alt="87 skills"></a>
+  <a href="https://skills.dawidolko.pl/rules/"><img src="https://img.shields.io/badge/rules-395-2a1733" alt="395 rules"></a>
   <a href="docs/reference.md#supported-agents"><img src="https://img.shields.io/badge/agents-17-2a1733" alt="17 coding agents"></a>
 </p>
 
@@ -100,8 +100,8 @@ claude mcp add frontend-skills -- npx -y github:dawidolko/frontend-skills mcp
 
 | | |
 | --- | --- |
-| [79 skills](docs/skills/README.md) | from [visual hierarchy](docs/skills/fe-ui-craft.md) and [empty states](docs/skills/fe-ui-states.md) to React, Vue, Svelte, Angular, Solid, Astro, Next.js and Nuxt; only those that fit your project are installed |
-| [379 rules](docs/rules.md) | accessibility, speed, SEO, security, design and UX, each with a reason, a fix and a public source; 255 are checked in the source without a browser |
+| [87 skills](docs/skills/README.md) | from [visual hierarchy](docs/skills/fe-ui-craft.md) and [empty states](docs/skills/fe-ui-states.md) to React, Vue, Svelte, Angular, Solid, Astro, Next.js, Nuxt and React Native, each with a worked example; only those that fit your project are installed |
+| [395 rules](docs/rules.md) | accessibility, speed, SEO, security, design and UX, each with a reason, a fix and a public source; 269 are checked in the source without a browser |
 | [Design library](docs/design-library.md) | 60 colour systems, 51 type pairings, 24 styles, 44 page patterns, 20 charts, 32 messages; [see them](https://skills.dawidolko.pl/library/) |
 | [15 commands](docs/commands/README.md) | `design`, `audit`, `review`, `contrast`, `search`, `explain`, `mcp` and more; nothing to install and no network of their own |
 
@@ -131,7 +131,7 @@ Would fix 2 findings in 1 file:
 Your decision:
   newsletter.html:17  a11y/input-label  <label for="email">Email</label> before it and id="email" on it; the placeholder disappears while typing
 
-1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+1 file, 159 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
   critical a11y/img-alt  1× (first: newsletter.html:15)
 [… 7 more lines]
 ```

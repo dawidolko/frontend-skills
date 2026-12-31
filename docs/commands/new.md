@@ -10,7 +10,7 @@ Usage: frontend-skills new rule <area>/<name> [--static]
 
   --static   also write check.mjs and the two fixtures of a rule checked in the source
 
-Run it in a clone of the repository. Areas of rules: html, css, design, ux, ui, responsive, a11y, perf, seo, i18n, security, js, ts, test, tooling, react, next, vue, nuxt, angular, svelte, astro, solid, qwik, webc, tailwind, sass, state.
+Run it in a clone of the repository. Areas of rules: html, css, design, ux, ui, responsive, a11y, perf, seo, i18n, security, js, ts, test, tooling, react, next, vue, nuxt, angular, svelte, astro, solid, qwik, webc, tailwind, sass, state, native, email.
 Areas of skills: foundations, design, styling, frameworks, accessibility, performance, quality, workflow.
 ```
 

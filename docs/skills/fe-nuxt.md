@@ -9,8 +9,8 @@ Writes and reviews Nuxt 4 apps - useFetch and useAsyncData vs $fetch, keys, per-
 | Area | Frameworks and component libraries |
 | Installed when the project has | `nuxt` |
 | Loaded for files like | `**/*.vue` `app/**/*.ts` `app/**/*.js` `server/**/*.ts` `**/nuxt.config.ts` `**/nuxt.config.js` and more |
-| Size (estimated tokens) | 81 always, 1136 when used, 2024 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-nuxt/SKILL.md), [nuxt.md](../../skills/frameworks/fe-nuxt/references/nuxt.md) |
+| Size (estimated tokens) | 81 always, 1180 when used, 518 and 2024 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-nuxt/SKILL.md), [example.md](../../skills/frameworks/fe-nuxt/references/example.md), [nuxt.md](../../skills/frameworks/fe-nuxt/references/nuxt.md) |
 
 ## What it tells the agent
 

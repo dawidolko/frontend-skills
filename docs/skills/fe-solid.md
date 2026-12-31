@@ -9,8 +9,8 @@ Writes and reviews Solid 2 components and moves Solid 1 code forward - signals a
 | Area | Frameworks and component libraries |
 | Installed when the project has | `solid` |
 | Loaded for files like | `**/*.jsx` `**/*.tsx` |
-| Size (estimated tokens) | 78 always, 802 when used, 712 and 1077 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-solid/SKILL.md), [migrate.md](../../skills/frameworks/fe-solid/references/migrate.md), [solid.md](../../skills/frameworks/fe-solid/references/solid.md) |
+| Size (estimated tokens) | 78 always, 847 when used, 443 and 712 and 1077 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-solid/SKILL.md), [example.md](../../skills/frameworks/fe-solid/references/example.md), [migrate.md](../../skills/frameworks/fe-solid/references/migrate.md), [solid.md](../../skills/frameworks/fe-solid/references/solid.md) |
 
 ## What it tells the agent
 

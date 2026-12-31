@@ -9,8 +9,8 @@ Writes and reviews React 19 components (also inside Next.js, Vite or React Route
 | Area | Frameworks and component libraries |
 | Installed when the project has | `react` |
 | Loaded for files like | `**/*.jsx` `**/*.tsx` |
-| Size (estimated tokens) | 83 always, 794 when used, 1070 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-react/SKILL.md), [react.md](../../skills/frameworks/fe-react/references/react.md) |
+| Size (estimated tokens) | 83 always, 840 when used, 488 and 1070 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-react/SKILL.md), [example.md](../../skills/frameworks/fe-react/references/example.md), [react.md](../../skills/frameworks/fe-react/references/react.md) |
 
 ## What it tells the agent
 

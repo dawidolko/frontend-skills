@@ -9,8 +9,8 @@ Reviews the look and use of a finished screen - runs the review command, measure
 | Area | Workflow |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 76 always, 671 when used, 777 for the reference |
-| Source | [SKILL.md](../../skills/workflow/fe-design-review/SKILL.md), [design-review.md](../../skills/workflow/fe-design-review/references/design-review.md) |
+| Size (estimated tokens) | 76 always, 718 when used, 777 and 450 for the reference |
+| Source | [SKILL.md](../../skills/workflow/fe-design-review/SKILL.md), [design-review.md](../../skills/workflow/fe-design-review/references/design-review.md), [example.md](../../skills/workflow/fe-design-review/references/example.md) |
 
 ## What it tells the agent
 

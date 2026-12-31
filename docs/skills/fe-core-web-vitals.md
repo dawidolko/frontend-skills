@@ -9,8 +9,8 @@ Improves Core Web Vitals in any stack - LCP 2.5 s, INP 200 ms and CLS 0.1 at the
 | Area | Performance |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.js` `**/*.vue` `**/*.svelte` and more |
-| Size (estimated tokens) | 108 always, 980 when used, 1518 for the reference |
-| Source | [SKILL.md](../../skills/performance/fe-core-web-vitals/SKILL.md), [vitals.md](../../skills/performance/fe-core-web-vitals/references/vitals.md) |
+| Size (estimated tokens) | 108 always, 1025 when used, 565 and 1518 for the reference |
+| Source | [SKILL.md](../../skills/performance/fe-core-web-vitals/SKILL.md), [example.md](../../skills/performance/fe-core-web-vitals/references/example.md), [vitals.md](../../skills/performance/fe-core-web-vitals/references/vitals.md) |
 
 ## What it tells the agent
 

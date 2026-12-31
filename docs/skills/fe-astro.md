@@ -9,8 +9,8 @@ Writes and reviews Astro 7 sites - islands and client directives, server islands
 | Area | Frameworks and component libraries |
 | Installed when the project has | `astro` |
 | Loaded for files like | `**/*.astro` `astro.config.*` `src/content.config.*` `src/pages/**` `src/layouts/**` `src/components/**` |
-| Size (estimated tokens) | 73 always, 920 when used, 1501 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-astro/SKILL.md), [astro.md](../../skills/frameworks/fe-astro/references/astro.md) |
+| Size (estimated tokens) | 73 always, 966 when used, 1501 and 379 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-astro/SKILL.md), [astro.md](../../skills/frameworks/fe-astro/references/astro.md), [example.md](../../skills/frameworks/fe-astro/references/example.md) |
 
 ## What it tells the agent
 

@@ -9,8 +9,8 @@ Builds accessible Vue 3 and Nuxt components on Reka UI (formerly Radix Vue) - pa
 | Area | Frameworks and component libraries |
 | Installed when the project has | `reka-ui` |
 | Loaded for files like | `**/*.vue` |
-| Size (estimated tokens) | 85 always, 631 when used, 864 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-reka-ui/SKILL.md), [reka-ui.md](../../skills/frameworks/fe-reka-ui/references/reka-ui.md) |
+| Size (estimated tokens) | 85 always, 674 when used, 431 and 864 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-reka-ui/SKILL.md), [example.md](../../skills/frameworks/fe-reka-ui/references/example.md), [reka-ui.md](../../skills/frameworks/fe-reka-ui/references/reka-ui.md) |
 
 ## What it tells the agent
 

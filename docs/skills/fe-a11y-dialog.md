@@ -9,8 +9,8 @@ Builds modal and non-modal dialogs, alert dialogs, drawers and confirmations tha
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 82 always, 858 when used, 1280 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-dialog/SKILL.md), [dialog.md](../../skills/accessibility/fe-a11y-dialog/references/dialog.md) |
+| Size (estimated tokens) | 82 always, 902 when used, 1280 and 490 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-dialog/SKILL.md), [dialog.md](../../skills/accessibility/fe-a11y-dialog/references/dialog.md), [example.md](../../skills/accessibility/fe-a11y-dialog/references/example.md) |
 
 ## What it tells the agent
 

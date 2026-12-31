@@ -9,8 +9,8 @@ Builds accessible Svelte 5 components on Bits UI 2 - part structure, the child s
 | Area | Frameworks and component libraries |
 | Installed when the project has | `bits-ui` |
 | Loaded for files like | `**/*.svelte` |
-| Size (estimated tokens) | 78 always, 628 when used, 741 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-bits-ui/SKILL.md), [bits-ui.md](../../skills/frameworks/fe-bits-ui/references/bits-ui.md) |
+| Size (estimated tokens) | 78 always, 675 when used, 741 and 417 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-bits-ui/SKILL.md), [bits-ui.md](../../skills/frameworks/fe-bits-ui/references/bits-ui.md), [example.md](../../skills/frameworks/fe-bits-ui/references/example.md) |
 
 ## What it tells the agent
 

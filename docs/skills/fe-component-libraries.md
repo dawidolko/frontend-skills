@@ -9,8 +9,8 @@ Chooses and wires headless component libraries - Base UI, Radix, shadcn/ui, Bits
 | Area | Frameworks and component libraries |
 | Installed when the project has | `base-ui`, `radix`, `shadcn`, `bits-ui`, `reka-ui`, `kobalte` |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 84 always, 754 when used, 1220 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-component-libraries/SKILL.md), [libraries.md](../../skills/frameworks/fe-component-libraries/references/libraries.md) |
+| Size (estimated tokens) | 84 always, 800 when used, 342 and 1220 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-component-libraries/SKILL.md), [example.md](../../skills/frameworks/fe-component-libraries/references/example.md), [libraries.md](../../skills/frameworks/fe-component-libraries/references/libraries.md) |
 
 ## What it tells the agent
 

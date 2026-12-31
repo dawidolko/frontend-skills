@@ -9,8 +9,8 @@ Uses current CSS features where they replace JavaScript or preprocessor work - n
 | Area | Styling |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.css` `**/*.scss` `**/*.less` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 94 always, 892 when used, 1953 for the reference |
-| Source | [SKILL.md](../../skills/styling/fe-css-modern/SKILL.md), [modern-css.md](../../skills/styling/fe-css-modern/references/modern-css.md) |
+| Size (estimated tokens) | 94 always, 938 when used, 373 and 1953 for the reference |
+| Source | [SKILL.md](../../skills/styling/fe-css-modern/SKILL.md), [example.md](../../skills/styling/fe-css-modern/references/example.md), [modern-css.md](../../skills/styling/fe-css-modern/references/modern-css.md) |
 
 ## What it tells the agent
 

@@ -9,8 +9,8 @@ Writes and reviews Qwik components that start without hydration - signals and st
 | Area | Frameworks and component libraries |
 | Installed when the project has | `qwik` |
 | Loaded for files like | `**/*.jsx` `**/*.tsx` |
-| Size (estimated tokens) | 82 always, 672 when used, 974 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-qwik/SKILL.md), [qwik.md](../../skills/frameworks/fe-qwik/references/qwik.md) |
+| Size (estimated tokens) | 82 always, 716 when used, 411 and 974 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-qwik/SKILL.md), [example.md](../../skills/frameworks/fe-qwik/references/example.md), [qwik.md](../../skills/frameworks/fe-qwik/references/qwik.md) |
 
 ## What it tells the agent
 

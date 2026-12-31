@@ -9,8 +9,8 @@ Writes and reviews HTML documents and templates (plain HTML, JSX, Vue, Svelte, A
 | Area | Foundations |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.htm` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` and more |
-| Size (estimated tokens) | 76 always, 900 when used, 1289 for the reference |
-| Source | [SKILL.md](../../skills/foundations/fe-html/SKILL.md), [document.md](../../skills/foundations/fe-html/references/document.md) |
+| Size (estimated tokens) | 76 always, 944 when used, 1289 and 609 for the reference |
+| Source | [SKILL.md](../../skills/foundations/fe-html/SKILL.md), [document.md](../../skills/foundations/fe-html/references/document.md), [example.md](../../skills/foundations/fe-html/references/example.md) |
 
 ## What it tells the agent
 

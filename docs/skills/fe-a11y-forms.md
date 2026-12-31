@@ -9,8 +9,8 @@ Builds and reviews accessible forms in any stack (HTML, React, Vue, Svelte, Angu
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 92 always, 875 when used, 1223 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-forms/SKILL.md), [forms.md](../../skills/accessibility/fe-a11y-forms/references/forms.md) |
+| Size (estimated tokens) | 92 always, 921 when used, 468 and 1223 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-forms/SKILL.md), [example.md](../../skills/accessibility/fe-a11y-forms/references/example.md), [forms.md](../../skills/accessibility/fe-a11y-forms/references/forms.md) |
 
 ## What it tells the agent
 

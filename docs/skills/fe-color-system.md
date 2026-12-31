@@ -9,8 +9,8 @@ Builds a colour system with roles instead of loose hex values - an OKLCH palette
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 75 always, 798 when used, 1817 for the reference |
-| Source | [SKILL.md](../../skills/design/fe-color-system/SKILL.md), [colour.md](../../skills/design/fe-color-system/references/colour.md) |
+| Size (estimated tokens) | 75 always, 840 when used, 1817 and 514 for the reference |
+| Source | [SKILL.md](../../skills/design/fe-color-system/SKILL.md), [colour.md](../../skills/design/fe-color-system/references/colour.md), [example.md](../../skills/design/fe-color-system/references/example.md) |
 
 ## What it tells the agent
 

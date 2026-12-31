@@ -9,8 +9,8 @@ Designs forms that people finish - fewer questions, one column, clear labels and
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 77 always, 773 when used, 1433 for the reference |
-| Source | [SKILL.md](../../skills/design/fe-form-ux/SKILL.md), [form-design.md](../../skills/design/fe-form-ux/references/form-design.md) |
+| Size (estimated tokens) | 77 always, 818 when used, 530 and 1433 for the reference |
+| Source | [SKILL.md](../../skills/design/fe-form-ux/SKILL.md), [example.md](../../skills/design/fe-form-ux/references/example.md), [form-design.md](../../skills/design/fe-form-ux/references/form-design.md) |
 
 ## What it tells the agent
 

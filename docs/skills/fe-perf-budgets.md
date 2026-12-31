@@ -9,8 +9,8 @@ Turns speed into numbers a build can check - budgets for JavaScript, images, fon
 | Area | Performance |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 76 always, 587 when used, 939 for the reference |
-| Source | [SKILL.md](../../skills/performance/fe-perf-budgets/SKILL.md), [budgets.md](../../skills/performance/fe-perf-budgets/references/budgets.md) |
+| Size (estimated tokens) | 76 always, 632 when used, 939 and 332 for the reference |
+| Source | [SKILL.md](../../skills/performance/fe-perf-budgets/SKILL.md), [budgets.md](../../skills/performance/fe-perf-budgets/references/budgets.md), [example.md](../../skills/performance/fe-perf-budgets/references/example.md) |
 
 ## What it tells the agent
 

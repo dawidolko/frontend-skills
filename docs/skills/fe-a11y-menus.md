@@ -9,8 +9,8 @@ Builds site navigation, dropdowns, disclosure menus and menu buttons that work w
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 89 always, 872 when used, 1271 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-menus/SKILL.md), [menus.md](../../skills/accessibility/fe-a11y-menus/references/menus.md) |
+| Size (estimated tokens) | 89 always, 918 when used, 466 and 1271 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-menus/SKILL.md), [example.md](../../skills/accessibility/fe-a11y-menus/references/example.md), [menus.md](../../skills/accessibility/fe-a11y-menus/references/menus.md) |
 
 ## What it tells the agent
 

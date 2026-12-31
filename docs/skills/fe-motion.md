@@ -9,8 +9,8 @@ Adds smooth, safe motion - transitions and keyframes on transform and opacity, p
 | Area | Styling |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.css` `**/*.scss` `**/*.less` `**/*.jsx` `**/*.tsx` `**/*.vue` and more |
-| Size (estimated tokens) | 79 always, 888 when used, 1477 for the reference |
-| Source | [SKILL.md](../../skills/styling/fe-motion/SKILL.md), [motion.md](../../skills/styling/fe-motion/references/motion.md) |
+| Size (estimated tokens) | 79 always, 932 when used, 437 and 1477 for the reference |
+| Source | [SKILL.md](../../skills/styling/fe-motion/SKILL.md), [example.md](../../skills/styling/fe-motion/references/example.md), [motion.md](../../skills/styling/fe-motion/references/motion.md) |
 
 ## What it tells the agent
 

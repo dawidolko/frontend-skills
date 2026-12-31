@@ -9,8 +9,8 @@ Sets up front-end tooling the way the project already does - package manager and
 | Area | Quality |
 | Installed when the project has | `vite`, `eslint`, `prettier`, `biome` |
 | Loaded for files like | `**/package.json` `**/eslint.config.*` `**/vite.config.*` `**/tsconfig*.json` `**/biome.json` `**/.prettierrc*` and more |
-| Size (estimated tokens) | 88 always, 857 when used, 1519 for the reference |
-| Source | [SKILL.md](../../skills/quality/fe-tooling/SKILL.md), [tooling.md](../../skills/quality/fe-tooling/references/tooling.md) |
+| Size (estimated tokens) | 88 always, 904 when used, 399 and 1519 for the reference |
+| Source | [SKILL.md](../../skills/quality/fe-tooling/SKILL.md), [example.md](../../skills/quality/fe-tooling/references/example.md), [tooling.md](../../skills/quality/fe-tooling/references/tooling.md) |
 
 ## What it tells the agent
 

@@ -34,9 +34,9 @@ Stack:
   project: react 19.3.1, typescript 7.0.2, tailwind, vitest, testing-library
 No change in the stack.
 Agents: Claude Code
-Skills (13): fe-a11y-aria (~1080 tokens), fe-a11y-carousel-toast (~791 tokens), fe-a11y-combobox (~872 tokens), fe-a11y-core (~1097 tokens), fe-a11y-dialog (~858 tokens), fe-a11y-forms (~875 tokens), fe-a11y-keyboard (~1157 tokens), fe-a11y-media (~781 tokens), fe-a11y-menus (~872 tokens), fe-a11y-tables (~864 tokens), fe-a11y-tabs-accordion (~821 tokens), fe-a11y-testing (~621 tokens), fe-a11y-visual (~1009 tokens)
+Skills (13): fe-a11y-aria (~1128 tokens), fe-a11y-carousel-toast (~838 tokens), fe-a11y-combobox (~917 tokens), fe-a11y-core (~1144 tokens), fe-a11y-dialog (~902 tokens), fe-a11y-forms (~921 tokens), fe-a11y-keyboard (~1204 tokens), fe-a11y-media (~825 tokens), fe-a11y-menus (~918 tokens), fe-a11y-tables (~910 tokens), fe-a11y-tabs-accordion (~866 tokens), fe-a11y-testing (~670 tokens), fe-a11y-visual (~1056 tokens)
 Skills folders: .claude/skills
-Unchanged: 40 files
+Unchanged: 53 files
 ```
 
 Your settings under `audit`, helpers marked `"source": "person"` and the choice made with `init --only` or `--without` stay.

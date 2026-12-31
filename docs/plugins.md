@@ -21,12 +21,12 @@ Or add the marketplace once and choose from the list:
 | --- | --- |
 | `frontend-skills` | audit, review, fix, components, the design and UX skills, and the MCP server |
 | `frontend-accessibility` | WCAG 2.2 in practice, from names and forms to testing with assistive technology |
-| `frontend-html-css` | HTML, forms, responsive and mobile pages, JavaScript, TypeScript, CSS, Sass, Tailwind CSS, motion, icons |
+| `frontend-html-css` | HTML, forms, responsive and mobile pages, JavaScript, TypeScript, CSS, Sass, Tailwind CSS, motion, icons, HTML for email |
 | `frontend-quality` | Core Web Vitals, images, fonts, SEO, structured data, security, translations, PWA, tests, tooling |
-| `frontend-react` | React, Next.js, shadcn/ui, component libraries, state, data fetching |
-| `frontend-vue` | Vue, Nuxt, Reka UI |
+| `frontend-react` | React, Next.js, React Native, shadcn/ui, React Aria, Headless UI, Ark UI, component libraries, state, data fetching |
+| `frontend-vue` | Vue, Nuxt, Reka UI, PrimeVue, Vuetify |
 | `frontend-svelte` | Svelte, SvelteKit, Bits UI |
-| `frontend-more-frameworks` | Angular, Astro, Solid, Kobalte, Qwik, web components |
+| `frontend-more-frameworks` | Angular, Angular Aria, Astro, Solid, Kobalte, Qwik, web components |
 
 Take only what fits: the description of every installed skill is loaded in each session. `claude plugin details <name>` shows that cost.
 

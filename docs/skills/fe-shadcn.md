@@ -9,8 +9,8 @@ Works with shadcn/ui as code you own - components.json, adding and updating comp
 | Area | Frameworks and component libraries |
 | Installed when the project has | `shadcn` |
 | Loaded for files like | `**/*.jsx` `**/*.tsx` `components.json` |
-| Size (estimated tokens) | 82 always, 664 when used, 956 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-shadcn/SKILL.md), [shadcn.md](../../skills/frameworks/fe-shadcn/references/shadcn.md) |
+| Size (estimated tokens) | 82 always, 711 when used, 556 and 956 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-shadcn/SKILL.md), [example.md](../../skills/frameworks/fe-shadcn/references/example.md), [shadcn.md](../../skills/frameworks/fe-shadcn/references/shadcn.md) |
 
 ## What it tells the agent
 

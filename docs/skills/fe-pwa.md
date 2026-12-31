@@ -9,8 +9,8 @@ Makes a site installable and dependable offline - web app manifest, icons, servi
 | Area | Quality |
 | Installed when the project has | `pwa` |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 75 always, 684 when used, 1243 for the reference |
-| Source | [SKILL.md](../../skills/quality/fe-pwa/SKILL.md), [pwa.md](../../skills/quality/fe-pwa/references/pwa.md) |
+| Size (estimated tokens) | 75 always, 730 when used, 506 and 1243 for the reference |
+| Source | [SKILL.md](../../skills/quality/fe-pwa/SKILL.md), [example.md](../../skills/quality/fe-pwa/references/example.md), [pwa.md](../../skills/quality/fe-pwa/references/pwa.md) |
 
 ## What it tells the agent
 

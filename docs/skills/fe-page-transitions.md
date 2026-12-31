@@ -9,8 +9,8 @@ Makes moving between pages feel instant and continuous without a client router -
 | Area | Performance |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.js` `**/*.vue` `**/*.svelte` and more |
-| Size (estimated tokens) | 83 always, 855 when used, 1067 for the reference |
-| Source | [SKILL.md](../../skills/performance/fe-page-transitions/SKILL.md), [page-transitions.md](../../skills/performance/fe-page-transitions/references/page-transitions.md) |
+| Size (estimated tokens) | 83 always, 905 when used, 609 and 1067 for the reference |
+| Source | [SKILL.md](../../skills/performance/fe-page-transitions/SKILL.md), [example.md](../../skills/performance/fe-page-transitions/references/example.md), [page-transitions.md](../../skills/performance/fe-page-transitions/references/page-transitions.md) |
 
 ## What it tells the agent
 

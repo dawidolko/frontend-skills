@@ -9,8 +9,8 @@ Loads and changes server data in front-end apps - framework loaders, TanStack Qu
 | Area | Frameworks and component libraries |
 | Installed when the project has | `react`, `vue`, `svelte`, `angular`, `next`, `nuxt` |
 | Loaded for files like | `**/*.js` `**/*.jsx` `**/*.ts` `**/*.tsx` `**/*.vue` `**/*.svelte` |
-| Size (estimated tokens) | 76 always, 876 when used, 1803 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-data-fetching/SKILL.md), [data-fetching.md](../../skills/frameworks/fe-data-fetching/references/data-fetching.md) |
+| Size (estimated tokens) | 76 always, 921 when used, 1768 and 744 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-data-fetching/SKILL.md), [data-fetching.md](../../skills/frameworks/fe-data-fetching/references/data-fetching.md), [example.md](../../skills/frameworks/fe-data-fetching/references/example.md) |
 
 ## What it tells the agent
 

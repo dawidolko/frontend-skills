@@ -9,8 +9,8 @@ Fixes front-end audit findings by rule id - smallest correct change first, share
 | Area | Workflow |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/frontend-report.md` `**/.frontend-skills/**` |
-| Size (estimated tokens) | 90 always, 724 when used, 814 for the reference |
-| Source | [SKILL.md](../../skills/workflow/fe-fix/SKILL.md), [fixing.md](../../skills/workflow/fe-fix/references/fixing.md) |
+| Size (estimated tokens) | 90 always, 766 when used, 312 and 814 for the reference |
+| Source | [SKILL.md](../../skills/workflow/fe-fix/SKILL.md), [example.md](../../skills/workflow/fe-fix/references/example.md), [fixing.md](../../skills/workflow/fe-fix/references/fixing.md) |
 
 ## What it tells the agent
 

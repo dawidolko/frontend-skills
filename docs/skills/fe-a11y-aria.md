@@ -9,8 +9,8 @@ Gets names, roles, states and announcements right in any stack to WCAG 2.2 AA as
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 91 always, 1080 when used, 1372 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-aria/SKILL.md), [aria.md](../../skills/accessibility/fe-a11y-aria/references/aria.md) |
+| Size (estimated tokens) | 91 always, 1128 when used, 1372 and 373 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-aria/SKILL.md), [aria.md](../../skills/accessibility/fe-a11y-aria/references/aria.md), [example.md](../../skills/accessibility/fe-a11y-aria/references/example.md) |
 
 ## What it tells the agent
 

@@ -9,8 +9,8 @@ Sets up screenshot tests that find real changes and stay quiet otherwise - which
 | Area | Quality |
 | Installed when the project has | `playwright`, `storybook`, `cypress` |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 77 always, 583 when used, 809 for the reference |
-| Source | [SKILL.md](../../skills/quality/fe-visual-testing/SKILL.md), [visual-testing.md](../../skills/quality/fe-visual-testing/references/visual-testing.md) |
+| Size (estimated tokens) | 77 always, 630 when used, 426 and 809 for the reference |
+| Source | [SKILL.md](../../skills/quality/fe-visual-testing/SKILL.md), [example.md](../../skills/quality/fe-visual-testing/references/example.md), [visual-testing.md](../../skills/quality/fe-visual-testing/references/visual-testing.md) |
 
 ## What it tells the agent
 

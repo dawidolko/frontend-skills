@@ -11,7 +11,7 @@ rule   a11y/dialog-native                 Build dialogs on the native <dialog> e
 skill  fe-a11y-keyboard                   Keyboard access and focus
 rule   a11y/no-keyboard-trap              Keyboard focus can always leave a component with Tab, Shift+Tab or Escape; only an open modal keeps focus inside.
 rule   css/closed-overlay-display         display is never set on a dialog or a popover itself, only on its open state ([open], :popover-open), so a closed one stays hidden.
-17 more (--limit 23).
+19 more (--limit 25).
 Read one with: frontend-skills explain a11y/dialog-focus
 ```
 
@@ -22,6 +22,8 @@ skill  fe-a11y-visual                     Contrast, colour, size and reflow
 skill  fe-color-system                    Colour system
 skill  fe-design-tokens                   Design tokens
 skill  fe-css-modern                      Modern CSS features
+skill  fe-primevue                        PrimeVue
+skill  fe-vuetify                         Vuetify
 skill  fe-a11y-testing                    Accessibility testing
 skill  fe-charts                          Charts
 skill  fe-sass                            Sass (SCSS)

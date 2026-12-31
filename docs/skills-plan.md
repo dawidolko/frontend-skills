@@ -179,3 +179,16 @@ Lane A: `html`, `css`, `responsive`, plus `perf` rules about images and fonts. L
 | ✅ `fe-structured-data` | quality | web | Adds JSON-LD that matches the page - Organization, Article, Product, BreadcrumbList, Event, LocalBusiness, SoftwareApplication, Video, JobPosting and Q&A - with the properties search engines require, valid script output in each framework, and tests. |
 | ✅ `fe-visual-testing` | quality | playwright storybook cypress | Sets up screenshot tests that find real changes and stay quiet otherwise - which states to picture, fixed data, time, fonts and motion, one rendering environment, thresholds, reviewing and updating baselines with Playwright or Storybook. |
 | ✅ `fe-design-review` | workflow | web | Reviews the look and use of a finished screen - runs the review command, measures how many sizes, colours and distances the code uses, looks at pictures at two widths, and writes a short ranked list of fixes. |
+
+## Added in 1.1.0
+
+| Skill | Area | requires | One line |
+| --- | --- | --- | --- |
+| ✅ `fe-ark-ui` | frameworks | ark-ui | Builds components on Ark UI for React, Vue, Svelte and Solid - parts and Root, asChild, styling by data-scope and data-part, layers with --layer-index, collections for lists, hooks with RootProvider. |
+| ✅ `fe-react-aria` | frameworks | react-aria | Builds accessible React components on React Aria Components - labels, slots, render props, states by data attributes, collections and selection, forms with server errors, dates and locales. |
+| ✅ `fe-headless-ui` | frameworks | headlessui | Builds menus, dialogs, list boxes, comboboxes and form fields on Headless UI for React and Vue with Tailwind CSS - controlled dialogs, anchor positioning, data attributes, transitions, Field and Label. |
+| ✅ `fe-angular-aria` | frameworks | angular-aria | Builds accessible custom widgets in Angular with the headless directives of @angular/aria - listbox, combobox, select, menu, tabs, tree, grid, toolbar and accordion - with your own markup and styles. |
+| ✅ `fe-primevue` | frameworks | primevue | Builds Vue and Nuxt screens with PrimeVue 5 - presets and design tokens with definePreset, dark mode, CSS layers, pass-through, unstyled mode, forms with resolvers, DataTable, and the renamed components. |
+| ✅ `fe-vuetify` | frameworks | vuetify | Builds Vue and Nuxt screens with Vuetify 4 - themes and colours, global defaults, blueprints, cascade layers, activator slots, forms and rules, data tables, and the move from Vuetify 3. |
+| ✅ `fe-react-native` | frameworks | react-native | Builds React Native and Expo screens that are fast and accessible - Pressable with role and label, text scaling, safe areas, FlatList, keyboard, reduced motion, platform habits. |
+| ✅ `fe-email-html` | foundations | email | Writes HTML emails that survive Gmail, Outlook and Apple Mail - table layout, inline styles, dark mode, preview line, real text buttons, plain text part, React Email and MJML. |

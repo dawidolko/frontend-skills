@@ -9,8 +9,8 @@ Builds menus, tooltips, pickers, drawers and other overlays on the platform - th
 | Area | Foundations |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 79 always, 858 when used, 1366 for the reference |
-| Source | [SKILL.md](../../skills/foundations/fe-popovers/SKILL.md), [popovers.md](../../skills/foundations/fe-popovers/references/popovers.md) |
+| Size (estimated tokens) | 79 always, 905 when used, 406 and 1366 for the reference |
+| Source | [SKILL.md](../../skills/foundations/fe-popovers/SKILL.md), [example.md](../../skills/foundations/fe-popovers/references/example.md), [popovers.md](../../skills/foundations/fe-popovers/references/popovers.md) |
 
 ## What it tells the agent
 

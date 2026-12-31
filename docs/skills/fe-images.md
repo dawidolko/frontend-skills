@@ -9,8 +9,8 @@ Delivers images that are light, sharp and stable - AVIF or WebP, srcset and size
 | Area | Performance |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 81 always, 1008 when used, 1726 for the reference |
-| Source | [SKILL.md](../../skills/performance/fe-images/SKILL.md), [images.md](../../skills/performance/fe-images/references/images.md) |
+| Size (estimated tokens) | 81 always, 1054 when used, 488 and 1726 for the reference |
+| Source | [SKILL.md](../../skills/performance/fe-images/SKILL.md), [example.md](../../skills/performance/fe-images/references/example.md), [images.md](../../skills/performance/fe-images/references/images.md) |
 
 ## What it tells the agent
 

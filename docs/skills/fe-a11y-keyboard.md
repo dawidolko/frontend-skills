@@ -9,8 +9,8 @@ Makes every control work from the keyboard in any stack (HTML, React, Vue, Svelt
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 93 always, 1157 when used, 1593 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-keyboard/SKILL.md), [keyboard.md](../../skills/accessibility/fe-a11y-keyboard/references/keyboard.md) |
+| Size (estimated tokens) | 93 always, 1204 when used, 451 and 1593 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-keyboard/SKILL.md), [example.md](../../skills/accessibility/fe-a11y-keyboard/references/example.md), [keyboard.md](../../skills/accessibility/fe-a11y-keyboard/references/keyboard.md) |
 
 ## What it tells the agent
 

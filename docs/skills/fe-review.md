@@ -9,8 +9,8 @@ Reviews a diff or pull request of front-end code - runs audit --lines, maps the 
 | Area | Workflow |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.js` `**/*.vue` `**/*.svelte` and more |
-| Size (estimated tokens) | 80 always, 808 when used, 789 for the reference |
-| Source | [SKILL.md](../../skills/workflow/fe-review/SKILL.md), [review.md](../../skills/workflow/fe-review/references/review.md) |
+| Size (estimated tokens) | 80 always, 856 when used, 435 and 789 for the reference |
+| Source | [SKILL.md](../../skills/workflow/fe-review/SKILL.md), [example.md](../../skills/workflow/fe-review/references/example.md), [review.md](../../skills/workflow/fe-review/references/review.md) |
 
 ## What it tells the agent
 

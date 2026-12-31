@@ -9,8 +9,8 @@ Teaches the agent this project before front-end work - runs frontend-skills init
 | Area | Workflow |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/.frontend-skills/**` `**/package.json` |
-| Size (estimated tokens) | 80 always, 748 when used, 748 for the reference |
-| Source | [SKILL.md](../../skills/workflow/fe-learn/SKILL.md), [profile.md](../../skills/workflow/fe-learn/references/profile.md) |
+| Size (estimated tokens) | 80 always, 794 when used, 299 and 748 for the reference |
+| Source | [SKILL.md](../../skills/workflow/fe-learn/SKILL.md), [example.md](../../skills/workflow/fe-learn/references/example.md), [profile.md](../../skills/workflow/fe-learn/references/profile.md) |
 
 ## What it tells the agent
 

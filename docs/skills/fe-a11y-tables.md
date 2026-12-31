@@ -9,8 +9,8 @@ Builds data tables that screen readers can navigate and small screens can show (
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 92 always, 864 when used, 1043 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-tables/SKILL.md), [tables.md](../../skills/accessibility/fe-a11y-tables/references/tables.md) |
+| Size (estimated tokens) | 92 always, 910 when used, 480 and 1043 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-tables/SKILL.md), [example.md](../../skills/accessibility/fe-a11y-tables/references/example.md), [tables.md](../../skills/accessibility/fe-a11y-tables/references/tables.md) |
 
 ## What it tells the agent
 

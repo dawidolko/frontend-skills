@@ -12,8 +12,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-8a00ad" alt="Licencja: MIT"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-8a00ad" alt="Node.js 20 lub nowszy">
   <img src="https://img.shields.io/badge/zale%C5%BCno%C5%9Bci-0-8a00ad" alt="Zależności w działaniu: 0">
-  <a href="https://skills.dawidolko.pl/pl/skills/"><img src="https://img.shields.io/badge/skille-79-2a1733" alt="79 skilli"></a>
-  <a href="https://skills.dawidolko.pl/pl/rules/"><img src="https://img.shields.io/badge/regu%C5%82y-379-2a1733" alt="379 reguł"></a>
+  <a href="https://skills.dawidolko.pl/pl/skills/"><img src="https://img.shields.io/badge/skille-87-2a1733" alt="87 skilli"></a>
+  <a href="https://skills.dawidolko.pl/pl/rules/"><img src="https://img.shields.io/badge/regu%C5%82y-395-2a1733" alt="395 reguł"></a>
   <a href="docs/reference.pl.md#obsługiwani-agenci"><img src="https://img.shields.io/badge/agenci-17-2a1733" alt="17 agentów kodujących"></a>
 </p>
 
@@ -100,8 +100,8 @@ claude mcp add frontend-skills -- npx -y github:dawidolko/frontend-skills mcp
 
 | | |
 | --- | --- |
-| [79 skilli](docs/skills/README.md) | od [hierarchii wizualnej](docs/skills/fe-ui-craft.md) i [pustych stanów](docs/skills/fe-ui-states.md) po React, Vue, Svelte, Angular, Solid, Astro, Next.js i Nuxt; instalują się tylko te, które pasują do projektu |
-| [379 reguł](docs/rules.md) | dostępność, szybkość, SEO, bezpieczeństwo, wygląd i UX, każda z powodem, poprawką i publicznym źródłem; 255 sprawdza się w kodzie bez przeglądarki |
+| [87 skilli](docs/skills/README.md) | od [hierarchii wizualnej](docs/skills/fe-ui-craft.md) i [pustych stanów](docs/skills/fe-ui-states.md) po React, Vue, Svelte, Angular, Solid, Astro, Next.js, Nuxt i React Native, każdy z rozpisanym przykładem; instalują się tylko te, które pasują do projektu |
+| [395 reguł](docs/rules.md) | dostępność, szybkość, SEO, bezpieczeństwo, wygląd i UX, każda z powodem, poprawką i publicznym źródłem; 269 sprawdza się w kodzie bez przeglądarki |
 | [Biblioteka projektowa](docs/design-library.md) | systemy kolorów: 60, pary krojów pisma: 51, style: 24, wzorce stron: 44, wykresy: 20, komunikaty: 32; [zobacz je](https://skills.dawidolko.pl/pl/library/) |
 | [15 komend](docs/commands/README.md) | `design`, `audit`, `review`, `contrast`, `search`, `explain`, `mcp` i inne; nic nie trzeba instalować, a same nie łączą się z siecią |
 
@@ -131,7 +131,7 @@ Would fix 2 findings in 1 file:
 Your decision:
   newsletter.html:17  a11y/input-label  <label for="email">Email</label> before it and id="email" on it; the placeholder disappears while typing
 
-1 file, 155 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
+1 file, 159 rules: 3 critical, 4 serious, 5 moderate, 2 minor.
   critical a11y/img-alt  1× (first: newsletter.html:15)
 [… 7 more lines]
 ```

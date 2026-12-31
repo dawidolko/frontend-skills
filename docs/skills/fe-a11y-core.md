@@ -9,8 +9,8 @@ The entry point for accessibility in any front-end stack - WCAG 2.2 A and AA map
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 92 always, 1097 when used, 2711 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-core/SKILL.md), [wcag-map.md](../../skills/accessibility/fe-a11y-core/references/wcag-map.md) |
+| Size (estimated tokens) | 92 always, 1144 when used, 487 and 2711 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-core/SKILL.md), [example.md](../../skills/accessibility/fe-a11y-core/references/example.md), [wcag-map.md](../../skills/accessibility/fe-a11y-core/references/wcag-map.md) |
 
 ## What it tells the agent
 

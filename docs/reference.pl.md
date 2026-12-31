@@ -26,7 +26,7 @@ Od tej chwili agent czyta profil i skille, zanim napisze kod front-endu, urucham
 
 Prawdziwe sesje na [`fixtures/projects/react-vite`](../fixtures/projects/react-vite), małym projekcie React, TypeScript i Tailwind z kilkoma typowymi błędami. Nagrane skryptem, który uruchamia komendę, zachowuje jej prawdziwy wynik i czas, i rysuje go jako animowany SVG (przy ograniczonym ruchu widać od razu ostatni ekran).
 
-**`init`**: wykrywa React 19, TypeScript i Tailwind, znajduje Claude Code i Cursora, instaluje 61 z 79 skilli w jednym folderze, który czytają oba, i uruchamia pierwszy audyt.
+**`init`**: wykrywa React 19, TypeScript i Tailwind, znajduje Claude Code i Cursora, instaluje 61 z 87 skilli w jednym folderze, który czytają oba, i uruchamia pierwszy audyt.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://skills.dawidolko.pl/media/init.png">
@@ -37,7 +37,7 @@ Prawdziwe sesje na [`fixtures/projects/react-vite`](../fixtures/projects/react-v
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://skills.dawidolko.pl/media/audit.png">
-  <img src="https://skills.dawidolko.pl/media/audit.svg" alt="Terminal: frontend-skills audit czyta 3 pliki 179 regułami i zgłasza a11y/img-alt i a11y/input-label jako krytyczne, a11y/focus-visible i a11y/no-click-on-static jako poważne, js/asset-import jako umiarkowane, każde z pierwszym plikiem i linią." width="100%">
+  <img src="https://skills.dawidolko.pl/media/audit.svg" alt="Terminal: frontend-skills audit czyta 3 pliki 183 regułami i zgłasza a11y/img-alt i a11y/input-label jako krytyczne, a11y/focus-visible i a11y/no-click-on-static jako poważne, js/asset-import jako umiarkowane, każde z pierwszym plikiem i linią." width="100%">
 </picture>
 
 **`explain a11y/img-alt`**: cała reguła, ten sam tekst, którego używają raport, agenci i strona.
@@ -56,7 +56,7 @@ Fragment pliku `frontend-report.md`, który zapisało powyższe nagranie (raport
 ````markdown
 # Front-end report
 
-Project: `shop` · 2026-12-30 · 3 files read, 179 static rules run.
+Project: `shop` · 2026-12-31 · 3 files read, 183 static rules run.
 
 | critical | serious | moderate | minor |
 | ---: | ---: | ---: | ---: |
@@ -124,7 +124,7 @@ Gdy kilku agentów czyta ten sam folder, jedna kopia służy wszystkim; gdy dupl
 
 Każda reguła ma identyfikator, na przykład `a11y/img-alt`, `css/rem-helper` albo `perf/lcp-image-priority`, jedno zdanie, wagę (`critical`, `serious`, `moderate`, `minor`, ta sama skala co w axe-core) i co najmniej jedno źródło: WCAG 2.2 z numerem kryterium sukcesu, WAI-ARIA Authoring Practices, specyfikacje WHATWG i W3C, MDN, web.dev, dokumentację frameworka albo przewodniki stylu W3Schools. Tekst jest nasz własny; źródło jest podlinkowane. Ten sam identyfikator pojawia się w skillach, znaleziskach, `explain`, code review i w [słowniku na stronie](https://skills.dawidolko.pl/pl/rules/), więc człowiek i agent zawsze mówią o tym samym.
 
-Dziś: **379 reguł** w 28 obszarach (255 sprawdzanych w kodzie, 20 w przeglądarce, 104 do przejrzenia przez człowieka albo agenta; [wszystkie](../rules.md)) i **79 skilli** ([wszystkie](../skills/README.md)): projektowanie i UX (warstwa wizualna, typografia, kolor, tokeny, stany, formularze, nawigacja, wyszukiwanie, pierwsze kroki, teksty interfejsu, tabele danych, wykresy, pulpity), dostępność (podstawy, ARIA, klawiatura, formularze, okna dialogowe, menu, zakładki i akordeony, comboboxy, tabele, multimedia, karuzele i powiadomienia, warstwa wizualna, testowanie), podstawy (HTML, formularze, popovery i nakładki, JavaScript, TypeScript, układy responsywne, urządzenia mobilne), stylowanie (architektura CSS, layout, nowoczesny CSS, Sass, Tailwind, ikony, animacje), wydajność (Core Web Vitals, Lighthouse, dostarczanie, fonty, obrazy, przejścia między stronami i prerendering, budżety), jakość (bezpieczeństwo, metadane SEO, dane strukturalne, internacjonalizacja, testy, testy wizualne, aplikacje instalowane, narzędzia), frameworki (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components, biblioteki komponentów, pobieranie danych, stan) i praca (audyt, poprawki, review, przegląd projektu wizualnego, nauka projektu, komponenty).
+Dziś: **395 reguł** w 30 obszarach (269 sprawdzanych w kodzie, 20 w przeglądarce, 106 do przejrzenia przez człowieka albo agenta; [wszystkie](../rules.md)) i **87 skilli** ([wszystkie](../skills/README.md)): projektowanie i UX (warstwa wizualna, typografia, kolor, tokeny, stany, formularze, nawigacja, wyszukiwanie, pierwsze kroki, teksty interfejsu, tabele danych, wykresy, pulpity), dostępność (podstawy, ARIA, klawiatura, formularze, okna dialogowe, menu, zakładki i akordeony, comboboxy, tabele, multimedia, karuzele i powiadomienia, warstwa wizualna, testowanie), podstawy (HTML, formularze, popovery i nakładki, JavaScript, TypeScript, układy responsywne, urządzenia mobilne, e-maile HTML), stylowanie (architektura CSS, layout, nowoczesny CSS, Sass, Tailwind, ikony, animacje), wydajność (Core Web Vitals, Lighthouse, dostarczanie, fonty, obrazy, przejścia między stronami i prerendering, budżety), jakość (bezpieczeństwo, metadane SEO, dane strukturalne, internacjonalizacja, testy, testy wizualne, aplikacje instalowane, narzędzia), frameworki (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components, React Native, dziesięć bibliotek komponentów, pobieranie danych, stan) i praca (audyt, poprawki, review, przegląd projektu wizualnego, nauka projektu, komponenty).
 
 **Reguły używają narzędzi Twojego projektu.** `init` zapisuje znalezione helpery, a reguły, które od nich zależą, podają je w poprawce. Na [`fixtures/projects/scss-helpers`](../fixtures/projects/scss-helpers), gdzie jest funkcja Sass `rem-calc()` i font z ikonami z Fantasticona z prefiksem `ico-`, blok wczytywany przez każdego agenta dostaje:
 
@@ -183,16 +183,17 @@ Kody wyjścia `audit`: `0` nic na poziomie `--fail-on` lub wyżej (domyślnie `s
 
 Agent zawsze płaci za listę nazw i opisów skilli oraz blok instrukcji; treść skilla jest wczytywana dopiero, gdy agent go używa, a plik referencyjny dopiero, gdy potrzebuje go konkretny krok. Budżety pilnuje `npm run check`: najwyżej 400 znaków na opis, 1800 tokenów na `SKILL.md`, 250 tokenów na blok instrukcji.
 
-Zmierzone 30 grudnia 2026 na `fixtures/projects/react-vite` po `init` (Claude Code i Cursor, 61 skilli) komendą `npx github:dawidolko/frontend-skills tokens`:
+Zmierzone 31 grudnia 2026 na `fixtures/projects/react-vite` po `init` (Claude Code i Cursor, 61 skilli) komendą `npx github:dawidolko/frontend-skills tokens`:
 
 | Co | Kiedy jest wczytywane | Tokeny |
 | --- | --- | ---: |
 | 61 opisów skilli + blok instrukcji | zawsze, w każdym agencie | ~5217 (~5082 + ~135) |
 | to samo z `--without design` (48 skilli) | zawsze, w każdym agencie | ~4217 |
 | jeden plik reguł ograniczony do plików | gdy otwarty jest pasujący plik | ~433 |
-| treść jednego skilla | gdy agent używa skilla | od ~587 do ~1157 |
-| jeden plik referencyjny | gdy potrzebuje go krok | od ~712 do ~2711 |
-| opisy wszystkich 79 skilli | gdyby zainstalować wszystkie | ~6498 |
+| treść jednego skilla | gdy agent używa skilla | od ~632 do ~1204 |
+| jeden rozpisany przykład | przed pierwszą zmianą tego rodzaju | od ~299 do ~744 |
+| jeden plik referencyjny | gdy potrzebuje go krok | od ~731 do ~2711 |
+| opisy wszystkich 87 skilli | gdyby zainstalować wszystkie | ~7155 |
 
 Liczby pochodzą z estymatora samej komendy, skalibrowanego na tokenizerze o200k (łączny błąd 3,2% na Markdownie tego repozytorium; metoda w [`docs/tokens.md`](tokens.md)). Tokenizery innych modeli liczą trochę inaczej, więc służą do porównań, nie do przewidywania rachunku. `tokens --all` wypisuje koszt każdego skilla w pakiecie; `--only` i `--without` pomijają to, czego nie potrzebujesz.
 
@@ -215,7 +216,7 @@ Nie. Nie ma telemetrii ani połączeń sieciowych poza tymi, które sam uruchami
 Nie. Wspólne pliki, takie jak `AGENTS.md`, dostają jeden blok między `<!-- frontend-skills:start -->` a `<!-- frontend-skills:end -->`; tekst poza nim nie jest ruszany. Każdy zapisany plik jest zapamiętany z hashem, `update` pomija pliki, które zmieniłeś, a `uninstall` usuwa tylko to, co się nadal zgadza.
 
 **Jakie projekty rozumie?**
-React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components i zwykłe strony HTML; Base UI, Radix, shadcn/ui, Bits UI, Reka UI i Kobalte; CSS, Sass, Less i Tailwind; pakiety npm, pnpm, Yarn, Lerna i Nx. Folder bez `package.json` jest traktowany jak zwykła strona.
+React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components, React Native, e-maile HTML i zwykłe strony HTML; Base UI, Radix, shadcn/ui, Ark UI, React Aria, Headless UI, Bits UI, Reka UI, Kobalte, Angular Aria, PrimeVue i Vuetify; CSS, Sass, Less i Tailwind; pakiety npm, pnpm, Yarn, Lerna i Nx. Folder bez `package.json` jest traktowany jak zwykła strona.
 
 **Czy mogę wyciszyć znalezisko?**
 Napisz `fs-ignore <id reguły>` w komentarzu w tej linii albo linię wyżej, albo dodaj identyfikator do `audit.ignore` w profilu (ścieżki do `audit.exclude`).

@@ -9,8 +9,8 @@ Writes and reviews Next.js 16 App Router code - Server and Client Components, as
 | Area | Frameworks and component libraries |
 | Installed when the project has | `next` |
 | Loaded for files like | `**/*.tsx` `**/*.jsx` `app/**/*.js` `app/**/*.ts` `src/app/**/*.js` `src/app/**/*.ts` and more |
-| Size (estimated tokens) | 81 always, 1053 when used, 1942 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-nextjs/SKILL.md), [nextjs.md](../../skills/frameworks/fe-nextjs/references/nextjs.md) |
+| Size (estimated tokens) | 81 always, 1099 when used, 689 and 1942 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-nextjs/SKILL.md), [example.md](../../skills/frameworks/fe-nextjs/references/example.md), [nextjs.md](../../skills/frameworks/fe-nextjs/references/nextjs.md) |
 
 ## What it tells the agent
 

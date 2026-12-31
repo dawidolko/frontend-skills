@@ -9,8 +9,8 @@ Makes front-end code ready for more than one language and region - lang and dir,
 | Area | Quality |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.js` `**/*.vue` `**/*.svelte` and more |
-| Size (estimated tokens) | 83 always, 1010 when used, 1550 for the reference |
-| Source | [SKILL.md](../../skills/quality/fe-i18n/SKILL.md), [i18n.md](../../skills/quality/fe-i18n/references/i18n.md) |
+| Size (estimated tokens) | 83 always, 1055 when used, 531 and 1550 for the reference |
+| Source | [SKILL.md](../../skills/quality/fe-i18n/SKILL.md), [example.md](../../skills/quality/fe-i18n/references/example.md), [i18n.md](../../skills/quality/fe-i18n/references/i18n.md) |
 
 ## What it tells the agent
 

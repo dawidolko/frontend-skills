@@ -9,10 +9,20 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - **Styles inside scripts are audited**: styled-components, Emotion, Linaria, Goober, Lit, vanilla-extract and StyleX, as templates and as objects. The rules for CSS read them like a stylesheet, contrast included; a value decided at run time is never reported.
 - **`.ts` files are read** by the rules that look at code, so stores, hooks and modules are no longer skipped.
 - **`review` resolves Tailwind**: `p-4`, `text-tiny` or `bg-brand` count with the value your `@theme` or `tailwind.config` gives them, apart from what is written by hand.
+- **Eight skills**: `fe-ark-ui`, `fe-react-aria`, `fe-headless-ui`, `fe-angular-aria`, `fe-primevue`, `fe-vuetify`, `fe-react-native` and `fe-email-html`. Each is installed only when the project uses that library, platform or kind of file.
+- **16 rules**: seven for React Native, five for HTML emails and four for component libraries.
+- **A worked example in every skill**: a task, the usual wrong answer, a good one, the reasons and a checklist with a command to run. A test runs the audit on both blocks, so an example cannot claim a finding that the audit does not report.
 
 ### Changed
 
 - The audit names the files over 2 MB that it did not read, in the summary, the report and the JSON output. Before, it passed them in silence.
+- The rules for the description and the viewport of a page no longer look at HTML emails.
+- `new skill` also creates the worked example, and the validator asks for one.
+
+### Fixed
+
+- `css/rem-units` no longer reports a size that a Sass function already converts, such as `tools.rem(15px)`.
+- `perf/font-display` no longer reports a font face with only `local()` sources, which downloads nothing.
 
 ## [1.0.1] - 2026-12-31
 

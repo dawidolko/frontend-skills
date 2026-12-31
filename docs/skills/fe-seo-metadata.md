@@ -9,8 +9,8 @@ Gets pages found and shared correctly - titles, meta descriptions, canonical URL
 | Area | Quality |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 93 always, 951 when used, 1689 for the reference |
-| Source | [SKILL.md](../../skills/quality/fe-seo-metadata/SKILL.md), [seo.md](../../skills/quality/fe-seo-metadata/references/seo.md) |
+| Size (estimated tokens) | 93 always, 996 when used, 541 and 1689 for the reference |
+| Source | [SKILL.md](../../skills/quality/fe-seo-metadata/SKILL.md), [example.md](../../skills/quality/fe-seo-metadata/references/example.md), [seo.md](../../skills/quality/fe-seo-metadata/references/seo.md) |
 
 ## What it tells the agent
 

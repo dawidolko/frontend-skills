@@ -9,8 +9,8 @@ Writes and reviews Tailwind CSS 4 code - CSS-first setup with @import and @theme
 | Area | Styling |
 | Installed when the project has | `tailwind` |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 75 always, 1097 when used, 1546 for the reference |
-| Source | [SKILL.md](../../skills/styling/fe-tailwind/SKILL.md), [tailwind.md](../../skills/styling/fe-tailwind/references/tailwind.md) |
+| Size (estimated tokens) | 75 always, 1144 when used, 558 and 1546 for the reference |
+| Source | [SKILL.md](../../skills/styling/fe-tailwind/SKILL.md), [example.md](../../skills/styling/fe-tailwind/references/example.md), [tailwind.md](../../skills/styling/fe-tailwind/references/tailwind.md) |
 
 ## What it tells the agent
 

@@ -9,8 +9,8 @@ Writes and reviews Svelte 5 components in runes mode - $state, $derived, $effect
 | Area | Frameworks and component libraries |
 | Installed when the project has | `svelte` |
 | Loaded for files like | `**/*.svelte` `**/*.svelte.js` `**/*.svelte.ts` |
-| Size (estimated tokens) | 77 always, 963 when used, 1544 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-svelte/SKILL.md), [svelte.md](../../skills/frameworks/fe-svelte/references/svelte.md) |
+| Size (estimated tokens) | 77 always, 1008 when used, 514 and 1544 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-svelte/SKILL.md), [example.md](../../skills/frameworks/fe-svelte/references/example.md), [svelte.md](../../skills/frameworks/fe-svelte/references/svelte.md) |
 
 ## What it tells the agent
 

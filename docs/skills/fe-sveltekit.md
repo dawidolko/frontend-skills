@@ -9,8 +9,8 @@ Builds and reviews SvelteKit 3 apps (and Kit 2 projects on the way up) - routes,
 | Area | Frameworks and component libraries |
 | Installed when the project has | `sveltekit` |
 | Loaded for files like | `src/routes/**/*` `src/hooks*.*` `src/app.html` `src/lib/**/*` `vite.config.*` `svelte.config.*` |
-| Size (estimated tokens) | 77 always, 1033 when used, 1637 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-sveltekit/SKILL.md), [sveltekit.md](../../skills/frameworks/fe-sveltekit/references/sveltekit.md) |
+| Size (estimated tokens) | 77 always, 1079 when used, 487 and 1637 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-sveltekit/SKILL.md), [example.md](../../skills/frameworks/fe-sveltekit/references/example.md), [sveltekit.md](../../skills/frameworks/fe-sveltekit/references/sveltekit.md) |
 
 ## What it tells the agent
 

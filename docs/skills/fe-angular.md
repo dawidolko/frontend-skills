@@ -9,8 +9,8 @@ Writes and reviews Angular 22 components, templates and services - signals, buil
 | Area | Frameworks and component libraries |
 | Installed when the project has | `angular` |
 | Loaded for files like | `**/*.component.ts` `**/*.component.html` `**/*.service.ts` `**/app.config.ts` `**/*.routes.ts` |
-| Size (estimated tokens) | 78 always, 1152 when used, 2088 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-angular/SKILL.md), [angular.md](../../skills/frameworks/fe-angular/references/angular.md) |
+| Size (estimated tokens) | 78 always, 1207 when used, 2088 and 511 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-angular/SKILL.md), [angular.md](../../skills/frameworks/fe-angular/references/angular.md), [example.md](../../skills/frameworks/fe-angular/references/example.md) |
 
 ## What it tells the agent
 

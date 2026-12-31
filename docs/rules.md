@@ -2,9 +2,9 @@
 
 # All rules
 
-379 rules in 28 areas: 255 checked in the source by `audit`, 20 on a running page by `audit --url`, 104 for a person or the agent. Each links to its file with the reason, the fix, examples and sources; `npx github:dawidolko/frontend-skills explain a11y/img-alt` prints the same.
+395 rules in 30 areas: 269 checked in the source by `audit`, 20 on a running page by `audit --url`, 106 for a person or the agent. Each links to its file with the reason, the fix, examples and sources; `npx github:dawidolko/frontend-skills explain a11y/img-alt` prints the same.
 
-[a11y](#a11y) · [angular](#angular) · [astro](#astro) · [css](#css) · [design](#design) · [html](#html) · [i18n](#i18n) · [js](#js) · [next](#next) · [nuxt](#nuxt) · [perf](#perf) · [qwik](#qwik) · [react](#react) · [responsive](#responsive) · [sass](#sass) · [security](#security) · [seo](#seo) · [solid](#solid) · [state](#state) · [svelte](#svelte) · [tailwind](#tailwind) · [test](#test) · [tooling](#tooling) · [ts](#ts) · [ui](#ui) · [ux](#ux) · [vue](#vue) · [webc](#webc)
+[a11y](#a11y) · [angular](#angular) · [astro](#astro) · [css](#css) · [design](#design) · [email](#email) · [html](#html) · [i18n](#i18n) · [js](#js) · [native](#native) · [next](#next) · [nuxt](#nuxt) · [perf](#perf) · [qwik](#qwik) · [react](#react) · [responsive](#responsive) · [sass](#sass) · [security](#security) · [seo](#seo) · [solid](#solid) · [state](#state) · [svelte](#svelte) · [tailwind](#tailwind) · [test](#test) · [tooling](#tooling) · [ts](#ts) · [ui](#ui) · [ux](#ux) · [vue](#vue) · [webc](#webc)
 
 ## a11y
 
@@ -168,6 +168,16 @@
 | [`design/tiny-text`](../rules/design/tiny-text/rule.md) | moderate | static | No interface text is smaller than 12px; body text starts at 16px. |
 | [`design/type-scale`](../rules/design/type-scale/rule.md) | moderate | manual | Text uses a small set of sizes with visible steps, usually five to seven. |
 
+## email
+
+| Rule | Severity | Check | In one sentence |
+| --- | --- | --- | --- |
+| [`email/absolute-urls`](../rules/email/absolute-urls/rule.md) | critical | static | Images and links in an email have a full https address. |
+| [`email/layout-table-role`](../rules/email/layout-table-role/rule.md) | moderate | static | A table that only makes the layout of an email has role='presentation'. |
+| [`email/no-flex-grid`](../rules/email/no-flex-grid/rule.md) | serious | static | The layout of an email uses tables and inline-block, not flexbox, grid or positioning. |
+| [`email/style-in-head`](../rules/email/style-in-head/rule.md) | serious | static | The style blocks of an email stand in the head and stay under 16,384 characters together. |
+| [`email/works-without-pictures`](../rules/email/works-without-pictures/rule.md) | moderate | manual | An email says what it is about with pictures off, in plain text and in the preview line. |
+
 ## html
 
 | Rule | Severity | Check | In one sentence |
@@ -221,6 +231,18 @@
 | [`js/strict-equality`](../rules/js/strict-equality/rule.md) | minor | static | Compare with === and !==; loose == and != convert types first (x == null as a deliberate null-or-undefined test is the exception). |
 | [`js/throw-error-objects`](../rules/js/throw-error-objects/rule.md) | minor | static | Throw and reject with Error objects (or subclasses), never with strings or plain objects. |
 | [`js/view-transition-guard`](../rules/js/view-transition-guard/rule.md) | moderate | static | A view transition is an extra; the update runs in browsers without document.startViewTransition too. |
+
+## native
+
+| Rule | Severity | Check | In one sentence |
+| --- | --- | --- | --- |
+| [`native/font-scaling`](../rules/native/font-scaling/rule.md) | serious | static | Text grows with the text size of the system: allowFontScaling stays on and no fixed height cuts it. |
+| [`native/platform-habits`](../rules/native/platform-habits/rule.md) | moderate | manual | The app follows the habits of each platform: back gesture, haptics, share sheet, date picker, permissions. |
+| [`native/pressable-name`](../rules/native/pressable-name/rule.md) | serious | static | A pressable that shows only an icon or an image has an accessibility label. |
+| [`native/pressable-role`](../rules/native/pressable-role/rule.md) | moderate | static | A pressable says what it is: role='button', 'link', 'checkbox' or another role. |
+| [`native/safe-area`](../rules/native/safe-area/rule.md) | serious | static | The safe area comes from react-native-safe-area-context, not from the deprecated SafeAreaView. |
+| [`native/text-in-view`](../rules/native/text-in-view/rule.md) | critical | static | Text stands inside a Text component, never directly inside a View. |
+| [`native/virtualized-list`](../rules/native/virtualized-list/rule.md) | moderate | static | A long list is a FlatList or SectionList, not .map() inside a ScrollView. |
 
 ## next
 
@@ -462,14 +484,18 @@
 
 | Rule | Severity | Check | In one sentence |
 | --- | --- | --- | --- |
+| [`ui/angular-aria-name`](../rules/ui/angular-aria-name/rule.md) | serious | static | A listbox, toolbar, tree, grid or tab list of Angular Aria has a name. |
 | [`ui/as-child-single`](../rules/ui/as-child-single/rule.md) | serious | static | A part with asChild has exactly one element as its child. |
 | [`ui/base-ui-render`](../rules/ui/base-ui-render/rule.md) | serious | static | Base UI parts are composed with the render prop; asChild does nothing there. |
 | [`ui/bits-child-props`](../rules/ui/bits-child-props/rule.md) | serious | static | A child snippet of Bits UI spreads the props it receives on its element. |
 | [`ui/dialog-title`](../rules/ui/dialog-title/rule.md) | serious | static | The content of a library dialog has its Title part, visible or visually hidden. |
+| [`ui/field-label-part`](../rules/ui/field-label-part/rule.md) | serious | static | A field of a component library has its Label part, or an aria-label. |
 | [`ui/icon-button-label`](../rules/ui/icon-button-label/rule.md) | serious | static | A Button with an icon size has a name in aria-label or visually hidden text. |
 | [`ui/keep-part-structure`](../rules/ui/keep-part-structure/rule.md) | serious | manual | Wrappers around library parts pass on the ref, all props and the state attributes. |
+| [`ui/library-icon-button-name`](../rules/ui/library-icon-button-name/rule.md) | serious | static | An icon button of Vuetify or PrimeVue has an aria-label. |
 | [`ui/one-primitive-library`](../rules/ui/one-primitive-library/rule.md) | moderate | manual | A project builds its dialogs, menus and popovers on one library of primitives. |
 | [`ui/portal-stacking`](../rules/ui/portal-stacking/rule.md) | moderate | manual | Portalled layers stand above the page without z-index battles: the app root has its own stacking context. |
+| [`ui/primevue-old-names`](../rules/ui/primevue-old-names/rule.md) | serious | static | PrimeVue components are imported by their present names. |
 
 ## ux
 

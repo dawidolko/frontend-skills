@@ -9,8 +9,8 @@ Builds accessible Solid components on Kobalte - part structure, the polymorphic 
 | Area | Frameworks and component libraries |
 | Installed when the project has | `kobalte` |
 | Loaded for files like | `**/*.jsx` `**/*.tsx` |
-| Size (estimated tokens) | 76 always, 590 when used, 840 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-kobalte/SKILL.md), [kobalte.md](../../skills/frameworks/fe-kobalte/references/kobalte.md) |
+| Size (estimated tokens) | 76 always, 634 when used, 360 and 840 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-kobalte/SKILL.md), [example.md](../../skills/frameworks/fe-kobalte/references/example.md), [kobalte.md](../../skills/frameworks/fe-kobalte/references/kobalte.md) |
 
 ## What it tells the agent
 

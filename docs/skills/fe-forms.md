@@ -9,8 +9,8 @@ Builds and reviews HTML forms that work natively - the right input types and inp
 | Area | Foundations |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 87 always, 959 when used, 1472 for the reference |
-| Source | [SKILL.md](../../skills/foundations/fe-forms/SKILL.md), [native-forms.md](../../skills/foundations/fe-forms/references/native-forms.md) |
+| Size (estimated tokens) | 87 always, 1004 when used, 438 and 1472 for the reference |
+| Source | [SKILL.md](../../skills/foundations/fe-forms/SKILL.md), [example.md](../../skills/foundations/fe-forms/references/example.md), [native-forms.md](../../skills/foundations/fe-forms/references/native-forms.md) |
 
 ## What it tells the agent
 

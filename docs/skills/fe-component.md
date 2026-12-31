@@ -9,8 +9,8 @@ Builds a new UI component the right way round in any stack - native semantics fi
 | Area | Workflow |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/components/**` `**/ui/**` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` and more |
-| Size (estimated tokens) | 84 always, 972 when used, 1297 for the reference |
-| Source | [SKILL.md](../../skills/workflow/fe-component/SKILL.md), [component.md](../../skills/workflow/fe-component/references/component.md) |
+| Size (estimated tokens) | 84 always, 1016 when used, 1297 and 511 for the reference |
+| Source | [SKILL.md](../../skills/workflow/fe-component/SKILL.md), [component.md](../../skills/workflow/fe-component/references/component.md), [example.md](../../skills/workflow/fe-component/references/example.md) |
 
 ## What it tells the agent
 

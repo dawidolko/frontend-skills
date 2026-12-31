@@ -39,18 +39,19 @@ What the dictionary covers, what it lacked before 1.0.0, and what comes next. Th
 | Finding things | `list` and `explain` with an exact id | `search`, `explain` for skills, a page per command and per skill |
 | Contributing | A long guide, files made by hand | `new rule` and `new skill` |
 
+## Done in 1.1.0
+
+Styles in scripts, `.ts` files, the Tailwind theme in `review`, skills for Ark UI, React Aria Components, Headless UI, Angular Aria, PrimeVue and Vuetify, React Native, email templates, and a worked example in every skill.
+
 ## Next
 
 Ordered by how often the gap would be felt. A date is given only when work has started.
 
-1. **Styles in scripts.** The CSS rules do not read styled-components, Emotion, vanilla-extract or StyleX. Needs a reader for tagged templates and object styles.
-2. **Tailwind in the design inventory.** `review` counts arbitrary values (`text-[13px]`) but does not resolve the theme into sizes and colours.
-3. **Contrast across rules.** Text and background set in different rules need the cascade; today that is left to `--url`.
-4. **`.ts` files.** The engine reads `.tsx`, `.jsx` and `.js`; stores and hooks in `.ts` are not read.
-5. **More libraries.** Ark UI, React Aria Components, Headless UI, Angular Aria, Vuetify, PrimeVue and Quasar have no skill.
-6. **React Native and Lynx.** Another platform with other rules; perhaps another package.
-7. **Email templates.** HTML for mail clients follows rules of its own.
-8. **An editor extension.** SARIF viewers show the findings today; a language server would show them while typing.
-9. **Translations of the dictionary.** The site has Polish pages; the rules are in English only.
+1. **Contrast across rules.** Text and background set in different rules need the cascade; today that is left to `--url`.
+2. **Markup inside scripts.** An Angular `template` in a `.ts` file and Lit's `html` templates are read as code, not as markup.
+3. **More libraries.** Quasar, Mantine and Chakra UI have no skill of their own.
+4. **Lynx.** A platform near React Native with rules of its own.
+5. **An editor extension.** SARIF viewers show the findings today; a language server would show them while typing.
+6. **Translations of the dictionary.** The site has Polish pages; the rules are in English only.
 
 A wish that is not here belongs in an [issue](https://github.com/dawidolko/frontend-skills/issues).

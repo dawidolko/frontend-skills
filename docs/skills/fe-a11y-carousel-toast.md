@@ -9,8 +9,8 @@ Builds carousels, sliders of content, toasts, snackbars and notifications that p
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 102 always, 791 when used, 1127 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-carousel-toast/SKILL.md), [carousel-toast.md](../../skills/accessibility/fe-a11y-carousel-toast/references/carousel-toast.md) |
+| Size (estimated tokens) | 102 always, 838 when used, 1127 and 419 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-carousel-toast/SKILL.md), [carousel-toast.md](../../skills/accessibility/fe-a11y-carousel-toast/references/carousel-toast.md), [example.md](../../skills/accessibility/fe-a11y-carousel-toast/references/example.md) |
 
 ## What it tells the agent
 

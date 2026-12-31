@@ -9,8 +9,8 @@ Runs and reads Lighthouse 13 for performance, accessibility, best practices and 
 | Area | Performance |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/lighthouserc*` `**/.lighthouserc*` `**/*.html` |
-| Size (estimated tokens) | 82 always, 820 when used, 1485 for the reference |
-| Source | [SKILL.md](../../skills/performance/fe-lighthouse/SKILL.md), [lighthouse.md](../../skills/performance/fe-lighthouse/references/lighthouse.md) |
+| Size (estimated tokens) | 82 always, 865 when used, 402 and 1485 for the reference |
+| Source | [SKILL.md](../../skills/performance/fe-lighthouse/SKILL.md), [example.md](../../skills/performance/fe-lighthouse/references/example.md), [lighthouse.md](../../skills/performance/fe-lighthouse/references/lighthouse.md) |
 
 ## What it tells the agent
 

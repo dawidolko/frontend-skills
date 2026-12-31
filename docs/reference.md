@@ -26,7 +26,7 @@ From then on your agent reads the profile and the skills before it writes front-
 
 Real sessions on [`fixtures/projects/react-vite`](../fixtures/projects/react-vite), a small React, TypeScript and Tailwind project with a few typical mistakes. Recorded with a script that runs the command, keeps its real output and timing, and draws it as an animated SVG (with reduced motion, the final screen is shown).
 
-**`init`**: detects React 19, TypeScript and Tailwind, finds Claude Code and Cursor, installs 61 of the 79 skills into one folder both read, and runs the first audit.
+**`init`**: detects React 19, TypeScript and Tailwind, finds Claude Code and Cursor, installs 61 of the 87 skills into one folder both read, and runs the first audit.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://skills.dawidolko.pl/media/init.png">
@@ -37,7 +37,7 @@ Real sessions on [`fixtures/projects/react-vite`](../fixtures/projects/react-vit
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://skills.dawidolko.pl/media/audit.png">
-  <img src="https://skills.dawidolko.pl/media/audit.svg" alt="Terminal: frontend-skills audit reads 3 files with 179 rules and reports a11y/img-alt and a11y/input-label as critical, a11y/focus-visible and a11y/no-click-on-static as serious, js/asset-import as moderate, each with its first file and line." width="100%">
+  <img src="https://skills.dawidolko.pl/media/audit.svg" alt="Terminal: frontend-skills audit reads 3 files with 183 rules and reports a11y/img-alt and a11y/input-label as critical, a11y/focus-visible and a11y/no-click-on-static as serious, js/asset-import as moderate, each with its first file and line." width="100%">
 </picture>
 
 **`explain a11y/img-alt`**: the rule in full, the same text the report, the agents and the website use.
@@ -56,7 +56,7 @@ An excerpt of the `frontend-report.md` that the recording above wrote:
 ````markdown
 # Front-end report
 
-Project: `shop` · 2026-12-30 · 3 files read, 179 static rules run.
+Project: `shop` · 2026-12-31 · 3 files read, 183 static rules run.
 
 | critical | serious | moderate | minor |
 | ---: | ---: | ---: | ---: |
@@ -124,7 +124,7 @@ When several agents read the same folder, one copy serves them all; when a dupli
 
 Every rule has an id such as `a11y/img-alt`, `css/rem-helper` or `perf/lcp-image-priority`, one sentence, a severity (`critical`, `serious`, `moderate`, `minor`, the scale axe-core uses) and at least one source: WCAG 2.2 with the success criterion, WAI-ARIA Authoring Practices, the WHATWG and W3C specifications, MDN, web.dev, the framework's own docs or the W3Schools style guides. The prose is our own; the source is linked. The same id is used in skills, findings, `explain`, reviews and the [website's dictionary](https://skills.dawidolko.pl/rules/), so a person and an agent always talk about the same thing.
 
-Today: **379 rules** in 28 areas (255 checked in the source, 20 in the browser, 104 reviewed by a person or the agent; [all of them](../rules.md)) and **79 skills** ([all of them](../skills/README.md)): design and UX (visual craft, typography, colour, tokens, states, forms, navigation, search, onboarding, interface text, tables, charts, dashboards), accessibility (core, ARIA, keyboard, forms, dialogs, menus, tabs and accordions, comboboxes, tables, media, carousels and toasts, visual design, testing), foundations (HTML, forms, popovers and overlays, JavaScript, TypeScript, responsive layout, mobile), styling (CSS architecture, layout, modern CSS, Sass, Tailwind, icons, motion), performance (Core Web Vitals, Lighthouse, delivery, fonts, images, page transitions and prerendering, budgets), quality (security, SEO metadata, structured data, internationalisation, testing, visual tests, installable apps, tooling), frameworks (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components, component libraries, data fetching, state) and workflow (audit, fix, review, design review, learn, component).
+Today: **395 rules** in 30 areas (269 checked in the source, 20 in the browser, 106 reviewed by a person or the agent; [all of them](../rules.md)) and **87 skills** ([all of them](../skills/README.md)): design and UX (visual craft, typography, colour, tokens, states, forms, navigation, search, onboarding, interface text, tables, charts, dashboards), accessibility (core, ARIA, keyboard, forms, dialogs, menus, tabs and accordions, comboboxes, tables, media, carousels and toasts, visual design, testing), foundations (HTML, forms, popovers and overlays, JavaScript, TypeScript, responsive layout, mobile, HTML email), styling (CSS architecture, layout, modern CSS, Sass, Tailwind, icons, motion), performance (Core Web Vitals, Lighthouse, delivery, fonts, images, page transitions and prerendering, budgets), quality (security, SEO metadata, structured data, internationalisation, testing, visual tests, installable apps, tooling), frameworks (React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components, React Native, ten component libraries, data fetching, state) and workflow (audit, fix, review, design review, learn, component).
 
 **Rules follow your project's own tools.** `init` records helpers it finds, and the rules that depend on one name it in their fix. On [`fixtures/projects/scss-helpers`](../fixtures/projects/scss-helpers), which has a `rem-calc()` Sass function and a Fantasticon icon font with the prefix `ico-`, the always-on block every agent reads gets:
 
@@ -183,16 +183,17 @@ Exit codes of `audit`: `0` nothing at or above `--fail-on` (default `serious`), 
 
 What an agent always pays for is the list of skill names and descriptions plus the instruction block; a skill's body is loaded only when the agent uses it, and its reference file only when a step needs it. The budgets are enforced by `npm run check`: at most 400 characters per description, 1,800 tokens per `SKILL.md`, 250 tokens for the instruction block.
 
-Measured on 2026-12-30 on `fixtures/projects/react-vite` after `init` (Claude Code and Cursor, 61 skills), with `npx github:dawidolko/frontend-skills tokens`:
+Measured on 2026-12-31 on `fixtures/projects/react-vite` after `init` (Claude Code and Cursor, 61 skills), with `npx github:dawidolko/frontend-skills tokens`:
 
 | What | When it is loaded | Tokens |
 | --- | --- | ---: |
 | 61 skill listings + instruction block | always, per agent | ~5,217 (~5,082 + ~135) |
 | the same with `--without design` (48 skills) | always, per agent | ~4,217 |
 | one glob-scoped rule file | while a matching file is open | ~433 |
-| one skill body | when the agent uses the skill | ~587 to ~1,157 |
-| one reference file | when a step needs it | ~712 to ~2,711 |
-| all 79 skill listings | if every skill were installed | ~6,498 |
+| one skill body | when the agent uses the skill | ~632 to ~1,204 |
+| one worked example | before the first change of its kind | ~299 to ~744 |
+| one reference file | when a step needs it | ~731 to ~2,711 |
+| all 87 skill listings | if every skill were installed | ~7,155 |
 
 The numbers come from the command's own estimator, calibrated on the o200k tokenizer (total error 3.2% on this repository's Markdown; method in [`docs/tokens.md`](tokens.md)). Other models' tokenizers count somewhat differently, so use them to compare, not to predict a bill. `tokens --all` prints the cost of every skill in the package; `--only` and `--without` keep out what you do not need.
 
@@ -215,7 +216,7 @@ No. There is no telemetry and no network call, except what you start yourself: `
 No. Shared files such as `AGENTS.md` get one block between `<!-- frontend-skills:start -->` and `<!-- frontend-skills:end -->`; text outside it is never touched. Every file it writes is recorded with its hash, `update` skips files you changed, and `uninstall` removes only what still matches.
 
 **Which projects does it understand?**
-React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components and plain HTML sites; Base UI, Radix, shadcn/ui, Bits UI, Reka UI and Kobalte; CSS, Sass, Less and Tailwind; npm, pnpm, Yarn, Lerna and Nx workspaces. A folder with no `package.json` is treated as a plain site.
+React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro, Solid, Qwik, web components, React Native, HTML emails and plain HTML sites; Base UI, Radix, shadcn/ui, Ark UI, React Aria, Headless UI, Bits UI, Reka UI, Kobalte, Angular Aria, PrimeVue and Vuetify; CSS, Sass, Less and Tailwind; npm, pnpm, Yarn, Lerna and Nx workspaces. A folder with no `package.json` is treated as a plain site.
 
 **Can I silence a finding?**
 Write `fs-ignore <rule id>` in a comment on the line or the line above, or list the id under `audit.ignore` in the profile (paths under `audit.exclude`).

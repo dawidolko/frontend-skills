@@ -9,8 +9,8 @@ Makes web pages comfortable on a phone - thumb reach, tap size and spacing, the 
 | Area | Foundations |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 78 always, 731 when used, 1354 for the reference |
-| Source | [SKILL.md](../../skills/foundations/fe-mobile/SKILL.md), [mobile.md](../../skills/foundations/fe-mobile/references/mobile.md) |
+| Size (estimated tokens) | 78 always, 779 when used, 525 and 1354 for the reference |
+| Source | [SKILL.md](../../skills/foundations/fe-mobile/SKILL.md), [example.md](../../skills/foundations/fe-mobile/references/example.md), [mobile.md](../../skills/foundations/fe-mobile/references/mobile.md) |
 
 ## What it tells the agent
 

@@ -5,7 +5,7 @@ Checks for every agent whether its files exist and are current, and whether an a
 <!-- run: doctor | in: fixtures/projects/react-vite | after: init --agents claude --only accessibility --yes --no-audit -->
 ```text
 $ npx github:dawidolko/frontend-skills doctor
-Claude Code            ok: 40 files
+Claude Code            ok: 53 files
 Everything is installed and current.
 ```
 

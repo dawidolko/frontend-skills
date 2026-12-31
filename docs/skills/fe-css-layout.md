@@ -9,8 +9,8 @@ Builds and reviews page and component layout in CSS with grid, flexbox, gap, con
 | Area | Styling |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.css` `**/*.scss` `**/*.less` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 82 always, 918 when used, 1666 for the reference |
-| Source | [SKILL.md](../../skills/styling/fe-css-layout/SKILL.md), [layout.md](../../skills/styling/fe-css-layout/references/layout.md) |
+| Size (estimated tokens) | 82 always, 961 when used, 386 and 1666 for the reference |
+| Source | [SKILL.md](../../skills/styling/fe-css-layout/SKILL.md), [example.md](../../skills/styling/fe-css-layout/references/example.md), [layout.md](../../skills/styling/fe-css-layout/references/layout.md) |
 
 ## What it tells the agent
 

@@ -9,8 +9,8 @@ Writes and reviews Vue 3.5 single-file components with script setup and the Comp
 | Area | Frameworks and component libraries |
 | Installed when the project has | `vue`, `nuxt` |
 | Loaded for files like | `**/*.vue` `src/composables/**/*.ts` `src/composables/**/*.js` |
-| Size (estimated tokens) | 81 always, 1070 when used, 1926 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-vue/SKILL.md), [vue.md](../../skills/frameworks/fe-vue/references/vue.md) |
+| Size (estimated tokens) | 81 always, 1117 when used, 522 and 1926 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-vue/SKILL.md), [example.md](../../skills/frameworks/fe-vue/references/example.md), [vue.md](../../skills/frameworks/fe-vue/references/vue.md) |
 
 ## What it tells the agent
 

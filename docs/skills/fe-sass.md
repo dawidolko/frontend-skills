@@ -9,8 +9,8 @@ Writes and reviews Sass (SCSS) for Dart Sass - the module system with @use and @
 | Area | Styling |
 | Installed when the project has | `sass` |
 | Loaded for files like | `**/*.scss` `**/*.sass` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 75 always, 1016 when used, 1926 for the reference |
-| Source | [SKILL.md](../../skills/styling/fe-sass/SKILL.md), [sass.md](../../skills/styling/fe-sass/references/sass.md) |
+| Size (estimated tokens) | 75 always, 1060 when used, 349 and 1926 for the reference |
+| Source | [SKILL.md](../../skills/styling/fe-sass/SKILL.md), [example.md](../../skills/styling/fe-sass/references/example.md), [sass.md](../../skills/styling/fe-sass/references/sass.md) |
 
 ## What it tells the agent
 

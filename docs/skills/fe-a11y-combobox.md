@@ -9,8 +9,8 @@ Builds autocomplete inputs, searchable selects, select-only comboboxes and listb
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 82 always, 872 when used, 1167 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-combobox/SKILL.md), [combobox.md](../../skills/accessibility/fe-a11y-combobox/references/combobox.md) |
+| Size (estimated tokens) | 82 always, 917 when used, 1167 and 510 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-combobox/SKILL.md), [combobox.md](../../skills/accessibility/fe-a11y-combobox/references/combobox.md), [example.md](../../skills/accessibility/fe-a11y-combobox/references/example.md) |
 
 ## What it tells the agent
 

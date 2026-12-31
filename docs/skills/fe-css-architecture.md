@@ -9,8 +9,8 @@ Organises and reviews stylesheets (CSS, SCSS, Less, component styles) around the
 | Area | Styling |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.css` `**/*.scss` `**/*.less` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 92 always, 1057 when used, 2297 for the reference |
-| Source | [SKILL.md](../../skills/styling/fe-css-architecture/SKILL.md), [architecture.md](../../skills/styling/fe-css-architecture/references/architecture.md) |
+| Size (estimated tokens) | 92 always, 1101 when used, 2297 and 496 for the reference |
+| Source | [SKILL.md](../../skills/styling/fe-css-architecture/SKILL.md), [architecture.md](../../skills/styling/fe-css-architecture/references/architecture.md), [example.md](../../skills/styling/fe-css-architecture/references/example.md) |
 
 ## What it tells the agent
 

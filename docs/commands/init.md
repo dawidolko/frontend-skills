@@ -27,24 +27,24 @@ Stack (frontend-skills 1.0.1):
   project: react 19.3.1, typescript 7.0.2, tailwind, vitest, testing-library
 
 Agents: Claude Code
-Skills (14): fe-a11y-aria (~1080 tokens), fe-a11y-carousel-toast (~791 tokens), fe-a11y-combobox (~872 tokens), fe-a11y-core (~1097 tokens), fe-a11y-dialog (~858 tokens), fe-a11y-forms (~875 tokens), fe-a11y-keyboard (~1157 tokens), fe-a11y-media (~781 tokens), fe-a11y-menus (~872 tokens), fe-a11y-tables (~864 tokens), fe-a11y-tabs-accordion (~821 tokens), fe-a11y-testing (~621 tokens), fe-a11y-visual (~1009 tokens), fe-react (~794 tokens)
+Skills (14): fe-a11y-aria (~1128 tokens), fe-a11y-carousel-toast (~838 tokens), fe-a11y-combobox (~917 tokens), fe-a11y-core (~1144 tokens), fe-a11y-dialog (~902 tokens), fe-a11y-forms (~921 tokens), fe-a11y-keyboard (~1204 tokens), fe-a11y-media (~825 tokens), fe-a11y-menus (~918 tokens), fe-a11y-tables (~910 tokens), fe-a11y-tabs-accordion (~866 tokens), fe-a11y-testing (~670 tokens), fe-a11y-visual (~1056 tokens), fe-react (~840 tokens)
 Skills folders: .claude/skills
-New files (42):
+New files (56):
   .claude/skills/fe-a11y-aria/SKILL.md
   .claude/skills/fe-a11y-aria/references/aria.md
+  .claude/skills/fe-a11y-aria/references/example.md
   .claude/skills/fe-a11y-carousel-toast/SKILL.md
   .claude/skills/fe-a11y-carousel-toast/references/carousel-toast.md
+  .claude/skills/fe-a11y-carousel-toast/references/example.md
   .claude/skills/fe-a11y-combobox/SKILL.md
   .claude/skills/fe-a11y-combobox/references/combobox.md
+  .claude/skills/fe-a11y-combobox/references/example.md
   .claude/skills/fe-a11y-core/SKILL.md
+  .claude/skills/fe-a11y-core/references/example.md
   .claude/skills/fe-a11y-core/references/wcag-map.md
   .claude/skills/fe-a11y-dialog/SKILL.md
   .claude/skills/fe-a11y-dialog/references/dialog.md
-  .claude/skills/fe-a11y-forms/SKILL.md
-  .claude/skills/fe-a11y-forms/references/forms.md
-  .claude/skills/fe-a11y-keyboard/SKILL.md
-  .claude/skills/fe-a11y-keyboard/references/keyboard.md
-  .claude/skills/fe-a11y-media/SKILL.md
+  .claude/skills/fe-a11y-dialog/references/example.md
 [… 31 more lines]
 ```
 

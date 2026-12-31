@@ -9,8 +9,8 @@ Keeps front-end code from opening security holes in any stack - XSS sinks (inner
 | Area | Quality |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.js` `**/*.vue` `**/*.svelte` and more |
-| Size (estimated tokens) | 90 always, 971 when used, 1450 for the reference |
-| Source | [SKILL.md](../../skills/quality/fe-security/SKILL.md), [security.md](../../skills/quality/fe-security/references/security.md) |
+| Size (estimated tokens) | 90 always, 1016 when used, 447 and 1450 for the reference |
+| Source | [SKILL.md](../../skills/quality/fe-security/SKILL.md), [example.md](../../skills/quality/fe-security/references/example.md), [security.md](../../skills/quality/fe-security/references/security.md) |
 
 ## What it tells the agent
 

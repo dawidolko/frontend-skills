@@ -38,13 +38,13 @@ Other models' tokenizers count differently (Claude's typically somewhat more tok
 
 ## Three skills as an example
 
-From `node cli/index.mjs tokens --all` on 2026-12-30:
+From `node cli/index.mjs tokens --all` on 2026-12-31:
 
 | Skill | Listing | Body | Reference |
 | --- | ---: | ---: | ---: |
-| `fe-html` | ~76 | ~900 | `document.md` ~1,289 |
-| `fe-react` | ~83 | ~794 | `react.md` ~1,070 |
-| `fe-ui-craft` | ~78 | ~761 | `craft.md` ~1,387 |
+| `fe-html` | ~76 | ~944 | `document.md` ~1,289, `example.md` ~609 |
+| `fe-react` | ~83 | ~840 | `react.md` ~1,070, `example.md` ~488 |
+| `fe-ui-craft` | ~78 | ~849 | `craft.md` ~1,387, `example.md` ~623 |
 
 ## What a project pays
 
@@ -56,4 +56,4 @@ On the React fixture project with Claude Code and Cursor (`tokens` on `fixtures/
 | `init --without design` | 48 | ~4,217 |
 | `init --without design,workflow` | 42 | ~3,724 |
 
-A glob rule file adds about 433 when a matching file is open. The listings of all 79 skills come to ~6,498 (`tokens --all`). Version 0.2.0 installed 43 skills in the same project and loaded about 3,817.
+A glob rule file adds about 433 when a matching file is open. The listings of all 87 skills come to ~7,155 (`tokens --all`). Version 0.2.0 installed 43 skills in the same project and loaded about 3,817.

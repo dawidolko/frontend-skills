@@ -9,8 +9,8 @@ Leads new people to their first useful result - short sign-up, value before regi
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 75 always, 641 when used, 1025 for the reference |
-| Source | [SKILL.md](../../skills/design/fe-onboarding/SKILL.md), [onboarding.md](../../skills/design/fe-onboarding/references/onboarding.md) |
+| Size (estimated tokens) | 75 always, 686 when used, 377 and 1025 for the reference |
+| Source | [SKILL.md](../../skills/design/fe-onboarding/SKILL.md), [example.md](../../skills/design/fe-onboarding/references/example.md), [onboarding.md](../../skills/design/fe-onboarding/references/onboarding.md) |
 
 ## What it tells the agent
 

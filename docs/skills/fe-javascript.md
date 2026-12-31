@@ -9,8 +9,8 @@ Writes and reviews browser JavaScript (plain scripts, modules, framework script 
 | Area | Foundations |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.js` `**/*.mjs` `**/*.cjs` `**/*.jsx` `**/*.ts` `**/*.tsx` |
-| Size (estimated tokens) | 79 always, 1070 when used, 1903 for the reference |
-| Source | [SKILL.md](../../skills/foundations/fe-javascript/SKILL.md), [javascript.md](../../skills/foundations/fe-javascript/references/javascript.md) |
+| Size (estimated tokens) | 79 always, 1115 when used, 386 and 1903 for the reference |
+| Source | [SKILL.md](../../skills/foundations/fe-javascript/SKILL.md), [example.md](../../skills/foundations/fe-javascript/references/example.md), [javascript.md](../../skills/foundations/fe-javascript/references/javascript.md) |
 
 ## What it tells the agent
 

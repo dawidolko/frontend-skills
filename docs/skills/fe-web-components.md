@@ -9,8 +9,8 @@ Writes and reviews custom elements, plain or with Lit 3 - names, lifecycle, attr
 | Area | Frameworks and component libraries |
 | Installed when the project has | `lit`, `webc` |
 | Loaded for files like | `**/*.js` `**/*.ts` `**/*.css` `**/*.html` |
-| Size (estimated tokens) | 76 always, 1077 when used, 1699 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-web-components/SKILL.md), [web-components.md](../../skills/frameworks/fe-web-components/references/web-components.md) |
+| Size (estimated tokens) | 76 always, 1127 when used, 503 and 1699 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-web-components/SKILL.md), [example.md](../../skills/frameworks/fe-web-components/references/example.md), [web-components.md](../../skills/frameworks/fe-web-components/references/web-components.md) |
 
 ## What it tells the agent
 

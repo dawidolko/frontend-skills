@@ -9,8 +9,8 @@ Decides where front-end state lives and writes stores that stay correct - compon
 | Area | Frameworks and component libraries |
 | Installed when the project has | `react`, `vue`, `svelte`, `angular` |
 | Loaded for files like | `**/*.js` `**/*.jsx` `**/*.ts` `**/*.tsx` `**/*.vue` `**/*.svelte` |
-| Size (estimated tokens) | 71 always, 888 when used, 1490 for the reference |
-| Source | [SKILL.md](../../skills/frameworks/fe-state/SKILL.md), [state.md](../../skills/frameworks/fe-state/references/state.md) |
+| Size (estimated tokens) | 71 always, 932 when used, 433 and 1490 for the reference |
+| Source | [SKILL.md](../../skills/frameworks/fe-state/SKILL.md), [example.md](../../skills/frameworks/fe-state/references/example.md), [state.md](../../skills/frameworks/fe-state/references/state.md) |
 
 ## What it tells the agent
 

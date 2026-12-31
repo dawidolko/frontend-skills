@@ -9,8 +9,8 @@ Makes audio, video and moving content usable to WCAG 2.2 AA as a target - captio
 | Area | Accessibility |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 88 always, 781 when used, 1342 for the reference |
-| Source | [SKILL.md](../../skills/accessibility/fe-a11y-media/SKILL.md), [media.md](../../skills/accessibility/fe-a11y-media/references/media.md) |
+| Size (estimated tokens) | 88 always, 825 when used, 373 and 1342 for the reference |
+| Source | [SKILL.md](../../skills/accessibility/fe-a11y-media/SKILL.md), [example.md](../../skills/accessibility/fe-a11y-media/references/example.md), [media.md](../../skills/accessibility/fe-a11y-media/references/media.md) |
 
 ## What it tells the agent
 
