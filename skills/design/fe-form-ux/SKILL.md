@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/form-design.md](references/form-design.md): which control for which answer, layout, validation timing with code, the error summary, long forms, saved drafts, and names, addresses and dates of the whole world. Read it when you design a form with more than three fields.
+- [references/example.md](references/example.md): an address form that forgives, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

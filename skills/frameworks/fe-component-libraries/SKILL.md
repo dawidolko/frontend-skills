@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/libraries.md](references/libraries.md): which library for which framework, native replacements, composition in each library, state attributes, wrappers, stacking and moving from Radix to Base UI. Read it before you add, wrap or replace a component of a library.
+- [references/example.md](references/example.md): one library for dialogs and menus, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

@@ -21,6 +21,21 @@ test('cleanVersion', () => {
   assert.equal(cleanVersion('github:a/b'), null)
 })
 
+test('a folder with email templates brings the email skill, a folder with other files does not', () => {
+  for (const [file, expected] of [
+    ['emails/order.html', true],
+    ['src/email-templates/reset.tsx', true],
+    ['emails/index.js', false],
+    ['mail/order.html', false]
+  ]) {
+    const root = tempDir()
+    mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
+    writeFileSync(path.join(root, 'package.json'), '{ "name": "x" }')
+    writeFileSync(path.join(root, file), '')
+    assert.equal(detectStack(root).stack.includes('email'), expected, file)
+  }
+})
+
 test('React + Vite project', () => {
   const root = copyFixture('react-vite')
   const d = detectStack(root)

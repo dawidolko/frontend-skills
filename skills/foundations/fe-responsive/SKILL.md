@@ -49,3 +49,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/responsive.md](references/responsive.md): breakpoint strategy, fluid type and space formulas, container query patterns, viewport units, target size rules with the WCAG 2.5.8 exceptions, the reflow test script, safe areas, print, and what Lighthouse checks. Read it when you plan a responsive layout or fix a mobile bug.
+- [references/example.md](references/example.md): a page that fits a phone, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

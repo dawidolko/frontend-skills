@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` (React version, framework, state and data l
 ## References
 
 - [references/react.md](references/react.md): effects and when not to use them, state structure, React 19 APIs, compiler and memoization, data fetching and Next.js notes. Read it for a new feature, a hook, or a performance problem.
+- [references/example.md](references/example.md): a list that keeps what was typed, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

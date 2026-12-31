@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/colour.md](references/colour.md): palette recipe in OKLCH, a table of roles with values for two themes, contrast numbers, dark mode wiring without a flash, and forced colours. Read it when you create or repair a palette or a dark theme.
+- [references/example.md](references/example.md): colours with jobs, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

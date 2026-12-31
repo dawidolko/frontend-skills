@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/tabs-accordion.md](references/tabs-accordion.md): complete tabs markup and script, key tables, automatic versus manual activation, accordion with details and with buttons, framework notes. Read it when building one of these widgets.
+- [references/example.md](references/example.md): questions that open their answers, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

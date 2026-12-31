@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/document.md](references/document.md): the document shell, head order, landmarks, headings, lists, tables and media, with framework notes. Read it when you build a page or layout from scratch.
+- [references/example.md](references/example.md): the frame of a page, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

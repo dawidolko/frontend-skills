@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/microcopy.md](references/microcopy.md): formulas for buttons, errors, dialogs, empty states and notifications with weak and better examples, words to avoid, numbers, and notes for translators. Read it when you write or review interface text.
+- [references/example.md](references/example.md): words on buttons and in errors, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

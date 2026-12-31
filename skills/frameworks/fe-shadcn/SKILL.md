@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/shadcn.md](references/shadcn.md): the CLI, the two bases and how to move, theme variables, variants, updates without losing edits, and accessibility points per component. Read it when you add, restyle or update components.
+- [references/example.md](references/example.md): a menu and a dialog from the registry, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

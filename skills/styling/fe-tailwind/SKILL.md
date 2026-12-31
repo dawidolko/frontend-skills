@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` (Tailwind version, framework, `helpers` suc
 ## References
 
 - [references/tailwind.md](references/tailwind.md): v3 to v4 changes, `@theme` namespaces, directives, variants for accessibility, class detection and `@source`. Read it when setting up, upgrading, or adding tokens and custom utilities.
+- [references/example.md](references/example.md): a button whose colour comes from a prop, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

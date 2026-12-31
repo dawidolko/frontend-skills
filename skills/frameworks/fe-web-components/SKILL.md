@@ -42,10 +42,11 @@ Read `.frontend-skills/profile.json` (Lit version, TypeScript settings) and `.fr
 
 ## Check
 
-- `npx github:dawidolko/frontend-skills audit --changed` reports invalid names, constructors that touch the host, `:host` without `[hidden]`, Lit class-field shadowing, in-place array mutation, `unsafeHTML` with data and `is=` built-ins. Files in `.ts` are not read yet; review them by hand.
+- `npx github:dawidolko/frontend-skills audit --changed` reports invalid names, constructors that touch the host, `:host` without `[hidden]`, Lit class-field shadowing, in-place array mutation, `unsafeHTML` with data and `is=` built-ins. Markup inside `html` templates is not read as a page; review it by hand.
 - Run ESLint with `eslint-plugin-lit` and use the `lit-plugin` editor plugin for template type checks.
 - Create the element with `document.createElement('acme-x')` in a test (catches constructor errors), test the form with and without the element, and check the accessibility tree: tools do not follow references across shadow roots reliably.
 
 ## References
 
 - [references/web-components.md](references/web-components.md): lifecycle, attributes and properties, events, styling, forms and ElementInternals, focus, Lit 3 specifics and the change from Lit 2. Read it when creating a component or a form control.
+- [references/example.md](references/example.md): a list of badges as a custom element, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

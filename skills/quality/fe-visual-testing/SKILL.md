@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/visual-testing.md](references/visual-testing.md): Playwright and Storybook setup, the preparation helper, a table of flaky causes, the list of states and a review routine. Read it when you set up screenshot tests or fight a flaky one.
+- [references/example.md](references/example.md): a picture of every state of a button, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

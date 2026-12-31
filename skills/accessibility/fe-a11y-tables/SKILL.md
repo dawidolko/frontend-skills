@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/tables.md](references/tables.md): simple, two-axis and multi-level header markup, sortable table code, responsive patterns with their trade-offs, table versus grid. Read it when building a table component.
+- [references/example.md](references/example.md): a price list that says its columns, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

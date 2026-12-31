@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/bits-ui.md](references/bits-ui.md): child snippets with fixed and floating parts, transitions, controlled state, merging props and the common mistakes with their symptoms. Read it when you wrap a part or something does not open, move or animate.
+- [references/example.md](references/example.md): a menu on a button of your own, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

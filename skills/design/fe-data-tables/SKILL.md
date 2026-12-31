@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/tables.md](references/tables.md): markup, density, sticky parts, small screens, selection, long lists and a TanStack Table 9 example with the changed API. Read it when you build a table with more than a few static rows.
+- [references/example.md](references/example.md): invoices that can be compared, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

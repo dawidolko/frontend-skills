@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/budgets.md](references/budgets.md): a method for choosing numbers, size-limit and Lighthouse CI configurations, a field beacon, bundle analysis and what to cut first. Read it when you introduce or repair a budget.
+- [references/example.md](references/example.md): a limit that stops a merge, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

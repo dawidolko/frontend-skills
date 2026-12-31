@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/review.md](references/review.md): file type to skill map, manual checklist per area, the review template, and how to phrase findings. Read it for every review.
+- [references/example.md](references/example.md): what to look at in somebody's change, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

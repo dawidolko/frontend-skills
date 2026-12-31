@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/dialog.md](references/dialog.md): full native dialog code, framework versions (React, Vue, Svelte, Angular), alert dialogs, dialog versus popover, scroll locking and the old patterns to replace. Read it when building or reviewing a dialog.
+- [references/example.md](references/example.md): a question before deleting, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/wcag-map.md](references/wcag-map.md): all 55 WCAG 2.2 A and AA criteria with what to do in code, the rule ids and skills that cover each, and whether a tool or a person checks it. Read it for an audit, a review checklist or "which criterion is this".
+- [references/example.md](references/example.md): a product card a screen reader can use, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

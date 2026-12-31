@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/combobox.md](references/combobox.md): decision table, full combobox and select-only markup, key tables, async search and live announcements, library notes. Read it when building or reviewing one of these widgets.
+- [references/example.md](references/example.md): a city field with suggestions, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

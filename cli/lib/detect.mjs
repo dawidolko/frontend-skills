@@ -6,6 +6,7 @@
  * repeats that list for skill authors.
  * PACKAGES: Package name (or a prefix ending in *), the group of the profile it goes to and its stack key.
  * MANIFESTS: Web app manifests that mark an installable app even without a PWA package.
+ * MAIL_FOLDERS: Folders whose .html, .jsx or .tsx files are templates of emails, even without an email package.
  * IMPLIED_BUILD: Build tools implied by a framework even without a direct dependency.
  * cleanVersion: A version range from package.json reduced to a plain version ("^19.3.0" -> "19.3.0"); null
  * for tags and urls.
@@ -64,10 +65,18 @@ export const STACK_KEYS = [
   'bits-ui',
   'reka-ui',
   'kobalte',
+  'ark-ui',
+  'react-aria',
+  'headlessui',
+  'angular-aria',
+  'primevue',
+  'vuetify',
+  'react-native',
+  'email',
   'pwa'
 ]
 
-const PACKAGES = [
+export const PACKAGES = [
   ['next', 'frameworks', 'next'],
   ['react', 'frameworks', 'react'],
   ['preact', 'frameworks', 'preact'],
@@ -126,6 +135,20 @@ const PACKAGES = [
   ['bits-ui', 'components', 'bits-ui'],
   ['reka-ui', 'components', 'reka-ui'],
   ['@kobalte/core', 'components', 'kobalte'],
+  ['@ark-ui/*', 'components', 'ark-ui'],
+  ['react-aria-components', 'components', 'react-aria'],
+  ['react-aria', 'components', 'react-aria'],
+  ['@headlessui/*', 'components', 'headlessui'],
+  ['@angular/aria', 'components', 'angular-aria'],
+  ['primevue', 'components', 'primevue'],
+  ['vuetify', 'components', 'vuetify'],
+  ['react-native', 'frameworks', 'react-native'],
+  ['react-email', 'build', 'email'],
+  ['@react-email/*', 'build', 'email'],
+  ['jsx-email', 'build', 'email'],
+  ['mjml', 'build', 'email'],
+  ['@maizzle/framework', 'build', 'email'],
+  ['nodemailer', 'build', 'email'],
   ['vite-plugin-pwa', 'build', 'pwa'],
   ['@vite-pwa/*', 'build', 'pwa'],
   ['serwist', 'build', 'pwa'],
@@ -140,6 +163,8 @@ const IMPLIED_BUILD = { next: 'next', nuxt: 'nuxt', angular: 'angular', svelteki
 const MANIFESTS = ['', 'public/', 'static/', 'src/', 'app/', 'src/app/']
   .flatMap((d) => [`${d}manifest.webmanifest`, `${d}site.webmanifest`])
   .concat('app/manifest.ts', 'src/app/manifest.ts')
+
+const MAIL_FOLDERS = ['', 'src/', 'app/', 'resources/'].flatMap((d) => ['emails', 'email-templates', 'mail-templates', 'newsletters'].map((n) => d + n))
 
 const SKIP = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.output', '.svelte-kit', 'coverage', 'vendor', '.frontend-skills'])
 
@@ -245,6 +270,14 @@ function workspaceDirs(root, pkg) {
   return { tool, dirs: [...out].sort() }
 }
 
+const fileNames = (dir) => {
+  try {
+    return readdirSync(dir)
+  } catch {
+    return []
+  }
+}
+
 const safeList = (dir) => {
   try {
     return readdirSync(dir, { withFileTypes: true })
@@ -326,6 +359,7 @@ function describeProject(dir, root, rel) {
   if ('sveltekit' in project.frameworks && !('svelte' in project.frameworks)) project.frameworks.svelte = installedVersion(dir, root, 'svelte')
   if (/ui\.shadcn\.com/.test(read(path.join(dir, 'components.json')))) add(project.components, 'shadcn')
   if (has(...MANIFESTS)) add(project.build, 'pwa')
+  if (MAIL_FOLDERS.some((d) => fileNames(path.join(dir, d)).some((f) => /\.(?:html?|[jt]sx)$/i.test(f)))) add(project.build, 'email')
   const files = scanFiles(dir)
   if (files.modules) add(project.styling, 'css-modules')
   if (files.scss && !project.styling.includes('sass')) add(project.styling, 'sass')

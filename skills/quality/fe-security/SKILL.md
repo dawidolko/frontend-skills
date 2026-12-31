@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/security.md](references/security.md): sink table per framework, DOMPurify use, strict CSP recipe, Trusted Types, header placement table, cookies, URL validation, supply chain. Read it when handling user content or setting headers.
+- [references/example.md](references/example.md): a comment from a stranger, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

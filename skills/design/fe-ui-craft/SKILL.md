@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/craft.md](references/craft.md): hierarchy, spacing, alignment, depth, the signs of a stock look with alternatives, and a review list for a finished screen. Read it when you design a new screen or judge an existing one.
+- [references/example.md](references/example.md): a card with one thing to do, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/native-forms.md](references/native-forms.md): types and `inputmode` with their keyboards, common `autocomplete` tokens, which attributes apply to which type, the constraint validation API, custom messages, file inputs, submission patterns per framework. Read it when you build a form or a field component.
+- [references/example.md](references/example.md): an order form that phones understand, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

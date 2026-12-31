@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` (framework, `data` libraries such as pinia,
 ## References
 
 - [references/state.md](references/state.md): where state lives, library comparison with versions, store patterns per framework, SSR leaks. Read it when adding a store or choosing a library.
+- [references/example.md](references/example.md): a basket in a store, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

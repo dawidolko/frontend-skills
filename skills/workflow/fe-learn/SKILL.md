@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/profile.md](references/profile.md): the profile fields, helper ids and what each changes, lesson kinds with good and bad examples, questions to ask the person. Read it when setting up a project or recording a lesson.
+- [references/example.md](references/example.md): a lesson that will be found again, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

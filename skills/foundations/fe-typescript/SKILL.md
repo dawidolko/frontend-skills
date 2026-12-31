@@ -40,9 +40,10 @@ Read `.frontend-skills/profile.json` (TypeScript version, framework, validator i
 
 ## Check
 
-- `npx github:dawidolko/frontend-skills audit --changed` reads the tsconfig files (strict, removed options, isolated modules) and `.tsx`, Vue, Svelte and Astro scripts (`any`, unchecked casts, `@ts-ignore`). Plain `.ts` files are not read by the audit yet; run the linter on them.
+- `npx github:dawidolko/frontend-skills audit --changed` reads the tsconfig files (strict, removed options, isolated modules) and `.ts`, `.tsx`, Vue, Svelte and Astro scripts (`any`, unchecked casts, `@ts-ignore`).
 - Lint with typescript-eslint's typed config (`no-explicit-any`, `no-floating-promises`, `no-unsafe-*`, `ban-ts-comment`).
 
 ## References
 
 - [references/typescript.md](references/typescript.md): tsconfig for 6 and 7, the strict family, boundary validation with validators compared, narrowing patterns and framework typing. Read it for a new tsconfig, a TypeScript upgrade or typing API data.
+- [references/example.md](references/example.md): data from outside, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

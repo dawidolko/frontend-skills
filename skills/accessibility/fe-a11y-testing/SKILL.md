@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/a11y-testing.md](references/a11y-testing.md): what tools can and cannot see, axe with Playwright and with component tests, keyboard tests, a manual routine with screen reader commands, and a template for findings. Read it when you add tests or audit a page.
+- [references/example.md](references/example.md): a test that checks each state, not only the first, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` (framework and router) and `.frontend-skill
 ## References
 
 - [references/page-transitions.md](references/page-transitions.md): a ready speculation script with exclusions, eagerness values, analytics during prerender, view transition recipes for both kinds, Baseline dates. Read it when adding either feature.
+- [references/example.md](references/example.md): from the list to the product, without a white flash, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

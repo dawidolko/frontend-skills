@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/qwik.md](references/qwik.md): state and derived values, dollar functions and serialisation, tasks compared, loaders and actions, the changes of version 2. Read it when you write Qwik code or plan the upgrade.
+- [references/example.md](references/example.md): a button that counts, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

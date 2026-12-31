@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/kobalte.md](references/kobalte.md): versions, structure, polymorphic parts, wrappers in Solid 1 and 2, form controls, select with items and animations. Read it when you wrap a part or upgrade.
+- [references/example.md](references/example.md): a dialog in Solid, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

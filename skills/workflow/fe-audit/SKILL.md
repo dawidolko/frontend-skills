@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/report.md](references/report.md): the JSON format, exit codes, a fix-order heuristic, the summary template, and the manual checklist per area. Read it when presenting an audit.
+- [references/example.md](references/example.md): a report that somebody will act on, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

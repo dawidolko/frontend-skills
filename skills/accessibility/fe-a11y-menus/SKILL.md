@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/menus.md](references/menus.md): disclosure navigation code, menu button code and the full key table, mega menus and hamburger menus, popover for dropdowns. Read it when building a header or an actions menu.
+- [references/example.md](references/example.md): navigation with a list under one item, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/tokens.md](references/tokens.md): tiers with names, the DTCG 2025.10 format by example, themes, a Style Dictionary build, Tailwind 4 mapping, registered properties and migration. Read it when you set up, export or restructure tokens.
+- [references/example.md](references/example.md): names in three levels, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

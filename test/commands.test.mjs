@@ -211,6 +211,7 @@ test('new writes files that pass the validator once their place is known, and ne
   assert.ok(rule.why && rule.fix && rule.examples)
   assert.equal(run(['new', 'skill', 'design/fe-some-thing', '--cwd', clone]).code, 0)
   assert.equal(loadSkills(clone)[0].name, 'fe-some-thing')
+  assert.match(readFileSync(path.join(clone, 'skills/design/fe-some-thing/references/example.md'), 'utf8'), /## Bad[\s\S]*## Good[\s\S]*## Checklist/)
   assert.match(run(['new', 'rule', 'html/some-thing', '--cwd', clone]).stderr, /exists already/)
   for (const bad of [
     ['rule', 'nope/x'],

@@ -49,3 +49,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/images.md](references/images.md): format choice, `srcset` and `sizes` recipes, art direction with `<picture>`, lazy loading and priority, framework image components with their current props, SVG handling, video instead of GIF, budgets. Read it when you add a hero, a gallery or an image component.
+- [references/example.md](references/example.md): a photo in a list of products, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

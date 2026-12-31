@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/charts.md](references/charts.md): from question to chart, axes and scales, colour for series, an accessible figure, a bar chart without a library, and a comparison of libraries. Read it when you build or review a chart.
+- [references/example.md](references/example.md): sales of four months, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

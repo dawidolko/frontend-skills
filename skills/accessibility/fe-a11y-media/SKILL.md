@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/media.md](references/media.md): WebVTT and track examples, what each WCAG media criterion asks at A and AA, background video and reduced motion code, embed settings. Read it when adding a player or moving content.
+- [references/example.md](references/example.md): a film on the home page, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

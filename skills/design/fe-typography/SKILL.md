@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/typography.md](references/typography.md): scale recipes, line height and measure, pairing and fallbacks, OpenType features, languages, and a table of typical faults. Read it when you set up or repair the type of a project.
+- [references/example.md](references/example.md): a page that is pleasant to read, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

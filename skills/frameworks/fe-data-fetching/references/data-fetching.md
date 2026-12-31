@@ -92,7 +92,7 @@ Vue: `watch(query, async (q, _old, onCleanup) => { … })` with `onCleanup` (or 
 
 ## Not checked automatically
 
-Query code in `.ts` files (the audit reads `.js`, `.jsx`, `.tsx`, `.vue`, `.svelte` and `.astro`), whether every mutation invalidates the right keys, `staleTime` choices and waterfalls between components: review those by hand.
+Whether every mutation invalidates the right keys, `staleTime` choices and waterfalls between components: review those by hand.
 
 ## Sources
 

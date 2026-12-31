@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/visual.md](references/visual.md): contrast numbers and formula, token pair tables, target size exceptions, reflow recipes, text spacing values, dark mode notes. Read it when building a theme or a design system.
+- [references/example.md](references/example.md): a notice that does not rely on its colour, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

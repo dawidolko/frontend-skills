@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` (framework, i18n library) and `.frontend-sk
 ## References
 
 - [references/seo.md](references/seo.md): metadata per framework, robots directives, sitemap limits, hreflang sets, structured data types still supported, social tags, llms.txt status. Read it when building a layout head or a multilingual site.
+- [references/example.md](references/example.md): the head of a product page, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

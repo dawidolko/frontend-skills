@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/pwa.md](references/pwa.md): a complete manifest, a small service worker with strategies, the update dialogue, offline page and data, install prompts on Android and iOS, and how to remove a service worker. Read it when you add or repair one.
+- [references/example.md](references/example.md): an app that can be installed, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

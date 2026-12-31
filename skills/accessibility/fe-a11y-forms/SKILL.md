@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/forms.md](references/forms.md): the field anatomy, error and summary patterns, live regions, framework form libraries and the WCAG 2.2 criteria per step. Read it when building a whole form or a field component.
+- [references/example.md](references/example.md): one field with a hint and an error, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

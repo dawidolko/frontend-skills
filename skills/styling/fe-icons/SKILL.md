@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` (`helpers`: `icon-classes` or `icon-sprite`
 ## References
 
 - [references/icons.md](references/icons.md): generators per stack, sprite vs classes vs component, an Icon component for each framework, accessibility patterns, migration from icon fonts. Read it when setting up or changing the icon set.
+- [references/example.md](references/example.md): an icon in a button, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

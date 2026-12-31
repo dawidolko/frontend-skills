@@ -42,10 +42,11 @@ Read `.frontend-skills/profile.json` (Angular major, SSR, CDK) and `.frontend-sk
 
 ## Check
 
-- `npx github:dawidolko/frontend-skills audit --changed` reads `*.component.html` templates: deprecated directives, identity tracking, plain `<img src>`, missing `ariaCurrentWhenActive`, rows without `<tbody>`, reversed two-way bindings. Inline templates in `.ts` files are not read yet; review them by hand.
+- `npx github:dawidolko/frontend-skills audit --changed` reads `*.component.html` templates: deprecated directives, identity tracking, plain `<img src>`, missing `ariaCurrentWhenActive`, rows without `<tbody>`, reversed two-way bindings. Classes in `.ts` files get the rules for scripts; an inline `template` there is not read as markup, so review it by hand.
 - Run `ng lint` with angular-eslint (template accessibility rules, `prefer-control-flow`, `no-uncalled-signals`) and `ng build`; in development watch the console for hydration (NG05xx) and image warnings.
 - Search `.ts` files for `effect(`, `bypassSecurityTrust` and, with SSR, `window.`, `document.` and `localStorage`.
 
 ## References
 
 - [references/angular.md](references/angular.md): version defaults, signals and data APIs, control flow and `@defer`, SSR and hydration, images, accessibility, security, angular-eslint rules. Read it for a new feature, a migration or an SSR problem.
+- [references/example.md](references/example.md): a list of flats, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/motion.md](references/motion.md): durations and easing tokens, compositor-friendly recipes, reduced-motion patterns in CSS and JavaScript, View Transitions, scroll-driven animations, `@starting-style`, motion libraries and Baseline dates. Read it when you add an animation or a page transition.
+- [references/example.md](references/example.md): a panel that slides in, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

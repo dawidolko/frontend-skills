@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` (framework, build tool) and `.frontend-skil
 ## References
 
 - [references/delivery.md](references/delivery.md): loading strategies table, framework splitting and hydration options, resource hints, speculation rules, cache header recipes, budgets with size-limit. Read it when reducing bundle size or adding a third party.
+- [references/example.md](references/example.md): scripts that wait their turn, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

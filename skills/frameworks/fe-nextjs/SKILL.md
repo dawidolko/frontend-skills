@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` (Next.js version, `cacheComponents`, router
 ## References
 
 - [references/nextjs.md](references/nextjs.md): what changed in 15 and 16, the two caching models, Server Action checklist, image and font props, the `@next/next` lint rules. Read it before an upgrade, a caching change or a new action.
+- [references/example.md](references/example.md): a product page with a button, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

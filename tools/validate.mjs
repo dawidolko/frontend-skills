@@ -25,6 +25,7 @@ export const BUDGETS = {
   block: 250,
   title: 140
 }
+const EXAMPLE_HEADINGS = ['Bad', 'Good', 'Why', 'Checklist']
 const SKILL_KEYS = ['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']
 const META_KEYS = ['title', 'area', 'lane', 'requires', 'globs', 'rules', 'version']
 const RULE_KEYS = [
@@ -119,6 +120,7 @@ export function validate(root = PACKAGE_ROOT) {
     for (const x of s.body.matchAll(/`(fe-[a-z0-9-]+)`/g)) if (!known.has(x[1])) bad(f, `names unknown skill ${x[1]}`)
     const linked = new Set([...s.body.matchAll(/\]\((references\/[^)#]+)\)/g)].map((x) => x[1]))
     for (const l of linked) if (!existsSync(path.join(s.dir, ...l.split('/')))) bad(f, `link to missing ${l}`)
+    if (!linked.has('references/example.md')) bad(f, 'needs a worked example: references/example.md, linked under ## References')
     const refDir = path.join(s.dir, 'references')
     if (existsSync(refDir))
       for (const e of readdirSync(refDir, { withFileTypes: true })) {
@@ -132,7 +134,12 @@ export function validate(root = PACKAGE_ROOT) {
         for (const x of t.matchAll(/`(fe-[a-z0-9-]+)`/g)) if (!known.has(x[1])) bad(rf, `names unknown skill ${x[1]}`)
         if (t.split('\n').length > BUDGETS.refLines) bad(rf, `${t.split('\n').length} lines (budget ${BUDGETS.refLines})`)
         if (estimateTokens(t) > BUDGETS.refTokens) bad(rf, `~${estimateTokens(t)} tokens (budget ${BUDGETS.refTokens})`)
-        if (!/^## Sources$/m.test(t)) bad(rf, 'must end with a "## Sources" list')
+        if (e.name === 'example.md') {
+          for (const h of EXAMPLE_HEADINGS) if (!t.includes(`\n## ${h}\n`)) bad(rf, `missing section "## ${h}"`)
+          const list = (t.split('\n## Checklist\n')[1] ?? '').split('\n').filter((l) => l.startsWith('- [ ] '))
+          if (list.length < 4) bad(rf, 'the checklist needs at least four items')
+          if (!list.some((l) => /`[^`]*\b(?:npx|npm|node|curl)\b[^`]*`/.test(l))) bad(rf, 'the checklist needs a command to run')
+        } else if (!/^## Sources$/m.test(t)) bad(rf, 'must end with a "## Sources" list')
       }
   }
 

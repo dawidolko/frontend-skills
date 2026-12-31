@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/modern-css.md](references/modern-css.md): the Baseline table with dates, patterns for `:has()`, nesting, `@scope`, colour functions, `light-dark()`, `@starting-style`, `@property`, popover and anchor positioning. Read it when you choose or replace a feature.
+- [references/example.md](references/example.md): dark colours without a second stylesheet, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/fonts.md](references/fonts.md): `font-display` values compared, a complete self-hosted setup, preload rules, subsetting and `unicode-range`, variable fonts, fallback metrics, system font stacks, `next/font` and `@nuxt/fonts`. Read it when you set up or change the project's fonts.
+- [references/example.md](references/example.md): two fonts without a flash, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

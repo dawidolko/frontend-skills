@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` (framework and its version) and `.frontend-
 ## References
 
 - [references/vitals.md](references/vitals.md): thresholds, LCP subparts, CLS and INP causes with fixes, per-framework table, web-vitals field code, bfcache. Read it when a metric fails or before a performance review.
+- [references/example.md](references/example.md): the first screen of a shop, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

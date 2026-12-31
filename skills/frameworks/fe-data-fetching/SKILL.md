@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` (framework, `data` libraries) and `.fronten
 ## References
 
 - [references/data-fetching.md](references/data-fetching.md): loaders per framework, TanStack Query and SWR setup, keys, caching options, mutations, SSR hydration. Read it when adding the first query to a project or a mutation.
+- [references/example.md](references/example.md): a list of orders with a filter, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

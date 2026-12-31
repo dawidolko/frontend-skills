@@ -44,3 +44,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/carousel-toast.md](references/carousel-toast.md): carousel markup and script with pause logic, scroll snap rows, a toast region and queue, library notes. Read it when building either component.
+- [references/example.md](references/example.md): a message that somebody can read in time, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

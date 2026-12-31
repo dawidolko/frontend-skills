@@ -49,3 +49,4 @@ Read `.frontend-skills/profile.json` (framework, styling, helpers) and `.fronten
 ## References
 
 - [references/component.md](references/component.md): the component checklist, a pattern map, the API conventions, an accessible button and disclosure example per framework, and a test template. Read it before building a component.
+- [references/example.md](references/example.md): a rating with five stars, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

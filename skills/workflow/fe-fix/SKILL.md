@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/fixing.md](references/fixing.md): typical fixes for the most common rule ids, suppression syntax per file type, profile ignores and excludes, and what to tell the person. Read it before a batch of fixes.
+- [references/example.md](references/example.md): the smallest repair, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

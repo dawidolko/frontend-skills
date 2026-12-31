@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/states.md](references/states.md): a table of states with words and markup, timing of loaders, skeletons without layout shift, optimistic updates with undo, and offline. Read it when you build a view that loads or changes data.
+- [references/example.md](references/example.md): a list of messages in every state, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

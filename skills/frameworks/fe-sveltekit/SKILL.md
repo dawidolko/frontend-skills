@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` (Kit version 2 or 3, adapter, TypeScript) a
 ## References
 
 - [references/sveltekit.md](references/sveltekit.md): route files, load and actions, page options, Kit 2 to Kit 3 changes, security and performance notes. Read it for a new route, a form, a migration or a rendering decision.
+- [references/example.md](references/example.md): a form that adds to a basket, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

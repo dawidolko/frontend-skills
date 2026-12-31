@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/mobile.md](references/mobile.md): reach and target sizes, keyboard attributes, viewport and safe areas, a bottom sheet with dialog, gestures, scroll details and the differences of iOS Safari. Read it when you build a mobile view or fix a phone-only bug.
+- [references/example.md](references/example.md): a search bar at the bottom of a phone, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

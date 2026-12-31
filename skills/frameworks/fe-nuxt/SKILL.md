@@ -49,3 +49,4 @@ Read `.frontend-skills/profile.json` (Nuxt version, modules, rendering) and `.fr
 ## References
 
 - [references/nuxt.md](references/nuxt.md): data fetching options, state, rendering modes and route rules, hydration causes, runtime config, accessibility, performance modules, Nuxt 3 to 4 changes. Read it for data loading, a hydration bug, configuration or an upgrade.
+- [references/example.md](references/example.md): a page of an article, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

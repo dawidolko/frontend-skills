@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` (Astro version, adapter, island frameworks)
 ## References
 
 - [references/astro.md](references/astro.md): directive choice, server islands, scripts, images, environment variables, security options and the Astro 7 upgrade notes. Read it when adding an island, a dynamic route or upgrading.
+- [references/example.md](references/example.md): a page with one interactive part, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

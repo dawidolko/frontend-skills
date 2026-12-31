@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/lighthouse.md](references/lighthouse.md): scoring weights and curves, throttling presets, categories and their audits, insight ids, CLI and CI recipes, how to read variability. Read it before setting budgets or explaining a score.
+- [references/example.md](references/example.md): from a report to a repair, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

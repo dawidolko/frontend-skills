@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` (above all `helpers`: the rem function, tok
 ## References
 
 - [references/sass.md](references/sass.md): module system, built-in modules and their old global names, colour and division migration, the rem helper, deprecation timeline, what plain CSS replaces. Read it when migrating, adding a helper or reviewing a large stylesheet.
+- [references/example.md](references/example.md): a shared file for colours, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

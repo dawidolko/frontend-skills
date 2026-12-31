@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/architecture.md](references/architecture.md): token tiers and naming, spacing and z-index scales, units, cascade layers, naming conventions, the profile's `helpers` and how the checks adapt, icon and asset pipelines per bundler. Read it when you set up or refactor a stylesheet structure.
+- [references/example.md](references/example.md): a button from the tokens, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

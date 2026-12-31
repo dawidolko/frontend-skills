@@ -96,6 +96,7 @@ Read \`.frontend-skills/profile.json\` and \`.frontend-skills/lessons.md\` first
 ## References
 
 - [references/reference.md](references/reference.md): what it holds. Read it when you need the detail.
+- [references/example.md](references/example.md): one task, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.
 `
 
 const reference = (name) => `# Reference
@@ -105,6 +106,36 @@ Depth for \`${name}\`.
 ## Sources
 
 - Name of the source: https://example.org/
+`
+
+const example = () => `# Worked example: the task in a few words
+
+The task: "What somebody asks for."
+
+## Bad
+
+\`\`\`html
+<img src="/bowl.jpg" width="640" height="480">
+\`\`\`
+
+The audit reports \`a11y/img-alt\`.
+
+## Good
+
+\`\`\`html
+<img src="/bowl.jpg" width="640" height="480" alt="Bowl with a dark glaze">
+\`\`\`
+
+## Why
+
+- What goes wrong for whom in the first version, and what the second one does about it.
+
+## Checklist
+
+- [ ] \`npx github:dawidolko/frontend-skills audit --changed\` reports nothing.
+- [ ] What a person has to try.
+- [ ] What a person has to look at.
+- [ ] What has to be true before it is done.
 `
 
 export default async function create(argv) {
@@ -132,7 +163,7 @@ export default async function create(argv) {
   if (existsSync(path.join(root, base))) throw new UsageError(`${base} exists already`)
   const files =
     kind === 'skill'
-      ? { 'SKILL.md': skill(m[2], m[1]), 'references/reference.md': reference(m[2]) }
+      ? { 'SKILL.md': skill(m[2], m[1]), 'references/reference.md': reference(m[2]), 'references/example.md': example() }
       : {
           'rule.md': rule(id, args.static),
           ...(args.static

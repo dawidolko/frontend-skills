@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` (Svelte version, SvelteKit or not) and `.fr
 ## References
 
 - [references/svelte.md](references/svelte.md): runes table, Svelte 4 to 5 mapping, snippets and attachments, state sharing, the a11y warnings worth knowing. Read it when converting a component, sharing state or fixing a reactivity bug.
+- [references/example.md](references/example.md): a counter of characters, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

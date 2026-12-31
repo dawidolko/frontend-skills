@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` (its `testing` entries) and `.frontend-skil
 ## References
 
 - [references/testing.md](references/testing.md): runner and version table, query priority, Playwright and Cypress patterns, network mocking with MSW 3, axe-core setup per runner, flaky test causes, compact reporters for agents. Read it when setting up tests or fixing a flaky one.
+- [references/example.md](references/example.md): a test that survives a new design, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

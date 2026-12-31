@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/onboarding.md](references/onboarding.md): sign-up forms with password managers and passkeys, permission wording, help patterns compared, checklists, consent and mails. Read it when you design sign-up or the first screen after it.
+- [references/example.md](references/example.md): the first minute in an app, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

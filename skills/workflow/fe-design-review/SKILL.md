@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/design-review.md](references/design-review.md): the review list with questions, how to read the numbers of the review command, the form of the report with an example, and typical wrong advice. Read it before you write a review.
+- [references/example.md](references/example.md): from "it looks off" to five lines, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

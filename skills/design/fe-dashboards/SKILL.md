@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/dashboards.md](references/dashboards.md): question to block, anatomy of a key figure, layout grids, filters and periods, live updates, alerts and performance. Read it when you design an overview or admin page.
+- [references/example.md](references/example.md): a start page for the morning, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

@@ -45,3 +45,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/structured-data.md](references/structured-data.md): which type for which page with the required properties, complete examples, safe output in React, Vue, Svelte and Astro, linking with @id, and what is no longer shown. Read it when you add or fix JSON-LD.
+- [references/example.md](references/example.md): a product for the search results, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

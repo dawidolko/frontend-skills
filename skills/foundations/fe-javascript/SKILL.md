@@ -49,3 +49,4 @@ Read `.frontend-skills/profile.json` (bundler, framework, lint setup) and `.fron
 ## References
 
 - [references/javascript.md](references/javascript.md): async patterns, fetch wrapper, DOM and event patterns, W3Schools conventions and where they are dated. Read it when writing a data call, an event-heavy widget or a plain-JS site.
+- [references/example.md](references/example.md): loading a list that may fail, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

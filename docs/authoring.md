@@ -131,7 +131,7 @@ Choosing `check`:
 
 ## Sources
 
-- Allowed: W3C and WAI (WCAG 2.2 with the success criterion number, Understanding documents, WAI-ARIA Authoring Practices, tutorials), WHATWG, MDN, web.dev and developer.chrome.com, the framework's or library's own documentation, the W3Schools style guides, and the notes in `docs/sources/`.
+- Allowed: W3C and WAI (WCAG 2.2 with the success criterion number, Understanding documents, WAI-ARIA Authoring Practices, tutorials), WHATWG, MDN, web.dev and developer.chrome.com, the framework's or library's own documentation, the platform guides of Apple and Android, Can I email for what mail clients support, the W3Schools style guides, and the notes in `docs/sources/`.
 - Use the most specific page (the Understanding document of the criterion, the section anchor of the spec).
 - **Own words only.** State the rule in your words and link the source. Never copy prose from a specification, MDN, web.dev, W3Schools or another project. Code examples are your own.
 - Something adapted from an open-source project (only MIT, Apache-2.0, BSD, ISC, CC0 or CC-BY) is listed in `THIRD-PARTY.md` with the source, the licence and what was taken.
@@ -146,8 +146,9 @@ For each skill:
 4. For each new rule: `rules/<area>/<name>/rule.md` with at least one source; for `check: static`, `check.mjs` plus `fixtures/bad.<ext>` and `fixtures/good.<ext>` (the good fixture includes the tricky cases the check must accept, such as spreads and bound values).
 5. Write `## Do this` (where to look in a project of this kind, the patterns of the current version), `## Check` and `## References`.
 6. Write the reference file: tables over paragraphs, a "Sources" list at the end.
-7. Run `npm run check`. It validates the front matter, budgets, rule ids, sources, fixtures and headers, and runs the tests. Fix everything; never raise a budget or weaken a check to pass.
-8. Run `node cli/index.mjs tokens --all` and note the skill's cost in your report.
+7. Write `references/example.md`: one real task, `## Bad`, `## Good`, `## Why` and a `## Checklist` with at least four items, one of them a command. Name the rules that the audit reports on the bad block; a test runs the audit on both blocks and fails when the text is not true. Rules that only a person can judge are named apart.
+8. Run `npm run check`. It validates the front matter, budgets, rule ids, sources, fixtures and headers, and runs the tests. Fix everything; never raise a budget or weaken a check to pass.
+9. Run `node cli/index.mjs tokens --all` and note the skill's cost in your report.
 9. Commit one skill (with its rules) per commit: `feat(skills): add fe-vue` with explicit paths.
 
 ## Lanes

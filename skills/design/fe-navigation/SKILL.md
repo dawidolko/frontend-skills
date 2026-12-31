@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/navigation.md](references/navigation.md): which pattern for which size of site, markup for a responsive header, sidebar, breadcrumbs, pagination, and focus after route changes. Read it when you build or change navigation.
+- [references/example.md](references/example.md): a header where one always knows the place, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

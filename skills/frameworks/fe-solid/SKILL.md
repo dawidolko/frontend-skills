@@ -48,3 +48,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 
 - [references/solid.md](references/solid.md): what stays reactive, effects, control flow, async data and actions, stores and context, refs and tests. Read it when you write or debug Solid 2 code.
 - [references/migrate.md](references/migrate.md): the changes from Solid 1 to 2 as a table, an order of work, and what changes for people who come from React. Read it when you upgrade a project or see a removed API.
+- [references/example.md](references/example.md): a greeting that follows its prop, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

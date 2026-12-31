@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` (package manager, linting, build) and `.fro
 ## References
 
 - [references/tooling.md](references/tooling.md): versions and Node ranges, package manager detection, config file names, ESLint, Prettier, Biome and Stylelint setups, TypeScript 7 notes, browserslist Baseline, compact reporters. Read it when adding or upgrading a tool.
+- [references/example.md](references/example.md): checks that everybody runs the same way, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

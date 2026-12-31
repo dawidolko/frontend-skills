@@ -50,3 +50,4 @@ Read `.frontend-skills/profile.json` (Vue version, Nuxt, store, TypeScript) and 
 ## References
 
 - [references/vue.md](references/vue.md): reactivity rules, script setup macros, watchers, composables, SSR and hydration, accessibility, performance, Vue 2 differences. Read it for a new component, a composable, a reactivity bug or a Vue 2 migration.
+- [references/example.md](references/example.md): a list with a filter and a field, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

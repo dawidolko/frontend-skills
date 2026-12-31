@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` (its `i18n` library) and `.frontend-skills/
 ## References
 
 - [references/i18n.md](references/i18n.md): Intl recipes, plural categories by language, ICU message examples, RTL and logical property table, library table per framework, the language switcher. Read it when adding a locale or a translation library.
+- [references/example.md](references/example.md): a basket in Polish and English, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

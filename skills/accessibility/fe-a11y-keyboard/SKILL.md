@@ -49,3 +49,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/keyboard.md](references/keyboard.md): keys per control, roving tabindex, skip link and sticky header code, focus after route change per framework, a manual test script. Read it when building a custom widget or a layout.
+- [references/example.md](references/example.md): a menu row that works without a mouse, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

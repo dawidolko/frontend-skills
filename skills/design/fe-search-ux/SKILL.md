@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/search.md](references/search.md): markup of the form, a suggestion list with cancelled requests, accents in small lists, filter behaviour, command palettes and the empty result. Read it when you build search, suggestions or filters.
+- [references/example.md](references/example.md): a search that finds nothing, politely, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

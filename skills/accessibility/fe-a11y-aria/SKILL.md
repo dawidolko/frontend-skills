@@ -47,3 +47,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/aria.md](references/aria.md): native element table, name computation order, state attributes per widget, live region recipes per framework, what axe checks. Read it when adding ARIA or building a custom control.
+- [references/example.md](references/example.md): a panel that opens, with the right state, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.

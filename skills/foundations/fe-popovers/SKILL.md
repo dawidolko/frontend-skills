@@ -46,3 +46,4 @@ Read `.frontend-skills/profile.json` and `.frontend-skills/lessons.md` first whe
 ## References
 
 - [references/popovers.md](references/popovers.md): which element for which job, the full menu, tooltip and drawer code, anchor positioning with its fallback, entry and exit animation, Baseline dates. Read it when you build or replace an overlay.
+- [references/example.md](references/example.md): a small menu that opens over the page, bad and good side by side with the reasons, and a checklist to run. Read it before the first change of this kind.
