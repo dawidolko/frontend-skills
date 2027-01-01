@@ -8,15 +8,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b2026" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d0d0f">
 <script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="canonical" href="https://skills.dawidolko.pl/skills/fe-search-ux/">
 <link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/skills/fe-search-ux/">
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/skills/fe-search-ux/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/skills/fe-search-ux/">
-<link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=51fe1ee19c">
+<link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=3ab686ffed">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -28,22 +27,23 @@
 <meta property="og:image" content="https://skills.dawidolko.pl/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The home page of Frontend Skills: Better interfaces from the coding agent you already use, above one form made twice, without and with the skill.">
+<meta property="og:image:alt" content="The home page of Frontend Skills: Front-end skills for every AI coding agent, beside a terminal with the init command.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skills.dawidolko.pl/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://skills.dawidolko.pl/skills/"},{"@type":"ListItem","position":3,"name":"Search and filters","item":"https://skills.dawidolko.pl/skills/fe-search-ux/"}]}</script>
-<script src="/assets/site.js?v=26a987f194" defer></script>
-<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#0f4fc4" defer></script>
+<script src="/assets/site.js?v=6c553cc116" defer></script>
+<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
+<script src="/support/support-button.js?v=481d4a68e0" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap-wide header-inner">
-<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 4h14v14H4z" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M10 10h14v14H10z" fill="var(--good)"/></svg><span class="brand-name">Frontend Skills</span></a>
+<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
 <nav id="site-nav" class="main-nav" popover aria-label="Main"><div class="nav-head"><div class="theme-switch" role="group" aria-label="Colour theme" hidden><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow the system theme" title="Follow the system theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#system"/></svg></button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg></button></div><button type="button" class="nav-toggle" popovertarget="site-nav" popovertargetaction="hide" aria-label="Close the menu"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div><ul><li><a href="/studio/">Studio</a></li><li><a href="/library/">Library</a></li><li><a href="/check/">Check code</a></li><li><a href="/rules/">Rules</a></li><li><a href="/skills/" class="is-section">Skills</a></li><li><a href="/commands/">Commands</a></li><li class="nav-more"><a href="/how-it-works/">How it works</a></li><li class="nav-more"><a href="/guides/">Guides</a></li><li class="nav-more"><a href="/faq/">FAQ</a></li></ul></nav>
 <div class="header-tools">
 <div class="nsup" data-nsup>
@@ -65,72 +65,71 @@
 <button type="button" class="docs-toggle" popovertarget="docs-nav" aria-controls="docs-nav"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg><span>Skill groups</span></button>
 <nav id="docs-nav" class="docs-nav" popover aria-label="Skill groups">
 <div class="docs-nav-head"><span>Skill groups</span><button type="button" class="docs-close" popovertarget="docs-nav" popovertargetaction="hide" aria-label="Close the chapters"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div>
-<a class="side-top" href="/skills/">All skills</a>
-<ul class="side-chapters"><li><details><summary><span>Foundations</span><span class="side-count">8</span></summary><ul><li><a href="/skills/fe-email-html/">HTML email</a></li><li><a href="/skills/fe-forms/">Native forms and validation</a></li><li><a href="/skills/fe-html/">HTML documents and semantics</a></li><li><a href="/skills/fe-javascript/">JavaScript in the browser</a></li><li><a href="/skills/fe-mobile/">Mobile ergonomics</a></li><li><a href="/skills/fe-popovers/">Popovers and overlays</a></li><li><a href="/skills/fe-responsive/">Responsive design</a></li><li><a href="/skills/fe-typescript/">TypeScript</a></li></ul></details></li><li><details open><summary><span>Design and UX</span><span class="side-count">13</span></summary><ul><li><a href="/skills/fe-charts/">Charts</a></li><li><a href="/skills/fe-color-system/">Colour system</a></li><li><a href="/skills/fe-dashboards/">Dashboards</a></li><li><a href="/skills/fe-data-tables/">Data tables</a></li><li><a href="/skills/fe-design-tokens/">Design tokens</a></li><li><a href="/skills/fe-form-ux/">Form design</a></li><li><a href="/skills/fe-microcopy/">Interface text</a></li><li><a href="/skills/fe-navigation/">Navigation</a></li><li><a href="/skills/fe-onboarding/">First run and onboarding</a></li><li><a href="/skills/fe-search-ux/" aria-current="page">Search and filters</a></li><li><a href="/skills/fe-typography/">Typography</a></li><li><a href="/skills/fe-ui-craft/">Visual craft</a></li><li><a href="/skills/fe-ui-states/">Interface states</a></li></ul></details></li><li><details><summary><span>Styling</span><span class="side-count">7</span></summary><ul><li><a href="/skills/fe-css-architecture/">CSS architecture and tokens</a></li><li><a href="/skills/fe-css-layout/">CSS layout</a></li><li><a href="/skills/fe-css-modern/">Modern CSS features</a></li><li><a href="/skills/fe-icons/">Icons</a></li><li><a href="/skills/fe-motion/">Motion and animation</a></li><li><a href="/skills/fe-sass/">Sass (SCSS)</a></li><li><a href="/skills/fe-tailwind/">Tailwind CSS</a></li></ul></details></li><li><details><summary><span>Frameworks</span><span class="side-count">25</span></summary><ul><li><a href="/skills/fe-angular/">Angular components</a></li><li><a href="/skills/fe-angular-aria/">Angular Aria</a></li><li><a href="/skills/fe-ark-ui/">Ark UI</a></li><li><a href="/skills/fe-astro/">Astro sites and islands</a></li><li><a href="/skills/fe-bits-ui/">Bits UI</a></li><li><a href="/skills/fe-component-libraries/">Component libraries</a></li><li><a href="/skills/fe-data-fetching/">Data fetching</a></li><li><a href="/skills/fe-headless-ui/">Headless UI</a></li><li><a href="/skills/fe-kobalte/">Kobalte</a></li><li><a href="/skills/fe-nextjs/">Next.js App Router</a></li><li><a href="/skills/fe-nuxt/">Nuxt apps</a></li><li><a href="/skills/fe-primevue/">PrimeVue</a></li><li><a href="/skills/fe-qwik/">Qwik components</a></li><li><a href="/skills/fe-react/">React components</a></li><li><a href="/skills/fe-react-aria/">React Aria Components</a></li><li><a href="/skills/fe-react-native/">React Native</a></li><li><a href="/skills/fe-reka-ui/">Reka UI</a></li><li><a href="/skills/fe-shadcn/">shadcn/ui</a></li><li><a href="/skills/fe-solid/">Solid components</a></li><li><a href="/skills/fe-state/">State and stores</a></li><li><a href="/skills/fe-svelte/">Svelte components</a></li><li><a href="/skills/fe-sveltekit/">SvelteKit apps</a></li><li><a href="/skills/fe-vue/">Vue components</a></li><li><a href="/skills/fe-vuetify/">Vuetify</a></li><li><a href="/skills/fe-web-components/">Web components and Lit</a></li></ul></details></li><li><details><summary><span>Accessibility</span><span class="side-count">13</span></summary><ul><li><a href="/skills/fe-a11y-aria/">ARIA, names and live regions</a></li><li><a href="/skills/fe-a11y-carousel-toast/">Carousels and toasts</a></li><li><a href="/skills/fe-a11y-combobox/">Combobox, listbox and custom select</a></li><li><a href="/skills/fe-a11y-core/">Accessibility, WCAG 2.2 map</a></li><li><a href="/skills/fe-a11y-dialog/">Dialogs and modals</a></li><li><a href="/skills/fe-a11y-forms/">Accessible forms</a></li><li><a href="/skills/fe-a11y-keyboard/">Keyboard access and focus</a></li><li><a href="/skills/fe-a11y-media/">Media, motion and flashing</a></li><li><a href="/skills/fe-a11y-menus/">Navigation, disclosures and menus</a></li><li><a href="/skills/fe-a11y-tables/">Data tables</a></li><li><a href="/skills/fe-a11y-tabs-accordion/">Tabs and accordions</a></li><li><a href="/skills/fe-a11y-testing/">Accessibility testing</a></li><li><a href="/skills/fe-a11y-visual/">Contrast, colour, size and reflow</a></li></ul></details></li><li><details><summary><span>Performance</span><span class="side-count">7</span></summary><ul><li><a href="/skills/fe-core-web-vitals/">Core Web Vitals</a></li><li><a href="/skills/fe-fonts/">Web fonts</a></li><li><a href="/skills/fe-images/">Images and media delivery</a></li><li><a href="/skills/fe-lighthouse/">Lighthouse and PageSpeed</a></li><li><a href="/skills/fe-page-transitions/">Page transitions and prerendering</a></li><li><a href="/skills/fe-perf-budgets/">Performance budgets</a></li><li><a href="/skills/fe-perf-delivery/">JavaScript, CSS and asset delivery</a></li></ul></details></li><li><details><summary><span>Quality</span><span class="side-count">8</span></summary><ul><li><a href="/skills/fe-i18n/">Internationalisation</a></li><li><a href="/skills/fe-pwa/">Installable web apps</a></li><li><a href="/skills/fe-security/">Front-end security</a></li><li><a href="/skills/fe-seo-metadata/">SEO and metadata</a></li><li><a href="/skills/fe-structured-data/">Structured data</a></li><li><a href="/skills/fe-testing/">Front-end testing</a></li><li><a href="/skills/fe-tooling/">Build, lint and format tooling</a></li><li><a href="/skills/fe-visual-testing/">Visual tests</a></li></ul></details></li><li><details><summary><span>Workflow</span><span class="side-count">6</span></summary><ul><li><a href="/skills/fe-audit/">Audit the project</a></li><li><a href="/skills/fe-component/">Build a component</a></li><li><a href="/skills/fe-design-review/">Design review</a></li><li><a href="/skills/fe-fix/">Fix findings</a></li><li><a href="/skills/fe-learn/">Learn the project</a></li><li><a href="/skills/fe-review/">Review a change</a></li></ul></details></li></ul>
+<a class="side-top" href="/skills/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg><span>All skills</span><span class="side-count">87</span></a>
+<ul class="side-chapters"><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#foundations"/></svg><span class="side-label">Foundations</span><span class="side-count">8</span></summary><ul>
+<li><a href="/skills/fe-email-html/">HTML email</a></li><li><a href="/skills/fe-forms/">Native forms and validation</a></li><li><a href="/skills/fe-html/">HTML documents and semantics</a></li><li><a href="/skills/fe-javascript/">JavaScript in the browser</a></li><li><a href="/skills/fe-mobile/">Mobile ergonomics</a></li><li><a href="/skills/fe-popovers/">Popovers and overlays</a></li><li><a href="/skills/fe-responsive/">Responsive design</a></li><li><a href="/skills/fe-typescript/">TypeScript</a></li>
+</ul></details></li><li><details open><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#design"/></svg><span class="side-label">Design and UX</span><span class="side-count">13</span></summary><ul>
+<li><a href="/skills/fe-charts/">Charts</a></li><li><a href="/skills/fe-color-system/">Colour system</a></li><li><a href="/skills/fe-dashboards/">Dashboards</a></li><li><a href="/skills/fe-data-tables/">Data tables</a></li><li><a href="/skills/fe-design-tokens/">Design tokens</a></li><li><a href="/skills/fe-form-ux/">Form design</a></li><li><a href="/skills/fe-microcopy/">Interface text</a></li><li><a href="/skills/fe-navigation/">Navigation</a></li><li><a href="/skills/fe-onboarding/">First run and onboarding</a></li><li><a href="/skills/fe-search-ux/" aria-current="page">Search and filters</a></li><li><a href="/skills/fe-typography/">Typography</a></li><li><a href="/skills/fe-ui-craft/">Visual craft</a></li><li><a href="/skills/fe-ui-states/">Interface states</a></li>
+</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#styling"/></svg><span class="side-label">Styling</span><span class="side-count">7</span></summary><ul>
+<li><a href="/skills/fe-css-architecture/">CSS architecture and tokens</a></li><li><a href="/skills/fe-css-layout/">CSS layout</a></li><li><a href="/skills/fe-css-modern/">Modern CSS features</a></li><li><a href="/skills/fe-icons/">Icons</a></li><li><a href="/skills/fe-motion/">Motion and animation</a></li><li><a href="/skills/fe-sass/">Sass (SCSS)</a></li><li><a href="/skills/fe-tailwind/">Tailwind CSS</a></li>
+</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#framework"/></svg><span class="side-label">Frameworks</span><span class="side-count">25</span></summary><ul>
+<li><a href="/skills/fe-angular/">Angular components</a></li><li><a href="/skills/fe-angular-aria/">Angular Aria</a></li><li><a href="/skills/fe-ark-ui/">Ark UI</a></li><li><a href="/skills/fe-astro/">Astro sites and islands</a></li><li><a href="/skills/fe-bits-ui/">Bits UI</a></li><li><a href="/skills/fe-component-libraries/">Component libraries</a></li><li><a href="/skills/fe-data-fetching/">Data fetching</a></li><li><a href="/skills/fe-headless-ui/">Headless UI</a></li><li><a href="/skills/fe-kobalte/">Kobalte</a></li><li><a href="/skills/fe-nextjs/">Next.js App Router</a></li><li><a href="/skills/fe-nuxt/">Nuxt apps</a></li><li><a href="/skills/fe-primevue/">PrimeVue</a></li><li><a href="/skills/fe-qwik/">Qwik components</a></li><li><a href="/skills/fe-react/">React components</a></li><li><a href="/skills/fe-react-aria/">React Aria Components</a></li><li><a href="/skills/fe-react-native/">React Native</a></li><li><a href="/skills/fe-reka-ui/">Reka UI</a></li><li><a href="/skills/fe-shadcn/">shadcn/ui</a></li><li><a href="/skills/fe-solid/">Solid components</a></li><li><a href="/skills/fe-state/">State and stores</a></li><li><a href="/skills/fe-svelte/">Svelte components</a></li><li><a href="/skills/fe-sveltekit/">SvelteKit apps</a></li><li><a href="/skills/fe-vue/">Vue components</a></li><li><a href="/skills/fe-vuetify/">Vuetify</a></li><li><a href="/skills/fe-web-components/">Web components and Lit</a></li>
+</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#a11y"/></svg><span class="side-label">Accessibility</span><span class="side-count">13</span></summary><ul>
+<li><a href="/skills/fe-a11y-aria/">ARIA, names and live regions</a></li><li><a href="/skills/fe-a11y-carousel-toast/">Carousels and toasts</a></li><li><a href="/skills/fe-a11y-combobox/">Combobox, listbox and custom select</a></li><li><a href="/skills/fe-a11y-core/">Accessibility, WCAG 2.2 map</a></li><li><a href="/skills/fe-a11y-dialog/">Dialogs and modals</a></li><li><a href="/skills/fe-a11y-forms/">Accessible forms</a></li><li><a href="/skills/fe-a11y-keyboard/">Keyboard access and focus</a></li><li><a href="/skills/fe-a11y-media/">Media, motion and flashing</a></li><li><a href="/skills/fe-a11y-menus/">Navigation, disclosures and menus</a></li><li><a href="/skills/fe-a11y-tables/">Data tables</a></li><li><a href="/skills/fe-a11y-tabs-accordion/">Tabs and accordions</a></li><li><a href="/skills/fe-a11y-testing/">Accessibility testing</a></li><li><a href="/skills/fe-a11y-visual/">Contrast, colour, size and reflow</a></li>
+</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#perf"/></svg><span class="side-label">Performance</span><span class="side-count">7</span></summary><ul>
+<li><a href="/skills/fe-core-web-vitals/">Core Web Vitals</a></li><li><a href="/skills/fe-fonts/">Web fonts</a></li><li><a href="/skills/fe-images/">Images and media delivery</a></li><li><a href="/skills/fe-lighthouse/">Lighthouse and PageSpeed</a></li><li><a href="/skills/fe-page-transitions/">Page transitions and prerendering</a></li><li><a href="/skills/fe-perf-budgets/">Performance budgets</a></li><li><a href="/skills/fe-perf-delivery/">JavaScript, CSS and asset delivery</a></li>
+</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#quality"/></svg><span class="side-label">Quality</span><span class="side-count">8</span></summary><ul>
+<li><a href="/skills/fe-i18n/">Internationalisation</a></li><li><a href="/skills/fe-pwa/">Installable web apps</a></li><li><a href="/skills/fe-security/">Front-end security</a></li><li><a href="/skills/fe-seo-metadata/">SEO and metadata</a></li><li><a href="/skills/fe-structured-data/">Structured data</a></li><li><a href="/skills/fe-testing/">Front-end testing</a></li><li><a href="/skills/fe-tooling/">Build, lint and format tooling</a></li><li><a href="/skills/fe-visual-testing/">Visual tests</a></li>
+</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#workflow"/></svg><span class="side-label">Workflow</span><span class="side-count">6</span></summary><ul>
+<li><a href="/skills/fe-audit/">Audit the project</a></li><li><a href="/skills/fe-component/">Build a component</a></li><li><a href="/skills/fe-design-review/">Design review</a></li><li><a href="/skills/fe-fix/">Fix findings</a></li><li><a href="/skills/fe-learn/">Learn the project</a></li><li><a href="/skills/fe-review/">Review a change</a></li>
+</ul></details></li></ul>
 </nav>
 <main id="main" tabindex="-1" class="docs-main">
 <div class="page-head">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skills/">Skills</a></li><li><span aria-current="page">Search and filters</span></li></ol></nav>
+<p class="eyebrow eyebrow-docs"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#design"/></svg>Design and UX</p>
 <h1>Search and filters</h1>
 <p class="lead">Designs and builds search that finds things - the search field, suggestions while typing, result lists, sorting, filters with counts, active filter chips, and helpful pages when nothing matches. Use when adding a search box, autocomplete, a command palette, a results page, faceted filters or sorting, or when people say they cannot find something that exists.</p>
-<p class="chips"><span class="tag"><code>fe-search-ux</code></span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#framework"/></svg>every web project</span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>3 rules</span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#perf"/></svg>70 tokens always loaded, 714 tokens when used, 2969 tokens in references on demand.</span></p>
+<p class="chips"><span class="tag"><code>fe-search-ux</code></span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#framework"/></svg>every web project</span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>3 rules</span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#perf"/></svg>70 tokens always loaded, 714 tokens when used, 1905 tokens in references on demand.</span></p>
 </div>
-<section class="worked" aria-labelledby="example"><h2 id="example">A worked example: a search that finds nothing, politely</h2>
+<section class="worked" aria-labelledby="example"><h2 id="example"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#html"/></svg>A worked example: a search that finds nothing, politely</h2>
 <p>One task twice: the usual answer first, then a good one. The audit ran on both versions, and a test keeps this text true.</p>
-<div class="spec-pair">
-<figure class="spec spec-bad"><figcaption class="spec-name">The usual answer <span>audit: 2 findings</span></figcaption><div class="spec-frame"><iframe data-specimen src="/specimens/fe-search-ux-bad.html" title="The usual answer: Show the results of a search in the shop." height="339" loading="lazy"></iframe></div></figure>
-<figure class="spec spec-good"><figcaption class="spec-name">With the skill <span>audit: nothing found</span></figcaption><div class="spec-frame"><iframe data-specimen src="/specimens/fe-search-ux-good.html" title="With the skill: Show the results of a search in the shop." height="448" loading="lazy"></iframe></div></figure>
-</div>
-<details class="spec-code"><summary>Code of both versions, and why</summary><div lang="en"><p>The task: &quot;Show the results of a search in the shop.&quot;</p>
+<div lang="en"><p>The task: &quot;Show the results of a search in the shop.&quot;</p>
 <h3 class="is-bad">Bad</h3>
-<pre data-lang="html" tabindex="0"><code class="language-html">&lt;style&gt;
-  .search { padding: 32px; background: #ffffff; font-family: Inter, system-ui, sans-serif; text-align: center; }
-  .search input { width: 80%; padding: 16px 24px; border: 0; border-radius: 999px; background: #f3f4f6; }
-  .search i { display: block; margin: 32px 0 8px; font-size: 48px; font-style: normal; }
-  .search p { color: #9ca3af; }
-&lt;/style&gt;
-&lt;div class=&quot;search&quot;&gt;
-  &lt;input placeholder=&quot;Search...&quot;&gt;
-  &lt;i&gt;🔍&lt;/i&gt;
-  &lt;h3&gt;No results found&lt;/h3&gt;
-  &lt;p&gt;Please try again later.&lt;/p&gt;
-&lt;/div&gt;</code></pre>
-<p>The audit reports <code>a11y/input-label</code>, <a href="/rules/css/rem-units/"><code>css/rem-units</code></a>. A person or the agent checks <a href="/rules/ux/no-results/"><code>ux/no-results</code></a>, <a href="/rules/ux/filters-visible/"><code>ux/filters-visible</code></a>, <a href="/rules/ux/search-suggestions/"><code>ux/search-suggestions</code></a>.</p>
+<pre data-lang="jsx" tabindex="0"><code class="language-jsx">export const Results = ({ found }) =&gt; (
+  &lt;&gt;
+    &lt;input placeholder=&quot;Search...&quot; /&gt;
+    {found.length === 0 ? &lt;p&gt;No results&lt;/p&gt; : found.map((p) =&gt; &lt;a key={p.id} href={p.url}&gt;{p.name}&lt;/a&gt;)}
+  &lt;/&gt;
+)</code></pre>
+<p>The audit reports <code>a11y/input-label</code>. A person or the agent checks <a href="/rules/ux/no-results/"><code>ux/no-results</code></a>, <a href="/rules/ux/filters-visible/"><code>ux/filters-visible</code></a>, <a href="/rules/ux/search-suggestions/"><code>ux/search-suggestions</code></a>.</p>
 <h3 class="is-good">Good</h3>
-<pre data-lang="html" tabindex="0"><code class="language-html">&lt;style&gt;
-  .find { --ink: #1f2024; --quiet: #5d606b; --line: #dadce2; --act: #3b3f8f; max-width: 46rem; padding: 1.5rem; background: #ffffff; color: var(--ink); font: 1rem/1.45 &quot;Hanken Grotesk&quot;, system-ui, sans-serif; }
-  .find form { display: flex; gap: 0.5rem; }
-  .find input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid #7d808c; border-radius: 0.25rem; font: inherit; }
-  .find form button { padding: 0 1.25rem; border: 0; border-radius: 0.25rem; background: var(--act); color: #ffffff; font: inherit; font-weight: 700; }
-  .find h3 { margin: 1.75rem 0 0.75rem; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; }
-  .only { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
-  .only a { color: var(--act); font-weight: 600; }
-  .only button { min-height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 0.25rem; background: #f3f4f7; color: inherit; font: inherit; }
-  .only button::after { content: &quot; ×&quot;; color: var(--quiet); }
-  .find h4 { margin: 1.75rem 0 0; font-size: 1.0625rem; }
-  .near { margin: 0; padding: 0; list-style: none; }
-  .near li { border-bottom: 1px solid var(--line); }
-  .near a { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 0.875rem 0; color: inherit; text-decoration: none; }
-  .near a:hover b { text-decoration: underline; }
-  .near svg { width: 100%; height: auto; }
-  .near small { display: block; color: var(--quiet); font-size: 0.9375rem; }
-&lt;/style&gt;
-&lt;search class=&quot;find&quot;&gt;
-  &lt;form action=&quot;/search&quot;&gt;&lt;input type=&quot;search&quot; name=&quot;q&quot; aria-label=&quot;Search the shop&quot; value=&quot;lozko 140&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;&lt;/form&gt;
-  &lt;h3 role=&quot;status&quot;&gt;No bed 140 cm wide in oak&lt;/h3&gt;
-  &lt;p class=&quot;only&quot;&gt;You see only &lt;button type=&quot;button&quot; aria-label=&quot;Remove the filter oak&quot;&gt;oak&lt;/button&gt; &lt;button type=&quot;button&quot; aria-label=&quot;Remove the filter up to 2,000 zł&quot;&gt;up to 2,000 zł&lt;/button&gt; &lt;a href=&quot;/search?q=lozko+140&quot;&gt;Show all 11 beds of this width&lt;/a&gt;&lt;/p&gt;
-  &lt;h4&gt;Close to it&lt;/h4&gt;
-  &lt;ul class=&quot;near&quot;&gt;
-    &lt;li&gt;&lt;a href=&quot;/beds/bor-160&quot;&gt;&lt;svg viewBox=&quot;0 0 80 50&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 4h64v42H8z&quot; fill=&quot;#e3e4f1&quot;/&gt;&lt;path d=&quot;M12 8h26v10H12zm30 0h26v10H42z&quot; fill=&quot;#3b3f8f&quot;/&gt;&lt;/svg&gt;&lt;span&gt;&lt;b&gt;Bór, oak&lt;/b&gt;&lt;small&gt;160 cm, 20 cm wider than you asked&lt;/small&gt;&lt;/span&gt;&lt;span&gt;1,890 zł&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href=&quot;/beds/las-140&quot;&gt;&lt;svg viewBox=&quot;0 0 80 50&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 4h56v42H12z&quot; fill=&quot;#e3e4f1&quot;/&gt;&lt;path d=&quot;M16 8h22v10H16zm26 0h22v10H42z&quot; fill=&quot;#3b3f8f&quot;/&gt;&lt;/svg&gt;&lt;span&gt;&lt;b&gt;Las, ash&lt;/b&gt;&lt;small&gt;140 cm, looks much like oak&lt;/small&gt;&lt;/span&gt;&lt;span&gt;1,640 zł&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/search&gt;</code></pre>
+<pre data-lang="jsx" tabindex="0"><code class="language-jsx">export const Results = ({ query, found, near, filters }) =&gt; (
+  &lt;search&gt;
+    &lt;form action=&quot;/search&quot;&gt;
+      &lt;label htmlFor=&quot;q&quot;&gt;Search the shop&lt;/label&gt;
+      &lt;input id=&quot;q&quot; type=&quot;search&quot; name=&quot;q&quot; defaultValue={query} /&gt;
+      &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;p role=&quot;status&quot;&gt;{found.length} products for &quot;{query}&quot;{filters.length &gt; 0 &amp;&amp; `, only ${filters.join(', ')}`}&lt;/p&gt;
+    {found.length &gt; 0 ? (
+      &lt;ul&gt;{found.map((p) =&gt; &lt;li key={p.id}&gt;&lt;a href={p.url}&gt;{p.name}&lt;/a&gt;&lt;/li&gt;)}&lt;/ul&gt;
+    ) : (
+      &lt;&gt;
+        &lt;p&gt;Try fewer words. Lamps are listed by their shape, not by their number.&lt;/p&gt;
+        {filters.length &gt; 0 &amp;&amp; &lt;a href={`/search?q=${encodeURIComponent(query)}`}&gt;Search without the filters&lt;/a&gt;}
+        &lt;h2&gt;Close to your words&lt;/h2&gt;
+        &lt;ul&gt;{near.map((p) =&gt; &lt;li key={p.id}&gt;&lt;a href={p.url}&gt;{p.name}&lt;/a&gt;&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;/&gt;
+    )}
+  &lt;/search&gt;
+)</code></pre>
 <h3>Why</h3>
-<ul><li>The words stay in the field, so they can be corrected instead of typed again.</li><li>The heading says what was not found. The cause is one line below: two filters, each with a way to remove it.</li><li>An active filter that is not visible looks like a shop with few products.</li><li>Something close is better than nothing, when it says honestly how it differs: wider, or another wood.</li><li>The query is in the address, so the result can be sent to somebody and the back button works.</li></ul>
+<ul><li>The words stay in the field, so they can be corrected instead of typed again.</li><li>An empty result says what was searched and gives three ways on: other words, without filters, something close.</li><li>An active filter that is not visible looks like a shop with few products.</li><li>The query is in the address, so the result can be sent to somebody and the back button works.</li></ul>
 <h3>Checklist</h3>
-<ul><li><code>npx github:dawidolko/frontend-skills audit --changed</code> reports no <code>a11y/input-label</code>.</li><li>Search with a typing mistake, in small letters and without Polish signs: &quot;lozko&quot; finds &quot;łóżko&quot;.</li><li>Go to a product and back: the results and the place in them are the same.</li><li>The number of results is announced without moving the focus.</li></ul></div></details></section>
+<ul><li><code>npx github:dawidolko/frontend-skills audit --changed</code> reports no <code>a11y/input-label</code>.</li><li>Search with a typing mistake, in small letters and without Polish signs: &quot;lozko&quot; finds &quot;łóżko&quot;.</li><li>Go to a product and back: the results and the place in them are the same.</li><li>The number of results is announced without moving the focus.</li></ul></div></section>
 <section class="install" data-install aria-labelledby="install">
-<h2 id="install">Install</h2>
+<h2 id="install"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg>Install</h2>
 <p><code>init</code> installs this skill when the project uses every web project. Pick your agent to see where its files land.</p>
 <div class="install-controls">
 <fieldset class="seg" data-runners hidden><legend>Run with</legend><div class="seg-options"><label class="seg-opt"><input type="radio" name="runner-ins-1" value="npx" data-template="npx github:dawidolko/frontend-skills {args}" checked><span>npx</span></label><label class="seg-opt"><input type="radio" name="runner-ins-1" value="pnpm" data-template="pnpm dlx github:dawidolko/frontend-skills {args}"><span>pnpm dlx</span></label><label class="seg-opt"><input type="radio" name="runner-ins-1" value="yarn" data-template="yarn dlx -p github:dawidolko/frontend-skills frontend-skills {args}"><span>yarn dlx</span></label><label class="seg-opt"><input type="radio" name="runner-ins-1" value="bun" data-template="bunx github:dawidolko/frontend-skills {args}"><span>bunx</span></label></div></fieldset>
@@ -154,7 +153,7 @@
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.claude/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.claude/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 paths:
   - &quot;**/*.html&quot;
   - &quot;**/*.jsx&quot;
@@ -191,7 +190,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-search-ux/SKILL.m
 <p class="note">OpenAI Codex has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -209,7 +208,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-search-ux/SKILL.m
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.cursor/rules/fe-search-ux.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.cursor/rules/fe-search-ux.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: Designs and builds search that finds things - the search field, suggestions while typing, result lists, sorting, filters with counts, active filter chips, and helpful pages when nothing matches. Use when adding a search box, autocomplete, a command palette, a results page, faceted filters or sorting, or when people say they cannot find something that exists.
 globs: **/*.html, **/*.jsx, **/*.tsx, **/*.vue, **/*.svelte, **/*.astro
 alwaysApply: false
@@ -240,7 +239,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-search-ux/SKILL.m
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.github/instructions/fe-search-ux.instructions.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.github/instructions/fe-search-ux.instructions.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 applyTo: &quot;**/*.html,**/*.jsx,**/*.tsx,**/*.vue,**/*.svelte,**/*.astro&quot;
 description: &quot;Designs and builds search that finds things - the search field, suggestions while typing, result lists, sorting, filters with counts, active filter chips, and helpful pages when nothing matches. Use when adding a search box, autocomplete, a command palette, a results page, faceted filters or sorting, or when people say they cannot find something that exists.&quot;
 ---
@@ -270,7 +269,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-search-ux/SKILL.m
 <p class="note">Gemini CLI has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>GEMINI.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>GEMINI.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -288,7 +287,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-search-ux/SKILL.m
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.agents/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.agents/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 trigger: glob
 globs: &quot;**/*.html, **/*.jsx, **/*.tsx, **/*.vue, **/*.svelte, **/*.astro&quot;
 description: &quot;Designs and builds search that finds things - the search field, suggestions while typing, result lists, sorting, filters with counts, active filter chips, and helpful pages when nothing matches. Use when adding a search box, autocomplete, a command palette, a results page, faceted filters or sorting, or when people say they cannot find something that exists.&quot;
@@ -319,7 +318,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-search-ux/SKILL.m
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.devin/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.devin/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 trigger: glob
 globs: &quot;**/*.html,**/*.jsx,**/*.tsx,**/*.vue,**/*.svelte,**/*.astro&quot;
 ---
@@ -351,7 +350,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-search-ux/SKILL.m
 <p class="note">OpenCode has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -369,7 +368,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-search-ux/SKILL.m
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.clinerules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.clinerules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 paths:
   - &quot;**/*.html&quot;
   - &quot;**/*.jsx&quot;
@@ -406,7 +405,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-search-ux/SKILL.m
 <p class="note">Zed has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>CLAUDE.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>CLAUDE.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -424,7 +423,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-search-ux/SKILL.m
 <p class="note">JetBrains Junie has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -442,7 +441,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-search-ux/SKILL.m
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.kiro/steering/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.kiro/steering/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 inclusion: fileMatch
 fileMatchPattern: [&quot;**/*.html&quot;, &quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;, &quot;**/*.vue&quot;, &quot;**/*.svelte&quot;, &quot;**/*.astro&quot;]
 ---
@@ -474,7 +473,7 @@ Before larger changes, read the full skill: `.kiro/skills/fe-search-ux/SKILL.md`
 <p class="note">Augment has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -492,7 +491,7 @@ Before larger changes, read the full skill: `.kiro/skills/fe-search-ux/SKILL.md`
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.trae/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.trae/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: &quot;Designs and builds search that finds things - the search field, suggestions while typing, result lists, sorting, filters with counts, active filter chips, and helpful pages when nothing matches. Use when adding a search box, autocomplete, a command palette, a results page, faceted filters or sorting, or when people say they cannot find something that exists.&quot;
 globs: **/*.html,**/*.jsx,**/*.tsx,**/*.vue,**/*.svelte,**/*.astro
 alwaysApply: false
@@ -523,7 +522,7 @@ Before larger changes, read the full skill: `.trae/skills/fe-search-ux/SKILL.md`
 
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.continue/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.continue/rules/fe-search-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 name: &quot;Search and filters&quot;
 description: &quot;Designs and builds search that finds things - the search field, suggestions while typing, result lists, sorting, filters with counts, active filter chips, and helpful pages when nothing matches. Use when adding a search box, autocomplete, a command palette, a results page, faceted filters or sorting, or when people say they cannot find something that exists.&quot;
 globs: [&quot;**/*.html&quot;, &quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;, &quot;**/*.vue&quot;, &quot;**/*.svelte&quot;, &quot;**/*.astro&quot;]
@@ -555,7 +554,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-search-u
 <p class="note">Amazon Q Developer has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.amazonq/rules/frontend-skills.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.amazonq/rules/frontend-skills.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -577,7 +576,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-search-u
 <p class="note">Aider has no rule files scoped to file types; it reads the skills and the instruction block.</p>
 <p class="note">Planned by the installer itself for the example React project in the repository.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>CONVENTIONS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>CONVENTIONS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -590,23 +589,23 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-search-u
 </div>
 </div>
 </section>
-<section aria-labelledby="how-to"><h2 id="how-to">How to use it</h2>
+<section aria-labelledby="how-to"><h2 id="how-to"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg>How to use it</h2>
 <p>Once installed, the agent loads the skill by itself when a task matches its description. You can also ask for it in your own words, for example:</p>
 
 <p>And to check and fix the work:</p><ul class="prompts"><li><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>Use the fe-search-ux skill on this file.</span></li><li><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>Run the front-end audit on what I changed and fix everything serious.</span></li><li><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>Explain ux/search-suggestions and fix it here.</span></li></ul>
 </section>
-<section aria-labelledby="rules"><h2 id="rules">Rules it teaches</h2>
-<ul class="rule-cards"><li class="rule-card"><a class="rule-id tile-link" href="/rules/ux/search-suggestions/"><code>ux/search-suggestions</code></a><p>Suggestions complete the query, follow the last keystroke and never take over the Enter key.</p><p class="rule-meta"><span class="sev sev-moderate">moderate</span><span class="tag">manual</span><span class="tag">WCAG 4.1.2</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/rules/ux/no-results/"><code>ux/no-results</code></a><p>A search without results repeats the query, says what to change and offers a way on.</p><p class="rule-meta"><span class="sev sev-moderate">moderate</span><span class="tag">manual</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/rules/ux/filters-visible/"><code>ux/filters-visible</code></a><p>Active filters are visible, removable one by one, and kept in the address.</p><p class="rule-meta"><span class="sev sev-moderate">moderate</span><span class="tag">manual</span></p></li></ul>
+<section aria-labelledby="rules"><h2 id="rules"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>Rules it teaches</h2>
+<ul class="rule-cards"><li class="rule-card lift sev-edge-moderate"><a class="rule-id tile-link" href="/rules/ux/search-suggestions/"><code>ux/search-suggestions</code></a><p>Suggestions complete the query, follow the last keystroke and never take over the Enter key.</p><p class="rule-meta"><span class="sev sev-moderate">moderate</span><span class="tag">manual</span><span class="tag">WCAG 4.1.2</span></p></li><li class="rule-card lift sev-edge-moderate"><a class="rule-id tile-link" href="/rules/ux/no-results/"><code>ux/no-results</code></a><p>A search without results repeats the query, says what to change and offers a way on.</p><p class="rule-meta"><span class="sev sev-moderate">moderate</span><span class="tag">manual</span></p></li><li class="rule-card lift sev-edge-moderate"><a class="rule-id tile-link" href="/rules/ux/filters-visible/"><code>ux/filters-visible</code></a><p>Active filters are visible, removable one by one, and kept in the address.</p><p class="rule-meta"><span class="sev sev-moderate">moderate</span><span class="tag">manual</span></p></li></ul>
 </section>
-<section aria-labelledby="digest"><h2 id="digest">The rule digest</h2><p>This part is copied into each agent's scoped rule file, so it stands on its own:</p><div class="digest" lang="en"><ul><li>Search is a form sent with GET inside <code>&lt;search&gt;</code>, so that Enter works without a script and the result has an address.</li><li>The field has a visible label or a clear accessible name; the query stays in it on the results page.</li><li>Suggestions follow the last keystroke, cancel older requests, and never take over Enter (<a href="/rules/ux/search-suggestions/">ux/search-suggestions</a>).</li><li>Suggestions are a combobox with the keys of the APG (<code>fe-a11y-combobox</code>).</li><li>Announce the number of results in a status element.</li><li>Active filters are visible, removable one by one, and live in the query string (<a href="/rules/ux/filters-visible/">ux/filters-visible</a>).</li><li>Show how many results a filter value has; hide or disable values with none.</li><li>No results: repeat the query, suggest a correction, search without filters, offer a way on (<a href="/rules/ux/no-results/">ux/no-results</a>).</li><li>Forgive accents, capitals, plural forms, word order and typing mistakes.</li></ul></div></section>
-<section aria-labelledby="do"><h2 id="do">Steps the agent follows</h2><div lang="en"><ol><li>Decide what is searched, and by what words people will try. Collect real queries when there are any.</li><li>Build the form and the results page on the server first. Suggestions and filtering without a reload come on top.</li><li>Show in each result why it matches: title, one line of context with the words marked, the kind, a picture when it helps.</li><li>Put filters beside the results on wide screens; on a phone in a sheet whose button says &quot;Show 48 results&quot;.</li><li>Keep the state in the address: <code>?q=tent&amp;size=2&amp;sort=price</code>. Read it on load, write it on change.</li><li>Log queries without results and queries without a click, without personal data, and look at the list every month.</li></ol></div></section>
-<section aria-labelledby="check"><h2 id="check">How the agent checks the work</h2><div lang="en"><ul><li><code>npx github:dawidolko/frontend-skills audit --changed</code> checks combobox markup and names of fields.</li><li>By hand: type fast on a slow connection and watch for an old list; misspell a word; combine two filters until nothing is left; send the address to another browser.</li></ul></div></section>
-<section aria-labelledby="checked"><h2 id="checked">Checked by the audit</h2>
+<section aria-labelledby="digest"><h2 id="digest"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg>The rule digest</h2><p>This part is copied into each agent's scoped rule file, so it stands on its own:</p><div class="digest" lang="en"><ul><li>Search is a form sent with GET inside <code>&lt;search&gt;</code>, so that Enter works without a script and the result has an address.</li><li>The field has a visible label or a clear accessible name; the query stays in it on the results page.</li><li>Suggestions follow the last keystroke, cancel older requests, and never take over Enter (<a href="/rules/ux/search-suggestions/">ux/search-suggestions</a>).</li><li>Suggestions are a combobox with the keys of the APG (<code>fe-a11y-combobox</code>).</li><li>Announce the number of results in a status element.</li><li>Active filters are visible, removable one by one, and live in the query string (<a href="/rules/ux/filters-visible/">ux/filters-visible</a>).</li><li>Show how many results a filter value has; hide or disable values with none.</li><li>No results: repeat the query, suggest a correction, search without filters, offer a way on (<a href="/rules/ux/no-results/">ux/no-results</a>).</li><li>Forgive accents, capitals, plural forms, word order and typing mistakes.</li></ul></div></section>
+<section aria-labelledby="do"><h2 id="do"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#workflow"/></svg>Steps the agent follows</h2><div lang="en"><ol><li>Decide what is searched, and by what words people will try. Collect real queries when there are any.</li><li>Build the form and the results page on the server first. Suggestions and filtering without a reload come on top.</li><li>Show in each result why it matches: title, one line of context with the words marked, the kind, a picture when it helps.</li><li>Put filters beside the results on wide screens; on a phone in a sheet whose button says &quot;Show 48 results&quot;.</li><li>Keep the state in the address: <code>?q=tent&amp;size=2&amp;sort=price</code>. Read it on load, write it on change.</li><li>Log queries without results and queries without a click, without personal data, and look at the list every month.</li></ol></div></section>
+<section aria-labelledby="check"><h2 id="check"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"/></svg>How the agent checks the work</h2><div lang="en"><ul><li><code>npx github:dawidolko/frontend-skills audit --changed</code> checks combobox markup and names of fields.</li><li>By hand: type fast on a slow connection and watch for an old list; misspell a word; combine two filters until nothing is left; send the address to another browser.</li></ul></div></section>
+<section aria-labelledby="checked"><h2 id="checked"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#report"/></svg>Checked by the audit</h2>
 <p>The static checks of these rules run in <code>audit</code>; this is a real session on the example project:</p>
 <figure class="recording"><img src="/media/audit-still.svg" data-still="/media/audit-still.svg" data-moving="/media/audit.svg" width="842" height="304" alt="Terminal recording: audit lists findings by severity with rule ids and file:line, and fails at serious." loading="lazy" decoding="async">
 <figcaption><code>audit</code>: counts by severity, each rule with its first location, the exit code.</figcaption><p class="recording-go" hidden><button type="button" class="button button-ghost button-small" data-play data-stop="Show the result">Play the recording</button></p></figure>
 </section>
-<section aria-labelledby="refs"><h2 id="refs">Reference files</h2><ul class="file-list"><li><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-search-ux/references/example.md"><code>references/example.md</code></a><span class="kind">1657 tokens</span></li><li><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-search-ux/references/search.md"><code>references/search.md</code></a><span class="kind">1312 tokens</span></li></ul></section>
+<section aria-labelledby="refs"><h2 id="refs"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>Reference files</h2><ul class="file-list"><li><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-search-ux/references/example.md"><code>references/example.md</code></a><span class="kind">593 tokens</span></li><li><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-search-ux/references/search.md"><code>references/search.md</code></a><span class="kind">1312 tokens</span></li></ul></section>
 <p class="source-link"><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-search-ux/SKILL.md"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#github"/></svg>SKILL.md on GitHub</a></p>
 </main>
 <aside class="docs-outline"><nav aria-labelledby="outline-title"><h2 id="outline-title">On this page</h2><ol><li><a href="#example">A worked example</a></li><li><a href="#install">Install</a></li><li><a href="#how-to">How to use it</a></li><li><a href="#rules">Rules it teaches</a></li><li><a href="#digest">The rule digest</a></li><li><a href="#do">Steps the agent follows</a></li><li><a href="#check">How the agent checks the work</a></li><li><a href="#checked">Checked by the audit</a></li><li><a href="#refs">Reference files</a></li></ol></nav></aside>
@@ -614,7 +613,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-search-u
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand-col">
-<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 4h14v14H4z" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M10 10h14v14H10z" fill="var(--good)"/></svg><span>Frontend Skills</span></p>
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
 <p>Skills and a rule dictionary for AI coding agents that write front-end code.</p>
 <p>Free and open source under the MIT licence, made by <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
 </div>

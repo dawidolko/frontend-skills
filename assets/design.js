@@ -549,9 +549,8 @@ const PRODUCTS = {
     'property real-estate estate realtor flat ~apartment ~house mortgage-broker developer-homes nieruchomos mieszkani ~dom osiedl deweloper ~rent ~wynaj',
   money:
     'bank finance financial budget invoice accounting insurance invest payment loan tax wallet expense ksiegow finans budzet faktur ubezpiecz podat kredyt wydatk portfel',
-  language: 'language english spanish italian german french polish-course jezyk angielsk hiszpansk niemieck wlosk francusk ~speaking ~conversation',
   course:
-    'course school learn education ~student teacher lesson tutor university ~training-platform quiz kurs szkol nauk edukac uczni ~student nauczyciel lekcj uczelni korepetyc',
+    'course school learn education ~student teacher lesson tutor university ~training-platform quiz language kurs szkol nauk edukac uczni ~student nauczyciel lekcj uczelni korepetyc',
   civic:
     'government council municipal city-hall public-service citizen permit ministry civic register-office urzad gmin miejsk obywatel wniosek ministerstw samorzad',
   cause: 'charity nonprofit non-profit ngo foundation volunteer donation fundrais shelter community fundacj stowarzyszeni wolontari darowizn zbiork schronisk',
@@ -562,10 +561,9 @@ const PRODUCTS = {
   portfolio: 'portfolio ~studio agency architect photographer designer freelancer personal-site artist ~studio agencj architekt fotograf projektant artyst',
   docs: 'documentation docs manual reference handbook knowledge-base wiki guide-for-developers dokumentac podrecznik instrukc baza-wiedzy',
   devtool:
-    '~developer programmer tracing debugg profiler devtool ~api sdk cli terminal deploy monitoring log observability database hosting open-source programist narzedzi-dla-programist baza-danych',
-  trading: 'trading stocks brokerage crypto investor-panel order-book ~trader gield akcji kryptowalut makler notowan',
+    'developer programmer tracing debugg profiler devtool ~api sdk cli terminal deploy monitoring log observability database hosting open-source programist narzedzi-dla-programist baza-danych',
   dashboard:
-    'dashboard analytics ~metric ~report ~statistic insight kpi monitoring-panel pulpit analityk statystyk raport wskaznik ~panel ~sprzedaz ~sales ~kokpit',
+    'dashboard analytics ~metric ~report ~statistic insight kpi monitoring-panel pulpit analityk statystyk raport wskaznik ~panel ~sprzedaz ~sales ~trading ~kokpit',
   admin: 'admin back-office crm erp inventory internal-tool backoffice ~staff ticketing helpdesk hr magazyn-towar zaplecz panel-administ kadr zgloszeni',
   freight:
     'logistics freight shipping transport delivery courier warehouse fleet truck ~tracking spedyc logistyk transport dostaw kurier flot ciezarow przesylk ~dispatch',
@@ -616,13 +614,10 @@ const AUDIENCES = {
   everyone: ['everyone everybody citizens public general-public wszystk mieszkanc', { readable: 1.5, trust: 1 }]
 }
 
-const SELLS = ['sale', 'sell', 'buy', 'new build', 'development', 'developer', 'sprzeda', 'kup', 'zakup', 'dewelop']
-
 const DEFAULT_MOODS = {
   health: ['calm', 'trust'],
   shop: ['friendly', 'fresh'],
   dashboard: ['precise', 'dense'],
-  trading: ['precise', 'dense'],
   docs: ['readable', 'precise'],
   launch: ['fresh', 'bold'],
   stay: ['calm', 'natural'],
@@ -631,7 +626,6 @@ const DEFAULT_MOODS = {
   portfolio: ['bold', 'minimal'],
   restaurant: ['warm', 'cosy'],
   course: ['friendly', 'readable'],
-  language: ['friendly', 'fresh'],
   money: ['trust', 'precise'],
   cause: ['friendly', 'trust'],
   event: ['bold', 'festive'],
@@ -639,7 +633,6 @@ const DEFAULT_MOODS = {
   freight: ['industrial', 'precise'],
   devtool: ['technical', 'precise'],
   property: ['trust', 'premium'],
-  sale: ['trust', 'premium'],
   sport: ['fast', 'bold'],
   media: ['bold', 'editorial']
 }
@@ -732,13 +725,12 @@ function readBrief(text) {
     return [...totals].sort((a, b) => b[1] - a[1]).map(([id]) => id)
   }
   const products = find(PRODUCTS)
+  const product = count(products.filter((p) => !p.against))[0] || 'launch'
   const moodHits = find(MOODS)
   const audience = count(find(AUDIENCES, (v) => v[0]).filter((a) => !a.against))
   const colourHits = find(COLOURS)
   const says = (...list) => spans.some((s) => !s.against && list.some((w) => means(s.word, s.next, { text: w })) && known.add(s.index))
   const refuses = (...list) => spans.some((s) => s.against && list.some((w) => means(s.word, s.next, { text: w })) && known.add(s.index))
-  const first = count(products.filter((p) => !p.against))[0] || 'launch'
-  const product = first === 'property' && says(...SELLS) ? 'sale' : first
   const moods = {}
   const add = (id, n) => {
     moods[id] = (moods[id] || 0) + n
@@ -2003,235 +1995,6 @@ const slug = (text) =>
 
 return Object.assign(e, { esc, attr, css, slug }) })();
 m[8] = (() => { const e = {};
-const { esc } = m[7];
-const LAYOUTS = {
-  health: {
-    rows: ['form', 'cards+table'],
-    cards: 'people',
-    table: 'table',
-    aside: [
-      ['When', 'Tuesday 12 January, 9:40'],
-      ['With', 'Anna Wolska, family doctor'],
-      ['Where', 'Lipowa 6, room 4, ground floor'],
-      ['To pay', '0 zł with insurance']
-    ]
-  },
-  shop: { rows: ['cards', 'form+table'], cards: 'facts', table: 'table' },
-  dashboard: { rows: ['cards+form', 'table'], cards: 'alerts', table: 'table' },
-  trading: { rows: ['table', 'cards+form'], cards: 'alerts', table: 'table' },
-  docs: { rows: ['table', 'cards+form'], cards: 'list', table: 'table' },
-  launch: {
-    rows: ['cards', 'table', 'form'],
-    cards: 'steps',
-    table: 'plans',
-    aside: [
-      ['First rota', 'in about ten minutes'],
-      ['Import', 'from Excel or by hand'],
-      ['Leave', 'whenever you like, with your data']
-    ]
-  },
-  stay: {
-    rows: ['table', 'cards', 'form'],
-    cards: 'facts',
-    table: 'plans',
-    aside: [
-      ['Arrival', 'from 15:00, the key is in the blue box'],
-      ['Train', 'Dynów, 11 km, we can collect you'],
-      ['Dogs', 'yes, no extra cost']
-    ]
-  },
-  editorial: { rows: ['cards', 'table+form'], cards: 'stories', table: 'table' },
-  admin: { rows: ['cards', 'table+form'], cards: 'facts', table: 'table' },
-  portfolio: {
-    rows: ['cards', 'table', 'form'],
-    cards: 'steps',
-    table: 'table',
-    aside: [
-      ['Next free month', 'March 2027'],
-      ['Works', 'in Polish and English'],
-      ['Studio', 'Zielona 8, Rzeszów']
-    ]
-  },
-  restaurant: { rows: ['form+table', 'cards'], cards: 'list', table: 'table' },
-  course: {
-    rows: ['cards', 'table', 'form'],
-    cards: 'cards',
-    table: 'table',
-    aside: [
-      ['One lesson', 'about ten minutes'],
-      ['Price', 'free for one child'],
-      ['You see', 'what was right and what to repeat']
-    ]
-  },
-  language: {
-    rows: ['table', 'cards', 'form'],
-    cards: 'steps',
-    table: 'table',
-    aside: [
-      ['Group', 'up to 6 people'],
-      ['Tuesday and Thursday', '18:30, 45 minutes'],
-      ['First lesson', 'free, without a card']
-    ]
-  },
-  money: { rows: ['cards', 'table+form'], cards: 'goals', table: 'table' },
-  cause: { rows: ['cards', 'table+form'], cards: 'people', table: 'table' },
-  event: { rows: ['table', 'cards+form'], cards: 'list', table: 'plans' },
-  civic: {
-    rows: ['form', 'table', 'cards'],
-    cards: 'list',
-    table: 'table',
-    aside: [
-      ['Your answers', 'are kept for 7 days'],
-      ['Help', '17 000 00 00, until 15:30'],
-      ['In person', 'Rynek 1, room 3']
-    ]
-  },
-  freight: { rows: ['cards+form', 'table'], cards: 'alerts', table: 'table' },
-  devtool: {
-    rows: ['table', 'cards', 'form'],
-    cards: 'facts',
-    table: 'table',
-    aside: [
-      ['Works with', 'Node.js, Python, Go'],
-      ['Licence', 'MIT'],
-      ['Size', '9 MB, one file']
-    ]
-  },
-  property: { rows: ['table+form', 'cards'], cards: 'list', table: 'table' },
-  sale: { rows: ['cards', 'table+form'], cards: 'facts', table: 'table' },
-  sport: { rows: ['cards', 'table+form'], cards: 'facts', table: 'table' },
-  media: {
-    rows: ['table+cards', 'form'],
-    cards: 'list',
-    table: 'table',
-    aside: [
-      ['We take', 'cassettes, reels, MiniDisc'],
-      ['It takes', 'about three weeks'],
-      ['You get', 'the tape and a file']
-    ]
-  }
-}
-
-const number = (text) => Number(text.replace(/[^\d]/g, ''))
-const share = (text) => {
-  const [have, whole] = text.split(' of ')
-  return whole ? Math.round((number(have) / number(whole)) * 100) : 100
-}
-
-const each = (kind, items, one, tag = 'ul') => `<${tag} class="${kind}">
-${items.map((item) => `<li>${one(item.map(esc), item)}</li>`).join('\n')}
-</${tag}>`
-
-const VIEWS = {
-  cards: (items) =>
-    `<div class="cards">
-${items.map(([title, meta, text]) => `<article class="card"><h3>${esc(title)}</h3><p class="card-meta">${esc(meta)}</p><p>${esc(text)}</p></article>`).join('\n')}
-</div>`,
-  people: (items) => each('people', items, ([name, role, text]) => `<h3>${name}</h3><p class="lead-in">${role}</p><p>${text}</p>`),
-  facts: (items) => each('big-facts', items, ([title, meta, text]) => `<h3>${title}</h3><p class="lead-in">${meta}</p><p>${text}</p>`),
-  steps: (items) => each('steps', items, ([when, what, text]) => `<p class="step-when">${when}</p><h3>${what}</h3><p>${text}</p>`, 'ol'),
-  list: (items) => each('rows', items, ([title, meta, text]) => `<h3><a href="#main">${title}</a></h3><p class="lead-in">${meta}</p><p>${text}</p>`),
-  alerts: (items) => each('alerts', items, ([title, meta, text]) => `<h3><a href="#main">${title}</a></h3><p class="lead-in">${meta}</p><p>${text}</p>`),
-  stories: (items) => each('stories', items, ([title, meta, text]) => `<p class="lead-in">${meta}</p><h3><a href="#main">${title}</a></h3><p>${text}</p>`),
-  goals: (items) =>
-    each(
-      'goals',
-      items,
-      ([title, meta, text], raw) =>
-        `<h3>${title}</h3><p class="lead-in">${meta}</p><span class="goal-bar" style="--size:${share(raw[1])}%" aria-hidden="true"></span><p>${text}</p>`
-    )
-}
-
-const plans = (t) => {
-  const price = t.price ?? t.num.at(-1)
-  return `<ul class="plans">
-${t.rows
-  .map(
-    (row) => `<li><h3>${esc(row[0])}</h3><p class="figure">${esc(row[price])}</p><p class="muted">${esc(t.head[price])}</p>
-<dl class="facts">${row.map((v, i) => (i && i !== price && v ? `<div><dt>${esc(t.head[i])}</dt><dd>${esc(v)}</dd></div>` : '')).join('')}</dl></li>`
-  )
-  .join('\n')}
-</ul>`
-}
-
-function sections(scene, product, { table, form }) {
-  const layout = LAYOUTS[product]
-  const parts = {
-    cards: () => VIEWS[layout.cards](scene.cards.items),
-    table: () => (layout.table === 'plans' ? plans(scene.table) : table(scene.table)),
-    form: () => `<p class="form-note">${esc(scene.form.note)}</p>${form(scene.form)}`
-  }
-  const part = (id) =>
-    `<section class="part part-${id}" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${esc(scene[id].title)}</h2>${parts[id]()}</section>`
-  const alone =
-    () => `<section class="ask" id="form" aria-labelledby="form-title"><div class="ask-text"><h2 id="form-title">${esc(scene.form.title)}</h2><p>${esc(scene.form.note)}</p>
-<dl class="facts">${layout.aside.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
-${form(scene.form)}</section>`
-  return layout.rows
-    .map((row) => {
-      const ids = row.split('+')
-      const inside = ids.length === 1 && ids[0] === 'form' ? alone() : ids.map(part).join('\n')
-      return `<div class="row row-${ids.length === 2 ? 'two' : ids[0]}"><div class="wrap">${inside}</div></div>`
-    })
-    .join('\n')
-}
-
-const sectionsCss = (app) => `.row { padding-block: ${app ? '0' : 'var(--space-7)'}; }
-${app ? '' : '.row + .row:not(.row-form) { padding-block-start: 0; }\n.row-form { background: var(--sunken); }\n.row-form + .row.row { padding-block-start: var(--space-7); }'}
-.part h2, .ask h2 { font-size: ${app ? 'var(--text-xl)' : 'var(--text-2xl)'}; margin: 0 0 ${app ? 'var(--space-3)' : 'var(--space-5)'}; }
-.part h3 { font-size: var(--text-lg); line-height: 1.25; margin: 0; }
-.part li p { margin: 0; max-inline-size: 52ch; }
-.part h3 a { color: inherit; text-decoration: none; }
-.part h3 a:hover { text-decoration: underline; }
-.part ul, .part ol { list-style: none; margin: 0; padding: 0; }
-.lead-in { font-weight: var(--weight-bold); }
-.row-two > .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-${app ? '5' : '7'}); align-items: start; }
-.row-two .part-form { background: var(--${app ? 'surface' : 'sunken'}); border-radius: var(--radius); padding: var(--space-5); }
-.row-two .part-form h2 { margin-block-end: var(--space-2); font-size: var(--text-xl); }
-.row-two .part-form:first-child { background: none; padding: 0; }
-.row-two .part-form:first-child h2 { font-size: var(--text-2xl); }
-.part-form form .field:last-of-type, .ask form .field:last-of-type { margin-block-end: var(--space-6); }
-.form-note { margin: 0 0 var(--space-5); }
-.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-5) var(--space-7); align-items: start; }
-.ask h2 { margin-block-end: var(--space-3); }
-.ask-text > p { margin: 0 0 var(--space-5); max-inline-size: 42ch; }
-.ask form { background: var(--surface); border: var(--border) solid var(--line); border-radius: var(--radius); padding: var(--space-6) var(--space-5); }
-.people > li, .rows > li { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-block-start: 1px solid var(--line); }
-.row-cards .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-.row-cards .rows > li { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); align-items: baseline; }
-.big-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-.big-facts > li { display: grid; align-content: start; gap: var(--space-1); }
-.big-facts h3 { font: var(--weight-bold) var(--text-base)/1.3 var(--font-body); letter-spacing: 0; text-transform: none; font-stretch: normal; }
-.big-facts .lead-in { font: var(--weight-heading) var(--text-xl)/1.15 var(--font-heading); letter-spacing: var(--tracking-heading); color: var(--accent-ink); }
-.big-facts li > :last-child { margin-block-start: var(--space-1); }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-.steps > li { position: relative; display: grid; align-content: start; gap: var(--space-1); padding-block-start: var(--space-5); border-block-start: 2px solid var(--ink); }
-.steps > li::before { content: ""; position: absolute; inset: 0 auto auto 0; translate: 0 -55%; inline-size: 0.75rem; block-size: 0.75rem; border-radius: 50%; background: var(--ink); }
-.step-when { font-weight: var(--weight-bold); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-.alerts > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-4); padding-block: var(--space-3); border-block-end: 1px solid var(--line); }
-.alerts > li:first-child { border-block-start: 1px solid var(--line); }
-.part .alerts h3 { font-size: var(--text-base); }
-.alerts .lead-in { color: var(--danger); text-align: end; }
-.alerts li > :last-child { grid-column: 1 / -1; color: var(--muted); }
-.stories { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 var(--space-7); }
-.stories > li { display: grid; align-content: start; gap: var(--space-2); padding-block: var(--space-4); border-block-start: 1px solid var(--ink); }
-.stories > li:first-child { grid-row: span 2; }
-.stories > li:first-child h3 { font-size: var(--text-3xl); line-height: 1.08; }
-.stories .lead-in { color: var(--accent-ink); }
-.goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-.goals > li { display: grid; align-content: start; gap: var(--space-2); }
-.goal-bar { --size: 0%; block-size: 0.75rem; border-radius: var(--control-small); background: linear-gradient(90deg, var(--data-1) var(--size), var(--sunken) 0); }
-.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-5); }
-.plans > li { display: grid; align-content: start; gap: var(--space-1); padding: var(--space-5); background: var(--surface); border: var(--border) solid var(--line); border-radius: var(--radius); }
-.plans h3 { margin-block-end: var(--space-4); }
-.plans .figure { font-variant-numeric: normal; }
-.plans .facts { margin-block-start: var(--space-4); }
-.plans .facts div:last-child { border-block-end: 0; }
-@media (max-width: 860px) { .row-two > .wrap, .ask, .people, .row-cards .people, .big-facts, .steps, .stories, .goals, .row-cards .rows > li { grid-template-columns: minmax(0, 1fr); } .row-cards .rows > li, .row-cards .people { gap: var(--space-1); } .big-facts, .goals { gap: var(--space-5); } .row-two > .wrap { gap: var(--space-7); } }
-@media (max-width: 480px) { .ask form, .row-two .part-form:not(:first-child) { padding: var(--space-4); } }`
-
-return Object.assign(e, { LAYOUTS, sections, sectionsCss }) })();
-m[9] = (() => { const e = {};
 const { attr, esc } = m[7];
 const range = (n) => Array.from({ length: n }, (_, i) => i)
 
@@ -2256,57 +2019,28 @@ ${times.map((t, i) => (t ? `<label><input type="radio" name="slot" value="${d}-$
 </div></fieldset></form>`
 }
 
-const thing = (glaze, body, { inside = '', more = '', behind = '', foot = 62, base = 104 } = {}) =>
-  `<ellipse cx="82" cy="${base}" rx="${foot}" ry="5" fill="url(#ground)"/>${behind}<path d="${body}" fill="${glaze}"/><path d="${body}" fill="url(#turn)"/>${inside}${more}`
-
 const GOODS = {
-  bowl: thing('#7d8f8a', 'M26 50C27 78 44 96 62 100L62 104H98L98 100C116 96 133 78 134 50Z', {
-    inside:
-      '<ellipse cx="80" cy="50" rx="54" ry="11" fill="#dfe5df"/><path d="M26 50a54 11 0 0 1 108 0c-8-5-28-8-54-8s-46 3-54 8Z" fill="#5d6d69" opacity=".55"/>',
-    more: '<path d="M26 50a54 11 0 0 0 108 0" fill="none" stroke="#a4703f" stroke-width="2"/>'
-  }),
-  mug: thing('#34507a', 'M48 34C47 60 48 84 52 102Q80 107 108 102C112 84 113 60 112 34Z', {
-    behind: '<path d="M110 48c26-4 28 38-3 36" fill="none" stroke="#2b4367" stroke-width="8"/>',
-    inside: '<ellipse cx="80" cy="34" rx="32" ry="7" fill="#1f304b"/><ellipse cx="80" cy="36" rx="28" ry="5" fill="#4a2c1a"/>',
-    more: '<path d="M52 102Q80 107 108 102L109 92Q80 97 51 92Z" fill="#c9b393"/>',
-    foot: 50
-  }),
-  vase: thing('#b9c4b1', 'M68 12C70 28 66 36 54 48C38 64 40 92 60 104H100C120 92 122 64 106 48C94 36 90 28 92 12Z', {
-    inside: '<ellipse cx="80" cy="12" rx="12" ry="3" fill="#5f6b5a"/>',
-    more: '<path d="M44 66q36 9 72 0M43 74q37 9 74 0" fill="none" stroke="#7c8a75" stroke-width="1.5"/>',
-    foot: 48
-  }),
-  jug: thing('#e3ded4', 'M58 18L50 22C60 30 60 40 52 52C40 70 44 94 60 104H100C116 94 120 70 108 52C101 41 101 30 104 18Z', {
-    behind: '<path d="M102 28c34-6 36 42 8 48" fill="none" stroke="#cbc4b6" stroke-width="8"/>',
-    inside: '<path d="M50 22q26-10 54-4q-4 6-24 6-18 0-30-2Z" fill="#8d8678"/>',
-    more: '<path d="M52 104h56c4-4 8-10 9-18q-36 8-74 0c1 8 5 14 9 18Z" fill="#5b3a29"/>',
-    foot: 50
-  }),
-  plates: thing('#c3a27a', 'M20 92Q80 110 140 92L112 102Q80 108 48 102Z', {
-    more:
-      [92, 84, 76].map((y, i) => `<ellipse cx="80" cy="${y}" rx="60" ry="9" fill="${['#ab8a62', '#c3a27a', '#dcc3a0'][i]}"/>`).join('') +
-      '<ellipse cx="80" cy="76" rx="40" ry="5.5" fill="#cdb08a"/>',
-    foot: 64
-  }),
-  lamp: thing('#934a34', 'M66 62C64 72 48 76 48 90C48 98 56 104 64 104H96C104 104 112 98 112 90C112 76 96 72 94 62Z', {
-    behind: '<path d="M76 50h8v14h-8Z" fill="#b08d4a"/>',
-    more: '<path d="M58 12h44l22 42H36Z" fill="#efe9dc"/><path d="M58 12h44l22 42H36Z" fill="url(#turn)" opacity=".5"/>',
-    foot: 46
-  })
+  bowl: '<path d="M22 58h76c0 24-15 38-38 38S22 82 22 58Z" fill="var(--data-1)"/><path d="M22 58h76l-3 9H25Z" fill="var(--ink)" opacity=".18"/><path d="M48 96h24v5H48Z" fill="var(--data-1)"/>',
+  stool:
+    '<path d="M24 36h72v10H24Z" fill="var(--data-2)"/><path d="m32 46-8 56h7l9-56Zm56 0 8 56h-7l-9-56Z" fill="var(--data-2)"/><path d="M33 76h54v5H33Z" fill="var(--ink)" opacity=".35"/>',
+  lamp: '<path d="M44 20h32l16 34H28Z" fill="var(--data-3)"/><path d="M57 54h6v42h-6Z" fill="var(--ink)"/><path d="M40 96h40v6H40Z" fill="var(--ink)"/>',
+  jug: '<path d="M44 26h30l-4 16c14 8 18 20 18 32 0 18-11 28-28 28S32 92 32 74c0-13 5-24 16-32Z" fill="var(--data-4)"/><path d="M82 52c18-2 20 26 4 30" fill="none" stroke="var(--data-4)" stroke-width="6"/>',
+  board:
+    '<path d="M46 16h28v22h12v66H34V38h12Z" fill="var(--data-2)"/><circle cx="60" cy="27" r="4" fill="var(--surface)"/><path d="M42 48h36M42 62h36M42 78h36" stroke="var(--ink)" stroke-width="1.5" opacity=".3"/>',
+  vase: '<path d="M50 18h20v14c0 10 18 18 18 40 0 18-10 30-28 30S32 90 32 72c0-22 18-30 18-40Z" fill="var(--data-5)"/><path d="M34 62h52M33 72h54" stroke="var(--surface)" stroke-width="3"/>'
 }
 
 const shelf = () => {
   const goods = [
     ['bowl', 'Bowl, 14 cm', 'Grey glaze, for soup', '59 zł', 'three left'],
-    ['mug', 'Mug, 0.3 l', 'Cobalt, bare clay at the foot', '48 zł', ''],
-    ['vase', 'Vase, 22 cm', 'Seconds: a mark on the rim', '64 zł', '−40%'],
+    ['stool', 'Stool', 'Oak, 46 cm, takes 140 kg', '340 zł', ''],
+    ['lamp', 'Table lamp', 'Linen shade, E27', '280 zł', ''],
     ['jug', 'Jug, 1.2 l', 'Pours without a drip', '96 zł', 'new'],
-    ['plates', 'Plate, 26 cm', 'Oat glaze, stacks without a wobble', '72 zł', ''],
-    ['lamp', 'Table lamp', 'Turned foot, linen shade, E27', '280 zł', '']
+    ['board', 'Bread board', 'Ash, oiled with linseed', '78 zł', ''],
+    ['vase', 'Vase, 22 cm', 'Seconds: a mark on the rim', '64 zł', '−40%']
   ]
-  return `<svg class="shelf-light" aria-hidden="true" focusable="false"><defs><linearGradient id="turn"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".28" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><radialGradient id="ground"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs></svg>
-<ul class="shelf">
-${goods.map(([art, name, about, price, note]) => `<li><a href="#main"><span class="shelf-art"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">${GOODS[art]}</svg>${note ? `<span class="tag tag-spark">${note}</span>` : ''}</span><span class="shelf-line"><strong>${name}</strong><span>${price}</span></span></a><span class="shelf-about">${about}</span></li>`).join('\n')}
+  return `<ul class="shelf">
+${goods.map(([art, name, about, price, note]) => `<li><a href="#main"><span class="shelf-art"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">${GOODS[art]}</svg>${note ? `<span class="tag tag-spark">${note}</span>` : ''}</span><span class="shelf-line"><strong>${name}</strong><span>${price}</span></span></a><span class="shelf-about">${about}</span></li>`).join('\n')}
 </ul>`
 }
 
@@ -2615,65 +2349,6 @@ const episodes = () => {
 <ol class="tracks">${list.map(([t, date, len, note], i) => `<li${i === 0 ? ' aria-current="true"' : ''}><a href="#main"><strong>${t}</strong>${note ? `<span class="muted">${note}</span>` : ''}</a><span class="num">${date}</span><span class="num">${len}</span></li>`).join('')}</ol></div>`
 }
 
-const market = () => {
-  const names = [
-    ['Bieszczady Wood', '84.20', '+1.8%'],
-    ['San Energy', '21.45', '−6.3%'],
-    ['Kolej Galicja', '318.40', '+0.4%'],
-    ['Huta Nowa', '8.02', '0.0%'],
-    ['Solina Water', '56.10', '−0.9%']
-  ]
-  const [low, high] = [81, 86]
-  const y = (v) => Number((220 - ((v - low) / (high - low)) * 220).toFixed(1))
-  let last = 82.4
-  const days = range(36).map((i) => {
-    const open = last
-    const close = Number((open + Math.sin(i * 1.7) * 0.42 + Math.cos(i * 0.6) * 0.16 + 0.05).toFixed(2))
-    last = i === 35 ? 84.2 : close
-    return [open, last, Math.max(open, last) + 0.12 + Math.abs(Math.sin(i * 2.3)) * 0.2, Math.min(open, last) - 0.1 - Math.abs(Math.cos(i * 1.9)) * 0.2]
-  })
-  return `<div class="market"><ul class="watch" aria-label="Names you follow">${names.map(([n, p, c], i) => `<li><a href="#main"${i ? '' : ' aria-current="true"'}><strong>${n}</strong><span class="num">${p}</span><span class="num ${c[0] === '+' ? 'up' : c[0] === '−' ? 'down' : 'muted'}">${c}</span></a></li>`).join('')}</ul>
-<figure><figcaption><strong>Bieszczady Wood</strong> <span class="figure">84.20</span> <span class="up num">+1.49 today</span></figcaption>
-<svg viewBox="0 -6 640 254" role="img" aria-label="Price of Bieszczady Wood today from 9:00 to 14:05, between 81.60 and 85.40 zł, now 84.20. Your order to sell waits at 85.00.">
-${[82, 83, 84, 85].map((v) => `<path d="M0 ${y(v)}H588" stroke="var(--line)"/><text x="598" y="${y(v) + 4}">${v}.00</text>`).join('')}
-${days.map(([o, c, h, l], i) => `<path d="M${i * 16 + 12} ${y(h)}V${y(l)}" stroke="var(--${c >= o ? 'success' : 'danger'})"/><path d="M${i * 16 + 7} ${y(Math.max(o, c))}h10V${Math.max(y(Math.min(o, c)), y(Math.max(o, c)) + 1.5)}h-10Z" fill="var(--${c >= o ? 'paper' : 'danger'})" stroke="var(--${c >= o ? 'success' : 'danger'})" stroke-width="1.5"/>`).join('')}
-<path d="M0 ${y(85)}H588" stroke="var(--spark)" stroke-width="2" stroke-dasharray="6 4"/><text x="4" y="${y(85) - 7}" class="strong">Sell 40 at 85.00</text>
-${['9:00', '10:00', '11:00', '12:00', '13:00', '14:00'].map((t, i) => `<text x="${i * 112 + 4}" y="244">${t}</text>`).join('')}</svg></figure>
-<form class="ticket"><fieldset><legend class="visually-hidden">Kind of order</legend><label><input type="radio" name="side" value="buy"><span>Buy</span></label><label><input type="radio" name="side" value="sell" checked><span>Sell</span></label></fieldset>
-<div class="field"><label for="pieces">Pieces</label><input class="input num" id="pieces" name="pieces" type="number" value="40"></div>
-<div class="field"><label for="at">At least, zł</label><input class="input num" id="at" name="at" type="number" step="0.01" value="85.00"></div>
-<dl><div><dt>You get</dt><dd class="num">3,400.00 zł</dd></div><div><dt>Fee</dt><dd class="num">6.80 zł</dd></div></dl><button type="submit" class="button">Check the order</button></form></div>`
-}
-
-const talk = () => `<form class="talk"><p class="talk-where"><strong>At the bar in Bologna</strong> <span class="muted">sentence 4 of 12</span></p>
-<div class="talk-say" lang="it"><p>Buongiorno! Cosa prende?</p><small lang="en">Good morning! What will you have?</small></div>
-<div class="talk-say talk-you" lang="it"><p>Un caffè, <span class="talk-gap">per favore</span>.</p><small lang="en">A coffee, please.</small></div>
-<fieldset><legend>Which word fits the gap?</legend><div class="talk-words">${['per favore', 'prego', 'scusi']
-  .map((w, i) => `<label lang="it"><input type="radio" name="word" value="${w}"${i ? '' : ' checked'}><span>${w}</span></label>`)
-  .join('')}</div></fieldset>
-<p class="talk-note"><strong>Right.</strong> “Prego” is what the barista says back.</p></form>`
-
-const facade = () => {
-  const flats = [
-    [10, 78, '819,000', 'sold'],
-    [11, 52, '572,000', 'sold'],
-    [12, 64, '694,000', 'free'],
-    [7, 78, '804,000', 'free'],
-    [8, 52, '561,000', 'sold'],
-    [9, 64, '679,000', 'now'],
-    [4, 78, '789,000', 'sold'],
-    [5, 52, '549,000', 'kept'],
-    [6, 64, '664,000', 'free'],
-    [1, 78, '815,000', 'sold'],
-    [2, 52, '538,000', 'free'],
-    [3, 64, '688,000', 'sold']
-  ]
-  const word = { sold: 'sold', kept: 'reserved', free: 'free', now: 'free' }
-  return `<div class="facade"><div class="house" role="group" aria-label="Choose a flat"><span class="roof" aria-hidden="true"></span>
-${flats.map(([n, m, , state]) => `<button type="button" class="flat flat-${state}"${state === 'sold' ? ' disabled' : ''}${state === 'now' ? ' aria-pressed="true"' : ''} aria-label="Flat ${n}, ${m} square metres, ${word[state]}"><b>${n}</b><span>${m} m²</span><small>${word[state]}</small></button>`).join('\n')}</div>
-<dl class="facts"><div><dt>Flat 9</dt><dd>second floor, three rooms, 64 m²</dd></div><div><dt>Outside</dt><dd>balcony 8 m², to the garden</dd></div><div><dt>Price</dt><dd>679,000 zł, 10,609 zł per m²</dd></div></dl></div>`
-}
-
 const FIELDSET = 'fieldset{border:0;margin:0;padding:0;min-inline-size:0}legend{font-weight:600;padding:0;margin-block-end:var(--space-3)}'
 const CODE =
   '.code pre,.trace pre{background:var(--sunken);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-4);margin:0;overflow-x:auto;font-size:var(--text-sm);line-height:1.6}.c-name{color:var(--accent-ink);font-weight:600}.c-text{color:var(--success)}'
@@ -2703,9 +2378,9 @@ const SIGNATURES = {
     css: `.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:var(--space-6) var(--space-5)}
 @media (min-width:70rem){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .shelf a{color:var(--ink);text-decoration:none;display:block}
-.shelf-art{display:grid;place-items:center;position:relative;background:linear-gradient(var(--sunken) 74%,var(--soft) 0);border-radius:var(--radius);aspect-ratio:4/3;overflow:hidden}
-.shelf-art svg{inline-size:78%}
-.shelf-light{position:absolute;inline-size:0;block-size:0}
+.shelf-art{display:grid;place-items:center;position:relative;background:var(--soft);border-radius:var(--radius);aspect-ratio:4/3;overflow:hidden}
+.shelf li:nth-child(3n+2) .shelf-art{background:var(--sunken)}
+.shelf-art svg{inline-size:52%}
 .shelf-art .tag{position:absolute;inset-block-end:var(--space-3);inset-inline-start:var(--space-3)}
 .shelf-line{display:flex;justify-content:space-between;gap:var(--space-3);margin-block-start:var(--space-3)}
 .shelf a:hover strong{text-decoration:underline;text-underline-offset:.2em}
@@ -2729,7 +2404,7 @@ const SIGNATURES = {
   code: {
     html: code(),
     css: `${CODE}
-.code-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+.code-pair{display:grid;gap:var(--space-5)}
 .code .label{margin:0 0 var(--space-2)}`
   },
   roster: {
@@ -2886,7 +2561,7 @@ const SIGNATURES = {
 .trace{display:grid;gap:var(--space-4)}
 .trace table{font-size:var(--text-sm);background:var(--surface)}
 .trace caption{font-family:var(--font-mono)}
-.trace th[scope=row]{font-family:var(--font-mono);font-weight:500;padding-inline-start:calc(var(--space-3) + var(--deep)*1rem);inline-size:9rem;overflow-wrap:anywhere}
+.trace th[scope=row]{font-family:var(--font-mono);font-weight:500;padding-inline-start:calc(var(--space-3) + var(--deep)*1rem);inline-size:9rem}
 .trace td:nth-child(2){position:relative}
 .span{display:block;block-size:.7rem;margin-inline-start:var(--from);inline-size:max(var(--size),3px);background:var(--data-1);border-radius:1px}
 .span-what{display:block;color:var(--muted);font-size:var(--text-xs);margin-inline-start:min(var(--from),55%)}
@@ -2932,78 +2607,13 @@ const SIGNATURES = {
 .tracks a{color:var(--ink);text-decoration:none;display:grid}
 .tracks a:hover strong{text-decoration:underline}
 .tracks .num{text-align:end;font-size:var(--text-sm)}`
-  },
-  market: {
-    html: market(),
-    css: `${FIELDSET}
-.market{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr) minmax(12rem,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
-.market figure{margin:0;padding:var(--space-4);border-inline:1px solid var(--line)}
-.market figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4);margin-block-end:var(--space-4)}
-.market svg{display:block;inline-size:100%;block-size:auto}
-.market text{font-size:.75rem;fill:var(--muted);font-family:var(--font-body)}
-.market .strong{fill:var(--ink);font-weight:700}
-.up{color:var(--success)}.down{color:var(--danger)}
-.watch{list-style:none;margin:0;padding:0}
-.watch a{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:var(--space-3) var(--space-4);border-block-end:1px solid var(--line);color:var(--ink);text-decoration:none}
-.watch strong{grid-column:1/-1}
-.watch a:hover{background:var(--sunken)}
-.watch [aria-current]{background:var(--soft);color:var(--on-soft)}
-.watch [aria-current] .num{color:inherit}
-.ticket{display:grid;align-content:start;gap:var(--space-4);padding:var(--space-4)}
-.ticket .field{margin:0}
-.ticket fieldset{display:grid;grid-template-columns:1fr 1fr}
-.ticket fieldset label{position:relative}
-.ticket fieldset input{position:absolute;opacity:0}
-.ticket fieldset span{display:grid;place-items:center;min-block-size:var(--target);border:1px solid var(--edge);cursor:pointer}
-.ticket input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:var(--weight-bold)}
-.ticket input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
-.ticket dl{display:grid;gap:var(--space-1);margin:0}
-.ticket dl div{display:flex;justify-content:space-between}
-.ticket dd{margin:0;font-weight:var(--weight-bold)}
-@media (max-width:1100px){.market{grid-template-columns:minmax(0,1fr)}.market figure{border-inline:0;border-block-end:1px solid var(--line)}.market text{font-size:1rem}}`
-  },
-  talk: {
-    html: talk(),
-    css: `${FIELDSET}
-.talk{display:grid;gap:var(--space-4);background:var(--surface);color:var(--ink);border:var(--border) solid var(--line);border-radius:var(--radius);padding:var(--space-5)}
-.talk p{margin:0}
-.talk-where{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-4);padding-block-end:var(--space-3);border-block-end:1px solid var(--line)}
-.talk-say{justify-self:start;max-inline-size:85%;padding:var(--space-3) var(--space-4);background:var(--sunken);border-radius:var(--radius)}
-.talk-say p{font-size:var(--text-lg)}
-.talk-say small{font-size:var(--text-sm)}
-.talk-you{justify-self:end;background:var(--soft);color:var(--on-soft)}
-.talk-gap{border-block-end:2px solid;font-weight:var(--weight-bold)}
-.talk-words{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.talk-words label{position:relative}
-.talk-words input{position:absolute;opacity:0}
-.talk-words span{display:grid;place-items:center;min-block-size:var(--target);padding-inline:var(--space-4);border:1px solid var(--edge);border-radius:var(--control);cursor:pointer}
-.talk-words span:hover{background:var(--sunken)}
-.talk-words input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:var(--weight-bold)}
-.talk-words input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
-.talk-note strong{color:var(--success)}`
-  },
-  facade: {
-    html: facade(),
-    css: `.facade{display:grid;gap:var(--space-5)}
-.house{display:grid;grid-template-columns:1.2fr .85fr 1fr;gap:3px;padding:3px;background:var(--ink);border-block-end:6px solid var(--ink)}
-.roof{grid-column:1/-1;block-size:.75rem;margin:-3px -12px 0;background:var(--ink)}
-.flat{display:grid;grid-template-columns:auto 1fr;gap:0 var(--space-3);align-items:baseline;justify-items:start;min-block-size:5.25rem;align-content:center;padding:var(--space-3);border:0;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
-.flat b{font:var(--weight-heading) var(--text-xl)/1 var(--font-heading)}
-.flat small{grid-column:1/-1;font-size:var(--text-sm)}
-.flat-free:hover{background:var(--soft);color:var(--on-soft)}
-.flat-sold{background:var(--sunken);color:var(--muted);cursor:default}
-.flat-kept{background:repeating-linear-gradient(135deg,var(--surface) 0 8px,var(--sunken) 8px 12px)}
-.flat-now{background:var(--accent);color:var(--on-accent)}
-.flat:focus-visible{outline-offset:-6px;outline-color:currentColor}
-@media (max-width:480px){.flat{padding:var(--space-2);grid-template-columns:minmax(0,1fr)}}`
   }
 }
 
 return Object.assign(e, { SIGNATURES }) })();
-m[10] = (() => { const e = {};
+m[9] = (() => { const e = {};
 const { FONTS } = m[5];
-const { sections, sectionsCss } = m[8];
-const { SIGNATURES } = m[9];
+const { SIGNATURES } = m[8];
 const { attr, esc } = m[7];
 function fontsUrl(s) {
   const families = new Map([
@@ -3058,14 +2668,17 @@ ${
 .site-nav a { display: flex; padding-inline: var(--space-3); border-radius: var(--control-small); }
 .site-nav a[aria-current] { background: var(--paper); color: var(--ink); text-decoration: none; }
 .site-head :focus-visible { outline-color: ${shape.nav === 'band' || s.palette.page !== 'dark' ? 'var(--band-focus)' : 'var(--focus)'}; }
-.app main { padding: var(--space-6) var(--gutter) var(--space-7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.app main { padding: var(--space-6) var(--gutter) var(--space-7); display: grid; gap: var(--space-6); }
 .app main .wrap { inline-size: 100%; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.hero { display: grid; gap: var(--space-5); }
 .hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); }
 .hero h1 { font-size: var(--text-3xl); margin: 0 0 var(--space-1); }
 .hero p { margin: 0; }
+.lower { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); gap: var(--space-6); align-items: start; }
+.section h2, .lower h2 { font-size: var(--text-xl); margin: 0 0 var(--space-4); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .foot { grid-column: 1 / -1; }
-@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .site-nav ul { display: flex; flex-wrap: wrap; } .site-head .brand { margin-block-end: var(--space-2); } .site-head { padding-block: var(--space-3); } }`
+@media (max-width: 860px) { .app, .lower { grid-template-columns: minmax(0, 1fr); } .site-nav ul { display: flex; flex-wrap: wrap; } .site-head .brand { margin-block-end: var(--space-2); } .site-head { padding-block: var(--space-3); } }`
     : `${
         shape.nav === 'masthead'
           ? `.site-head .wrap { padding-block: var(--space-5) 0; text-align: center; }
@@ -3081,17 +2694,24 @@ ${shape.motif === 'stripe' ? '.site-head { border-block-end: 8px solid var(--spa
 ${HERO[shape.hero]}
 ${shape.hero === 'split' && shape.card === 'fill' ? BANDED : ''}
 ${center && shape.hero !== 'index' ? '.hero-text { text-align: center; display: grid; justify-items: center; }\n.hero-text .actions { justify-content: center; }' : ''}
-${shape.motif === 'grid' ? '.hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; background-position: center top; }\n.hero-text { background: var(--paper); padding: var(--space-5); margin: calc(var(--space-5) * -1) max(var(--space-5) * -1, var(--gutter) * -1); }' : ''}
+${shape.motif === 'grid' ? '.hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; background-position: center top; }\n.hero-text { background: var(--paper); padding: var(--space-5); margin: calc(var(--space-5) * -1); }' : ''}
 ${shape.motif === 'ticks' ? '.signature { border-block-start: 3px dashed var(--edge); padding-block-start: var(--space-6); }' : ''}
-${shape.motif === 'numbers' ? 'main { counter-reset: part; }\n.part h2, .ask h2 { counter-increment: part; }\n.part h2::before, .ask h2::before { content: counter(part) " "; color: var(--muted); font-weight: 400; }' : ''}`
+.section { padding-block: var(--space-7); }
+.section h2 { font-size: var(--text-3xl); margin: 0 0 var(--space-5); }
+${shape.motif === 'numbers' ? 'main { counter-reset: part; }\n.section h2 { counter-increment: part; }\n.section h2::before { content: counter(part) " "; color: var(--muted); font-weight: 400; }' : ''}
+${shape.hero === 'index' || shape.hero === 'stack' ? `.section > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-6); border-block-start: ${shape.card === 'rule' ? '1px solid var(--ink)' : '1px solid var(--line)'}; padding-block-start: var(--space-5); }\n.section { padding-block: var(--space-6); }\n.section h2 { font-size: var(--text-2xl); }\n@media (max-width: 760px) { .section > .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } }` : ''}
+${CARDS[shape.card]}
+.table-foot { margin-block-start: var(--space-5); }
+.form-wrap { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+.after p { margin: 0 0 var(--space-5); max-inline-size: 42ch; }
+.after h3 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
+.section-form { background: var(--${s.palette.page === 'coloured' ? 'surface' : 'sunken'}); }`
 }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-${sectionsCss(flat)}
 .foot { background: var(--band); color: var(--on-band); padding-block: var(--space-6); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4) var(--space-7); }
 .foot p { margin: 0; }
 .foot .muted { color: var(--band-muted); }
-@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 760px) { .cards, .form-wrap { grid-template-columns: minmax(0, 1fr) !important; } }
 
 .system { padding-block: var(--space-7); border-block-start: 1px solid var(--line); }
 .system h2 { font-size: var(--text-2xl); margin: 0 0 var(--space-4); }
@@ -3148,6 +2768,24 @@ const HERO = {
 .lead { max-inline-size: 58ch; margin-block: var(--space-3) var(--space-4); }`
 }
 
+const CARDS = {
+  outline: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
+  rule: `.cards { display: grid; }
+.card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: var(--space-2) var(--space-6); border-block-start: 1px solid var(--line); padding-block: var(--space-4); }
+.card h3 { margin: 0; grid-row: span 2; }
+.card-meta { margin: 0; }
+@media (max-width: 760px) { .card { grid-template-columns: minmax(0, 1fr); } }`,
+  fill: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
+  lift: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
+  tab: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
+  divided:
+    '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }\n@media (max-width: 760px) { .cards { gap: var(--space-6); } }'
+}
+
+const cards = ({ items }) => `<div class="cards">
+${items.map(([title, meta, text]) => `<article class="card"><h3>${esc(title)}</h3><p class="card-meta">${esc(meta)}</p><p>${esc(text)}</p></article>`).join('\n')}
+</div>`
+
 function table(t) {
   const klass = (i) => (t.num.includes(i) ? ' class="num"' : '')
   const cell = (value, i) => {
@@ -3178,7 +2816,7 @@ function field([id, label, type, autocomplete, hint, value, error]) {
 }
 
 const form = (f) => `<form novalidate>
-${f.fields.map((x) => field(x[6] ? [...x.slice(0, 5), ''] : x)).join('\n')}
+${f.fields.map(field).join('\n')}
 <button type="submit" class="button">${esc(f.submit)}</button>
 </form>`
 
@@ -3201,10 +2839,21 @@ function page(s, app) {
 <div class="hero-more"><p class="lead">${esc(scene.lead)}</p>
 ${actions}</div></div>
 <div class="signature">${SIGNATURES[scene.signature].html}</div></div></section>`
+  const open = `<button type="button" class="button button-quiet" data-open="ask">${esc(scene.dialog.open)}</button>`
   const foot = `<footer class="foot"><div class="wrap"><p class="brand">${esc(s.name)}</p><p class="muted">Sample content. Names, prices and numbers are invented.</p></div></footer>`
-  const main = `<main id="main" tabindex="-1">${hero}
-${sections(scene, s.reading.product, { table, form })}</main>`
-  return app ? `<div class="app">${nav}\n${main}\n${foot}</div>` : `${nav}\n${main}\n${foot}`
+  if (app)
+    return `<div class="app">${nav}
+<main id="main" tabindex="-1">${hero}
+<section class="section" aria-labelledby="cards-title"><h2 id="cards-title">${esc(scene.cards.title)}</h2>${cards(scene.cards)}</section>
+<div class="lower"><section id="table" aria-labelledby="table-title"><h2 id="table-title">${esc(scene.table.title)}</h2>${table(scene.table)}<p class="actions" style="margin-block-start:var(--space-4)">${open}</p></section>
+<section id="form" aria-labelledby="form-title"><h2 id="form-title">${esc(scene.form.title)}</h2><p class="muted">${esc(scene.form.note)}</p>${form(scene.form)}</section></div></main>
+${foot}</div>`
+  return `${nav}
+<main id="main" tabindex="-1">${hero}
+<section class="section" aria-labelledby="cards-title"><div class="wrap"><h2 id="cards-title">${esc(scene.cards.title)}</h2>${cards(scene.cards)}</div></section>
+<section class="section" id="table" aria-labelledby="table-title"><div class="wrap"><h2 id="table-title">${esc(scene.table.title)}</h2><div>${table(scene.table)}<p class="actions table-foot">${open}</p></div></div></section>
+<section class="section section-form" id="form" aria-labelledby="form-title"><div class="wrap"><h2 id="form-title">${esc(scene.form.title)}</h2><div class="form-wrap">${form(scene.form)}<div class="after"><p>${esc(scene.form.note)}</p><h3>And then</h3><p class="notice notice-success">${esc(scene.success)}</p></div></div></div></section></main>
+${foot}`
 }
 
 const SHOWN = [
@@ -3232,10 +2881,9 @@ function system(s) {
 <div><h3 class="small">Nothing yet</h3><div class="empty"><h3>${esc(scene.empty[0])}</h3><p>${esc(scene.empty[1])}</p><a class="button" href="#main">${esc(scene.empty[2])}</a></div></div>
 <div><h3 class="small">An error</h3><div class="notice notice-danger"><h3>${esc(scene.error[0])}</h3><p>${esc(scene.error[1])}</p><p><button type="button" class="button button-quiet">${esc(scene.error[2])}</button></p></div></div>
 <div><h3 class="small">Loading</h3><p class="muted" style="margin-block-start:0">${esc(scene.loading)}</p><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
-<div><h3 class="small">A field with a mistake</h3>${field(['wrong', ...scene.form.fields.find((x) => x[6]).slice(1)])}</div>
 <div><h3 class="small">Done</h3><p class="notice notice-success" style="margin:0">${esc(scene.success)}</p></div>
-<div><h3 class="small">Before something is lost</h3><div class="dialog-shown">${dialog(scene.dialog, 'shown', ' open')}</div><p class="actions" style="margin-block-start:var(--space-4)"><button type="button" class="button button-quiet" data-open="ask">Open it as a window</button></p></div>
-</div></section>
+</div>
+<div class="dialog-shown" style="margin-block-start:var(--space-6)">${dialog(scene.dialog, 'shown', ' open')}</div></section>
 <section aria-labelledby="colour-title"><h2 id="colour-title">Colours: ${esc(s.palette.name)}</h2>
 <ul class="swatches">${SHOWN.map(([back, text]) => {
     const [l, d] = [ratio('light', text, back), ratio('dark', text, back)]
@@ -3260,7 +2908,7 @@ function previewHtml(s, { tokens, components, webFonts = false }) {
   const fonts = fontsUrl(s)
   const start = s.scheme
   return `<!doctype html>
-<html lang="en"${s.reading.scheme ? ` data-theme="${start}"` : ''}>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3289,7 +2937,7 @@ const show = (theme) => {
   for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.themeTo === theme))
 }
 for (const b of buttons) b.addEventListener('click', () => show(b.dataset.themeTo))
-if (!root.dataset.theme && matchMedia('(prefers-color-scheme: ${start === 'dark' ? 'light' : 'dark'})').matches) show('${start === 'dark' ? 'light' : 'dark'}')
+if (matchMedia('(prefers-color-scheme: ${start === 'dark' ? 'light' : 'dark'})').matches) show('${start === 'dark' ? 'light' : 'dark'}')
 document.querySelector('[data-fonts]')?.addEventListener('click', (event) => {
   const link = document.createElement('link')
   link.rel = 'stylesheet'
@@ -3306,7 +2954,7 @@ for (const f of document.querySelectorAll('form:not([method])')) f.addEventListe
 }
 
 return Object.assign(e, { fontsUrl, previewHtml }) })();
-m[11] = (() => { const e = {};
+m[10] = (() => { const e = {};
 const REACT = `/* Components of the design system for React 19. Import "./components.css" once, next to "./tokens.css". */
 import { type ComponentProps, type ReactNode, useEffect, useId, useRef } from 'react'
 
@@ -3473,7 +3121,7 @@ function stackFiles(stack) {
 }
 
 return Object.assign(e, { STACKS, stackFiles }) })();
-m[12] = (() => { const e = {};
+m[11] = (() => { const e = {};
 const c = (id, name, question, use, limit, label, instead, words) => ({ id, name, question, use, limit, label, instead, words })
 
 const CHARTS = [
@@ -3680,7 +3328,7 @@ const CHARTS = [
 ]
 
 return Object.assign(e, { CHARTS }) })();
-m[13] = (() => { const e = {};
+m[12] = (() => { const e = {};
 const PALETTES = [
   {
     id: 'linden',
@@ -4115,7 +3763,7 @@ const PALETTES = [
     id: 'cinder-rose',
     name: 'Cinder rose',
     page: 'tinted',
-    light: ['0.962 0.012 24', '0.25 0.025 10', '0.31 0.05 12', '0.79 0.07 22', '0.5 0.09 200'],
+    light: ['0.9 0.035 24', '0.25 0.025 10', '0.31 0.05 12', '0.79 0.07 22', '0.5 0.09 200'],
     dark: ['0.22 0.01 10', '0.85 0.05 18', '0.3 0.02 12'],
     tags: 'warm handmade elegant calm',
     fits: 'shop portfolio stay health',
@@ -4346,7 +3994,7 @@ const PALETTES = [
 ]
 
 return Object.assign(e, { PALETTES }) })();
-m[14] = (() => { const e = {};
+m[13] = (() => { const e = {};
 const p = (id, name, kind, fits, parts, why, avoid, check, rules) => ({ id, name, kind, fits, parts, why, avoid, check, rules })
 
 const PATTERNS = [
@@ -4867,7 +4515,7 @@ const PATTERNS = [
 ]
 
 return Object.assign(e, { PATTERNS }) })();
-m[15] = (() => { const e = {};
+m[14] = (() => { const e = {};
 const s = (radius, control, border, shadow, density, nav, hero, card, button, label, table, motif, align = 'start') => ({
   radius,
   control,
@@ -5204,7 +4852,7 @@ const STYLES = [
 ]
 
 return Object.assign(e, { STYLES }) })();
-m[16] = (() => { const e = {};
+m[15] = (() => { const e = {};
 const SCENES = {
   health: {
     kind: 'site',
@@ -5282,10 +4930,10 @@ const SCENES = {
       head: ['Thing', 'Maker', 'Quantity', 'Price'],
       rows: [
         ['Bowl, 14 cm, grey', 'Pracownia Ruda', '2', '118 zł'],
-        ['Table lamp', 'Pracownia Ruda', '1', '280 zł'],
+        ['Stool, oak', 'Stolarnia Bór', '1', '340 zł'],
         ['Delivery', '', '', '0 zł']
       ],
-      sum: ['Together, with tax', '', '3', '398 zł'],
+      sum: ['Together, with tax', '', '3', '458 zł'],
       num: [2, 3]
     },
     form: {
@@ -5308,7 +4956,7 @@ const SCENES = {
     empty: ['Your basket is empty', 'Things you add stay here for a week, also without an account.', 'See what arrived today'],
     error: ['The payment was refused', 'Nothing was charged. The basket is kept; try another card or pay by transfer.', 'Choose another way to pay'],
     loading: 'Loading the shelf',
-    success: 'Bowl added. Two things in the basket, 398 zł.'
+    success: 'Bowl added. Two things in the basket, 458 zł.'
   },
   dashboard: {
     kind: 'app',
@@ -5442,7 +5090,6 @@ const SCENES = {
         ['Up to 15 people', '79 zł', '3', '1 year'],
         ['Up to 40 people', '149 zł', '10', 'All of it']
       ],
-      price: 1,
       num: [1, 2]
     },
     form: {
@@ -5909,7 +5556,6 @@ const SCENES = {
         ['One day', 'Talks', '110 zł', '140 zł'],
         ['Student', 'Three days, card at the door', '90 zł', '90 zł']
       ],
-      price: 2,
       num: [2, 3]
     },
     form: {
@@ -6243,178 +5889,21 @@ const SCENES = {
     error: ['The stream stopped', 'The connection is too slow for live radio. Recorded programmes still play.', 'Play the last episode'],
     loading: 'Loading episodes',
     success: 'Downloaded. 28 minutes, 31 MB.'
-  },
-  trading: {
-    kind: 'app',
-    brand: 'Notowania',
-    nav: ['Market', 'Wallet', 'Orders', 'History', 'Alerts', 'Settings'],
-    title: 'Market, Thursday 14 January',
-    lead: 'Open until 17:00. Prices from 14:05:20.',
-    action: 'New order',
-    second: 'Pause all orders',
-    signature: 'market',
-    patterns: ['overview-dashboard', 'kpi-with-reason', 'filter-table', 'check-answers'],
-    charts: ['line', 'number', 'small-multiples', 'table'],
-    cards: {
-      title: 'Worth a look',
-      items: [
-        ['Bieszczady Wood near your limit', '84.20 of 85.00', 'Your order to sell 40 starts at 85.00.'],
-        ['San Energy moved a lot', '−6.3% since 9:00', 'It reported before the market opened.'],
-        ['Margin is getting thin', '18% left', 'Below 15% we stop new orders and write to you.']
-      ]
-    },
-    table: {
-      title: 'Your wallet',
-      head: ['Name', 'Pieces', 'Bought at', 'Now', 'Value', 'Result'],
-      rows: [
-        ['Bieszczady Wood', '40', '71.50', '84.20', '3,368.00 zł', '+508.00 zł'],
-        ['San Energy', '120', '23.10', '21.45', '2,574.00 zł', '−198.00 zł'],
-        ['Kolej Galicja', '15', '310.00', '318.40', '4,776.00 zł', '+126.00 zł'],
-        ['Huta Nowa', '200', '8.02', '8.02', '1,604.00 zł', '0.00 zł']
-      ],
-      sum: ['Together', '', '', '', '12,322.00 zł', '+436.00 zł'],
-      num: [1, 2, 3, 4, 5]
-    },
-    form: {
-      title: 'Tell me at a price',
-      note: 'A message to your phone, no order is placed.',
-      fields: [
-        ['paper', 'Name', 'select', '', '', 'Bieszczady Wood|San Energy|Kolej Galicja|Huta Nowa'],
-        ['price', 'When it reaches', 'number', '', 'Now 84.20 zł', '-3', 'Enter a price above 0'],
-        ['until', 'Until', 'select', '', '', 'End of today|End of January|I switch it off']
-      ],
-      submit: 'Save the alert'
-    },
-    dialog: {
-      open: 'Cancel all orders',
-      title: 'Cancel 3 waiting orders?',
-      text: 'None of them has started. What you already bought stays in the wallet.',
-      yes: 'Cancel 3 orders',
-      no: 'Keep them'
-    },
-    empty: ['No waiting orders', 'An order that waits for its price is shown here until it starts or ends.', 'Write an order'],
-    error: ['The order was not placed', 'The price moved from 84.20 to 84.95 while you were typing. Nothing was bought.', 'Look at the new price'],
-    loading: 'Loading prices',
-    success: 'Order placed: sell 40 Bieszczady Wood at 85.00 zł or more, until Friday.'
-  },
-  language: {
-    kind: 'site',
-    brand: 'Mówię',
-    nav: ['Courses', 'Teachers', 'Prices', 'Sign in'],
-    title: 'Order a coffee in Italian this Friday',
-    lead: 'Small evening groups for adults. You speak from the first lesson, and nobody asks for the past tense.',
-    action: 'Try one lesson',
-    second: 'Find your level',
-    signature: 'talk',
-    patterns: ['lesson', 'course-path', 'live-cover', 'questions'],
-    charts: ['bar', 'share-bar', 'number'],
-    cards: {
-      title: 'How a week goes',
-      items: [
-        ['Tuesday, 18:30', 'You learn one scene', 'At the bar, at the doctor, on the phone. Twelve sentences.'],
-        ['In between', 'Ten minutes a day', 'You answer a recorded voice. The teacher listens and writes back.'],
-        ['Thursday, 18:30', 'You play the scene', 'Without notes, in pairs, until it is easy.']
-      ]
-    },
-    table: {
-      title: 'Groups that start in February',
-      head: ['Language', 'Level', 'When', 'Places', 'A month'],
-      rows: [
-        ['Italian', 'From zero', 'Tue and Thu, 18:30', '3', '260 zł'],
-        ['Spanish', 'A little', 'Mon and Wed, 19:00', '1', '260 zł'],
-        ['English', 'For work calls', 'Tue and Fri, 7:30', '4', '290 zł'],
-        ['Czech', 'From zero', 'Sat, 10:00', '5', '180 zł']
-      ],
-      num: [3, 4]
-    },
-    form: {
-      title: 'Come to one lesson',
-      note: 'Sit in, say three sentences, decide afterwards.',
-      fields: [
-        ['name', 'First name', 'text', 'given-name', '', 'Marek'],
-        ['group', 'Group', 'select', '', '', 'Italian, Tuesday 2 February|Spanish, Monday 1 February|English, Tuesday 2 February'],
-        ['email', 'Email', 'email', 'email', 'We send the address and the way in', 'marek@example', 'Enter the whole address, like name@example.com']
-      ],
-      submit: 'Keep a chair for me'
-    },
-    dialog: {
-      open: 'Leave the group',
-      title: 'Leave the Italian group?',
-      text: 'Your place goes to the next person. Your recordings stay with you for a year.',
-      yes: 'Leave the group',
-      no: 'Stay'
-    },
-    empty: ['No recordings yet', 'After the first lesson you find your twelve sentences here, read by the teacher.', 'Hear an example'],
-    error: ['We did not hear you', 'The microphone is switched off for this page. Nothing was lost.', 'Switch it on'],
-    loading: 'Getting your sentences',
-    success: 'A chair is waiting: Tuesday 2 February, 18:30, Mickiewicza 4, second floor.'
-  },
-  sale: {
-    kind: 'site',
-    brand: 'Ogrodowa 14',
-    nav: ['Flats', 'The house', 'Costs', 'Progress', 'Visit'],
-    title: 'Twelve flats above a garden',
-    lead: 'A small house on a side street, ready in October 2027. Five flats are still free.',
-    action: 'Visit the building',
-    second: 'All plans',
-    signature: 'facade',
-    patterns: ['plan-and-facts', 'place-page', 'slot-picker', 'questions'],
-    charts: ['share-bar', 'map-points', 'table'],
-    cards: {
-      title: 'Ten minutes on foot',
-      items: [
-        ['Primary school no. 8', '6 min', 'Through the park, one crossing with lights.'],
-        ['Tram 4 and 9', '4 min', 'Every eight minutes, to the station in eleven.'],
-        ['Shop and pharmacy', '2 min', 'On the corner, open until 22:00.']
-      ]
-    },
-    table: {
-      title: 'The whole cost of flat 9',
-      head: ['For', 'Sum', 'When'],
-      rows: [
-        ['Flat, 64 m²', '679,000 zł', 'In five parts, as the house grows'],
-        ['Place in the garage', '42,000 zł', 'With the keys'],
-        ['Notary and court', '6,200 zł', 'On the day of the deed']
-      ],
-      sum: ['Together', '727,200 zł', 'Kitchen and floors are yours to choose'],
-      num: [1]
-    },
-    form: {
-      title: 'Come up with us',
-      note: 'Boots and a helmet are waiting. About 40 minutes.',
-      fields: [
-        ['name', 'Your name', 'text', 'name', '', 'Karolina'],
-        ['phone', 'Phone', 'tel', 'tel', 'Only if the weather changes the plan', '512', 'Enter a phone number with 9 digits'],
-        ['when', 'When?', 'select', '', '', 'Sat 16 Jan, 10:00|Sat 16 Jan, 11:30|Wed 20 Jan, 15:00']
-      ],
-      submit: 'Book the visit'
-    },
-    dialog: {
-      open: 'Give up the reservation',
-      title: 'Give up flat 9?',
-      text: 'It is free for others at once. We return the 2,000 zł within three days.',
-      yes: 'Give it up',
-      no: 'Keep the reservation'
-    },
-    empty: ['No flats above 80 m²', 'The largest has 78 m². Two next to each other can be joined until March.', 'Ask about joining'],
-    error: ['The flat was not reserved', 'Somebody reserved flat 9 a minute ago. Flat 12 has the same plan, one floor up.', 'See flat 12'],
-    loading: 'Loading plans',
-    success: 'Visit booked: Saturday 16 January, 10:00, gate from Ogrodowa.'
   }
 }
 
 return Object.assign(e, { SCENES }) })();
-m[17] = (() => { const e = {};
+m[16] = (() => { const e = {};
 const { parseColour, toHex } = m[0];
 const { readBrief, weigh } = m[3];
-const { CHARTS } = m[12];
+const { CHARTS } = m[11];
 const { COPY } = m[4];
-const { PALETTES } = m[13];
-const { PATTERNS } = m[14];
-const { STYLES } = m[15];
+const { PALETTES } = m[12];
+const { PATTERNS } = m[13];
+const { STYLES } = m[14];
 const { FALLBACK, FONTS, PAIRINGS } = m[5];
 const { hueWord, measure, paletteFromBrand, resolvePalette, supports } = m[1];
-const { SCENES } = m[16];
+const { SCENES } = m[15];
 const { css } = m[7];
 const LIBRARY = { palette: PALETTES, type: PAIRINGS, style: STYLES, pattern: PATTERNS, chart: CHARTS, copy: COPY }
 
@@ -6422,7 +5911,6 @@ const PRODUCT_NAMES = {
   health: 'a clinic or a practice',
   shop: 'a shop',
   dashboard: 'a dashboard',
-  trading: 'trading',
   docs: 'documentation',
   launch: 'a product page',
   stay: 'a place to stay',
@@ -6431,7 +5919,6 @@ const PRODUCT_NAMES = {
   portfolio: 'a portfolio',
   restaurant: 'a restaurant',
   course: 'a course',
-  language: 'a language course',
   money: 'money and accounts',
   cause: 'a charity',
   event: 'an event',
@@ -6439,7 +5926,6 @@ const PRODUCT_NAMES = {
   freight: 'transport',
   devtool: 'a developer tool',
   property: 'property',
-  sale: 'homes for sale',
   sport: 'sport',
   media: 'audio and film'
 }
@@ -6449,11 +5935,7 @@ const jitter = (text) => {
   for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619)
   return ((h >>> 0) % 1000) / 1000
 }
-const KIN = { trading: 'dashboard', language: 'course', sale: 'property' }
-const LOUD = ['loud', 'bold', 'playful', 'festive', 'young', 'retro']
 const has = (list, word) => list.split(' ').includes(word)
-
-const suits = (fits, product) => has(fits, product) || has(fits, KIN[product])
 
 const coloursOf = (p) => {
   const [paper, , accent, band, spark] = p.light
@@ -6465,7 +5947,7 @@ function scoreStyle(s, r) {
   return {
     score:
       score +
-      (suits(s.fits, r.product) ? 3 : 0) +
+      (has(s.fits, r.product) ? 3 : 0) +
       (r.scheme === 'dark' && has(s.pages, 'dark') ? 1.5 : 0) +
       (r.density === 'compact' ? (1 - s.shape.density) * 8 : 0),
     matched
@@ -6476,10 +5958,9 @@ function scorePalette(p, r, style) {
   if (p.onRequest && !r.colours.includes(p.onRequest)) return null
   const { score, matched } = weigh(p.tags, r)
   const { strong, weak } = coloursOf(p)
-  let total = score + (suits(p.fits, r.product) ? 2.5 : 0) + (has(style.pages, p.page) ? 1.5 : -1)
+  let total = score + (has(p.fits, r.product) ? 2.5 : 0) + (has(style.pages, p.page) ? 1.5 : -1)
   if (r.scheme === 'dark') total += p.page === 'dark' ? 5 : -2
   if (r.scheme !== 'dark' && p.page === 'dark' && !has(style.pages, 'dark')) total -= 3
-  if (p.page === 'coloured' && !r.colours.length && !LOUD.some((m) => r.asked.includes(m))) total -= 6
   for (const c of r.colours) total += strong.includes(c) ? 7 : weak.includes(c) ? 3 : 0
   for (const c of r.notColours) total -= strong.includes(c) || weak.includes(c) ? 10 : 0
   return { score: total, matched, asked: r.colours.filter((c) => strong.includes(c) || weak.includes(c)) }
@@ -6487,7 +5968,7 @@ function scorePalette(p, r, style) {
 
 function scoreType(t, r, style) {
   const { score, matched } = weigh(t.tags, r)
-  return { score: score + (suits(t.fits, r.product) ? 2.5 : 0) + (has(style.type, FONTS[t.heading.family].kind) ? 2 : -1), matched }
+  return { score: score + (has(t.fits, r.product) ? 2.5 : 0) + (has(style.type, FONTS[t.heading.family].kind) ? 2 : -1), matched }
 }
 
 const rank = (list, score, text) =>
@@ -6642,7 +6123,7 @@ function buildSystem(brief, options = {}) {
 }
 
 return Object.assign(e, { LIBRARY, choose, buildSystem }) })();
-m[18] = (() => { const e = {};
+m[17] = (() => { const e = {};
 const { FALLBACK, FONTS } = m[5];
 const { ROLES } = m[1];
 const family = (name) => [name, ...FALLBACK[FONTS[name].kind].split(',').map((f) => f.trim().replace(/^'|'$/g, ''))]
@@ -6676,14 +6157,14 @@ function tokensJson(s) {
 }
 
 return Object.assign(e, { tokensJson }) })();
-m[19] = (() => { const e = {};
+m[18] = (() => { const e = {};
 const { componentsCss, themeCss, tokensCss } = m[2];
 const { readBrief } = m[3];
 const { designMd } = m[6];
-const { previewHtml } = m[10];
-const { stackFiles } = m[11];
-const { buildSystem, choose } = m[17];
-const { tokensJson } = m[18];
+const { previewHtml } = m[9];
+const { stackFiles } = m[10];
+const { buildSystem, choose } = m[16];
+const { tokensJson } = m[17];
 function designFiles(brief, options = {}) {
   const system = buildSystem(brief, options)
   const [tokens, components] = [tokensCss(system), componentsCss(system)]
@@ -6704,10 +6185,10 @@ function designFiles(brief, options = {}) {
 const directions = (brief, options = {}, count = 3) => choose(readBrief(brief), options, count)
 
 return Object.assign(e, { designFiles, directions }) })();
-m[20] = (() => { const e = {};
+m[19] = (() => { const e = {};
 const { parseColour, toHex } = m[0];
 const { measure, resolvePalette } = m[1];
-const { LIBRARY } = m[17];
+const { LIBRARY } = m[16];
 const { FONTS } = m[5];
 const ABOUT = {
   palette: (p) => [p.why, `${p.tags} ${p.fits} ${p.page}`],
@@ -6800,10 +6281,10 @@ const DETAILS = {
 const details = ({ kind, item }) => DETAILS[kind](item)
 
 return Object.assign(e, { ENTRIES, entry, details }) })();
-const { designFiles, directions } = m[19];
-const { details, ENTRIES } = m[20];
+const { designFiles, directions } = m[18];
+const { details, ENTRIES } = m[19];
 const { resolvePalette, paletteFromBrand } = m[1];
-const { LIBRARY } = m[17];
-const { STACKS } = m[11];
+const { LIBRARY } = m[16];
+const { STACKS } = m[10];
 self.frontendDesign = { version: "1.1.0", designFiles, directions, details, ENTRIES, resolvePalette, paletteFromBrand, LIBRARY, STACKS };
 })();
