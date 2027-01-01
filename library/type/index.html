@@ -8,15 +8,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0d0d0f">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2026" media="(prefers-color-scheme: dark)">
 <script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="canonical" href="https://skills.dawidolko.pl/library/type/">
 <link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/library/type/">
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/library/type/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/library/type/">
-<link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=3ab686ffed">
-<link rel="stylesheet" href="/assets/studio.css?v=35d6207d32">
+<link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=51fe1ee19c">
+<link rel="stylesheet" href="/assets/studio.css?v=c78db90157">
 <link rel="stylesheet" href="/assets/library.css?v=6bfab93d45">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -29,25 +30,23 @@
 <meta property="og:image" content="https://skills.dawidolko.pl/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The home page of Frontend Skills: Front-end skills for every AI coding agent, beside a terminal with the init command.">
+<meta property="og:image:alt" content="The home page of Frontend Skills: Better interfaces from the coding agent you already use, above one form made twice, without and with the skill.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 
-<script src="/assets/site.js?v=6c553cc116" defer></script>
+<script src="/assets/site.js?v=26a987f194" defer></script>
 <script src="/assets/library.js?v=1566c997ef" defer></script>
-<script src="/assets/dock.js?v=57a017ed4a" defer></script>
-<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
+<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#0f4fc4" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
-<script src="/support/support-button.js?v=481d4a68e0" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap-wide header-inner">
-<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 4h14v14H4z" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M10 10h14v14H10z" fill="var(--good)"/></svg><span class="brand-name">Frontend Skills</span></a>
 <nav id="site-nav" class="main-nav" popover aria-label="Main"><div class="nav-head"><div class="theme-switch" role="group" aria-label="Colour theme" hidden><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow the system theme" title="Follow the system theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#system"/></svg></button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg></button></div><button type="button" class="nav-toggle" popovertarget="site-nav" popovertargetaction="hide" aria-label="Close the menu"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div><ul><li><a href="/studio/">Studio</a></li><li><a href="/library/" class="is-section">Library</a></li><li><a href="/check/">Check code</a></li><li><a href="/rules/">Rules</a></li><li><a href="/skills/">Skills</a></li><li><a href="/commands/">Commands</a></li><li class="nav-more"><a href="/how-it-works/">How it works</a></li><li class="nav-more"><a href="/guides/">Guides</a></li><li class="nav-more"><a href="/faq/">FAQ</a></li></ul></nav>
 <div class="header-tools">
 <div class="nsup" data-nsup>
@@ -81,7 +80,7 @@
   --font-mono: &quot;Atkinson Hyperlegible Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.01em;
-}" aria-label="Copy the CSS of Every letter different" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;type=hyperlegible">Open in the Studio<span class="visually-hidden">: Every letter different</span></a></p></li>
+}" aria-label="Copy CSS: Every letter different" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;type=hyperlegible">Open in the Studio<span class="visually-hidden">: Every letter different</span></a></p></li>
 <li class="lib-card lib-type tp-lexend-only" id="lexend-only" data-words="wide and easy lexend-only readable friendly young course health civic lexend lexend red hat mono geometric font">
 <div class="specimen" lang="en"><p class="sp-head">See a doctor this week</p><p class="sp-text">Choose a time below. You need no account, and you can move the visit until the evening before. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Wide and easy</h2><p lang="en">Open, evenly spaced letters for people who read slowly or on a small screen.</p>
@@ -93,7 +92,7 @@
   --font-mono: &quot;Red Hat Mono&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Wide and easy" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;type=lexend-only">Open in the Studio<span class="visually-hidden">: Wide and easy</span></a></p></li>
+}" aria-label="Copy CSS: Wide and easy" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;type=lexend-only">Open in the Studio<span class="visually-hidden">: Wide and easy</span></a></p></li>
 <li class="lib-card lib-type tp-baloo-andika" id="baloo-andika" data-words="first reader baloo-andika playful friendly loud readable course cause event baloo 2 andika reddit mono rounded font">
 <div class="specimen" lang="en"><p class="sp-head">Three days about making things that last</p><p class="sp-text">14–16 May 2027, old tram depot, Rzeszów. 38 talks, 9 workshops, one very long table. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>First reader</h2><p lang="en">The text face has the letter shapes children learn to write; the heading face is soft and round.</p>
@@ -105,7 +104,7 @@
   --font-mono: &quot;Reddit Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.01em;
-}" aria-label="Copy the CSS of First reader" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=baloo-andika">Open in the Studio<span class="visually-hidden">: First reader</span></a></p></li>
+}" aria-label="Copy CSS: First reader" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=baloo-andika">Open in the Studio<span class="visually-hidden">: First reader</span></a></p></li>
 <li class="lib-card lib-type tp-newsreader-public" id="newsreader-public" data-words="morning paper newsreader-public editorial trust calm serious editorial civic cause money newsreader public sans source code pro serif font">
 <div class="specimen" lang="en"><p class="sp-head">2,418.60 zł to spend</p><p class="sp-text">After the rent on Friday. The balance now is 4,218.60 zł. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Morning paper</h2><p lang="en">A news serif with optical sizes over a neutral sans made for public services.</p>
@@ -117,7 +116,7 @@
   --font-mono: &quot;Source Code Pro&quot;, monospace;
   --weight-heading: 500;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Morning paper" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=bank%20account%20for%20families%2C%20trustworthy&amp;type=newsreader-public">Open in the Studio<span class="visually-hidden">: Morning paper</span></a></p></li>
+}" aria-label="Copy CSS: Morning paper" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=bank%20account%20for%20families%2C%20trustworthy&amp;type=newsreader-public">Open in the Studio<span class="visually-hidden">: Morning paper</span></a></p></li>
 <li class="lib-card lib-type tp-schibsted-source" id="schibsted-source" data-words="live desk schibsted-source editorial serious fast bold editorial media docs schibsted grotesk source serif 4 source code pro grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">The lift that knows everybody</p><p class="sp-text">A block of flats in Mielec, eleven floors, one lift operator. Documentary, 28 minutes. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Live desk</h2><p lang="en">A grotesque drawn for a newspaper group above a serif that holds long reports.</p>
@@ -129,7 +128,7 @@
   --font-mono: &quot;Source Code Pro&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.025em;
-}" aria-label="Copy the CSS of Live desk" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=radio%20documentaries%2C%20editorial&amp;type=schibsted-source">Open in the Studio<span class="visually-hidden">: Live desk</span></a></p></li>
+}" aria-label="Copy CSS: Live desk" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=radio%20documentaries%2C%20editorial&amp;type=schibsted-source">Open in the Studio<span class="visually-hidden">: Live desk</span></a></p></li>
 <li class="lib-card lib-type tp-plex-family" id="plex-family" data-words="machine manual plex-family technical precise serious dense devtool admin docs dashboard ibm plex sans ibm plex sans ibm plex mono grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">Requests</p><p class="sp-text">14 open, 3 waiting longer than a day. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Machine manual</h2><p lang="en">Sans and mono from one drawing, so code, numbers and labels line up.</p>
@@ -141,7 +140,7 @@
   --font-mono: &quot;IBM Plex Mono&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Machine manual" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=back%20office%20for%20orders%2C%20dense&amp;type=plex-family">Open in the Studio<span class="visually-hidden">: Machine manual</span></a></p></li>
+}" aria-label="Copy CSS: Machine manual" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=back%20office%20for%20orders%2C%20dense&amp;type=plex-family">Open in the Studio<span class="visually-hidden">: Machine manual</span></a></p></li>
 <li class="lib-card lib-type tp-plex-serif" id="plex-serif" data-words="research note plex-serif precise editorial technical docs course money ibm plex serif ibm plex sans ibm plex mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">Send your first parcel label</p><p class="sp-text">One request makes a label. This page takes about five minutes and ends with a PDF on your disk. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Research note</h2><p lang="en">The serif gives reports a voice while the sans stays in the controls.</p>
@@ -153,7 +152,7 @@
   --font-mono: &quot;IBM Plex Mono&quot;, monospace;
   --weight-heading: 500;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Research note" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=API%20documentation%2C%20readable&amp;type=plex-serif">Open in the Studio<span class="visually-hidden">: Research note</span></a></p></li>
+}" aria-label="Copy CSS: Research note" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=API%20documentation%2C%20readable&amp;type=plex-serif">Open in the Studio<span class="visually-hidden">: Research note</span></a></p></li>
 <li class="lib-card lib-type tp-barlow-signs" id="barlow-signs" data-words="number plate barlow-signs industrial fast dense precise freight sport event admin barlow condensed barlow overpass mono condensed font">
 <div class="specimen" lang="en"><p class="sp-head">Requests</p><p class="sp-text">14 open, 3 waiting longer than a day. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Number plate</h2><p lang="en">Condensed headings fit long station and product names on one line.</p>
@@ -165,7 +164,7 @@
   --font-mono: &quot;Overpass Mono&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: 0em;
-}" aria-label="Copy the CSS of Number plate" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=back%20office%20for%20orders%2C%20dense&amp;type=barlow-signs">Open in the Studio<span class="visually-hidden">: Number plate</span></a></p></li>
+}" aria-label="Copy CSS: Number plate" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=back%20office%20for%20orders%2C%20dense&amp;type=barlow-signs">Open in the Studio<span class="visually-hidden">: Number plate</span></a></p></li>
 <li class="lib-card lib-type tp-overpass-road" id="overpass-road" data-words="road sign overpass-road industrial readable fast trust freight civic devtool stay overpass overpass overpass mono grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">Departures, Thursday 14 January</p><p class="sp-text">31 routes, 2 late. Updated at 14:05. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Road sign</h2><p lang="en">Built on highway lettering: legible at speed and at a distance.</p>
@@ -177,7 +176,7 @@
   --font-mono: &quot;Overpass Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Road sign" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;type=overpass-road">Open in the Studio<span class="visually-hidden">: Road sign</span></a></p></li>
+}" aria-label="Copy CSS: Road sign" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;type=overpass-road">Open in the Studio<span class="visually-hidden">: Road sign</span></a></p></li>
 <li class="lib-card lib-type tp-fira-field" id="fira-field" data-words="field service fira-field dense technical friendly precise admin dashboard freight health fira sans condensed fira sans fira code condensed font">
 <div class="specimen" lang="en"><p class="sp-head">Orders this month</p><p class="sp-text">1 to 28 January 2027, all shops. Updated at 14:05. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Field service</h2><p lang="en">A warm face that stays clear at 13 px, with a condensed cut for table heads.</p>
@@ -189,7 +188,7 @@
   --font-mono: &quot;Fira Code&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: -0.005em;
-}" aria-label="Copy the CSS of Field service" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=sales%20dashboard%2C%20precise&amp;type=fira-field">Open in the Studio<span class="visually-hidden">: Field service</span></a></p></li>
+}" aria-label="Copy CSS: Field service" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=sales%20dashboard%2C%20precise&amp;type=fira-field">Open in the Studio<span class="visually-hidden">: Field service</span></a></p></li>
 <li class="lib-card lib-type tp-alegreya-table" id="alegreya-table" data-words="set table alegreya-table warm handmade cosy natural restaurant editorial shop stay alegreya alegreya sans dm mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">Things for a table that gets used</p><p class="sp-text">Six makers, small series. Everything shown is in the workshop and leaves within two days. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Set table</h2><p lang="en">A lively book face with its own sans; menus look written, not typed.</p>
@@ -201,7 +200,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.01em;
-}" aria-label="Copy the CSS of Set table" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=ceramics%20shop%2C%20handmade&amp;type=alegreya-table">Open in the Studio<span class="visually-hidden">: Set table</span></a></p></li>
+}" aria-label="Copy CSS: Set table" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=ceramics%20shop%2C%20handmade&amp;type=alegreya-table">Open in the Studio<span class="visually-hidden">: Set table</span></a></p></li>
 <li class="lib-card lib-type tp-vollkorn-work" id="vollkorn-work" data-words="wholegrain vollkorn-work warm natural handmade serious shop restaurant cause vollkorn work sans dm mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">Heating for 62 dogs until March</p><p class="sp-text">The boiler broke on 3 January. A new one is ordered; we still miss a third of the money. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Wholegrain</h2><p lang="en">A dark, sturdy serif for things with weight: bread, tools, wood.</p>
@@ -213,7 +212,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.01em;
-}" aria-label="Copy the CSS of Wholegrain" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;type=vollkorn-work">Open in the Studio<span class="visually-hidden">: Wholegrain</span></a></p></li>
+}" aria-label="Copy CSS: Wholegrain" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;type=vollkorn-work">Open in the Studio<span class="visually-hidden">: Wholegrain</span></a></p></li>
 <li class="lib-card lib-type tp-brygada-lato" id="brygada-lato" data-words="polish press brygada-lato editorial retro serious trust editorial civic course cause brygada 1918 lato source code pro serif font">
 <div class="specimen" lang="en"><p class="sp-head">The river rose forty centimetres in one night, and nobody was told</p><p class="sp-text">The gauge at Przemyśl worked. The message went to an office that had moved in spring. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Polish press</h2><p lang="en">Two Polish designs: a revived metal type and Lato. The accents belong to the letters.</p>
@@ -225,7 +224,7 @@
   --font-mono: &quot;Source Code Pro&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.01em;
-}" aria-label="Copy the CSS of Polish press" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=local%20magazine%2C%20serious&amp;type=brygada-lato">Open in the Studio<span class="visually-hidden">: Polish press</span></a></p></li>
+}" aria-label="Copy CSS: Polish press" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=local%20magazine%2C%20serious&amp;type=brygada-lato">Open in the Studio<span class="visually-hidden">: Polish press</span></a></p></li>
 <li class="lib-card lib-type tp-bona-hanken" id="bona-hanken" data-words="banknote bona-hanken elegant premium retro handmade stay property restaurant media bona nova hanken grotesk dm mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">Flat 7: two rooms under the roof</p><p class="sp-text">Third floor, windows to the yard. 58 m², free from 1 April. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Banknote</h2><p lang="en">A calligraphic serif by the designer of Polish banknotes, kept to large sizes.</p>
@@ -237,7 +236,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.005em;
-}" aria-label="Copy the CSS of Banknote" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=flat%20for%20rent%2C%20premium&amp;type=bona-hanken">Open in the Studio<span class="visually-hidden">: Banknote</span></a></p></li>
+}" aria-label="Copy CSS: Banknote" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=flat%20for%20rent%2C%20premium&amp;type=bona-hanken">Open in the Studio<span class="visually-hidden">: Banknote</span></a></p></li>
 <li class="lib-card lib-type tp-cormorant-proza" id="cormorant-proza" data-words="perfume box cormorant-proza elegant premium calm shop stay media cormorant garamond proza libre dm mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">The lift that knows everybody</p><p class="sp-text">A block of flats in Mielec, eleven floors, one lift operator. Documentary, 28 minutes. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Perfume box</h2><p lang="en">Very fine display serif; it needs large sizes and space around it.</p>
@@ -249,7 +248,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Perfume box" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=radio%20documentaries%2C%20editorial&amp;type=cormorant-proza">Open in the Studio<span class="visually-hidden">: Perfume box</span></a></p></li>
+}" aria-label="Copy CSS: Perfume box" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=radio%20documentaries%2C%20editorial&amp;type=cormorant-proza">Open in the Studio<span class="visually-hidden">: Perfume box</span></a></p></li>
 <li class="lib-card lib-type tp-bodoni-jost" id="bodoni-jost" data-words="fashion masthead bodoni-jost elegant premium bold editorial shop portfolio media bodoni moda jost dm mono didone font">
 <div class="specimen" lang="en"><p class="sp-head">Things for a table that gets used</p><p class="sp-text">Six makers, small series. Everything shown is in the workshop and leaves within two days. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Fashion masthead</h2><p lang="en">Extreme contrast of thick and thin with a plain geometric text.</p>
@@ -261,7 +260,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 500;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Fashion masthead" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=ceramics%20shop%2C%20handmade&amp;type=bodoni-jost">Open in the Studio<span class="visually-hidden">: Fashion masthead</span></a></p></li>
+}" aria-label="Copy CSS: Fashion masthead" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=ceramics%20shop%2C%20handmade&amp;type=bodoni-jost">Open in the Studio<span class="visually-hidden">: Fashion masthead</span></a></p></li>
 <li class="lib-card lib-type tp-marcellus-commissioner" id="marcellus-commissioner" data-words="stone inscription marcellus-commissioner elegant calm trust natural stay health property marcellus commissioner dm mono flared font">
 <div class="specimen" lang="en"><p class="sp-head">See a doctor this week</p><p class="sp-text">Choose a time below. You need no account, and you can move the visit until the evening before. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Stone inscription</h2><p lang="en">Flared capitals like letters cut in stone: dignified and quiet.</p>
@@ -273,7 +272,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 400;
   --tracking-heading: 0em;
-}" aria-label="Copy the CSS of Stone inscription" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;type=marcellus-commissioner">Open in the Studio<span class="visually-hidden">: Stone inscription</span></a></p></li>
+}" aria-label="Copy CSS: Stone inscription" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;type=marcellus-commissioner">Open in the Studio<span class="visually-hidden">: Stone inscription</span></a></p></li>
 <li class="lib-card lib-type tp-ysabeau-solo" id="ysabeau-solo" data-words="garamond without feet ysabeau-solo elegant calm minimal readable health stay course property ysabeau ysabeau spline sans mono flared font">
 <div class="specimen" lang="en"><p class="sp-head">Two wooden houses by the river</p><p class="sp-text">Forty steps to the water, eleven kilometres to the nearest shop. We light the stove before you come. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Garamond without feet</h2><p lang="en">Old-style proportions without serifs: soft text that is not another grotesque.</p>
@@ -285,7 +284,7 @@
   --font-mono: &quot;Spline Sans Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.01em;
-}" aria-label="Copy the CSS of Garamond without feet" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=two%20cabins%20by%20a%20river%2C%20quiet&amp;type=ysabeau-solo">Open in the Studio<span class="visually-hidden">: Garamond without feet</span></a></p></li>
+}" aria-label="Copy CSS: Garamond without feet" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=two%20cabins%20by%20a%20river%2C%20quiet&amp;type=ysabeau-solo">Open in the Studio<span class="visually-hidden">: Garamond without feet</span></a></p></li>
 <li class="lib-card lib-type tp-bricolage-source" id="bricolage-source" data-words="workshop poster bricolage-source friendly bold handmade young launch portfolio cause course bricolage grotesque source sans 3 source code pro grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">Heating for 62 dogs until March</p><p class="sp-text">The boiler broke on 3 January. A new one is ordered; we still miss a third of the money. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Workshop poster</h2><p lang="en">Uneven, almost cut-out headings above a very steady text face.</p>
@@ -297,7 +296,7 @@
   --font-mono: &quot;Source Code Pro&quot;, monospace;
   --weight-heading: 750;
   --tracking-heading: -0.03em;
-}" aria-label="Copy the CSS of Workshop poster" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;type=bricolage-source">Open in the Studio<span class="visually-hidden">: Workshop poster</span></a></p></li>
+}" aria-label="Copy CSS: Workshop poster" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;type=bricolage-source">Open in the Studio<span class="visually-hidden">: Workshop poster</span></a></p></li>
 <li class="lib-card lib-type tp-archivo-wide" id="archivo-wide" data-words="wide load archivo-wide bold industrial fast loud freight sport launch shop archivo archivo chivo mono grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">Things for a table that gets used</p><p class="sp-text">Six makers, small series. Everything shown is in the workshop and leaves within two days. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Wide load</h2><p lang="en">One variable family: wide and heavy on top, normal in the text.</p>
@@ -309,7 +308,7 @@
   --font-mono: &quot;Chivo Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Wide load" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=ceramics%20shop%2C%20handmade&amp;type=archivo-wide">Open in the Studio<span class="visually-hidden">: Wide load</span></a></p></li>
+}" aria-label="Copy CSS: Wide load" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=ceramics%20shop%2C%20handmade&amp;type=archivo-wide">Open in the Studio<span class="visually-hidden">: Wide load</span></a></p></li>
 <li class="lib-card lib-type tp-league-franklin" id="league-franklin" data-words="boxing bill league-franklin loud retro bold festive event sport restaurant media league gothic libre franklin chivo mono condensed font">
 <div class="specimen" lang="en"><p class="sp-head">Three days about making things that last</p><p class="sp-text">14–16 May 2027, old tram depot, Rzeszów. 38 talks, 9 workshops, one very long table. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Boxing bill</h2><p lang="en">Tall gothic capitals fill a line the way old bills did.</p>
@@ -321,7 +320,7 @@
   --font-mono: &quot;Chivo Mono&quot;, monospace;
   --weight-heading: 400;
   --tracking-heading: 0.005em;
-}" aria-label="Copy the CSS of Boxing bill" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=league-franklin">Open in the Studio<span class="visually-hidden">: Boxing bill</span></a></p></li>
+}" aria-label="Copy CSS: Boxing bill" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=league-franklin">Open in the Studio<span class="visually-hidden">: Boxing bill</span></a></p></li>
 <li class="lib-card lib-type tp-shoulders-franklin" id="shoulders-franklin" data-words="freight yard shoulders-franklin industrial loud bold freight event portfolio big shoulders libre franklin overpass mono condensed font">
 <div class="specimen" lang="en"><p class="sp-head">Departures, Thursday 14 January</p><p class="sp-text">31 routes, 2 late. Updated at 14:05. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Freight yard</h2><p lang="en">Condensed American letters with straight sides, made for large sizes.</p>
@@ -333,7 +332,7 @@
   --font-mono: &quot;Overpass Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.005em;
-}" aria-label="Copy the CSS of Freight yard" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;type=shoulders-franklin">Open in the Studio<span class="visually-hidden">: Freight yard</span></a></p></li>
+}" aria-label="Copy CSS: Freight yard" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;type=shoulders-franklin">Open in the Studio<span class="visually-hidden">: Freight yard</span></a></p></li>
 <li class="lib-card lib-type tp-sofia-stadium" id="sofia-stadium" data-words="scoreboard sofia-stadium fast loud bold dense sport event media sofia sans extra condensed sofia sans chivo mono condensed font">
 <div class="specimen" lang="en"><p class="sp-head">Three days about making things that last</p><p class="sp-text">14–16 May 2027, old tram depot, Rzeszów. 38 talks, 9 workshops, one very long table. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Scoreboard</h2><p lang="en">Narrow numerals for results and times, wide enough text beside them.</p>
@@ -345,7 +344,7 @@
   --font-mono: &quot;Chivo Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: 0em;
-}" aria-label="Copy the CSS of Scoreboard" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=sofia-stadium">Open in the Studio<span class="visually-hidden">: Scoreboard</span></a></p></li>
+}" aria-label="Copy CSS: Scoreboard" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=sofia-stadium">Open in the Studio<span class="visually-hidden">: Scoreboard</span></a></p></li>
 <li class="lib-card lib-type tp-saira-pit" id="saira-pit" data-words="pit lane saira-pit fast technical industrial sport dashboard freight saira saira chivo mono grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">Departures, Thursday 14 January</p><p class="sp-text">31 routes, 2 late. Updated at 14:05. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Pit lane</h2><p lang="en">Squared curves from racing numbers; the width axis gives a condensed cut for heads.</p>
@@ -357,7 +356,7 @@
   --font-mono: &quot;Chivo Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Pit lane" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;type=saira-pit">Open in the Studio<span class="visually-hidden">: Pit lane</span></a></p></li>
+}" aria-label="Copy CSS: Pit lane" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;type=saira-pit">Open in the Studio<span class="visually-hidden">: Pit lane</span></a></p></li>
 <li class="lib-card lib-type tp-unbounded-golos" id="unbounded-golos" data-words="big round unbounded-golos loud young playful bold launch event media unbounded golos text martian mono wide font">
 <div class="specimen" lang="en"><p class="sp-head">The rota is ready before your coffee</p><p class="sp-text">Zmiana plans shifts for cafés and shops with up to 40 people. It knows who asked for Friday off. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Big round</h2><p lang="en">Extra-wide rounded letters: a logo by themselves, so keep headings under four words.</p>
@@ -369,7 +368,7 @@
   --font-mono: &quot;Martian Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.035em;
-}" aria-label="Copy the CSS of Big round" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=shift%20planning%20app%2C%20friendly&amp;type=unbounded-golos">Open in the Studio<span class="visually-hidden">: Big round</span></a></p></li>
+}" aria-label="Copy CSS: Big round" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=shift%20planning%20app%2C%20friendly&amp;type=unbounded-golos">Open in the Studio<span class="visually-hidden">: Big round</span></a></p></li>
 <li class="lib-card lib-type tp-syne-mulish" id="syne-mulish" data-words="gallery night syne-mulish bold elegant young portfolio event media syne mulish spline sans mono wide font">
 <div class="specimen" lang="en"><p class="sp-head">Three days about making things that last</p><p class="sp-text">14–16 May 2027, old tram depot, Rzeszów. 38 talks, 9 workshops, one very long table. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Gallery night</h2><p lang="en">Drawn for an art centre; the heavy cut is wide and odd in a good way.</p>
@@ -381,7 +380,7 @@
   --font-mono: &quot;Spline Sans Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.03em;
-}" aria-label="Copy the CSS of Gallery night" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=syne-mulish">Open in the Studio<span class="visually-hidden">: Gallery night</span></a></p></li>
+}" aria-label="Copy CSS: Gallery night" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=syne-mulish">Open in the Studio<span class="visually-hidden">: Gallery night</span></a></p></li>
 <li class="lib-card lib-type tp-gothic-expanded" id="gothic-expanded" data-words="shop sign gothic-expanded bold loud retro fast shop launch event special gothic expanded one special gothic reddit mono wide font">
 <div class="specimen" lang="en"><p class="sp-head">Three days about making things that last</p><p class="sp-text">14–16 May 2027, old tram depot, Rzeszów. 38 talks, 9 workshops, one very long table. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Shop sign</h2><p lang="en">One very wide, very black cut for the sign, a normal cut for everything else.</p>
@@ -393,7 +392,7 @@
   --font-mono: &quot;Reddit Mono&quot;, monospace;
   --weight-heading: 400;
   --tracking-heading: -0.03em;
-}" aria-label="Copy the CSS of Shop sign" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=gothic-expanded">Open in the Studio<span class="visually-hidden">: Shop sign</span></a></p></li>
+}" aria-label="Copy CSS: Shop sign" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=gothic-expanded">Open in the Studio<span class="visually-hidden">: Shop sign</span></a></p></li>
 <li class="lib-card lib-type tp-zilla-franklin" id="zilla-franklin" data-words="typewriter office zilla-franklin retro serious technical trust docs civic cause admin zilla slab libre franklin source code pro slab font">
 <div class="specimen" lang="en"><p class="sp-head">Requests</p><p class="sp-text">14 open, 3 waiting longer than a day. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Typewriter office</h2><p lang="en">A contemporary slab with even strokes; close to code without being code.</p>
@@ -405,7 +404,7 @@
   --font-mono: &quot;Source Code Pro&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Typewriter office" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=back%20office%20for%20orders%2C%20dense&amp;type=zilla-franklin">Open in the Studio<span class="visually-hidden">: Typewriter office</span></a></p></li>
+}" aria-label="Copy CSS: Typewriter office" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=back%20office%20for%20orders%2C%20dense&amp;type=zilla-franklin">Open in the Studio<span class="visually-hidden">: Typewriter office</span></a></p></li>
 <li class="lib-card lib-type tp-bitter-cabin" id="bitter-cabin" data-words="trail map bitter-cabin natural friendly readable retro stay cause course civic bitter cabin overpass mono slab font">
 <div class="specimen" lang="en"><p class="sp-head">Two wooden houses by the river</p><p class="sp-text">Forty steps to the water, eleven kilometres to the nearest shop. We light the stove before you come. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Trail map</h2><p lang="en">A slab made for screens with a humanist sans that has some handwriting in it.</p>
@@ -417,7 +416,7 @@
   --font-mono: &quot;Overpass Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Trail map" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=two%20cabins%20by%20a%20river%2C%20quiet&amp;type=bitter-cabin">Open in the Studio<span class="visually-hidden">: Trail map</span></a></p></li>
+}" aria-label="Copy CSS: Trail map" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=two%20cabins%20by%20a%20river%2C%20quiet&amp;type=bitter-cabin">Open in the Studio<span class="visually-hidden">: Trail map</span></a></p></li>
 <li class="lib-card lib-type tp-besley-epilogue" id="besley-epilogue" data-words="general store besley-epilogue retro warm bold handmade shop restaurant portfolio besley epilogue dm mono slab font">
 <div class="specimen" lang="en"><p class="sp-head">Signs, maps and books for places people pass through</p><p class="sp-text">Graphic designer in Rzeszów. Free from March. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>General store</h2><p lang="en">A Clarendon with round, friendly slabs, as on old shop fronts.</p>
@@ -429,7 +428,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.025em;
-}" aria-label="Copy the CSS of General store" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=portfolio%20of%20a%20graphic%20designer%2C%20bold&amp;type=besley-epilogue">Open in the Studio<span class="visually-hidden">: General store</span></a></p></li>
+}" aria-label="Copy CSS: General store" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=portfolio%20of%20a%20graphic%20designer%2C%20bold&amp;type=besley-epilogue">Open in the Studio<span class="visually-hidden">: General store</span></a></p></li>
 <li class="lib-card lib-type tp-rokkitt-asap" id="rokkitt-asap" data-words="allotment rokkitt-asap natural retro friendly fresh restaurant cause shop rokkitt asap reddit mono slab font">
 <div class="specimen" lang="en"><p class="sp-head">Open today until 22:00</p><p class="sp-text">Kasztanowa 3, second yard. Twelve tables, a short menu that changes on Thursday. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Allotment</h2><p lang="en">A light geometric slab; large headings stay airy.</p>
@@ -441,7 +440,7 @@
   --font-mono: &quot;Reddit Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Allotment" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=small%20restaurant%2C%20cosy&amp;type=rokkitt-asap">Open in the Studio<span class="visually-hidden">: Allotment</span></a></p></li>
+}" aria-label="Copy CSS: Allotment" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=small%20restaurant%2C%20cosy&amp;type=rokkitt-asap">Open in the Studio<span class="visually-hidden">: Allotment</span></a></p></li>
 <li class="lib-card lib-type tp-young-rethink" id="young-rethink" data-words="corner bakery young-rethink cosy warm friendly young restaurant shop launch health young serif rethink sans dm mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">See a doctor this week</p><p class="sp-text">Choose a time below. You need no account, and you can move the visit until the evening before. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Corner bakery</h2><p lang="en">A heavy old-style with one weight; it gives small brands a face at once.</p>
@@ -453,7 +452,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 400;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Corner bakery" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;type=young-rethink">Open in the Studio<span class="visually-hidden">: Corner bakery</span></a></p></li>
+}" aria-label="Copy CSS: Corner bakery" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=clinic%20booking%2C%20calm&amp;type=young-rethink">Open in the Studio<span class="visually-hidden">: Corner bakery</span></a></p></li>
 <li class="lib-card lib-type tp-caslon-karla" id="caslon-karla" data-words="reading room caslon-karla editorial elegant calm trust editorial property course libre caslon text karla dm mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">Fractions, lesson 5 of 9</p><p class="sp-text">Today: which is more, one third or one quarter? About ten minutes. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Reading room</h2><p lang="en">Caslon says &quot;book&quot;, the plain sans keeps the interface out of the way.</p>
@@ -465,7 +464,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Reading room" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=maths%20course%2C%20playful&amp;type=caslon-karla">Open in the Studio<span class="visually-hidden">: Reading room</span></a></p></li>
+}" aria-label="Copy CSS: Reading room" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=maths%20course%2C%20playful&amp;type=caslon-karla">Open in the Studio<span class="visually-hidden">: Reading room</span></a></p></li>
 <li class="lib-card lib-type tp-literata-figtree" id="literata-figtree" data-words="night reader literata-figtree readable friendly calm editorial course editorial health launch literata figtree spline sans mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">The river rose forty centimetres in one night, and nobody was told</p><p class="sp-text">The gauge at Przemyśl worked. The message went to an office that had moved in spring. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Night reader</h2><p lang="en">A serif made for e-books in headings, a clear geometric sans in controls.</p>
@@ -477,7 +476,7 @@
   --font-mono: &quot;Spline Sans Mono&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Night reader" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=local%20magazine%2C%20serious&amp;type=literata-figtree">Open in the Studio<span class="visually-hidden">: Night reader</span></a></p></li>
+}" aria-label="Copy CSS: Night reader" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=local%20magazine%2C%20serious&amp;type=literata-figtree">Open in the Studio<span class="visually-hidden">: Night reader</span></a></p></li>
 <li class="lib-card lib-type tp-spectral-inclusive" id="spectral-inclusive" data-words="quiet page spectral-inclusive calm minimal elegant readable portfolio health stay editorial spectral inclusive sans spline sans mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">Two wooden houses by the river</p><p class="sp-text">Forty steps to the water, eleven kilometres to the nearest shop. We light the stove before you come. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Quiet page</h2><p lang="en">A light screen serif with a sans that keeps similar letters apart.</p>
@@ -489,7 +488,7 @@
   --font-mono: &quot;Spline Sans Mono&quot;, monospace;
   --weight-heading: 500;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Quiet page" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=two%20cabins%20by%20a%20river%2C%20quiet&amp;type=spectral-inclusive">Open in the Studio<span class="visually-hidden">: Quiet page</span></a></p></li>
+}" aria-label="Copy CSS: Quiet page" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=two%20cabins%20by%20a%20river%2C%20quiet&amp;type=spectral-inclusive">Open in the Studio<span class="visually-hidden">: Quiet page</span></a></p></li>
 <li class="lib-card lib-type tp-montagu-onest" id="montagu-onest" data-words="town house montagu-onest premium serious warm property money restaurant montagu slab onest spline sans mono slab font">
 <div class="specimen" lang="en"><p class="sp-head">Open today until 22:00</p><p class="sp-text">Kasztanowa 3, second yard. Twelve tables, a short menu that changes on Thursday. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Town house</h2><p lang="en">A slab with optical sizes: sturdy small, refined large.</p>
@@ -501,7 +500,7 @@
   --font-mono: &quot;Spline Sans Mono&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: -0.025em;
-}" aria-label="Copy the CSS of Town house" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=small%20restaurant%2C%20cosy&amp;type=montagu-onest">Open in the Studio<span class="visually-hidden">: Town house</span></a></p></li>
+}" aria-label="Copy CSS: Town house" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=small%20restaurant%2C%20cosy&amp;type=montagu-onest">Open in the Studio<span class="visually-hidden">: Town house</span></a></p></li>
 <li class="lib-card lib-type tp-merriweather-one" id="merriweather-one" data-words="public library merriweather-one readable trust serious civic course cause docs merriweather noto sans noto sans mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">Get a parking card for residents</p><p class="sp-text">The card lets you park in your own zone for a year. It costs 60 zł. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Public library</h2><p lang="en">Noto covers almost every script, so names of all residents render.</p>
@@ -513,7 +512,7 @@
   --font-mono: &quot;Noto Sans Mono&quot;, monospace;
   --weight-heading: 750;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Public library" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=parking%20permit%2C%20city%20service&amp;type=merriweather-one">Open in the Studio<span class="visually-hidden">: Public library</span></a></p></li>
+}" aria-label="Copy CSS: Public library" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=parking%20permit%2C%20city%20service&amp;type=merriweather-one">Open in the Studio<span class="visually-hidden">: Public library</span></a></p></li>
 <li class="lib-card lib-type tp-redhat-stack" id="redhat-stack" data-words="product suite redhat-stack friendly precise trust fresh dashboard launch money admin red hat display red hat text red hat mono geometric font">
 <div class="specimen" lang="en"><p class="sp-head">The rota is ready before your coffee</p><p class="sp-text">Zmiana plans shifts for cafés and shops with up to 40 people. It knows who asked for Friday off. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Product suite</h2><p lang="en">Three cuts of one design for display, text and code: steady across a large product.</p>
@@ -525,7 +524,7 @@
   --font-mono: &quot;Red Hat Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.025em;
-}" aria-label="Copy the CSS of Product suite" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=shift%20planning%20app%2C%20friendly&amp;type=redhat-stack">Open in the Studio<span class="visually-hidden">: Product suite</span></a></p></li>
+}" aria-label="Copy CSS: Product suite" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=shift%20planning%20app%2C%20friendly&amp;type=redhat-stack">Open in the Studio<span class="visually-hidden">: Product suite</span></a></p></li>
 <li class="lib-card lib-type tp-wix-shop" id="wix-shop" data-words="clean counter wix-shop fresh friendly minimal shop launch money wix madefor display wix madefor text reddit mono geometric font">
 <div class="specimen" lang="en"><p class="sp-head">2,418.60 zł to spend</p><p class="sp-text">After the rent on Friday. The balance now is 4,218.60 zł. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Clean counter</h2><p lang="en">Display and text cuts made to work together at every size of a shop page.</p>
@@ -537,7 +536,7 @@
   --font-mono: &quot;Reddit Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.025em;
-}" aria-label="Copy the CSS of Clean counter" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=bank%20account%20for%20families%2C%20trustworthy&amp;type=wix-shop">Open in the Studio<span class="visually-hidden">: Clean counter</span></a></p></li>
+}" aria-label="Copy CSS: Clean counter" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=bank%20account%20for%20families%2C%20trustworthy&amp;type=wix-shop">Open in the Studio<span class="visually-hidden">: Clean counter</span></a></p></li>
 <li class="lib-card lib-type tp-reddit-thread" id="reddit-thread" data-words="long thread reddit-thread friendly dense young readable media devtool admin reddit sans reddit sans reddit mono grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">The lift that knows everybody</p><p class="sp-text">A block of flats in Mielec, eleven floors, one lift operator. Documentary, 28 minutes. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Long thread</h2><p lang="en">Tuned for lists of short texts at 14 px.</p>
@@ -549,7 +548,7 @@
   --font-mono: &quot;Reddit Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Long thread" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=radio%20documentaries%2C%20editorial&amp;type=reddit-thread">Open in the Studio<span class="visually-hidden">: Long thread</span></a></p></li>
+}" aria-label="Copy CSS: Long thread" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=radio%20documentaries%2C%20editorial&amp;type=reddit-thread">Open in the Studio<span class="visually-hidden">: Long thread</span></a></p></li>
 <li class="lib-card lib-type tp-jetbrains-hanken" id="jetbrains-hanken" data-words="terminal and page jetbrains-hanken technical precise young devtool docs launch jetbrains mono hanken grotesk jetbrains mono mono font">
 <div class="specimen" lang="en"><p class="sp-head">Send your first parcel label</p><p class="sp-text">One request makes a label. This page takes about five minutes and ends with a PDF on your disk. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Terminal and page</h2><p lang="en">Code type in headings says at once whom the page is for.</p>
@@ -561,7 +560,7 @@
   --font-mono: &quot;JetBrains Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.045em;
-}" aria-label="Copy the CSS of Terminal and page" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=API%20documentation%2C%20readable&amp;type=jetbrains-hanken">Open in the Studio<span class="visually-hidden">: Terminal and page</span></a></p></li>
+}" aria-label="Copy CSS: Terminal and page" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=API%20documentation%2C%20readable&amp;type=jetbrains-hanken">Open in the Studio<span class="visually-hidden">: Terminal and page</span></a></p></li>
 <li class="lib-card lib-type tp-martian-spline" id="martian-spline" data-words="launch window martian-spline technical bold industrial devtool dashboard freight martian mono spline sans martian mono mono font">
 <div class="specimen" lang="en"><p class="sp-head">Departures, Thursday 14 January</p><p class="sp-text">31 routes, 2 late. Updated at 14:05. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Launch window</h2><p lang="en">A wide mono with a width axis for headings, a quiet sans for text.</p>
@@ -573,7 +572,7 @@
   --font-mono: &quot;Martian Mono&quot;, monospace;
   --weight-heading: 600;
   --tracking-heading: -0.06em;
-}" aria-label="Copy the CSS of Launch window" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;type=martian-spline">Open in the Studio<span class="visually-hidden">: Launch window</span></a></p></li>
+}" aria-label="Copy CSS: Launch window" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dispatch%20board%2C%20dense&amp;type=martian-spline">Open in the Studio<span class="visually-hidden">: Launch window</span></a></p></li>
 <li class="lib-card lib-type tp-mona-mono" id="mona-mono" data-words="release notes mona-mono bold precise fresh devtool launch docs mona sans mona sans spline sans mono grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">See why a request is slow</p><p class="sp-text">One command records a request through all your services and shows where the time went. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Release notes</h2><p lang="en">One variable family with a width axis: a wide heading and a normal text from a single file.</p>
@@ -585,7 +584,7 @@
   --font-mono: &quot;Spline Sans Mono&quot;, monospace;
   --weight-heading: 750;
   --tracking-heading: -0.025em;
-}" aria-label="Copy the CSS of Release notes" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=tracing%20tool%20for%20developers%2C%20technical&amp;type=mona-mono">Open in the Studio<span class="visually-hidden">: Release notes</span></a></p></li>
+}" aria-label="Copy CSS: Release notes" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=tracing%20tool%20for%20developers%2C%20technical&amp;type=mona-mono">Open in the Studio<span class="visually-hidden">: Release notes</span></a></p></li>
 <li class="lib-card lib-type tp-chivo-gelasio" id="chivo-gelasio" data-words="weekly review chivo-gelasio editorial bold serious retro editorial media portfolio chivo gelasio chivo mono grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">The lift that knows everybody</p><p class="sp-text">A block of flats in Mielec, eleven floors, one lift operator. Documentary, 28 minutes. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Weekly review</h2><p lang="en">A black grotesque over a Georgia-like serif: strong contrast in shape and weight.</p>
@@ -597,7 +596,7 @@
   --font-mono: &quot;Chivo Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.03em;
-}" aria-label="Copy the CSS of Weekly review" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=radio%20documentaries%2C%20editorial&amp;type=chivo-gelasio">Open in the Studio<span class="visually-hidden">: Weekly review</span></a></p></li>
+}" aria-label="Copy CSS: Weekly review" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=radio%20documentaries%2C%20editorial&amp;type=chivo-gelasio">Open in the Studio<span class="visually-hidden">: Weekly review</span></a></p></li>
 <li class="lib-card lib-type tp-petrona-radio" id="petrona-radio" data-words="radio play petrona-radio warm editorial friendly media cause editorial petrona radio canada big red hat mono serif font">
 <div class="specimen" lang="en"><p class="sp-head">The river rose forty centimetres in one night, and nobody was told</p><p class="sp-text">The gauge at Przemyśl worked. The message went to an office that had moved in spring. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Radio play</h2><p lang="en">A soft, wide-eyed serif for stories told aloud.</p>
@@ -609,7 +608,7 @@
   --font-mono: &quot;Red Hat Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Radio play" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=local%20magazine%2C%20serious&amp;type=petrona-radio">Open in the Studio<span class="visually-hidden">: Radio play</span></a></p></li>
+}" aria-label="Copy CSS: Radio play" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=local%20magazine%2C%20serious&amp;type=petrona-radio">Open in the Studio<span class="visually-hidden">: Radio play</span></a></p></li>
 <li class="lib-card lib-type tp-playpen-nunito" id="playpen-nunito" data-words="fridge note playpen-nunito playful handmade cosy friendly course cause restaurant playpen sans nunito reddit mono hand font">
 <div class="specimen" lang="en"><p class="sp-head">Fractions, lesson 5 of 9</p><p class="sp-text">Today: which is more, one third or one quarter? About ten minutes. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Fridge note</h2><p lang="en">Tidy handwriting with several versions of each letter; the text face is round and calm.</p>
@@ -621,7 +620,7 @@
   --font-mono: &quot;Reddit Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Fridge note" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=maths%20course%2C%20playful&amp;type=playpen-nunito">Open in the Studio<span class="visually-hidden">: Fridge note</span></a></p></li>
+}" aria-label="Copy CSS: Fridge note" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=maths%20course%2C%20playful&amp;type=playpen-nunito">Open in the Studio<span class="visually-hidden">: Fridge note</span></a></p></li>
 <li class="lib-card lib-type tp-familjen-crimson" id="familjen-crimson" data-words="family letter familjen-crimson editorial friendly natural editorial cause portfolio familjen grotesk crimson pro dm mono grotesque font">
 <div class="specimen" lang="en"><p class="sp-head">Heating for 62 dogs until March</p><p class="sp-text">The boiler broke on 3 January. A new one is ordered; we still miss a third of the money. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Family letter</h2><p lang="en">A slightly crooked grotesque on top of an old-style text: personal, not corporate.</p>
@@ -633,7 +632,7 @@
   --font-mono: &quot;DM Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.025em;
-}" aria-label="Copy the CSS of Family letter" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;type=familjen-crimson">Open in the Studio<span class="visually-hidden">: Family letter</span></a></p></li>
+}" aria-label="Copy CSS: Family letter" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;type=familjen-crimson">Open in the Studio<span class="visually-hidden">: Family letter</span></a></p></li>
 <li class="lib-card lib-type tp-gabarito-wide" id="gabarito-wide" data-words="fair ground gabarito-wide playful young friendly loud course launch sport event gabarito commissioner reddit mono geometric font">
 <div class="specimen" lang="en"><p class="sp-head">Three days about making things that last</p><p class="sp-text">14–16 May 2027, old tram depot, Rzeszów. 38 talks, 9 workshops, one very long table. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Fair ground</h2><p lang="en">Made for a learning platform: heavy, round and clear.</p>
@@ -645,7 +644,7 @@
   --font-mono: &quot;Reddit Mono&quot;, monospace;
   --weight-heading: 800;
   --tracking-heading: -0.02em;
-}" aria-label="Copy the CSS of Fair ground" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=gabarito-wide">Open in the Studio<span class="visually-hidden">: Fair ground</span></a></p></li>
+}" aria-label="Copy CSS: Fair ground" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=repair%20festival%2C%20loud&amp;type=gabarito-wide">Open in the Studio<span class="visually-hidden">: Fair ground</span></a></p></li>
 <li class="lib-card lib-type tp-faustina-encode" id="faustina-encode" data-words="museum guide faustina-encode editorial serious calm precise cause civic event course faustina encode sans source code pro serif font">
 <div class="specimen" lang="en"><p class="sp-head">Heating for 62 dogs until March</p><p class="sp-text">The boiler broke on 3 January. A new one is ordered; we still miss a third of the money. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Museum guide</h2><p lang="en">An information serif with a wide, even sans for captions and hours.</p>
@@ -657,7 +656,7 @@
   --font-mono: &quot;Source Code Pro&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Museum guide" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;type=faustina-encode">Open in the Studio<span class="visually-hidden">: Museum guide</span></a></p></li>
+}" aria-label="Copy CSS: Museum guide" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=dog%20shelter%20donations%2C%20warm&amp;type=faustina-encode">Open in the Studio<span class="visually-hidden">: Museum guide</span></a></p></li>
 <li class="lib-card lib-type tp-inria-duo" id="inria-duo" data-words="lab report inria-duo precise minimal technical serious docs course health inria serif inria sans fira code serif font">
 <div class="specimen" lang="en"><p class="sp-head">Fractions, lesson 5 of 9</p><p class="sp-text">Today: which is more, one third or one quarter? About ten minutes. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Lab report</h2><p lang="en">Drawn for a research institute: scientific, with some charm.</p>
@@ -669,7 +668,7 @@
   --font-mono: &quot;Fira Code&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.015em;
-}" aria-label="Copy the CSS of Lab report" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=maths%20course%2C%20playful&amp;type=inria-duo">Open in the Studio<span class="visually-hidden">: Lab report</span></a></p></li>
+}" aria-label="Copy CSS: Lab report" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=maths%20course%2C%20playful&amp;type=inria-duo">Open in the Studio<span class="visually-hidden">: Lab report</span></a></p></li>
 <li class="lib-card lib-type tp-rubik-one" id="rubik-one" data-words="soft square rubik-one friendly young fresh launch shop course money rubik rubik red hat mono rounded font">
 <div class="specimen" lang="en"><p class="sp-head">Fractions, lesson 5 of 9</p><p class="sp-text">Today: which is more, one third or one quarter? About ten minutes. Zażółć gęślą jaźń.</p><p class="sp-code">0123456789 1,204.50</p></div>
 <h2>Soft square</h2><p lang="en">Slightly rounded corners in every letter match rounded controls.</p>
@@ -681,13 +680,13 @@
   --font-mono: &quot;Red Hat Mono&quot;, monospace;
   --weight-heading: 700;
   --tracking-heading: -0.025em;
-}" aria-label="Copy the CSS of Soft square" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=maths%20course%2C%20playful&amp;type=rubik-one">Open in the Studio<span class="visually-hidden">: Soft square</span></a></p></li></ul><p class="note"><a href="/assets/studio/fonts/LICENCES.txt">Authors and licences of the fonts</a></p>
+}" aria-label="Copy CSS: Soft square" data-done="Copied to the clipboard." data-fail="Copying failed; select the text and copy it by hand." hidden><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy CSS</span></button><a href="/studio/#brief=maths%20course%2C%20playful&amp;type=rubik-one">Open in the Studio<span class="visually-hidden">: Soft square</span></a></p></li></ul><p class="note"><a href="/assets/studio/fonts/LICENCES.txt">Authors and licences of the fonts</a></p>
 </div></div>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand-col">
-<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 4h14v14H4z" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M10 10h14v14H10z" fill="var(--good)"/></svg><span>Frontend Skills</span></p>
 <p>Skills and a rule dictionary for AI coding agents that write front-end code.</p>
 <p>Free and open source under the MIT licence, made by <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
 </div>

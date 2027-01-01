@@ -8,14 +8,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0d0d0f">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2026" media="(prefers-color-scheme: dark)">
 <script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="canonical" href="https://skills.dawidolko.pl/pl/skills/fe-form-ux/">
 <link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/skills/fe-form-ux/">
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/skills/fe-form-ux/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/skills/fe-form-ux/">
-<link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=3ab686ffed">
+<link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=51fe1ee19c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,23 +28,22 @@
 <meta property="og:image" content="https://skills.dawidolko.pl/og-pl.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Strona główna Frontend Skills: hasło o skillach front-endowych dla każdego agenta AI, obok terminal z poleceniem init.">
+<meta property="og:image:alt" content="Strona główna Frontend Skills: Lepsze interfejsy od agenta, którego już używasz, a pod spodem jeden formularz zrobiony dwa razy, bez skilla i ze skillem.">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://skills.dawidolko.pl/pl/"},{"@type":"ListItem","position":2,"name":"Skille","item":"https://skills.dawidolko.pl/pl/skills/"},{"@type":"ListItem","position":3,"name":"Form design","item":"https://skills.dawidolko.pl/pl/skills/fe-form-ux/"}]}</script>
-<script src="/assets/site.js?v=6c553cc116" defer></script>
-<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
+<script src="/assets/site.js?v=26a987f194" defer></script>
+<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#0f4fc4" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
-<script src="/support/support-button.js?v=481d4a68e0" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
 <header class="site-header">
 <div class="wrap-wide header-inner">
-<a class="brand" href="/pl/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<a class="brand" href="/pl/"><svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 4h14v14H4z" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M10 10h14v14H10z" fill="var(--good)"/></svg><span class="brand-name">Frontend Skills</span></a>
 <nav id="site-nav" class="main-nav" popover aria-label="Główna"><div class="nav-head"><div class="theme-switch" role="group" aria-label="Motyw kolorów" hidden><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Jasny motyw" title="Jasny motyw"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Motyw systemu" title="Motyw systemu"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#system"/></svg></button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Ciemny motyw" title="Ciemny motyw"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg></button></div><button type="button" class="nav-toggle" popovertarget="site-nav" popovertargetaction="hide" aria-label="Zamknij menu"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div><ul><li><a href="/pl/studio/">Studio</a></li><li><a href="/pl/library/">Biblioteka</a></li><li><a href="/pl/check/">Sprawdź kod</a></li><li><a href="/pl/rules/">Reguły</a></li><li><a href="/pl/skills/" class="is-section">Skille</a></li><li><a href="/pl/commands/">Polecenia</a></li><li class="nav-more"><a href="/pl/how-it-works/">Jak to działa</a></li><li class="nav-more"><a href="/pl/guides/">Poradniki</a></li><li class="nav-more"><a href="/pl/faq/">Pytania</a></li></ul></nav>
 <div class="header-tools">
 <div class="nsup" data-nsup>
@@ -65,38 +65,33 @@
 <button type="button" class="docs-toggle" popovertarget="docs-nav" aria-controls="docs-nav"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg><span>Grupy skilli</span></button>
 <nav id="docs-nav" class="docs-nav" popover aria-label="Grupy skilli">
 <div class="docs-nav-head"><span>Grupy skilli</span><button type="button" class="docs-close" popovertarget="docs-nav" popovertargetaction="hide" aria-label="Zamknij rozdziały"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div>
-<a class="side-top" href="/pl/skills/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg><span>Wszystkie skille</span><span class="side-count">87</span></a>
-<ul class="side-chapters"><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#foundations"/></svg><span class="side-label">Podstawy</span><span class="side-count">8</span></summary><ul>
-<li><a href="/pl/skills/fe-email-html/">HTML email</a></li><li><a href="/pl/skills/fe-forms/">Native forms and validation</a></li><li><a href="/pl/skills/fe-html/">HTML documents and semantics</a></li><li><a href="/pl/skills/fe-javascript/">JavaScript in the browser</a></li><li><a href="/pl/skills/fe-mobile/">Mobile ergonomics</a></li><li><a href="/pl/skills/fe-popovers/">Popovers and overlays</a></li><li><a href="/pl/skills/fe-responsive/">Responsive design</a></li><li><a href="/pl/skills/fe-typescript/">TypeScript</a></li>
-</ul></details></li><li><details open><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#design"/></svg><span class="side-label">Projektowanie i UX</span><span class="side-count">13</span></summary><ul>
-<li><a href="/pl/skills/fe-charts/">Charts</a></li><li><a href="/pl/skills/fe-color-system/">Colour system</a></li><li><a href="/pl/skills/fe-dashboards/">Dashboards</a></li><li><a href="/pl/skills/fe-data-tables/">Data tables</a></li><li><a href="/pl/skills/fe-design-tokens/">Design tokens</a></li><li><a href="/pl/skills/fe-form-ux/" aria-current="page">Form design</a></li><li><a href="/pl/skills/fe-microcopy/">Interface text</a></li><li><a href="/pl/skills/fe-navigation/">Navigation</a></li><li><a href="/pl/skills/fe-onboarding/">First run and onboarding</a></li><li><a href="/pl/skills/fe-search-ux/">Search and filters</a></li><li><a href="/pl/skills/fe-typography/">Typography</a></li><li><a href="/pl/skills/fe-ui-craft/">Visual craft</a></li><li><a href="/pl/skills/fe-ui-states/">Interface states</a></li>
-</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#styling"/></svg><span class="side-label">Style</span><span class="side-count">7</span></summary><ul>
-<li><a href="/pl/skills/fe-css-architecture/">CSS architecture and tokens</a></li><li><a href="/pl/skills/fe-css-layout/">CSS layout</a></li><li><a href="/pl/skills/fe-css-modern/">Modern CSS features</a></li><li><a href="/pl/skills/fe-icons/">Icons</a></li><li><a href="/pl/skills/fe-motion/">Motion and animation</a></li><li><a href="/pl/skills/fe-sass/">Sass (SCSS)</a></li><li><a href="/pl/skills/fe-tailwind/">Tailwind CSS</a></li>
-</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#framework"/></svg><span class="side-label">Frameworki</span><span class="side-count">25</span></summary><ul>
-<li><a href="/pl/skills/fe-angular/">Angular components</a></li><li><a href="/pl/skills/fe-angular-aria/">Angular Aria</a></li><li><a href="/pl/skills/fe-ark-ui/">Ark UI</a></li><li><a href="/pl/skills/fe-astro/">Astro sites and islands</a></li><li><a href="/pl/skills/fe-bits-ui/">Bits UI</a></li><li><a href="/pl/skills/fe-component-libraries/">Component libraries</a></li><li><a href="/pl/skills/fe-data-fetching/">Data fetching</a></li><li><a href="/pl/skills/fe-headless-ui/">Headless UI</a></li><li><a href="/pl/skills/fe-kobalte/">Kobalte</a></li><li><a href="/pl/skills/fe-nextjs/">Next.js App Router</a></li><li><a href="/pl/skills/fe-nuxt/">Nuxt apps</a></li><li><a href="/pl/skills/fe-primevue/">PrimeVue</a></li><li><a href="/pl/skills/fe-qwik/">Qwik components</a></li><li><a href="/pl/skills/fe-react/">React components</a></li><li><a href="/pl/skills/fe-react-aria/">React Aria Components</a></li><li><a href="/pl/skills/fe-react-native/">React Native</a></li><li><a href="/pl/skills/fe-reka-ui/">Reka UI</a></li><li><a href="/pl/skills/fe-shadcn/">shadcn/ui</a></li><li><a href="/pl/skills/fe-solid/">Solid components</a></li><li><a href="/pl/skills/fe-state/">State and stores</a></li><li><a href="/pl/skills/fe-svelte/">Svelte components</a></li><li><a href="/pl/skills/fe-sveltekit/">SvelteKit apps</a></li><li><a href="/pl/skills/fe-vue/">Vue components</a></li><li><a href="/pl/skills/fe-vuetify/">Vuetify</a></li><li><a href="/pl/skills/fe-web-components/">Web components and Lit</a></li>
-</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#a11y"/></svg><span class="side-label">Dostępność</span><span class="side-count">13</span></summary><ul>
-<li><a href="/pl/skills/fe-a11y-aria/">ARIA, names and live regions</a></li><li><a href="/pl/skills/fe-a11y-carousel-toast/">Carousels and toasts</a></li><li><a href="/pl/skills/fe-a11y-combobox/">Combobox, listbox and custom select</a></li><li><a href="/pl/skills/fe-a11y-core/">Accessibility, WCAG 2.2 map</a></li><li><a href="/pl/skills/fe-a11y-dialog/">Dialogs and modals</a></li><li><a href="/pl/skills/fe-a11y-forms/">Accessible forms</a></li><li><a href="/pl/skills/fe-a11y-keyboard/">Keyboard access and focus</a></li><li><a href="/pl/skills/fe-a11y-media/">Media, motion and flashing</a></li><li><a href="/pl/skills/fe-a11y-menus/">Navigation, disclosures and menus</a></li><li><a href="/pl/skills/fe-a11y-tables/">Data tables</a></li><li><a href="/pl/skills/fe-a11y-tabs-accordion/">Tabs and accordions</a></li><li><a href="/pl/skills/fe-a11y-testing/">Accessibility testing</a></li><li><a href="/pl/skills/fe-a11y-visual/">Contrast, colour, size and reflow</a></li>
-</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#perf"/></svg><span class="side-label">Wydajność</span><span class="side-count">7</span></summary><ul>
-<li><a href="/pl/skills/fe-core-web-vitals/">Core Web Vitals</a></li><li><a href="/pl/skills/fe-fonts/">Web fonts</a></li><li><a href="/pl/skills/fe-images/">Images and media delivery</a></li><li><a href="/pl/skills/fe-lighthouse/">Lighthouse and PageSpeed</a></li><li><a href="/pl/skills/fe-page-transitions/">Page transitions and prerendering</a></li><li><a href="/pl/skills/fe-perf-budgets/">Performance budgets</a></li><li><a href="/pl/skills/fe-perf-delivery/">JavaScript, CSS and asset delivery</a></li>
-</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#quality"/></svg><span class="side-label">Jakość</span><span class="side-count">8</span></summary><ul>
-<li><a href="/pl/skills/fe-i18n/">Internationalisation</a></li><li><a href="/pl/skills/fe-pwa/">Installable web apps</a></li><li><a href="/pl/skills/fe-security/">Front-end security</a></li><li><a href="/pl/skills/fe-seo-metadata/">SEO and metadata</a></li><li><a href="/pl/skills/fe-structured-data/">Structured data</a></li><li><a href="/pl/skills/fe-testing/">Front-end testing</a></li><li><a href="/pl/skills/fe-tooling/">Build, lint and format tooling</a></li><li><a href="/pl/skills/fe-visual-testing/">Visual tests</a></li>
-</ul></details></li><li><details><summary><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#workflow"/></svg><span class="side-label">Praca z narzędziem</span><span class="side-count">6</span></summary><ul>
-<li><a href="/pl/skills/fe-audit/">Audit the project</a></li><li><a href="/pl/skills/fe-component/">Build a component</a></li><li><a href="/pl/skills/fe-design-review/">Design review</a></li><li><a href="/pl/skills/fe-fix/">Fix findings</a></li><li><a href="/pl/skills/fe-learn/">Learn the project</a></li><li><a href="/pl/skills/fe-review/">Review a change</a></li>
-</ul></details></li></ul>
+<a class="side-top" href="/pl/skills/">Wszystkie skille</a>
+<ul class="side-chapters"><li><details><summary><span>Podstawy</span><span class="side-count">8</span></summary><ul><li><a href="/pl/skills/fe-email-html/">HTML email</a></li><li><a href="/pl/skills/fe-forms/">Native forms and validation</a></li><li><a href="/pl/skills/fe-html/">HTML documents and semantics</a></li><li><a href="/pl/skills/fe-javascript/">JavaScript in the browser</a></li><li><a href="/pl/skills/fe-mobile/">Mobile ergonomics</a></li><li><a href="/pl/skills/fe-popovers/">Popovers and overlays</a></li><li><a href="/pl/skills/fe-responsive/">Responsive design</a></li><li><a href="/pl/skills/fe-typescript/">TypeScript</a></li></ul></details></li><li><details open><summary><span>Projektowanie i UX</span><span class="side-count">13</span></summary><ul><li><a href="/pl/skills/fe-charts/">Charts</a></li><li><a href="/pl/skills/fe-color-system/">Colour system</a></li><li><a href="/pl/skills/fe-dashboards/">Dashboards</a></li><li><a href="/pl/skills/fe-data-tables/">Data tables</a></li><li><a href="/pl/skills/fe-design-tokens/">Design tokens</a></li><li><a href="/pl/skills/fe-form-ux/" aria-current="page">Form design</a></li><li><a href="/pl/skills/fe-microcopy/">Interface text</a></li><li><a href="/pl/skills/fe-navigation/">Navigation</a></li><li><a href="/pl/skills/fe-onboarding/">First run and onboarding</a></li><li><a href="/pl/skills/fe-search-ux/">Search and filters</a></li><li><a href="/pl/skills/fe-typography/">Typography</a></li><li><a href="/pl/skills/fe-ui-craft/">Visual craft</a></li><li><a href="/pl/skills/fe-ui-states/">Interface states</a></li></ul></details></li><li><details><summary><span>Style</span><span class="side-count">7</span></summary><ul><li><a href="/pl/skills/fe-css-architecture/">CSS architecture and tokens</a></li><li><a href="/pl/skills/fe-css-layout/">CSS layout</a></li><li><a href="/pl/skills/fe-css-modern/">Modern CSS features</a></li><li><a href="/pl/skills/fe-icons/">Icons</a></li><li><a href="/pl/skills/fe-motion/">Motion and animation</a></li><li><a href="/pl/skills/fe-sass/">Sass (SCSS)</a></li><li><a href="/pl/skills/fe-tailwind/">Tailwind CSS</a></li></ul></details></li><li><details><summary><span>Frameworki</span><span class="side-count">25</span></summary><ul><li><a href="/pl/skills/fe-angular/">Angular components</a></li><li><a href="/pl/skills/fe-angular-aria/">Angular Aria</a></li><li><a href="/pl/skills/fe-ark-ui/">Ark UI</a></li><li><a href="/pl/skills/fe-astro/">Astro sites and islands</a></li><li><a href="/pl/skills/fe-bits-ui/">Bits UI</a></li><li><a href="/pl/skills/fe-component-libraries/">Component libraries</a></li><li><a href="/pl/skills/fe-data-fetching/">Data fetching</a></li><li><a href="/pl/skills/fe-headless-ui/">Headless UI</a></li><li><a href="/pl/skills/fe-kobalte/">Kobalte</a></li><li><a href="/pl/skills/fe-nextjs/">Next.js App Router</a></li><li><a href="/pl/skills/fe-nuxt/">Nuxt apps</a></li><li><a href="/pl/skills/fe-primevue/">PrimeVue</a></li><li><a href="/pl/skills/fe-qwik/">Qwik components</a></li><li><a href="/pl/skills/fe-react/">React components</a></li><li><a href="/pl/skills/fe-react-aria/">React Aria Components</a></li><li><a href="/pl/skills/fe-react-native/">React Native</a></li><li><a href="/pl/skills/fe-reka-ui/">Reka UI</a></li><li><a href="/pl/skills/fe-shadcn/">shadcn/ui</a></li><li><a href="/pl/skills/fe-solid/">Solid components</a></li><li><a href="/pl/skills/fe-state/">State and stores</a></li><li><a href="/pl/skills/fe-svelte/">Svelte components</a></li><li><a href="/pl/skills/fe-sveltekit/">SvelteKit apps</a></li><li><a href="/pl/skills/fe-vue/">Vue components</a></li><li><a href="/pl/skills/fe-vuetify/">Vuetify</a></li><li><a href="/pl/skills/fe-web-components/">Web components and Lit</a></li></ul></details></li><li><details><summary><span>Dostępność</span><span class="side-count">13</span></summary><ul><li><a href="/pl/skills/fe-a11y-aria/">ARIA, names and live regions</a></li><li><a href="/pl/skills/fe-a11y-carousel-toast/">Carousels and toasts</a></li><li><a href="/pl/skills/fe-a11y-combobox/">Combobox, listbox and custom select</a></li><li><a href="/pl/skills/fe-a11y-core/">Accessibility, WCAG 2.2 map</a></li><li><a href="/pl/skills/fe-a11y-dialog/">Dialogs and modals</a></li><li><a href="/pl/skills/fe-a11y-forms/">Accessible forms</a></li><li><a href="/pl/skills/fe-a11y-keyboard/">Keyboard access and focus</a></li><li><a href="/pl/skills/fe-a11y-media/">Media, motion and flashing</a></li><li><a href="/pl/skills/fe-a11y-menus/">Navigation, disclosures and menus</a></li><li><a href="/pl/skills/fe-a11y-tables/">Data tables</a></li><li><a href="/pl/skills/fe-a11y-tabs-accordion/">Tabs and accordions</a></li><li><a href="/pl/skills/fe-a11y-testing/">Accessibility testing</a></li><li><a href="/pl/skills/fe-a11y-visual/">Contrast, colour, size and reflow</a></li></ul></details></li><li><details><summary><span>Wydajność</span><span class="side-count">7</span></summary><ul><li><a href="/pl/skills/fe-core-web-vitals/">Core Web Vitals</a></li><li><a href="/pl/skills/fe-fonts/">Web fonts</a></li><li><a href="/pl/skills/fe-images/">Images and media delivery</a></li><li><a href="/pl/skills/fe-lighthouse/">Lighthouse and PageSpeed</a></li><li><a href="/pl/skills/fe-page-transitions/">Page transitions and prerendering</a></li><li><a href="/pl/skills/fe-perf-budgets/">Performance budgets</a></li><li><a href="/pl/skills/fe-perf-delivery/">JavaScript, CSS and asset delivery</a></li></ul></details></li><li><details><summary><span>Jakość</span><span class="side-count">8</span></summary><ul><li><a href="/pl/skills/fe-i18n/">Internationalisation</a></li><li><a href="/pl/skills/fe-pwa/">Installable web apps</a></li><li><a href="/pl/skills/fe-security/">Front-end security</a></li><li><a href="/pl/skills/fe-seo-metadata/">SEO and metadata</a></li><li><a href="/pl/skills/fe-structured-data/">Structured data</a></li><li><a href="/pl/skills/fe-testing/">Front-end testing</a></li><li><a href="/pl/skills/fe-tooling/">Build, lint and format tooling</a></li><li><a href="/pl/skills/fe-visual-testing/">Visual tests</a></li></ul></details></li><li><details><summary><span>Praca z narzędziem</span><span class="side-count">6</span></summary><ul><li><a href="/pl/skills/fe-audit/">Audit the project</a></li><li><a href="/pl/skills/fe-component/">Build a component</a></li><li><a href="/pl/skills/fe-design-review/">Design review</a></li><li><a href="/pl/skills/fe-fix/">Fix findings</a></li><li><a href="/pl/skills/fe-learn/">Learn the project</a></li><li><a href="/pl/skills/fe-review/">Review a change</a></li></ul></details></li></ul>
 </nav>
 <main id="main" tabindex="-1" class="docs-main">
 <div class="page-head">
 <nav class="breadcrumb" aria-label="Ścieżka nawigacji"><ol><li><a href="/pl/">Start</a></li><li><a href="/pl/skills/">Skille</a></li><li><span aria-current="page">Form design</span></li></ol></nav>
-<p class="eyebrow eyebrow-docs"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#design"/></svg>Projektowanie i UX</p>
 <h1>Form design</h1>
 <p class="lead">Designs forms that people finish - fewer questions, one column, clear labels and hints, the right moment for validation, error summaries, long forms in steps, a page to check the answers, and input that is never lost. Use when designing or reviewing a sign-up, checkout, contact, settings or multi-step form, or when people abandon a form or complain about errors.</p>
-<p class="chips"><span class="tag"><code>fe-form-ux</code></span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#framework"/></svg>każdego projektu webowego</span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>8 reguł</span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#perf"/></svg>ładowane zawsze: 77 tokenów; przy użyciu: 818 tokenów; w referencjach na żądanie: 1963 tokeny.</span></p>
+<p class="chips"><span class="tag"><code>fe-form-ux</code></span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#framework"/></svg>każdego projektu webowego</span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>8 reguł</span><span class="tag"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#perf"/></svg>ładowane zawsze: 77 tokenów; przy użyciu: 818 tokenów; w referencjach na żądanie: 3198 tokenów.</span></p>
 </div>
-<section class="worked" aria-labelledby="example"><h2 id="example"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#html"/></svg>Rozpisany przykład</h2>
+<section class="worked" aria-labelledby="example"><h2 id="example">Rozpisany przykład</h2>
 <p>To samo zadanie dwa razy: najpierw typowa odpowiedź, potem dobra. Audyt sprawdził obie wersje, a test pilnuje, żeby ten tekst był prawdziwy. Kod i opis są po angielsku.</p>
-<div lang="en"><p>The task: &quot;Ask for a delivery address.&quot;</p>
+<div class="spec-pair">
+<figure class="spec spec-bad"><figcaption class="spec-name">Typowa odpowiedź <span>audyt: 5 znalezisk</span></figcaption><div class="spec-frame"><iframe data-specimen src="/specimens/fe-form-ux-bad.html" title="Typowa odpowiedź: Ask for a delivery address." height="360" loading="lazy"></iframe></div></figure>
+<figure class="spec spec-good"><figcaption class="spec-name">Ze skillem <span>audyt: nic nie znalazł</span></figcaption><div class="spec-frame"><iframe data-specimen src="/specimens/fe-form-ux-good.html" title="Ze skillem: Ask for a delivery address." height="505" loading="lazy"></iframe></div></figure>
+</div>
+<details class="spec-code"><summary>Kod obu wersji i wyjaśnienie (po angielsku)</summary><div lang="en"><p>The task: &quot;Ask for a delivery address.&quot;</p>
 <h3 class="is-bad">Bad</h3>
-<pre data-lang="html" tabindex="0"><code class="language-html">&lt;form action=&quot;/address&quot; method=&quot;post&quot;&gt;
+<pre data-lang="html" tabindex="0"><code class="language-html">&lt;style&gt;
+  form { max-width: 24rem; margin: 0 auto; padding: 32px; border-radius: 24px; background: #ffffff; box-shadow: 0 20px 50px rgb(0 0 0 / 15%); font-family: Inter, system-ui, sans-serif; text-align: center; }
+  form input, form select { width: 100%; margin: 6px 0; padding: 14px; border: 0; border-radius: 12px; background: #f3f4f6; }
+  form label { color: #9ca3af; font-size: 12px; }
+  form button { width: 48%; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #6366f1, #a855f7); color: #ffffff; }
+  form button:disabled { opacity: 0.4; }
+&lt;/style&gt;
+&lt;form action=&quot;/address&quot; method=&quot;post&quot;&gt;
+  &lt;h3&gt;Shipping Details 📦&lt;/h3&gt;
   &lt;label for=&quot;street&quot;&gt;Street *&lt;/label&gt;
   &lt;input id=&quot;street&quot; name=&quot;street&quot; onpaste=&quot;return false&quot;&gt;
   &lt;label for=&quot;country&quot;&gt;Country&lt;/label&gt;
@@ -107,27 +102,49 @@
   &lt;button type=&quot;reset&quot;&gt;Clear&lt;/button&gt;
   &lt;button type=&quot;submit&quot; disabled&gt;Continue&lt;/button&gt;
 &lt;/form&gt;</code></pre>
-<p>The audit reports <code>a11y/paste-allowed</code>, <a href="/pl/rules/html/required-select-placeholder/"><code>html/required-select-placeholder</code></a>, <a href="/pl/rules/js/no-inline-handlers/"><code>js/no-inline-handlers</code></a>, <a href="/pl/rules/ux/no-reset-button/"><code>ux/no-reset-button</code></a>. A person or the agent checks <a href="/pl/rules/ux/validation-timing/"><code>ux/validation-timing</code></a>, <a href="/pl/rules/ux/keep-input/"><code>ux/keep-input</code></a>.</p>
+<p>The audit reports <code>a11y/paste-allowed</code>, <a href="/pl/rules/css/rem-units/"><code>css/rem-units</code></a>, <a href="/pl/rules/html/required-select-placeholder/"><code>html/required-select-placeholder</code></a>, <a href="/pl/rules/js/no-inline-handlers/"><code>js/no-inline-handlers</code></a>, <a href="/pl/rules/ux/no-reset-button/"><code>ux/no-reset-button</code></a>. A person or the agent checks <a href="/pl/rules/ux/validation-timing/"><code>ux/validation-timing</code></a>, <a href="/pl/rules/ux/keep-input/"><code>ux/keep-input</code></a>.</p>
 <h3 class="is-good">Good</h3>
-<pre data-lang="html" tabindex="0"><code class="language-html">&lt;form action=&quot;/address&quot; method=&quot;post&quot;&gt;
-  &lt;label for=&quot;street&quot;&gt;Street and number&lt;/label&gt;
-  &lt;input id=&quot;street&quot; name=&quot;street&quot; autocomplete=&quot;street-address&quot; required&gt;
-  &lt;label for=&quot;floor&quot;&gt;Floor or door (optional)&lt;/label&gt;
-  &lt;input id=&quot;floor&quot; name=&quot;floor&quot;&gt;
-  &lt;label for=&quot;country&quot;&gt;Country&lt;/label&gt;
-  &lt;select id=&quot;country&quot; name=&quot;country&quot; autocomplete=&quot;country&quot; required&gt;
-    &lt;option value=&quot;&quot;&gt;Choose a country&lt;/option&gt;
-    &lt;option value=&quot;pl&quot;&gt;Poland&lt;/option&gt;
-    &lt;option value=&quot;cz&quot;&gt;Czechia&lt;/option&gt;
-  &lt;/select&gt;
-  &lt;button type=&quot;submit&quot;&gt;Continue to payment&lt;/button&gt;
-&lt;/form&gt;</code></pre>
+<pre data-lang="html" tabindex="0"><code class="language-html">&lt;style&gt;
+  .checkout { --paper: #ffffff; --ink: #1c2430; --quiet: #586273; --edge: #7b8494; --act: #1f4a8a; --bad: #a61b1b; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); max-width: 50rem; background: var(--paper); color: var(--ink); font: 1rem/1.5 &quot;Source Sans 3&quot;, system-ui, sans-serif; }
+  .checkout form, .checkout aside { padding: 1.5rem; }
+  .checkout aside { background: #eef2f7; }
+  .checkout h3 { margin: 0 0 1.25rem; font-size: 1.5rem; line-height: 1.2; }
+  .checkout aside h3 { font-size: 1.125rem; }
+  .field { display: grid; gap: 0.25rem; margin-bottom: 1.25rem; }
+  .field label { font-weight: 600; }
+  .field label span { color: var(--quiet); font-weight: 400; }
+  .field input, .field select { width: 100%; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--edge); border-radius: 0.25rem; background: var(--paper); color: inherit; font: inherit; }
+  .field [aria-invalid] { border: 2px solid var(--bad); }
+  .error { margin: 0; color: var(--bad); font-weight: 600; }
+  .two { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 1rem; align-items: start; }
+  .checkout button { min-height: 3rem; padding: 0 1.5rem; border: 0; border-radius: 0.25rem; background: var(--act); color: var(--paper); font: inherit; font-weight: 700; }
+  .checkout dl { margin: 0; }
+  .checkout dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; }
+  .checkout dd { margin: 0; white-space: nowrap; }
+  .checkout dl .sum { margin-top: 0.5rem; border-top: 1px solid var(--edge); font-size: 1.125rem; font-weight: 700; }
+  @media (max-width: 38rem) { .checkout { grid-template-columns: minmax(0, 1fr); } }
+&lt;/style&gt;
+&lt;div class=&quot;checkout&quot;&gt;
+  &lt;form action=&quot;/address&quot; method=&quot;post&quot; novalidate&gt;
+    &lt;h3&gt;Where should we send it?&lt;/h3&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;street&quot;&gt;Street and number&lt;/label&gt;&lt;input id=&quot;street&quot; name=&quot;street&quot; autocomplete=&quot;street-address&quot; value=&quot;Polna 3&quot; required&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;floor&quot;&gt;Floor or door &lt;span&gt;(optional)&lt;/span&gt;&lt;/label&gt;&lt;input id=&quot;floor&quot; name=&quot;floor&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;two&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;code&quot;&gt;Postcode&lt;/label&gt;&lt;input id=&quot;code&quot; name=&quot;code&quot; autocomplete=&quot;postal-code&quot; value=&quot;35-01&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;code-error&quot; required&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;town&quot;&gt;Town&lt;/label&gt;&lt;input id=&quot;town&quot; name=&quot;town&quot; autocomplete=&quot;address-level2&quot; value=&quot;Rzeszów&quot; required&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;p class=&quot;error&quot; id=&quot;code-error&quot;&gt;The postcode is one digit short. It looks like 35&amp;#8209;001.&lt;/p&gt;&lt;/div&gt;
+    &lt;button type=&quot;submit&quot;&gt;Continue to payment&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;aside aria-labelledby=&quot;order&quot;&gt;&lt;h3 id=&quot;order&quot;&gt;Your order&lt;/h3&gt;
+    &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Bowl, 2 pieces&lt;/dt&gt;&lt;dd&gt;118 zł&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Delivery on Friday&lt;/dt&gt;&lt;dd&gt;14 zł&lt;/dd&gt;&lt;/div&gt;&lt;div class=&quot;sum&quot;&gt;&lt;dt&gt;To pay&lt;/dt&gt;&lt;dd&gt;132 zł&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;&lt;/aside&gt;
+&lt;/div&gt;</code></pre>
 <h3>Why</h3>
-<ul><li>A disabled button does not say what is missing. An active one takes the person to the first empty field.</li><li><code>required</code> on a list whose first option is a real country checks nothing: Poland was chosen for everybody.</li><li>Forbidden pasting makes people retype what they have ready.</li><li>&quot;Clear&quot; stands next to &quot;Continue&quot; and destroys two minutes of work.</li><li>Few fields are optional, so those are marked, in words.</li></ul>
+<ul><li>A disabled button does not say what is missing. An active one takes the person to the field that needs something.</li><li>The message says what is wrong and shows the right form. What was typed is still there.</li><li><code>required</code> on a list whose first option is a real country checks nothing: Poland was chosen for everybody.</li><li>&quot;Clear&quot; looks the same as &quot;Continue&quot; and destroys two minutes of work.</li><li>A field has a visible edge and a label in full ink. Pale grey on pale grey looks calm and is found by nobody.</li><li>The order stays in view, so nobody goes back to check what they pay.</li></ul>
 <h3>Checklist</h3>
-<ul><li><code>npx github:dawidolko/frontend-skills audit --changed</code> reports no <a href="/pl/rules/ux/no-reset-button/"><code>ux/no-reset-button</code></a> and no <code>a11y/paste-allowed</code>.</li><li>Leave a field wrong and go on: the message comes after leaving the field, not while typing.</li><li>Send with an error: everything that was typed is still there.</li><li>Each field can be explained: what would not work without it?</li></ul></div></section>
+<ul><li><code>npx github:dawidolko/frontend-skills audit --changed</code> reports no <a href="/pl/rules/ux/no-reset-button/"><code>ux/no-reset-button</code></a> and no <code>a11y/paste-allowed</code>.</li><li>Leave a field wrong and go on: the message comes after leaving the field, not while typing.</li><li>Send with an error: everything that was typed is still there.</li><li>Each field can be explained: what would not work without it?</li></ul></div></details></section>
 <section class="install" data-install aria-labelledby="install">
-<h2 id="install"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg>Instalacja</h2>
+<h2 id="install">Instalacja</h2>
 <p><code>init</code> instaluje ten skill, gdy projekt używa: każdego projektu webowego. Wybierz agenta, aby zobaczyć, gdzie trafią jego pliki.</p>
 <div class="install-controls">
 <fieldset class="seg" data-runners hidden><legend>Uruchom przez</legend><div class="seg-options"><label class="seg-opt"><input type="radio" name="runner-ins-1" value="npx" data-template="npx github:dawidolko/frontend-skills {args}" checked><span>npx</span></label><label class="seg-opt"><input type="radio" name="runner-ins-1" value="pnpm" data-template="pnpm dlx github:dawidolko/frontend-skills {args}"><span>pnpm dlx</span></label><label class="seg-opt"><input type="radio" name="runner-ins-1" value="yarn" data-template="yarn dlx -p github:dawidolko/frontend-skills frontend-skills {args}"><span>yarn dlx</span></label><label class="seg-opt"><input type="radio" name="runner-ins-1" value="bun" data-template="bunx github:dawidolko/frontend-skills {args}"><span>bunx</span></label></div></fieldset>
@@ -151,7 +168,7 @@
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.claude/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.claude/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 paths:
   - &quot;**/*.html&quot;
   - &quot;**/*.jsx&quot;
@@ -189,7 +206,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-form-ux/SKILL.md`
 <p class="note">OpenAI Codex nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -207,7 +224,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-form-ux/SKILL.md`
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.cursor/rules/fe-form-ux.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.cursor/rules/fe-form-ux.mdc</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: Designs forms that people finish - fewer questions, one column, clear labels and hints, the right moment for validation, error summaries, long forms in steps, a page to check the answers, and input that is never lost. Use when designing or reviewing a sign-up, checkout, contact, settings or multi-step form, or when people abandon a form or complain about errors.
 globs: **/*.html, **/*.jsx, **/*.tsx, **/*.vue, **/*.svelte, **/*.astro
 alwaysApply: false
@@ -239,7 +256,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-form-ux/SKILL.md`
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.github/instructions/fe-form-ux.instructions.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.github/instructions/fe-form-ux.instructions.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 applyTo: &quot;**/*.html,**/*.jsx,**/*.tsx,**/*.vue,**/*.svelte,**/*.astro&quot;
 description: &quot;Designs forms that people finish - fewer questions, one column, clear labels and hints, the right moment for validation, error summaries, long forms in steps, a page to check the answers, and input that is never lost. Use when designing or reviewing a sign-up, checkout, contact, settings or multi-step form, or when people abandon a form or complain about errors.&quot;
 ---
@@ -270,7 +287,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-form-ux/SKILL.md`
 <p class="note">Gemini CLI nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>GEMINI.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>GEMINI.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -288,7 +305,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-form-ux/SKILL.md`
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.agents/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.agents/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 trigger: glob
 globs: &quot;**/*.html, **/*.jsx, **/*.tsx, **/*.vue, **/*.svelte, **/*.astro&quot;
 description: &quot;Designs forms that people finish - fewer questions, one column, clear labels and hints, the right moment for validation, error summaries, long forms in steps, a page to check the answers, and input that is never lost. Use when designing or reviewing a sign-up, checkout, contact, settings or multi-step form, or when people abandon a form or complain about errors.&quot;
@@ -320,7 +337,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-form-ux/SKILL.md`
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.devin/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.devin/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 trigger: glob
 globs: &quot;**/*.html,**/*.jsx,**/*.tsx,**/*.vue,**/*.svelte,**/*.astro&quot;
 ---
@@ -353,7 +370,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-form-ux/SKILL.md`
 <p class="note">OpenCode nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -371,7 +388,7 @@ Before larger changes, read the full skill: `.agents/skills/fe-form-ux/SKILL.md`
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.clinerules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.clinerules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 paths:
   - &quot;**/*.html&quot;
   - &quot;**/*.jsx&quot;
@@ -409,7 +426,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-form-ux/SKILL.md`
 <p class="note">Zed nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>CLAUDE.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>CLAUDE.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -427,7 +444,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-form-ux/SKILL.md`
 <p class="note">JetBrains Junie nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -445,7 +462,7 @@ Before larger changes, read the full skill: `.claude/skills/fe-form-ux/SKILL.md`
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.kiro/steering/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.kiro/steering/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 inclusion: fileMatch
 fileMatchPattern: [&quot;**/*.html&quot;, &quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;, &quot;**/*.vue&quot;, &quot;**/*.svelte&quot;, &quot;**/*.astro&quot;]
 ---
@@ -478,7 +495,7 @@ Before larger changes, read the full skill: `.kiro/skills/fe-form-ux/SKILL.md`. 
 <p class="note">Augment nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>AGENTS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -496,7 +513,7 @@ Before larger changes, read the full skill: `.kiro/skills/fe-form-ux/SKILL.md`. 
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.trae/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.trae/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 description: &quot;Designs forms that people finish - fewer questions, one column, clear labels and hints, the right moment for validation, error summaries, long forms in steps, a page to check the answers, and input that is never lost. Use when designing or reviewing a sign-up, checkout, contact, settings or multi-step form, or when people abandon a form or complain about errors.&quot;
 globs: **/*.html,**/*.jsx,**/*.tsx,**/*.vue,**/*.svelte,**/*.astro
 alwaysApply: false
@@ -528,7 +545,7 @@ Before larger changes, read the full skill: `.trae/skills/fe-form-ux/SKILL.md`. 
 
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.continue/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.continue/rules/fe-form-ux.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">---
 name: &quot;Form design&quot;
 description: &quot;Designs forms that people finish - fewer questions, one column, clear labels and hints, the right moment for validation, error summaries, long forms in steps, a page to check the answers, and input that is never lost. Use when designing or reviewing a sign-up, checkout, contact, settings or multi-step form, or when people abandon a form or complain about errors.&quot;
 globs: [&quot;**/*.html&quot;, &quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;, &quot;**/*.vue&quot;, &quot;**/*.svelte&quot;, &quot;**/*.astro&quot;]
@@ -561,7 +578,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-form-ux/
 <p class="note">Amazon Q Developer nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>.amazonq/rules/frontend-skills.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>.amazonq/rules/frontend-skills.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -583,7 +600,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-form-ux/
 <p class="note">Aider nie ma plików reguł zawężonych do typów plików; czyta skille i blok instrukcji.</p>
 <p class="note">Zaplanowane przez sam instalator dla przykładowego projektu React z repozytorium.</p>
 </div>
-<figure class="shot"><div class="window "><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title"><code>CONVENTIONS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
+<figure class="shot"><div class="window "><div class="window-bar"><span class="window-title"><code>CONVENTIONS.md</code></span></div><div class="window-body"><pre data-lang="markdown" tabindex="0"><code class="language-markdown">## Front-end work (frontend-skills)
 
 - Before front-end work, read `.frontend-skills/profile.json` (the stack) and `.frontend-skills/lessons.md` (confirmed conventions of this project; they win over any skill).
 - Use the installed `fe-*` skill that matches the files you edit.
@@ -596,23 +613,23 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-form-ux/
 </div>
 </div>
 </section>
-<section aria-labelledby="how-to"><h2 id="how-to"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg>Jak go używać</h2>
+<section aria-labelledby="how-to"><h2 id="how-to">Jak go używać</h2>
 <p>Po instalacji agent sam ładuje skill, gdy zadanie pasuje do jego opisu. Możesz też poprosić o niego własnymi słowami, na przykład:</p>
 
 <p>A żeby sprawdzić i poprawić pracę:</p><ul class="prompts"><li><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>Użyj skilla fe-form-ux na tym pliku.</span></li><li><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>Uruchom audyt front-endu na moich zmianach i popraw wszystko, co poważne.</span></li><li><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>Wyjaśnij ux/disabled-submit i popraw to tutaj.</span></li></ul>
 </section>
-<section aria-labelledby="rules"><h2 id="rules"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>Reguły, których uczy</h2>
-<ul class="rule-cards"><li class="rule-card lift sev-edge-moderate"><a class="rule-id tile-link" href="/pl/rules/ux/disabled-submit/"><code>ux/disabled-submit</code></a><p>The submit button stays enabled; submitting shows what is missing.</p><p class="rule-meta"><span class="sev sev-moderate">umiarkowana</span><span class="tag">statyczne</span></p></li><li class="rule-card lift sev-edge-moderate"><a class="rule-id tile-link" href="/pl/rules/ux/validation-timing/"><code>ux/validation-timing</code></a><p>A field is checked when the person leaves it or submits, not while they still type.</p><p class="rule-meta"><span class="sev sev-moderate">umiarkowana</span><span class="tag">ręczne</span></p></li><li class="rule-card lift sev-edge-serious"><a class="rule-id tile-link" href="/pl/rules/ux/keep-input/"><code>ux/keep-input</code></a><p>Typed text survives an error, a reload, the back button and an expired session.</p><p class="rule-meta"><span class="sev sev-serious">poważna</span><span class="tag">ręczne</span><span class="tag">WCAG 3.3.7</span></p></li><li class="rule-card lift sev-edge-moderate"><a class="rule-id tile-link" href="/pl/rules/ux/review-before-submit/"><code>ux/review-before-submit</code></a><p>A form with money, contracts or several steps ends with a page that shows the answers.</p><p class="rule-meta"><span class="sev sev-moderate">umiarkowana</span><span class="tag">ręczne</span><span class="tag">WCAG 3.3.4</span></p></li><li class="rule-card lift sev-edge-minor"><a class="rule-id tile-link" href="/pl/rules/ux/no-reset-button/"><code>ux/no-reset-button</code></a><p>A form has no reset button next to submit.</p><p class="rule-meta"><span class="sev sev-minor">drobna</span><span class="tag">statyczne</span></p></li><li class="rule-card lift sev-edge-serious"><a class="rule-id tile-link" href="/pl/rules/a11y/paste-allowed/"><code>a11y/paste-allowed</code></a><p>Pasting into a field is never blocked, least of all into a password or code field.</p><p class="rule-meta"><span class="sev sev-serious">poważna</span><span class="tag">statyczne</span><span class="tag">WCAG 3.3.8</span></p></li><li class="rule-card lift sev-edge-serious"><a class="rule-id tile-link" href="/pl/rules/a11y/form-errors/"><code>a11y/form-errors</code></a><p>An input error is shown in text next to the field, tied to it with aria-describedby, and says how to fix it.</p><p class="rule-meta"><span class="sev sev-serious">poważna</span><span class="tag">ręczne</span><span class="tag">WCAG 3.3.1, 3.3.3, 4.1.3</span></p></li><li class="rule-card lift sev-edge-moderate"><a class="rule-id tile-link" href="/pl/rules/html/required-select-placeholder/"><code>html/required-select-placeholder</code></a><p>A required single-choice select starts with an empty placeholder option (value=&quot;&quot;), so the required check can fail.</p><p class="rule-meta"><span class="sev sev-moderate">umiarkowana</span><span class="tag">statyczne</span></p></li></ul>
+<section aria-labelledby="rules"><h2 id="rules">Reguły, których uczy</h2>
+<ul class="rule-cards"><li class="rule-card"><a class="rule-id tile-link" href="/pl/rules/ux/disabled-submit/"><code>ux/disabled-submit</code></a><p>The submit button stays enabled; submitting shows what is missing.</p><p class="rule-meta"><span class="sev sev-moderate">umiarkowana</span><span class="tag">statyczne</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/pl/rules/ux/validation-timing/"><code>ux/validation-timing</code></a><p>A field is checked when the person leaves it or submits, not while they still type.</p><p class="rule-meta"><span class="sev sev-moderate">umiarkowana</span><span class="tag">ręczne</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/pl/rules/ux/keep-input/"><code>ux/keep-input</code></a><p>Typed text survives an error, a reload, the back button and an expired session.</p><p class="rule-meta"><span class="sev sev-serious">poważna</span><span class="tag">ręczne</span><span class="tag">WCAG 3.3.7</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/pl/rules/ux/review-before-submit/"><code>ux/review-before-submit</code></a><p>A form with money, contracts or several steps ends with a page that shows the answers.</p><p class="rule-meta"><span class="sev sev-moderate">umiarkowana</span><span class="tag">ręczne</span><span class="tag">WCAG 3.3.4</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/pl/rules/ux/no-reset-button/"><code>ux/no-reset-button</code></a><p>A form has no reset button next to submit.</p><p class="rule-meta"><span class="sev sev-minor">drobna</span><span class="tag">statyczne</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/pl/rules/a11y/paste-allowed/"><code>a11y/paste-allowed</code></a><p>Pasting into a field is never blocked, least of all into a password or code field.</p><p class="rule-meta"><span class="sev sev-serious">poważna</span><span class="tag">statyczne</span><span class="tag">WCAG 3.3.8</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/pl/rules/a11y/form-errors/"><code>a11y/form-errors</code></a><p>An input error is shown in text next to the field, tied to it with aria-describedby, and says how to fix it.</p><p class="rule-meta"><span class="sev sev-serious">poważna</span><span class="tag">ręczne</span><span class="tag">WCAG 3.3.1, 3.3.3, 4.1.3</span></p></li><li class="rule-card"><a class="rule-id tile-link" href="/pl/rules/html/required-select-placeholder/"><code>html/required-select-placeholder</code></a><p>A required single-choice select starts with an empty placeholder option (value=&quot;&quot;), so the required check can fail.</p><p class="rule-meta"><span class="sev sev-moderate">umiarkowana</span><span class="tag">statyczne</span></p></li></ul>
 </section>
-<section aria-labelledby="digest"><h2 id="digest"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg>Skrót reguł</h2><p>Ta część jest kopiowana do zawężonego pliku reguł każdego agenta, więc musi być zrozumiała sama w sobie:</p><div class="digest" lang="en"><ul><li>Ask only what the next step needs; each question must have an owner who uses the answer.</li><li>One column, labels above the fields, field width that hints at the length of the answer.</li><li>Mark the optional fields when most are required; say why you ask for something personal.</li><li>The submit button stays enabled (<a href="/pl/rules/ux/disabled-submit/">ux/disabled-submit</a>); there is no reset button (<a href="/pl/rules/ux/no-reset-button/">ux/no-reset-button</a>).</li><li>Check on submit, or when the person leaves a field, never at each key; clear the error as soon as it is solved (<a href="/pl/rules/ux/validation-timing/">ux/validation-timing</a>).</li><li>Errors stand at the field and in a summary at the top with links (a11y/form-errors).</li><li>Typed text survives errors, reloads and an expired session (<a href="/pl/rules/ux/keep-input/">ux/keep-input</a>).</li><li>Accept every reasonable format and paste (a11y/paste-allowed); clean it in code.</li><li>Money, contracts and several steps end with a page to check the answers (<a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a>).</li><li>Radio buttons for two to six choices, a select for more, a search field for very many.</li></ul></div></section>
-<section aria-labelledby="do"><h2 id="do"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#workflow"/></svg>Kroki, które wykonuje agent</h2><div lang="en"><ol><li>List the questions with who needs the answer and what happens without it. Delete, postpone or work out what you can.</li><li>Order them the way people think: easy and relevant first, payment and consent last. Group with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</li><li>Choose the native control and its attributes (<code>type</code>, <code>autocomplete</code>, <code>inputmode</code>, <code>enterkeyhint</code>): see <code>fe-forms</code>.</li><li>Write label, hint and each error text before you write code.</li><li>Validate on the server and return the values with the errors; the browser check is a convenience on top.</li><li>On failure move focus to the summary or the first wrong field. While sending, keep the button in place and ignore a second click.</li><li>For long forms: one topic per page, a real address per step, the back button works, progress is saved.</li></ol></div></section>
-<section aria-labelledby="check"><h2 id="check"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"/></svg>Jak agent sprawdza swoją pracę</h2><div lang="en"><ul><li><code>npx github:dawidolko/frontend-skills audit --changed</code> reports submit buttons tied to validity, reset buttons, blocked paste and missing labels.</li><li>By hand: fill it in on a phone with autofill; submit it empty; submit one mistake; press back and forward; let the session end in the middle.</li></ul></div></section>
-<section aria-labelledby="checked"><h2 id="checked"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#report"/></svg>Sprawdzane audytem</h2>
+<section aria-labelledby="digest"><h2 id="digest">Skrót reguł</h2><p>Ta część jest kopiowana do zawężonego pliku reguł każdego agenta, więc musi być zrozumiała sama w sobie:</p><div class="digest" lang="en"><ul><li>Ask only what the next step needs; each question must have an owner who uses the answer.</li><li>One column, labels above the fields, field width that hints at the length of the answer.</li><li>Mark the optional fields when most are required; say why you ask for something personal.</li><li>The submit button stays enabled (<a href="/pl/rules/ux/disabled-submit/">ux/disabled-submit</a>); there is no reset button (<a href="/pl/rules/ux/no-reset-button/">ux/no-reset-button</a>).</li><li>Check on submit, or when the person leaves a field, never at each key; clear the error as soon as it is solved (<a href="/pl/rules/ux/validation-timing/">ux/validation-timing</a>).</li><li>Errors stand at the field and in a summary at the top with links (a11y/form-errors).</li><li>Typed text survives errors, reloads and an expired session (<a href="/pl/rules/ux/keep-input/">ux/keep-input</a>).</li><li>Accept every reasonable format and paste (a11y/paste-allowed); clean it in code.</li><li>Money, contracts and several steps end with a page to check the answers (<a href="/pl/rules/ux/review-before-submit/">ux/review-before-submit</a>).</li><li>Radio buttons for two to six choices, a select for more, a search field for very many.</li></ul></div></section>
+<section aria-labelledby="do"><h2 id="do">Kroki, które wykonuje agent</h2><div lang="en"><ol><li>List the questions with who needs the answer and what happens without it. Delete, postpone or work out what you can.</li><li>Order them the way people think: easy and relevant first, payment and consent last. Group with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</li><li>Choose the native control and its attributes (<code>type</code>, <code>autocomplete</code>, <code>inputmode</code>, <code>enterkeyhint</code>): see <code>fe-forms</code>.</li><li>Write label, hint and each error text before you write code.</li><li>Validate on the server and return the values with the errors; the browser check is a convenience on top.</li><li>On failure move focus to the summary or the first wrong field. While sending, keep the button in place and ignore a second click.</li><li>For long forms: one topic per page, a real address per step, the back button works, progress is saved.</li></ol></div></section>
+<section aria-labelledby="check"><h2 id="check">Jak agent sprawdza swoją pracę</h2><div lang="en"><ul><li><code>npx github:dawidolko/frontend-skills audit --changed</code> reports submit buttons tied to validity, reset buttons, blocked paste and missing labels.</li><li>By hand: fill it in on a phone with autofill; submit it empty; submit one mistake; press back and forward; let the session end in the middle.</li></ul></div></section>
+<section aria-labelledby="checked"><h2 id="checked">Sprawdzane audytem</h2>
 <p>Testy statyczne tych reguł działają w <code>audit</code>; to prawdziwa sesja na przykładowym projekcie:</p>
 <figure class="recording"><img src="/media/audit-still.svg" data-still="/media/audit-still.svg" data-moving="/media/audit.svg" width="842" height="304" alt="Nagranie terminala: audit wypisuje znaleziska według wagi z identyfikatorami reguł i miejscem plik:linia i kończy się błędem od progu serious." loading="lazy" decoding="async">
 <figcaption><code>audit</code>: liczby według wagi, każda reguła z pierwszym miejscem, kod wyjścia.</figcaption><p class="recording-go" hidden><button type="button" class="button button-ghost button-small" data-play data-stop="Pokaż wynik">Odtwórz nagranie</button></p></figure>
 </section>
-<section aria-labelledby="refs"><h2 id="refs"><svg class="icon heading-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>Pliki referencyjne</h2><ul class="file-list"><li><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-form-ux/references/example.md"><code>references/example.md</code></a><span class="kind">530 tokenów</span></li><li><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-form-ux/references/form-design.md"><code>references/form-design.md</code></a><span class="kind">1433 tokeny</span></li></ul></section>
+<section aria-labelledby="refs"><h2 id="refs">Pliki referencyjne</h2><ul class="file-list"><li><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-form-ux/references/example.md"><code>references/example.md</code></a><span class="kind">1765 tokenów</span></li><li><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-form-ux/references/form-design.md"><code>references/form-design.md</code></a><span class="kind">1433 tokeny</span></li></ul></section>
 <p class="source-link"><a href="https://github.com/dawidolko/frontend-skills/blob/main/skills/design/fe-form-ux/SKILL.md"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#github"/></svg>SKILL.md na GitHubie</a></p>
 </main>
 <aside class="docs-outline"><nav aria-labelledby="outline-title"><h2 id="outline-title">Na tej stronie</h2><ol><li><a href="#example">Rozpisany przykład</a></li><li><a href="#install">Instalacja</a></li><li><a href="#how-to">Jak go używać</a></li><li><a href="#rules">Reguły, których uczy</a></li><li><a href="#digest">Skrót reguł</a></li><li><a href="#do">Kroki, które wykonuje agent</a></li><li><a href="#check">Jak agent sprawdza swoją pracę</a></li><li><a href="#checked">Sprawdzane audytem</a></li><li><a href="#refs">Pliki referencyjne</a></li></ol></nav></aside>
@@ -620,7 +637,7 @@ Before larger changes, read the full skill: `.frontend-skills/skills/fe-form-ux/
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand-col">
-<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 4h14v14H4z" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M10 10h14v14H10z" fill="var(--good)"/></svg><span>Frontend Skills</span></p>
 <p>Skille i słownik reguł dla agentów AI, które piszą kod front-endu.</p>
 <p>Darmowy i otwarty, na licencji MIT. Autor: <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
 </div>

@@ -8,14 +8,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2yAsoxJIibu4bEYhDOwR/ucB/Zr0RzUJUEQYpXs6vQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0d0d0f">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2026" media="(prefers-color-scheme: dark)">
 <script>(function(){try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="canonical" href="https://skills.dawidolko.pl/commands/review/">
 <link rel="alternate" hreflang="en" href="https://skills.dawidolko.pl/commands/review/">
 <link rel="alternate" hreflang="pl" href="https://skills.dawidolko.pl/pl/commands/review/">
 <link rel="alternate" hreflang="x-default" href="https://skills.dawidolko.pl/commands/review/">
-<link rel="preload" href="/assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=3ab686ffed">
+<link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=51fe1ee19c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,23 +28,22 @@
 <meta property="og:image" content="https://skills.dawidolko.pl/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The home page of Frontend Skills: Front-end skills for every AI coding agent, beside a terminal with the init command.">
+<meta property="og:image:alt" content="The home page of Frontend Skills: Better interfaces from the coding agent you already use, above one form made twice, without and with the skill.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Dawid Olko">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skills.dawidolko.pl/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://skills.dawidolko.pl/commands/"},{"@type":"ListItem","position":3,"name":"review","item":"https://skills.dawidolko.pl/commands/review/"}]}</script>
-<script src="/assets/site.js?v=6c553cc116" defer></script>
-<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#8a00ad" defer></script>
+<script src="/assets/site.js?v=26a987f194" defer></script>
+<script src="/a11y/a11y-panel.js?v=39d6e82235" data-accent="#0f4fc4" defer></script>
 <script src="/assets/nav-support.js?v=a7a0036e41" defer></script>
 <script src="/pwa.js?v=45dedaf083" defer></script>
-<script src="/support/support-button.js?v=481d4a68e0" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap-wide header-inner">
-<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Frontend Skills</span></a>
+<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 4h14v14H4z" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M10 10h14v14H10z" fill="var(--good)"/></svg><span class="brand-name">Frontend Skills</span></a>
 <nav id="site-nav" class="main-nav" popover aria-label="Main"><div class="nav-head"><div class="theme-switch" role="group" aria-label="Colour theme" hidden><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow the system theme" title="Follow the system theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#system"/></svg></button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg></button></div><button type="button" class="nav-toggle" popovertarget="site-nav" popovertargetaction="hide" aria-label="Close the menu"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div><ul><li><a href="/studio/">Studio</a></li><li><a href="/library/">Library</a></li><li><a href="/check/">Check code</a></li><li><a href="/rules/">Rules</a></li><li><a href="/skills/">Skills</a></li><li><a href="/commands/" class="is-section">Commands</a></li><li class="nav-more"><a href="/how-it-works/">How it works</a></li><li class="nav-more"><a href="/guides/">Guides</a></li><li class="nav-more"><a href="/faq/">FAQ</a></li></ul></nav>
 <div class="header-tools">
 <div class="nsup" data-nsup>
@@ -65,8 +65,8 @@
 <button type="button" class="docs-toggle" popovertarget="docs-nav" aria-controls="docs-nav"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg><span>Guide</span></button>
 <nav id="docs-nav" class="docs-nav" popover aria-label="Guide">
 <div class="docs-nav-head"><span>Guide</span><button type="button" class="docs-close" popovertarget="docs-nav" popovertargetaction="hide" aria-label="Close the chapters"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div>
-<ul class="side-chapters side-guide"><li><a class="side-link" href="/how-it-works/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg><span>How it works</span></a></li><li><a class="side-link" href="/commands/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"/></svg><span>Commands</span></a><ul class="side-sub"><li><a href="/commands/init/"><code>init</code></a></li><li><a href="/commands/design/"><code>design</code></a></li><li><a href="/commands/audit/"><code>audit</code></a></li><li><a href="/commands/review/" aria-current="page"><code>review</code></a></li><li><a href="/commands/contrast/"><code>contrast</code></a></li><li><a href="/commands/search/"><code>search</code></a></li><li><a href="/commands/explain/"><code>explain</code></a></li><li><a href="/commands/list/"><code>list</code></a></li><li><a href="/commands/learn/"><code>learn</code></a></li><li><a href="/commands/doctor/"><code>doctor</code></a></li><li><a href="/commands/update/"><code>update</code></a></li><li><a href="/commands/uninstall/"><code>uninstall</code></a></li><li><a href="/commands/tokens/"><code>tokens</code></a></li><li><a href="/commands/mcp/"><code>mcp</code></a></li><li><a href="/commands/new/"><code>new</code></a></li></ul></li><li><a class="side-link" href="/guides/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg><span>Guides</span></a></li><li><a class="side-link" href="/faq/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"/></svg><span>FAQ</span></a></li><li><a class="side-link" href="/about/"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gift"/></svg><span>About</span></a></li></ul>
-<p class="side-cta"><a href="/rules/"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#book"/></svg>All rules</a><a href="/skills/"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg>All skills</a></p>
+<ul class="side-chapters"><li><a class="side-link" href="/how-it-works/">How it works</a></li><li><a class="side-link" href="/commands/">Commands</a><ul class="side-sub"><li><a href="/commands/init/"><code>init</code></a></li><li><a href="/commands/design/"><code>design</code></a></li><li><a href="/commands/audit/"><code>audit</code></a></li><li><a href="/commands/review/" aria-current="page"><code>review</code></a></li><li><a href="/commands/contrast/"><code>contrast</code></a></li><li><a href="/commands/search/"><code>search</code></a></li><li><a href="/commands/explain/"><code>explain</code></a></li><li><a href="/commands/list/"><code>list</code></a></li><li><a href="/commands/learn/"><code>learn</code></a></li><li><a href="/commands/doctor/"><code>doctor</code></a></li><li><a href="/commands/update/"><code>update</code></a></li><li><a href="/commands/uninstall/"><code>uninstall</code></a></li><li><a href="/commands/tokens/"><code>tokens</code></a></li><li><a href="/commands/mcp/"><code>mcp</code></a></li><li><a href="/commands/new/"><code>new</code></a></li></ul></li><li><a class="side-link" href="/guides/">Guides</a></li><li><a class="side-link" href="/faq/">FAQ</a></li><li><a class="side-link" href="/about/">About</a></li></ul>
+<ul class="side-more"><li><a href="/rules/">All rules</a></li><li><a href="/skills/">All skills</a></li></ul>
 </nav>
 <main id="main" tabindex="-1" class="docs-main">
 <div class="page-head">
@@ -124,7 +124,7 @@ The numbers do not judge. The skill fe-design-review says how to read them.</cod
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand-col">
-<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12.5 10 7 16l5.5 6M19.5 10 25 16l-5.5 6" fill="none" stroke="var(--logo-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Frontend Skills</span></p>
+<p class="footer-brand"><svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 4h14v14H4z" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M10 10h14v14H10z" fill="var(--good)"/></svg><span>Frontend Skills</span></p>
 <p>Skills and a rule dictionary for AI coding agents that write front-end code.</p>
 <p>Free and open source under the MIT licence, made by <a href="https://dawidolko.pl">Dawid Olko</a>.</p>
 </div>
