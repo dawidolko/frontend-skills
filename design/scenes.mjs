@@ -62,11 +62,11 @@ export const SCENES = {
   shop: {
     kind: 'site',
     brand: 'Glina & Dąb',
-    nav: ['Kitchen', 'Lamps', 'Furniture', 'Delivery', 'Basket (2)'],
-    title: 'Things for a table that gets used',
-    lead: 'Six makers, small series. Everything shown is in the workshop and leaves within two days.',
-    action: 'See all 48 things',
-    second: 'What arrived today',
+    nav: ['Shelf', 'Seconds', 'Workshop', 'Delivery', 'Basket (3)'],
+    title: 'Stoneware for every day',
+    lead: 'Thrown by hand in Rzeszów, in small firings. What you see is on the shelf and leaves within two days.',
+    action: 'See the shelf',
+    second: 'See the seconds',
     signature: 'shelf',
     patterns: ['product-shelf', 'product-page', 'basket', 'checkout'],
     charts: ['bar', 'column', 'number'],
@@ -93,9 +93,9 @@ export const SCENES = {
       title: 'Where should it go?',
       note: 'No account needed.',
       fields: [
-        ['email', 'Email', 'email', 'email', 'For the parcel number', 'ola@example'],
+        ['email', 'Email', 'email', 'email', 'For the parcel number', 'ola@example.com'],
         ['postcode', 'Postcode', 'text', 'postal-code', '', '35-01', 'Enter the postcode as 5 digits, like 35-001'],
-        ['delivery', 'Delivery', 'select', '', '', 'Parcel locker, 14 zł|Courier, 19 zł|Pick up in Rzeszów, free']
+        ['delivery', 'Delivery', 'select', '', '', 'Parcel locker|Courier, 19 zł|Pick up in Rzeszów, free']
       ],
       submit: 'Go to payment'
     },
@@ -109,7 +109,7 @@ export const SCENES = {
     empty: ['Your basket is empty', 'Things you add stay here for a week, also without an account.', 'See what arrived today'],
     error: ['The payment was refused', 'Nothing was charged. The basket is kept; try another card or pay by transfer.', 'Choose another way to pay'],
     loading: 'Loading the shelf',
-    success: 'Bowl added. Two things in the basket, 398 zł.'
+    success: 'Bowl added. Three things in the basket, 260 zł.'
   },
   dashboard: {
     kind: 'app',
@@ -687,8 +687,8 @@ export const SCENES = {
     kind: 'site',
     brand: 'Styk 27',
     nav: ['Programme', 'Tickets', 'Getting there', 'Archive'],
-    title: 'Three days about making things that last',
-    lead: '14–16 May 2027, old tram depot, Rzeszów. 38 talks, 9 workshops, one very long table.',
+    title: 'Bring it broken',
+    lead: 'Three days of repair in the old tram depot, Rzeszów, 14–16 May 2027. Talks, workshops and one very long table.',
     action: 'Buy a ticket, 240 zł',
     second: 'See the programme',
     signature: 'programme',
@@ -697,9 +697,9 @@ export const SCENES = {
     cards: {
       title: 'Workshops with free places',
       items: [
-        ['Mend a radio', 'Fri 14:00, 6 places', 'Bring your own or take one of ours.'],
-        ['Letters from linoleum', 'Sat 10:00, 2 places', 'You keep the block and ten prints.'],
-        ['Read a circuit', 'Sun 11:00, 11 places', 'For people who never held a meter.']
+        ['True a wheel', 'Fri 14:00, 6 places', 'Bring your own or take one of ours.'],
+        ['Open a phone', 'Sat 10:00, 2 places', 'We have the small screwdrivers.'],
+        ['Sharpen a plane', 'Sun 11:00, 11 places', 'For people who never held one.']
       ]
     },
     table: {
@@ -733,7 +733,7 @@ export const SCENES = {
     empty: ['Nothing in your plan', 'Mark talks in the programme and they line up here by hour.', 'Open the programme'],
     error: ['The workshop is full', 'The last place went a minute ago. Two similar ones have room.', 'Show both'],
     loading: 'Loading the programme',
-    success: 'In your plan: Friday 14:00, Mend a radio.'
+    success: 'In your plan: Friday 14:00, True a wheel.'
   },
   civic: {
     kind: 'site',

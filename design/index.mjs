@@ -23,7 +23,7 @@ export function designFiles(brief, options = {}) {
       'components.css': components,
       'theme.css': themeCss(system),
       'tokens.json': tokensJson(system),
-      'preview.html': previewHtml(system, { tokens, components, webFonts: options.webFonts }),
+      'preview.html': previewHtml(system, { tokens, components, webFonts: options.webFonts, photos: options.photos }),
       ...stackFiles(options.stack || 'css')
     }
   }

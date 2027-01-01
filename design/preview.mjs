@@ -6,6 +6,8 @@
  * the reader presses "Load the web fonts".
  */
 import { FONTS } from './data/type.mjs'
+import { PAGES } from './pages.mjs'
+import { PHOTOS } from './photos.mjs'
 import { sections, sectionsCss } from './sections.mjs'
 import { SIGNATURES } from './signatures.mjs'
 import { attr, esc } from './text.mjs'
@@ -194,8 +196,11 @@ const dialog = (
 ) => `<dialog class="dialog" id="${id}" aria-labelledby="${id}-title"${more}><h2 id="${id}-title">${esc(d.title)}</h2><p>${esc(d.text)}</p>
 <form method="dialog" class="actions"><button type="submit" class="button button-danger">${esc(d.yes)}</button><button type="submit" class="button button-quiet">${esc(d.no)}</button></form></dialog>`
 
-function page(s, app) {
+const credits = (ids) => [...new Set(ids.map((id) => PHOTOS[id].by))].join(', ')
+
+function page(s, app, url) {
   const { scene } = s
+  const own = PAGES[s.reading.product]
   const nav = `<header class="site-head"><div class="wrap"><p class="brand">${esc(s.name)}</p>
 <nav class="site-nav" aria-label="Main"><ul>${scene.nav.map((n, i) => `<li><a href="#main"${i === 0 ? ' aria-current="page"' : ''}>${esc(n)}</a></li>`).join('')}</ul></nav></div></header>`
   const actions = `<p class="actions"><a class="button" href="#form">${esc(scene.action)}</a> <a class="button button-quiet" href="#table">${esc(scene.second)}</a></p>`
@@ -206,9 +211,10 @@ function page(s, app) {
 <div class="hero-more"><p class="lead">${esc(scene.lead)}</p>
 ${actions}</div></div>
 <div class="signature">${SIGNATURES[scene.signature].html}</div></div></section>`
-  const foot = `<footer class="foot"><div class="wrap"><p class="brand">${esc(s.name)}</p><p class="muted">Sample content. Names, prices and numbers are invented.</p></div></footer>`
-  const main = `<main id="main" tabindex="-1">${hero}
-${sections(scene, s.reading.product, { table, form })}</main>`
+  const foot = `<footer class="foot"><div class="wrap"><p class="brand">${esc(s.name)}</p><p class="muted">Sample content. Names, prices and numbers are invented.${own ? ` Photographs: ${credits(own.photos)}, from Unsplash.` : ''}</p></div></footer>`
+  const inside = own ? own.html(s, url).replace('@form', () => form(scene.form)) : `${hero}
+${sections(scene, s.reading.product, { table, form })}`
+  const main = `<main id="main" tabindex="-1">${inside}</main>`
   return app ? `<div class="app">${nav}\n${main}\n${foot}</div>` : `${nav}\n${main}\n${foot}`
 }
 
@@ -260,7 +266,7 @@ function system(s) {
 </div></div>`
 }
 
-export function previewHtml(s, { tokens, components, webFonts = false }) {
+export function previewHtml(s, { tokens, components, webFonts = false, photos = (id) => `photos/${id}.avif` }) {
   const app = s.scene.kind === 'app'
   const fonts = fontsUrl(s)
   const start = s.scheme
@@ -276,14 +282,14 @@ ${webFonts ? `<link rel="stylesheet" href="${attr(fonts)}">\n` : ''}<style>
 ${tokens}
 ${components}
 ${layoutCss(s, { app })}
-${SIGNATURES[s.scene.signature].css}
+${PAGES[s.reading.product]?.css(s) ?? SIGNATURES[s.scene.signature].css}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <aside class="strip" aria-label="Preview controls"><p>Preview: ${esc(s.brief)}</p>
 <button type="button" data-theme-to="light" aria-pressed="${start === 'light'}">Light</button><button type="button" data-theme-to="dark" aria-pressed="${start === 'dark'}">Dark</button>${webFonts ? '' : '<button type="button" data-fonts>Load the web fonts</button>'}</aside>
-${page(s, app)}
+${page(s, app, photos)}
 ${system(s)}
 ${dialog(s.scene.dialog, 'ask')}
 <script>
