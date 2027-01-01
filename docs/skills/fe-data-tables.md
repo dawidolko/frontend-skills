@@ -9,7 +9,7 @@ Builds data tables people can compare, sort, select and use on a phone - column 
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 74 always, 704 when used, 618 and 1429 for the reference |
+| Size (estimated tokens) | 74 always, 704 when used, 1945 and 1429 for the reference |
 | Source | [SKILL.md](../../skills/design/fe-data-tables/SKILL.md), [example.md](../../skills/design/fe-data-tables/references/example.md), [tables.md](../../skills/design/fe-data-tables/references/tables.md) |
 
 ## What it tells the agent

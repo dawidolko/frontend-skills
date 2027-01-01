@@ -7,6 +7,8 @@
  * scheme ("light" or "dark").
  * clean: The name and the brief go into comments, HTML, JSON and Markdown. Every character that could begin or end something
  * there becomes a space; nothing is deleted, because what stands around a deleted character could join into a new mark.
+ * KIN: A product without parts of its own in the library borrows those of its nearest relative.
+ * LOUD: The moods that allow a page whose whole ground is a strong colour; without one the ground stays quiet.
  * LIBRARY: The parts by kind, for search and for the commands.
  */
 import { parseColour, toHex } from '../engine/colour.mjs'
@@ -27,6 +29,7 @@ const PRODUCT_NAMES = {
   health: 'a clinic or a practice',
   shop: 'a shop',
   dashboard: 'a dashboard',
+  trading: 'trading',
   docs: 'documentation',
   launch: 'a product page',
   stay: 'a place to stay',
@@ -35,6 +38,7 @@ const PRODUCT_NAMES = {
   portfolio: 'a portfolio',
   restaurant: 'a restaurant',
   course: 'a course',
+  language: 'a language course',
   money: 'money and accounts',
   cause: 'a charity',
   event: 'an event',
@@ -42,6 +46,7 @@ const PRODUCT_NAMES = {
   freight: 'transport',
   devtool: 'a developer tool',
   property: 'property',
+  sale: 'homes for sale',
   sport: 'sport',
   media: 'audio and film'
 }
@@ -51,7 +56,11 @@ const jitter = (text) => {
   for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619)
   return ((h >>> 0) % 1000) / 1000
 }
+const KIN = { trading: 'dashboard', language: 'course', sale: 'property' }
+const LOUD = ['loud', 'bold', 'playful', 'festive', 'young', 'retro']
 const has = (list, word) => list.split(' ').includes(word)
+
+const suits = (fits, product) => has(fits, product) || has(fits, KIN[product])
 
 const coloursOf = (p) => {
   const [paper, , accent, band, spark] = p.light
@@ -63,7 +72,7 @@ function scoreStyle(s, r) {
   return {
     score:
       score +
-      (has(s.fits, r.product) ? 3 : 0) +
+      (suits(s.fits, r.product) ? 3 : 0) +
       (r.scheme === 'dark' && has(s.pages, 'dark') ? 1.5 : 0) +
       (r.density === 'compact' ? (1 - s.shape.density) * 8 : 0),
     matched
@@ -74,9 +83,10 @@ function scorePalette(p, r, style) {
   if (p.onRequest && !r.colours.includes(p.onRequest)) return null
   const { score, matched } = weigh(p.tags, r)
   const { strong, weak } = coloursOf(p)
-  let total = score + (has(p.fits, r.product) ? 2.5 : 0) + (has(style.pages, p.page) ? 1.5 : -1)
+  let total = score + (suits(p.fits, r.product) ? 2.5 : 0) + (has(style.pages, p.page) ? 1.5 : -1)
   if (r.scheme === 'dark') total += p.page === 'dark' ? 5 : -2
   if (r.scheme !== 'dark' && p.page === 'dark' && !has(style.pages, 'dark')) total -= 3
+  if (p.page === 'coloured' && !r.colours.length && !LOUD.some((m) => r.asked.includes(m))) total -= 6
   for (const c of r.colours) total += strong.includes(c) ? 7 : weak.includes(c) ? 3 : 0
   for (const c of r.notColours) total -= strong.includes(c) || weak.includes(c) ? 10 : 0
   return { score: total, matched, asked: r.colours.filter((c) => strong.includes(c) || weak.includes(c)) }
@@ -84,7 +94,7 @@ function scorePalette(p, r, style) {
 
 function scoreType(t, r, style) {
   const { score, matched } = weigh(t.tags, r)
-  return { score: score + (has(t.fits, r.product) ? 2.5 : 0) + (has(style.type, FONTS[t.heading.family].kind) ? 2 : -1), matched }
+  return { score: score + (suits(t.fits, r.product) ? 2.5 : 0) + (has(style.type, FONTS[t.heading.family].kind) ? 2 : -1), matched }
 }
 
 const rank = (list, score, text) =>

@@ -9,7 +9,7 @@ Sets type that is easy to read and shows structure - a small scale of sizes, lin
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` and more |
-| Size (estimated tokens) | 74 always, 837 when used, 496 and 1490 for the reference |
+| Size (estimated tokens) | 74 always, 837 when used, 1221 and 1490 for the reference |
 | Source | [SKILL.md](../../skills/design/fe-typography/SKILL.md), [example.md](../../skills/design/fe-typography/references/example.md), [typography.md](../../skills/design/fe-typography/references/typography.md) |
 
 ## What it tells the agent

@@ -9,7 +9,7 @@ Structures design tokens that survive a second theme - palette, role and compone
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.css` `**/*.scss` `**/*.less` `**/*.tokens.json` `**/*.tokens` |
-| Size (estimated tokens) | 87 always, 793 when used, 381 and 1474 for the reference |
+| Size (estimated tokens) | 87 always, 793 when used, 1085 and 1474 for the reference |
 | Source | [SKILL.md](../../skills/design/fe-design-tokens/SKILL.md), [example.md](../../skills/design/fe-design-tokens/references/example.md), [tokens.md](../../skills/design/fe-design-tokens/references/tokens.md) |
 
 ## What it tells the agent

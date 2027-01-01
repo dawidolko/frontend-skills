@@ -2,6 +2,23 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **`design` knows more products**: a trading screen, a language course and a home for sale have their own content, first screen and sections.
+- **The reference of `fe-ui-craft` has a table for composition**: what people come to do decides between a table, pictures, a list, steps or text.
+
+### Changed
+
+- **The pages `design` makes are no longer one template in other colours.** Each product has its own order of sections and its own forms, from rows with prices to a board or a plan. Errors appear only in the part that shows states, objects are drawn with shade, and a dark brief opens dark.
+- **The worked examples of 13 design skills are complete pieces of interface** with their own styles, so the bad and the good version can be opened, compared and measured.
+- **The website has a new look.** The worked examples are shown live, side by side, on the home page and on the page of each skill. The list of pages beside the text uses the full height of the window, keeps its place between pages and always shows the current page.
+
+### Fixed
+
+- Pages made by `design` no longer scroll sideways at 320 pixels when they show code, a trace or a board.
+
 ## [1.1.0] - 2026-12-31
 
 ### Added

@@ -440,7 +440,7 @@ export const PALETTES = [
     id: 'cinder-rose',
     name: 'Cinder rose',
     page: 'tinted',
-    light: ['0.9 0.035 24', '0.25 0.025 10', '0.31 0.05 12', '0.79 0.07 22', '0.5 0.09 200'],
+    light: ['0.962 0.012 24', '0.25 0.025 10', '0.31 0.05 12', '0.79 0.07 22', '0.5 0.09 200'],
     dark: ['0.22 0.01 10', '0.85 0.05 18', '0.3 0.02 12'],
     tags: 'warm handmade elegant calm',
     fits: 'shop portfolio stay health',
