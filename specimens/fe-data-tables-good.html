@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data tables: Show the invoices of the year, about 200 rows.</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="/assets/studio/fonts.css">
+<style>*{box-sizing:border-box}body{margin:0;padding:1.25rem;background:#fff}</style>
+</head>
+<body>
+<style>
+  .invoices { --ink: #1a1f26; --quiet: #57606c; --line: #dfe3e8; --act: #0a5487; --late: #a32014; max-width: 52rem; padding: 1.25rem; background: #ffffff; color: var(--ink); font: 0.9375rem/1.4 "Public Sans", system-ui, sans-serif; }
+  .invoices h3 { margin: 0 0 0.75rem; font-size: 1.375rem; }
+  .views { display: flex; gap: 1.25rem; margin: 0; padding: 0; border-bottom: 1px solid var(--line); list-style: none; }
+  .views a { display: block; padding: 0.625rem 0; color: var(--quiet); text-decoration: none; }
+  .views [aria-current] { border-bottom: 3px solid var(--act); color: var(--ink); font-weight: 700; }
+  .scroll { overflow-x: auto; }
+  .invoices table { width: 100%; border-collapse: collapse; }
+  .invoices :is(th, td) { padding: 0.6875rem 0.75rem; border-bottom: 1px solid var(--line); text-align: start; white-space: nowrap; }
+  .invoices :is(th, td):first-child { padding-inline-start: 0; }
+  .invoices :is(th, td):last-child { padding-inline-end: 0; }
+  .invoices thead th { color: var(--quiet); font-weight: 600; }
+  .invoices .sum { text-align: end; font-variant-numeric: tabular-nums; }
+  .invoices tbody tr:hover { background: #f1f5f8; }
+  .invoices tbody a { color: var(--act); font-weight: 600; }
+  .invoices .late { color: var(--late); font-weight: 700; }
+  .invoices tfoot :is(th, td) { border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 700; }
+  .invoices footer a { color: var(--act); font-weight: 600; }
+  .invoices footer { display: flex; justify-content: space-between; margin-top: 0.75rem; color: var(--quiet); }
+</style>
+<section class="invoices" aria-labelledby="inv">
+  <h3 id="inv">Invoices, January 2027</h3>
+  <nav aria-label="Invoices by state"><ul class="views"><li><a href="?state=all" aria-current="page">All 214</a></li><li><a href="?state=due">To be paid 12</a></li><li><a href="?state=late">Late 3</a></li></ul></nav>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="inv"><table>
+    <thead><tr><th scope="col">Number</th><th scope="col">Customer</th><th scope="col">State</th><th scope="col" class="sum">Amount, zł</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="/invoices/118">118/2027</a></th><td>Hotel Orzeł</td><td>Paid 13 January</td><td class="sum">1,240.50</td></tr>
+      <tr><th scope="row"><a href="/invoices/117">117/2027</a></th><td>Szkoła nr 5</td><td class="late">9 days late</td><td class="sum">86.00</td></tr>
+      <tr><th scope="row"><a href="/invoices/116">116/2027</a></th><td>Ewa Lis</td><td>Due 21 January</td><td class="sum">12,480.00</td></tr>
+      <tr><th scope="row"><a href="/invoices/115">115/2027</a></th><td>Pracownia Ruda</td><td>Paid 11 January</td><td class="sum">318.90</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row" colspan="3">These four</th><td class="sum">14,125.40</td></tr></tfoot>
+  </table></div>
+  <footer><span>1 to 4 of 214</span><a href="?page=2">Next page</a></footer>
+</section>
+</body>
+</html>

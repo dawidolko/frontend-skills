@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour system: Show the state of each parcel, also in dark mode.</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="/assets/studio/fonts.css">
+<style>*{box-sizing:border-box}body{margin:0;padding:1.25rem;background:#fff}</style>
+</head>
+<body>
+<style>
+  .list { max-width: 30rem; margin: 0; padding: 20px; border-radius: 16px; background: #000000; color: #ffffff; font-family: Inter, system-ui, sans-serif; list-style: none; }
+  .list li { display: flex; justify-content: space-between; padding: 12px 0; }
+  .ok { color: #00ff00; }
+  .wait { color: #ffff00; }
+  .late { color: #ff0000; }
+  .light { background: #ffffff; color: #000000; }
+</style>
+<ul class="list"><li>PL-4471 <b class="ok">●</b></li><li>PL-4472 <b class="wait">●</b></li><li>PL-4475 <b class="late">●</b></li></ul>
+<ul class="list light"><li>PL-4471 <b class="ok">●</b></li><li>PL-4472 <b class="wait">●</b></li><li>PL-4475 <b class="late">●</b></li></ul>
+</body>
+</html>

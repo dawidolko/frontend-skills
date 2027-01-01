@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design tokens: The climbing wall buys the same ticket page as the pool. Give it their look.</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="/assets/studio/fonts.css">
+<style>*{box-sizing:border-box}body{margin:0;padding:1.25rem;background:#fff}</style>
+</head>
+<body>
+<style>
+  .pool { --green-700: #0b6157; --action: var(--green-700); --on-action: #ffffff; --surface: #e5f3f0; --text: #10302c; --corner: 1.25rem; --type: "Figtree", system-ui, sans-serif; }
+  .climb { --yellow-400: #f7c600; --action: var(--yellow-400); --on-action: #1d1a10; --surface: #26241f; --text: #f6f3ea; --corner: 0; --type: "Barlow Condensed", system-ui, sans-serif; }
+  .brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; max-width: 46rem; }
+  .pass { padding: 1.5rem; border-radius: var(--corner); background: var(--surface); color: var(--text); font: 1.125rem/1.4 var(--type); }
+  .pass h3 { margin: 0 0 2.5rem; font-size: 1rem; font-weight: 600; }
+  .pass b { display: block; font-size: 2.75rem; line-height: 1; letter-spacing: -0.02em; }
+  .pass p { margin: 0.5rem 0 1.5rem; }
+  .pass button { padding: 0.75rem 1.25rem; border: 0; border-radius: calc(var(--corner) * 0.6); background: var(--action); color: var(--on-action); font: inherit; font-weight: 700; }
+</style>
+<div class="brands">
+  <section class="pool"><div class="pass"><h3>Pływalnia Fala</h3><b>10 visits</b><p>Three months to use them.</p><button type="button">Buy for 180 zł</button></div></section>
+  <section class="climb"><div class="pass"><h3>Ścianka Uchwyt</h3><b>10 visits</b><p>Three months to use them.</p><button type="button">Buy for 180 zł</button></div></section>
+</div>
+</body>
+</html>

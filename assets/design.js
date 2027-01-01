@@ -549,8 +549,9 @@ const PRODUCTS = {
     'property real-estate estate realtor flat ~apartment ~house mortgage-broker developer-homes nieruchomos mieszkani ~dom osiedl deweloper ~rent ~wynaj',
   money:
     'bank finance financial budget invoice accounting insurance invest payment loan tax wallet expense ksiegow finans budzet faktur ubezpiecz podat kredyt wydatk portfel',
+  language: 'language english spanish italian german french polish-course jezyk angielsk hiszpansk niemieck wlosk francusk ~speaking ~conversation',
   course:
-    'course school learn education ~student teacher lesson tutor university ~training-platform quiz language kurs szkol nauk edukac uczni ~student nauczyciel lekcj uczelni korepetyc',
+    'course school learn education ~student teacher lesson tutor university ~training-platform quiz kurs szkol nauk edukac uczni ~student nauczyciel lekcj uczelni korepetyc',
   civic:
     'government council municipal city-hall public-service citizen permit ministry civic register-office urzad gmin miejsk obywatel wniosek ministerstw samorzad',
   cause: 'charity nonprofit non-profit ngo foundation volunteer donation fundrais shelter community fundacj stowarzyszeni wolontari darowizn zbiork schronisk',
@@ -561,9 +562,10 @@ const PRODUCTS = {
   portfolio: 'portfolio ~studio agency architect photographer designer freelancer personal-site artist ~studio agencj architekt fotograf projektant artyst',
   docs: 'documentation docs manual reference handbook knowledge-base wiki guide-for-developers dokumentac podrecznik instrukc baza-wiedzy',
   devtool:
-    'developer programmer tracing debugg profiler devtool ~api sdk cli terminal deploy monitoring log observability database hosting open-source programist narzedzi-dla-programist baza-danych',
+    '~developer programmer tracing debugg profiler devtool ~api sdk cli terminal deploy monitoring log observability database hosting open-source programist narzedzi-dla-programist baza-danych',
+  trading: 'trading stocks brokerage crypto investor-panel order-book ~trader gield akcji kryptowalut makler notowan',
   dashboard:
-    'dashboard analytics ~metric ~report ~statistic insight kpi monitoring-panel pulpit analityk statystyk raport wskaznik ~panel ~sprzedaz ~sales ~trading ~kokpit',
+    'dashboard analytics ~metric ~report ~statistic insight kpi monitoring-panel pulpit analityk statystyk raport wskaznik ~panel ~sprzedaz ~sales ~kokpit',
   admin: 'admin back-office crm erp inventory internal-tool backoffice ~staff ticketing helpdesk hr magazyn-towar zaplecz panel-administ kadr zgloszeni',
   freight:
     'logistics freight shipping transport delivery courier warehouse fleet truck ~tracking spedyc logistyk transport dostaw kurier flot ciezarow przesylk ~dispatch',
@@ -614,10 +616,13 @@ const AUDIENCES = {
   everyone: ['everyone everybody citizens public general-public wszystk mieszkanc', { readable: 1.5, trust: 1 }]
 }
 
+const SELLS = ['sale', 'sell', 'buy', 'new build', 'development', 'developer', 'sprzeda', 'kup', 'zakup', 'dewelop']
+
 const DEFAULT_MOODS = {
   health: ['calm', 'trust'],
   shop: ['friendly', 'fresh'],
   dashboard: ['precise', 'dense'],
+  trading: ['precise', 'dense'],
   docs: ['readable', 'precise'],
   launch: ['fresh', 'bold'],
   stay: ['calm', 'natural'],
@@ -626,6 +631,7 @@ const DEFAULT_MOODS = {
   portfolio: ['bold', 'minimal'],
   restaurant: ['warm', 'cosy'],
   course: ['friendly', 'readable'],
+  language: ['friendly', 'fresh'],
   money: ['trust', 'precise'],
   cause: ['friendly', 'trust'],
   event: ['bold', 'festive'],
@@ -633,6 +639,7 @@ const DEFAULT_MOODS = {
   freight: ['industrial', 'precise'],
   devtool: ['technical', 'precise'],
   property: ['trust', 'premium'],
+  sale: ['trust', 'premium'],
   sport: ['fast', 'bold'],
   media: ['bold', 'editorial']
 }
@@ -725,12 +732,13 @@ function readBrief(text) {
     return [...totals].sort((a, b) => b[1] - a[1]).map(([id]) => id)
   }
   const products = find(PRODUCTS)
-  const product = count(products.filter((p) => !p.against))[0] || 'launch'
   const moodHits = find(MOODS)
   const audience = count(find(AUDIENCES, (v) => v[0]).filter((a) => !a.against))
   const colourHits = find(COLOURS)
   const says = (...list) => spans.some((s) => !s.against && list.some((w) => means(s.word, s.next, { text: w })) && known.add(s.index))
   const refuses = (...list) => spans.some((s) => s.against && list.some((w) => means(s.word, s.next, { text: w })) && known.add(s.index))
+  const first = count(products.filter((p) => !p.against))[0] || 'launch'
+  const product = first === 'property' && says(...SELLS) ? 'sale' : first
   const moods = {}
   const add = (id, n) => {
     moods[id] = (moods[id] || 0) + n
@@ -778,6 +786,595 @@ function weigh(tags, reading) {
 
 return Object.assign(e, { PRODUCTS, MOODS, readBrief, weigh }) })();
 m[4] = (() => { const e = {};
+const HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;' }
+const esc = (text) => String(text).replace(/[&<>]/g, (c) => HTML[c])
+const attr = (text) => esc(text).replace(/"/g, '&quot;')
+const css = (text) => `'${String(text).replace(/[^\p{L}\p{N} _-]/gu, '')}'`
+const slug = (text) =>
+  String(text)
+    .toLowerCase()
+    .replace(/ł/g, 'l')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
+return Object.assign(e, { esc, attr, css, slug }) })();
+m[5] = (() => { const e = {};
+const { attr } = m[4];
+const crew = (page, alt, width = 720, height = 720) => ({ alt, width, height, by: 'Tom Crew', page: `https://unsplash.com/photos/${page}` })
+
+const PHOTOS = {
+  'bowls-wide': crew('04pszRu0g68', 'Six white stoneware bowls with a brown rim, stacked at an angle', 1600, 1024),
+  bowls: crew('SITGdvztUdg', 'Five small white bowls in two stacks'),
+  mugs: crew('vu0lyZYeseY', 'Two white mugs with a brown rim, one on top of the other'),
+  bottles: crew('iUFS1GCpEbk', 'Three white bottles of different heights with a cut lip'),
+  jars: crew('oiZAQvxTcYQ', 'Two grey jars, one with its lid leaning against it'),
+  jugs: crew('NUUjVj4YQLA', 'Four straight jugs in dark brown clay'),
+  sake: crew('NLcLjLNUJbY', 'A rough white bottle with two small cups'),
+  shards: crew('yKmBMyxndsI', 'A pot that tore and folded in the kiln', 1100, 825),
+  tools: {
+    alt: 'A wall of old hand tools: saws, hammers, pliers and spanners',
+    width: 1800,
+    height: 1126,
+    by: 'Lachlan Donald',
+    page: 'https://unsplash.com/photos/YVT5aF2QM7M'
+  },
+  bicycle: {
+    alt: 'Two hands loosen a bicycle hub with a long spanner',
+    width: 800,
+    height: 800,
+    by: 'Anton Savinov',
+    page: 'https://unsplash.com/photos/iVvQe_1dV3k'
+  },
+  phone: { alt: 'Hands over the open board of a phone', width: 800, height: 800, by: 'Clint Bustrillos', page: 'https://unsplash.com/photos/K7OUs6y_cm8' },
+  plane: { alt: 'A wooden plane on a workbench', width: 800, height: 800, by: 'Brett Garwood', page: 'https://unsplash.com/photos/asZVvgMGshc' },
+  cabin: {
+    alt: 'A wooden room with a round stove, a kettle and a wall of windows',
+    width: 1400,
+    height: 1120,
+    by: 'Hans',
+    page: 'https://unsplash.com/photos/bQTVoJHrkO0'
+  },
+  willow: {
+    alt: 'A small wooden house with a pointed roof among trees',
+    width: 960,
+    height: 720,
+    by: 'Josh Hild',
+    page: 'https://unsplash.com/photos/ZsuqlSxrjRk'
+  },
+  oak: {
+    alt: 'A larger wooden house with a long balcony in the forest',
+    width: 960,
+    height: 720,
+    by: 'Josh Hild',
+    page: 'https://unsplash.com/photos/6kVGxIHriTA'
+  },
+  river: {
+    alt: 'A red wooden house on the far bank of a wide river',
+    width: 1600,
+    height: 800,
+    by: 'Payton Mcdonald',
+    page: 'https://unsplash.com/photos/7_3N_oEchwU'
+  },
+  'evening-table': {
+    alt: 'A restaurant in the evening, with a lamp on a white tablecloth',
+    width: 1600,
+    height: 900,
+    by: 'Sara Abilova',
+    page: 'https://unsplash.com/photos/LvtcWovGgq0'
+  },
+  dumplings: {
+    alt: 'Dumplings dusted with flour on a wooden board',
+    width: 900,
+    height: 900,
+    by: 'Elina Okolit',
+    page: 'https://unsplash.com/photos/z_db0eVIxY4'
+  },
+  'dog-cover': {
+    alt: 'A dark brindle dog with amber eyes looks up',
+    width: 1600,
+    height: 1000,
+    by: 'Victor G',
+    page: 'https://unsplash.com/photos/SvY5fye6vTQ'
+  },
+  'dog-terrier': { alt: 'A rough-haired white and tan terrier', width: 720, height: 720, by: 'Shutter Speed', page: 'https://unsplash.com/photos/2OzkeHwzHSg' },
+  'dog-ginger': { alt: 'A ginger dog with a white chest', width: 720, height: 720, by: 'Nicolás Pinilla', page: 'https://unsplash.com/photos/DSzxLK8RapU' },
+  'dog-black': { alt: 'A black dog with tan eyebrows', width: 720, height: 720, by: 'Nicolás Pinilla', page: 'https://unsplash.com/photos/h1hrvlih6Mk' },
+  'room-green': {
+    alt: 'An empty room with a tall window and its light on the floor',
+    width: 1200,
+    height: 1200,
+    by: 'Marco Bianchetti',
+    page: 'https://unsplash.com/photos/igasFeoEkzc'
+  },
+  'room-door': {
+    alt: 'A window above a radiator, seen through an open door',
+    width: 960,
+    height: 720,
+    by: 'Arnepi Stocker',
+    page: 'https://unsplash.com/photos/xeM5576oOms'
+  },
+  'room-light': {
+    alt: 'Sunlight falls through two old windows',
+    width: 960,
+    height: 720,
+    by: 'Nathan Wright',
+    page: 'https://unsplash.com/photos/r5MFG0AgUdY'
+  },
+  building: {
+    alt: 'A dark low building with large windows under a cloudy sky',
+    width: 1600,
+    height: 900,
+    by: 'Nate Watson',
+    page: 'https://unsplash.com/photos/Ib_nblJ2Jis'
+  },
+  'arrow-blue': {
+    alt: 'A white arrow painted on a blue brick wall',
+    width: 1400,
+    height: 875,
+    by: 'Nick Fewings',
+    page: 'https://unsplash.com/photos/zF_pTLx_Dkg'
+  },
+  map: { alt: 'A map with contour lines', width: 900, height: 900, by: 'Etienne Girardet', page: 'https://unsplash.com/photos/PtpRmtsh6A0' },
+  'arrow-yellow': {
+    alt: 'A white arrow in a black circle on a yellow wall',
+    width: 900,
+    height: 900,
+    by: 'Ralph Hutter',
+    page: 'https://unsplash.com/photos/k8-RkpzFd1g'
+  },
+  book: { alt: 'An open book with blank pages', width: 900, height: 900, by: 'Brando Makes Branding', page: 'https://unsplash.com/photos/PjhOkwN0ruY' },
+  flood: {
+    alt: 'A river out of its banks, with fields under water',
+    width: 1600,
+    height: 900,
+    by: 'Mathis Mauprivez',
+    page: 'https://unsplash.com/photos/Iw5CTXEx49M'
+  },
+  gauge: { alt: 'A water gauge in a brown river', width: 960, height: 720, by: 'Thế Hùng Nguyễn', page: 'https://unsplash.com/photos/h58sTCctAo4' },
+  runner: {
+    alt: 'A runner under a bridge at night, in orange light',
+    width: 1600,
+    height: 1000,
+    by: 'Reza Madani',
+    page: 'https://unsplash.com/photos/MvXPoP829x0'
+  },
+  lift: { alt: 'The buttons of a lift, from 1 to 5', width: 1400, height: 1000, by: 'Hudson Graves', page: 'https://unsplash.com/photos/5EDtBCHSPsc' },
+  tape: { alt: 'A black cassette', width: 960, height: 720, by: 'Glen Carrie', page: 'https://unsplash.com/photos/DjjUuzwciSU' },
+  bar: { alt: 'A man behind the bar of a small café', width: 1400, height: 1050, by: 'Gabriella Clare Marino', page: 'https://unsplash.com/photos/7WEv-v5gyq0' }
+}
+
+const photo = (id, url, { alt = PHOTOS[id].alt, lazy = true } = {}) =>
+  `<img src="${attr(url(id))}" width="${PHOTOS[id].width}" height="${PHOTOS[id].height}" alt="${attr(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`
+
+return Object.assign(e, { PHOTOS, photo }) })();
+m[6] = (() => { const e = {};
+const { photo } = m[5];
+const { esc } = m[4];
+const words = (scene, to = '#form') =>
+  `<h1>${esc(scene.title)}</h1><p class="lead">${esc(scene.lead)}</p><p class="actions"><a class="button" href="${to}">${esc(scene.action)}</a> <a class="button button-quiet" href="#more">${esc(scene.second)}</a></p>`
+
+const shot = (id, url, caption, name = 'shot') =>
+  `<figure class="${name}">${photo(id, url)}${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`
+
+const NIGHT = (back) => `.night { background: ${back}; color: #fff; }
+.night .lead { color: #e9e6e3; }
+.night .button { background: #fff; color: #141210; border-color: #fff; box-shadow: none; }
+.night .button-quiet { background: none; color: #fff; }
+.night .button-quiet:hover { background: #fff; color: #141210; }
+.night :focus-visible { outline-color: #fff; }
+.night h1 { color: #fff; }`
+
+const BASE = `.open h1 { margin: 0; font-size: min(var(--text-display), 5rem); line-height: 1.02; overflow-wrap: break-word; }
+.open .lead { margin: var(--space-4) 0 var(--space-5); }
+.open img, .more img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.more { padding-block: var(--space-7); }
+.more h2 { font-size: var(--text-2xl); margin: 0 0 var(--space-5); }
+.open figure, .more figure { margin: 0; }`
+
+const houses = [
+  ['willow', 0],
+  ['oak', 1]
+]
+
+const stay = {
+  keeps: true,
+  photos: ['cabin', 'river', 'willow', 'oak'],
+  html: (
+    { scene },
+    url,
+    parts
+  ) => `<section class="open stay-open"><div class="stay-text">${words(scene)}</div>${photo('cabin', url, { lazy: false })}</section>
+<section class="more wrap" id="more" aria-labelledby="houses-title"><h2 id="houses-title">${esc(scene.table.title)}</h2><ul class="houses">${houses
+    .map(([id, i]) => {
+      const [name, sleeps, stove, low, high] = scene.table.rows[i].map(esc)
+      return `<li>${photo(id, url)}<h3>${name}</h3><p class="figure">${high}</p><p>A night in summer. ${low} in low season.</p><p class="muted">Sleeps ${sleeps}. Stove: ${stove.toLowerCase()}.</p></li>`
+    })
+    .join('')}</ul></section>
+<section class="nights"><div class="wrap">${parts.signature}</div></section>
+<div class="wide">${photo('river', url)}</div>
+${parts.rows(['cards', 'form'])}`,
+  css: () => `${BASE}
+.stay-open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.stay-text { align-self: center; padding: var(--space-7) var(--space-6) var(--space-7) max(var(--gutter), (100vw - 76rem) / 2); }
+.stay-open img { block-size: clamp(22rem, 50vw, 44rem); }
+.houses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.houses img { aspect-ratio: 4 / 3; block-size: auto; border-radius: var(--radius); margin-block-end: var(--space-4); }
+.houses h3 { margin: 0; font-size: var(--text-xl); }
+.houses p { margin: var(--space-1) 0 0; }
+.houses .figure { font-size: var(--text-3xl); }
+.nights { background: var(--sunken); padding-block: var(--space-7); }
+.nights .stay { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-6) var(--space-7); align-items: center; }
+.wide img { display: block; inline-size: 100%; block-size: clamp(14rem, 38vw, 34rem); object-fit: cover; }
+@media (max-width: 860px) { .stay-open, .nights .stay { grid-template-columns: minmax(0, 1fr); } .stay-text { padding: var(--space-6) var(--gutter); } .stay-open img { order: -1; block-size: 70vw; } }
+@media (max-width: 640px) { .houses { grid-template-columns: minmax(0, 1fr); } }`
+}
+
+const restaurant = {
+  keeps: true,
+  photos: ['evening-table', 'dumplings'],
+  html: (
+    { scene },
+    url,
+    parts
+  ) => `<section class="open dine night"><div class="dine-pic">${photo('evening-table', url, { lazy: false })}</div><div class="wrap">${words(scene)}</div></section>
+<section class="more wrap carte" id="more" aria-label="Menu">${parts.signature}${shot('dumplings', url, 'Dumplings with buckwheat and mint, made every morning')}</section>
+${parts.rows(['form+table', 'cards'])}`,
+  css: () => `${BASE}
+${NIGHT('#120b08')}
+.dine .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 var(--space-7); align-items: start; padding-block: var(--space-6) var(--space-7); }
+.dine h1 { grid-row: span 2; }
+.dine .lead { margin-block-start: 0; }
+.dine .actions { margin: 0; }
+.dine-pic img { block-size: clamp(16rem, 42vw, 38rem); object-position: 60% 60%; }
+.carte { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+.carte .menu { columns: auto; }
+.carte .shot img { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.shot figcaption { margin-block-start: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+@media (max-width: 860px) { .dine .wrap, .carte { grid-template-columns: minmax(0, 1fr); } .dine .lead { margin-block-start: var(--space-4); } .carte .shot img { aspect-ratio: 4 / 3; } }`
+}
+
+const DOGS = ['dog-terrier', 'dog-ginger', 'dog-black']
+
+const cause = {
+  keeps: true,
+  photos: ['dog-cover', ...DOGS],
+  html: (
+    { scene },
+    url,
+    parts
+  ) => `<section class="open appeal night">${photo('dog-cover', url, { lazy: false })}<div class="wrap"><div>${words(scene)}</div></div></section>
+<section class="more wrap gift" id="more" aria-label="Give"><div><h2>What is missing</h2><p>The dogs sleep in two rooms now, next to borrowed heaters. The new boiler is paid in parts: the sooner the rest is here, the sooner all rooms are warm.</p></div>${parts.signature}</section>
+<section class="more wrap dogs" aria-labelledby="dogs-title"><h2 id="dogs-title">${esc(scene.cards.title)}</h2><ul>${scene.cards.items.map(([name, age, text], i) => `<li>${photo(DOGS[i], url)}<h3>${esc(name)}</h3><p><strong>${esc(age)}</strong></p><p>${esc(text)}</p></li>`).join('')}</ul></section>
+${parts.rows(['table+form'])}`,
+  css: () => `${BASE}
+${NIGHT('#020101')}
+.appeal { position: relative; display: grid; align-items: center; min-block-size: clamp(30rem, 52vw, 44rem); overflow: hidden; }
+.appeal > img { position: absolute; inset: 0; object-position: 50% 30%; }
+.appeal .wrap { position: relative; }
+.appeal .wrap > div { max-inline-size: 32rem; padding-block: var(--space-7); }
+.gift { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-7); align-items: start; }
+.gift p { max-inline-size: 44ch; }
+.dogs { padding-block-start: 0; }
+.dogs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.dogs img { aspect-ratio: 4 / 5; block-size: auto; border-radius: var(--radius); margin-block-end: var(--space-4); }
+.dogs h3 { margin: 0; font-size: var(--text-xl); }
+.dogs p { margin: var(--space-1) 0 0; }
+@media (max-width: 860px) { .appeal { min-block-size: 0; } .appeal > img { position: static; block-size: 62vw; object-position: 78% 20%; } .appeal .wrap > div { padding-block: var(--space-4) var(--space-6); } .gift { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } }
+@media (max-width: 640px) { .dogs ul { grid-template-columns: minmax(0, 1fr); } .dogs img { aspect-ratio: 1; } }`
+}
+
+const FLAT = [
+  ['Area', '58 m²'],
+  ['Floor', '3 of 3, with a lift'],
+  ['Kitchen', '11 m², with a window'],
+  ['Bathroom', '5 m²'],
+  ['Energy class', 'C, new windows in 2021'],
+  ['Pets', 'yes'],
+  ['Rent', '2,600 zł a month']
+]
+
+const property = {
+  photos: ['room-green', 'room-door', 'room-light'],
+  html: (
+    { scene },
+    url,
+    parts
+  ) => `<section class="open wrap flat"><div class="flat-pics">${shot('room-green', url, 'The hall, at eight in the morning')}${shot('room-door', url, 'Living room, 24 m²')}${shot('room-light', url, 'Bedroom, 14 m², before the painting')}</div>
+<div class="flat-text"><div>${words(scene)}</div><dl class="facts" id="more">${FLAT.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></section>
+${parts.rows(['table+form', 'cards'])}`,
+  css: () => `${BASE}
+.flat { padding-block: var(--space-4) var(--space-7); }
+.flat-pics { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--space-4); }
+.flat-pics figure { position: relative; overflow: hidden; border-radius: var(--radius); }
+.flat-pics figure:first-child { grid-row: span 2; }
+.flat-pics figure:first-child img { aspect-ratio: 5 / 4; object-position: 50% 78%; }
+.flat-pics figure:not(:first-child) { min-block-size: 0; }
+.flat-pics figure:not(:first-child) img { position: absolute; inset: 0; }
+.flat-pics figcaption { position: absolute; inset: auto auto var(--space-3) var(--space-3); padding: var(--space-1) var(--space-3); background: #10140f; color: #fff; font-size: var(--text-sm); border-radius: var(--control-small); }
+.flat-text { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; margin-block-start: var(--space-6); }
+.flat-text .facts { margin: 0; }
+@media (max-width: 860px) { .flat-text { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } }
+@media (max-width: 640px) { .flat-pics { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } .flat-pics figure:not(:first-child) img { position: static; aspect-ratio: 4 / 3; } }`
+}
+
+const sale = {
+  keeps: true,
+  photos: ['building'],
+  html: ({ scene }, url, parts) => `<section class="open plot"><div class="wrap">${words(scene)}</div>${photo('building', url, { lazy: false })}</section>
+<section class="more wrap" id="more" aria-labelledby="flats-title"><h2 id="flats-title">Which flats are free</h2>${parts.signature}</section>
+${parts.rows(['cards', 'table+form'])}`,
+  css: () => `${BASE}
+.plot .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 var(--space-7); padding-block: var(--space-7) var(--space-6); }
+.plot h1 { grid-row: span 2; max-inline-size: 12ch; }
+.plot .lead { margin-block-start: 0; }
+.plot .actions { margin: 0; align-self: end; }
+.plot > img { block-size: clamp(16rem, 46vw, 42rem); object-position: 50% 80%; }
+@media (max-width: 860px) { .plot .wrap { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-6); } .plot .lead { margin-block-start: var(--space-4); } }`
+}
+
+const WORKS = [
+  ['arrow-blue', 'Signs for the bus station', 'Rzeszów, 2026'],
+  ['book', 'Forty walks around the reservoir', 'Book, 192 pages, 2025'],
+  ['arrow-yellow', 'Numbers for a hospital', 'Krosno, 2025'],
+  ['map', 'A map without roads', 'Print, 70 × 100 cm, 2024']
+]
+
+const portfolio = {
+  photos: WORKS.map(([id]) => id),
+  html: (
+    { scene },
+    url,
+    parts
+  ) => `<section class="open wrap desk"><h1>${esc(scene.title)}</h1><p class="lead">${esc(scene.lead)} <a href="#form">${esc(scene.action)}</a></p></section>
+<section class="wrap shown-work" id="more" aria-label="Work"><ul>${WORKS.map(([id, name, where], i) => `<li>${photo(id, url, { lazy: i > 0 })}<h2><a href="#main">${name}</a></h2><p class="muted">${where}</p></li>`).join('')}</ul></section>
+${parts.rows(['cards', 'table', 'form'])}`,
+  css: () => `${BASE}
+.desk { padding-block: var(--space-7) var(--space-6); }
+.desk h1 { max-inline-size: 20ch; }
+.desk .lead { margin-block-end: 0; }
+.shown-work { padding-block-end: var(--space-6); }
+.shown-work ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+.shown-work li:first-child { grid-column: 1 / -1; }
+.shown-work img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; }
+.shown-work li:first-child img { aspect-ratio: 2 / 1; }
+.shown-work h2 { margin: var(--space-3) 0 0; font-size: var(--text-xl); }
+.shown-work a { color: inherit; text-decoration: none; }
+.shown-work a:hover { text-decoration: underline; }
+.shown-work p { margin: var(--space-1) 0 0; }
+@media (max-width: 640px) { .shown-work ul { grid-template-columns: minmax(0, 1fr); } .shown-work li:first-child img { aspect-ratio: 8 / 5; } }`
+}
+
+const editorial = {
+  photos: ['flood', 'gauge'],
+  html: ({ scene }, url, parts) => `<article class="open wrap story"><h1>${esc(scene.title)}</h1>
+${shot('flood', url, 'The valley on Tuesday morning. The fields on the left are usually dry.')}
+<div class="story-text"><p class="lead">${esc(scene.lead)}</p><div><p>At four in the morning the water stood one hand under the bridge in Bolestraszyce. Zofia Dec, who has kept the pump house for thirty years, saw it because the dog would not sleep.</p><p>“The machine knew,” she says. “It wrote to a desk where nobody sits.” The office moved in April. The address in the system did not.</p></div>${shot('gauge', url, 'The gauge worked all night.')}</div>
+<p class="actions"><a class="button" href="#more">${esc(scene.action)}</a> <a class="button button-quiet" href="#main">${esc(scene.second)}</a></p></article>
+<div id="more">${parts.rows(['cards', 'table+form'])}</div>`,
+  css: () => `${BASE}
+.story { padding-block: var(--space-6) var(--space-6); }
+.story h1 { max-inline-size: 22ch; margin-block-end: var(--space-6); font-size: min(var(--text-display), 4.5rem); }
+.story > .shot img { block-size: clamp(14rem, 44vw, 36rem); object-position: 50% 70%; }
+.story figcaption { padding-block: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+.story-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; margin-block: var(--space-5); }
+.story .lead { margin: 0; }
+.story-text div p { margin: 0 0 var(--space-4); max-inline-size: 60ch; }
+.story-text .shot img { aspect-ratio: 4 / 3; }
+@media (max-width: 860px) { .story-text { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } }`
+}
+
+const sport = {
+  keeps: true,
+  photos: ['runner'],
+  html: ({ scene }, url, parts) => `<section class="open run night">${photo('runner', url, { lazy: false })}<div class="wrap">${words(scene)}</div></section>
+<section class="more wrap" id="more" aria-labelledby="week-title"><h2 id="week-title">Your week</h2>${parts.signature}</section>
+${parts.rows(['cards', 'table+form'])}`,
+  css: () => `${BASE}
+${NIGHT('#0b0401')}
+.run > img { block-size: clamp(16rem, 44vw, 40rem); object-position: 30% 75%; }
+.run .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0 var(--space-7); padding-block: var(--space-4) var(--space-7); }
+.run h1 { grid-row: span 2; }
+.run .lead { margin-block-start: 0; }
+.run .actions { margin: 0; }
+@media (max-width: 860px) { .run .wrap { grid-template-columns: minmax(0, 1fr); } .run .lead { margin-block-start: var(--space-4); } }`
+}
+
+const media = {
+  keeps: true,
+  photos: ['lift', 'tape'],
+  html: (
+    { scene },
+    url,
+    parts
+  ) => `<section class="open tale night"><div class="tale-text">${words(scene, '#more')}</div>${photo('lift', url, { lazy: false })}</section>
+<section class="more wrap" id="more" aria-label="Episodes">${parts.signature}</section>
+${parts.rows(['table+cards'])}
+<section class="reel"><div class="wrap">${photo('tape', url)}<p>A wedding, a choir, a voice you do not want to forget. If you have no player, we do.</p></div></section>
+${parts.rows(['form'])}`,
+  css: () => `${BASE}
+${NIGHT('#1a0c04')}
+.tale { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.tale-text { align-self: center; padding: var(--space-7) var(--space-6) var(--space-7) max(var(--gutter), (100vw - 76rem) / 2); }
+.tale img { block-size: clamp(22rem, 48vw, 42rem); }
+.reel { background: #fff; color: #141414; }
+.reel .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-6); }
+.reel img { display: block; inline-size: 100%; block-size: auto; }
+.reel p { margin: 0; max-inline-size: 24ch; font: var(--weight-heading) var(--text-2xl)/1.2 var(--font-heading); letter-spacing: var(--tracking-heading); }
+@media (max-width: 860px) { .tale { grid-template-columns: minmax(0, 1fr); } .tale-text { padding: var(--space-5) var(--gutter) var(--space-6); } .tale img { order: -1; block-size: 64vw; } }
+@media (max-width: 640px) { .reel .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-end: var(--space-6); } }`
+}
+
+const language = {
+  keeps: true,
+  photos: ['bar'],
+  html: (
+    { scene },
+    url,
+    parts
+  ) => `<section class="open wrap scene"><div class="scene-text">${words(scene)}</div><div class="scene-show">${photo('bar', url, { lazy: false })}${parts.signature}</div></section>
+<div id="more">${parts.rows(['table', 'cards', 'form'])}</div>`,
+  css: () => `${BASE}
+.scene { padding-block: var(--space-6) var(--space-7); }
+.scene-text { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 var(--space-7); }
+.scene-text h1 { grid-row: span 2; }
+.scene-text .lead { margin-block-start: 0; }
+.scene-text .actions { margin: 0; }
+.scene-show { position: relative; margin-block-start: var(--space-6); }
+.scene-show > img { block-size: clamp(30rem, 54vw, 42rem); border-radius: var(--radius); object-position: 30% 50%; }
+.scene-show .talk { position: absolute; inset: auto auto var(--space-5) var(--space-5); inline-size: min(27rem, 100% - 2 * var(--space-5)); }
+@media (max-width: 860px) { .scene-text { grid-template-columns: minmax(0, 1fr); } .scene-text .lead { margin-block-start: var(--space-4); } .scene-show > img { block-size: 62vw; } .scene-show .talk { position: static; inline-size: auto; margin-block-start: var(--space-4); } }`
+}
+
+const COVERS = { stay, restaurant, cause, property, sale, portfolio, editorial, sport, media, language }
+
+return Object.assign(e, { COVERS }) })();
+m[7] = (() => { const e = {};
+const { COVERS } = m[6];
+const { photo } = m[5];
+const { esc } = m[4];
+const GOODS = [
+  ['bowls', 'Small bowl', '12 cm, white glaze', '59 zł'],
+  ['mugs', 'Mug with a wide ear', '0.35 l, iron rim', '64 zł'],
+  ['jars', 'Jar with a lid', '0.6 l, ash glaze', '128 zł'],
+  ['bottles', 'Cut-lip bottle', '18, 24 and 30 cm', 'from 110 zł'],
+  ['jugs', 'Dark clay jug', '1 l, glazed inside', '142 zł'],
+  ['sake', 'Bottle and two cups', 'One of each was made', '236 zł']
+]
+
+const BASKET = [
+  ['bowls', 'Small bowl', '2', '118 zł'],
+  ['jugs', 'Dark clay jug', '1', '142 zł']
+]
+
+const shop = {
+  photos: ['bowls-wide', 'shards', ...GOODS.map(([id]) => id)],
+  html: ({ scene }, url) => `<section class="cover">${photo('bowls-wide', url, { lazy: false })}
+<div class="wrap cover-text"><h1>${esc(scene.title)}</h1><div><p class="lead">${esc(scene.lead)}</p><p class="actions"><a class="button" href="#shelf">${esc(scene.action)}</a></p></div></div></section>
+<section class="wrap shelf" id="shelf" aria-labelledby="shelf-title"><h2 id="shelf-title">On the shelf now</h2>
+<ul>${GOODS.map(([id, name, about, price]) => `<li><a href="#main">${photo(id, url)}<span class="shelf-name">${name}</span></a><span class="shelf-price">${price}</span><span class="shelf-about">${about}</span></li>`).join('\n')}</ul></section>
+<section class="seconds" aria-labelledby="seconds-title">${photo('shards', url)}
+<div><h2 id="seconds-title">Not every pot survives the kiln</h2><p>This one we kept. Bowls that only came out with a crooked rim or a bubble in the glaze are on the seconds shelf, for 40% less. The mark is always in the picture.</p><p><a class="button button-quiet" href="#main">${esc(scene.second)}</a></p></div></section>
+<div class="wrap order"><section aria-labelledby="basket-title"><h2 id="basket-title">${esc(scene.table.title)}</h2>
+<ul class="basket">${BASKET.map(([id, name, count, price]) => `<li>${photo(id, url, { alt: '' })}<span><strong>${name}</strong><br><span class="muted">${count} ${count === '1' ? 'piece' : 'pieces'}</span></span><span class="num">${price}</span></li>`).join('')}</ul>
+<dl class="sum"><div><dt>Delivery</dt><dd>0 zł</dd></div><div><dt>To pay, with tax</dt><dd>260 zł</dd></div></dl>
+<p class="muted">${esc(scene.cards.items[0][1])}. ${esc(scene.cards.items[1][2])}</p></section>
+<section id="form" aria-labelledby="form-title"><h2 id="form-title">${esc(scene.form.title)}</h2>@form</section></div>`,
+  css: ({ style }) => `.cover img { display: block; inline-size: 100%; block-size: clamp(16rem, 36vw, 34rem); object-fit: cover; object-position: 60% 62%; }
+.cover-text { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-4) var(--space-7); align-items: start; padding-block: var(--space-6) var(--space-8); }
+.cover h1 { margin: 0; max-inline-size: 12ch; font-size: var(--text-display); line-height: 1; }
+.cover .lead { margin: 0 0 var(--space-5); }
+.shelf { padding-block-end: var(--space-8); }
+.shelf h2, .order h2 { font-size: var(--text-2xl); margin: 0 0 var(--space-5); }
+.shelf ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+.shelf li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); align-content: start; }
+.shelf a { grid-column: 1 / -1; color: var(--ink); text-decoration: none; }
+.shelf img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; border-radius: ${style.shape.radius > 12 ? 'var(--control)' : 'var(--radius)'}; }
+.shelf-name { display: block; margin-block-start: var(--space-3); font-weight: var(--weight-bold); }
+.shelf a:hover .shelf-name { text-decoration: underline; text-underline-offset: 0.2em; }
+.shelf-about { grid-row: 2; color: var(--muted); font-size: var(--text-sm); }
+.shelf-price { grid-row: 2; grid-column: 2; font-variant-numeric: tabular-nums; }
+.seconds { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); background: #22201f; color: #f4f1ee; }
+.seconds img { display: block; inline-size: 100%; block-size: 100%; min-block-size: 26rem; object-fit: cover; }
+.seconds > div { align-self: center; padding: var(--space-7) max(var(--gutter), (100vw - 76rem) / 2) var(--space-7) var(--space-7); }
+.seconds h2 { font-size: var(--text-3xl); margin: 0 0 var(--space-4); color: inherit; text-wrap: balance; }
+.seconds p { margin: 0 0 var(--space-5); max-inline-size: 44ch; }
+.seconds .button { background: none; color: inherit; border-color: currentColor; }
+.seconds .button:hover { background: #f4f1ee; color: #22201f; }
+.seconds :focus-visible { outline-color: #f4f1ee; }
+.order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7) var(--space-8); padding-block: var(--space-8); align-items: start; }
+.basket { list-style: none; margin: 0; padding: 0; }
+.basket li { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: var(--space-4); align-items: center; padding-block: var(--space-3); border-block-end: 1px solid var(--line); }
+.basket img { display: block; inline-size: 5rem; block-size: 5rem; object-fit: cover; border-radius: var(--control-small); }
+.sum { margin: var(--space-4) 0; display: grid; gap: var(--space-2); }
+.sum div { display: flex; justify-content: space-between; }
+.sum dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sum div:last-child { font-weight: var(--weight-bold); font-size: var(--text-lg); }
+@media (max-width: 860px) { .cover-text, .seconds, .order { grid-template-columns: minmax(0, 1fr); } .seconds img { min-block-size: 0; aspect-ratio: 4 / 3; } .seconds > div { padding: var(--space-6) var(--gutter); } .cover-text { padding-block: var(--space-5) var(--space-6); } }
+@media (max-width: 640px) { .shelf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); } .shelf li { grid-template-columns: minmax(0, 1fr); } .shelf-price, .shelf-about { grid-column: 1; grid-row: auto; } }`
+}
+
+const TALKS = [
+  ['10:00', 'Why chairs break', 'Lena Brzoza', 'Hall'],
+  ['11:00', 'Bricks, by hand', 'Marek Pych', 'Yard'],
+  ['12:00', 'Forty years of one bridge', 'Tomasz Gil', 'Hall'],
+  ['13:00', 'Dinner at the long table', '', 'Tracks'],
+  ['14:30', 'What the mender knows', 'Three repairers, one hour', 'Hall'],
+  ['16:00', 'Paint that lasts', 'Ida Lem', 'Yard']
+]
+
+const SHOPS = [
+  ['bicycle', 'True a wheel', 'Friday 14:00', '6 places left'],
+  ['phone', 'Open a phone', 'Saturday 10:00', '2 places left'],
+  ['plane', 'Sharpen a plane', 'Sunday 11:00', '11 places left']
+]
+
+const event = {
+  photos: ['tools', ...SHOPS.map(([id]) => id)],
+  html: ({ scene }, url) => `<section class="bill"><div class="wrap"><h1>${esc(scene.title)}</h1>
+<div class="bill-more"><p class="lead">${esc(scene.lead)}</p><p class="actions"><a class="button" href="#form">${esc(scene.action)}</a> <a class="button button-quiet" href="#day">${esc(scene.second)}</a></p></div></div>
+<div class="print">${photo('tools', url, { lazy: false })}</div></section>
+<section class="wrap day" id="day" aria-labelledby="day-title"><div class="day-head"><h2 id="day-title">Friday 14 May</h2><ul><li><a href="#day" aria-current="true">Friday</a></li><li><a href="#day">Saturday</a></li><li><a href="#day">Sunday</a></li></ul></div>
+<ol>${TALKS.map(([time, title, who, room]) => `<li><span class="day-time">${time}</span><h3>${title}</h3><span>${who}</span><span class="day-room">${room}</span></li>`).join('\n')}</ol></section>
+<section class="wrap hands" aria-labelledby="hands-title"><h2 id="hands-title">${esc(scene.cards.title)}</h2>
+<ul>${SHOPS.map(([id, title, time, left]) => `<li><div class="print">${photo(id, url)}</div><h3><a href="#main">${title}</a></h3><p>${time}<br>${left}</p></li>`).join('\n')}</ul></section>
+<section class="gate" id="form" aria-labelledby="gate-title"><div class="wrap"><h2 id="gate-title">${esc(scene.table.title)}</h2>
+<form novalidate><fieldset><legend class="visually-hidden">Which ticket?</legend>${scene.table.rows
+    .map(
+      ([name, what, price, after], i) =>
+        `<label><input type="radio" name="ticket" value="${i}"${i ? '' : ' checked'}><span class="gate-name">${esc(name)}</span><span class="gate-what">${esc(what)}</span><span class="gate-price">${esc(price)}</span><span class="gate-after">${price === after ? 'the same price in May' : `${esc(after)} after 31 March`}</span></label>`
+    )
+    .join('\n')}</fieldset>
+<p class="gate-go"><button type="submit" class="button">${esc(scene.form.submit)}</button><span>${esc(scene.form.note)}</span></p></form></div></section>`,
+  css: ({ hex, palette }) => `.bill .wrap { padding-block: var(--space-6) var(--space-6); }
+.bill h1 { margin: 0; font-size: clamp(3.25rem, 11.5vw, 10rem); line-height: 0.92; }
+.bill-more { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-7); align-items: end; margin-block-start: var(--space-6); }
+.bill .lead { margin: 0; max-inline-size: 40ch; }
+.bill .actions { margin: 0; }
+.print { background: ${palette.page === 'coloured' ? hex.light.paper : hex.light.soft}; overflow: hidden; }
+.print img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.bill .print img { block-size: clamp(16rem, 42vw, 40rem); object-position: 50% 60%; }
+.day { padding-block: var(--space-8) var(--space-7); }
+.day-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-3) var(--space-6); margin-block-end: var(--space-5); }
+.day h2, .hands h2, .gate h2 { font-size: var(--text-3xl); margin: 0; }
+.day ul, .day ol, .hands ul { list-style: none; margin: 0; padding: 0; }
+.day ul { display: flex; gap: var(--space-5); }
+.day ul a { display: flex; align-items: center; min-block-size: var(--target); color: inherit; text-decoration: none; }
+.day ul a:hover, .day ul a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+.day ol li { display: grid; grid-template-columns: 6.5rem minmax(0, 1.5fr) minmax(0, 1fr) 5rem; gap: var(--space-4); align-items: baseline; padding-block: var(--space-4); border-block-start: var(--border-strong) solid var(--ink); }
+.day ol li:last-child { border-block-end: var(--border-strong) solid var(--ink); }
+.day h3 { margin: 0; font-size: var(--text-xl); line-height: 1.15; }
+.day-time { font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+.day-room { text-align: end; }
+.hands { padding-block: 0 var(--space-8); }
+.hands ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-block-start: var(--space-5); }
+.hands .print { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.hands h3 { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-xl); line-height: 1.15; }
+.hands h3 a { color: inherit; text-decoration: none; }
+.hands h3 a:hover { text-decoration: underline; }
+.hands p { margin: 0; }
+.gate { --gate: #15140f; --gate-text: ${palette.page === 'coloured' ? hex.light.paper : '#fff'}; background: var(--gate); color: var(--gate-text); padding-block: var(--space-8); }
+.gate h2 { color: inherit; margin-block-end: var(--space-5); }
+.gate fieldset { border: 0; margin: 0; padding: 0; }
+.gate label { display: grid; grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.4fr) 15rem; gap: 0 var(--space-4); align-items: center; padding-block: var(--space-4); border-block-start: 1px solid color-mix(in srgb, currentColor 45%, transparent); cursor: pointer; }
+.gate input { inline-size: 1.5rem; block-size: 1.5rem; margin: 0; accent-color: var(--gate-text); grid-row: span 2; }
+.gate-name { font: var(--weight-heading) var(--text-xl)/1.15 var(--font-heading); grid-row: span 2; }
+.gate-what { grid-row: span 2; }
+.gate-price { font: var(--weight-heading) var(--text-3xl)/1 var(--font-heading); text-align: end; }
+.gate-after { text-align: end; font-size: var(--text-sm); }
+.gate-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin: var(--space-5) 0 0; }
+.gate .button { background: var(--gate-text); color: var(--gate); border-color: var(--gate-text); box-shadow: none; }
+.gate :focus-visible { outline-color: var(--gate-text); }
+.gate + *, .foot { border-block-start: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+@media (max-width: 860px) { .bill-more { grid-template-columns: minmax(0, 1fr); } .day ol li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0 var(--space-3); } .day ol li > span:nth-of-type(n + 2) { grid-column: 2; text-align: start; } .gate label { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); } .gate input { grid-area: 1 / 1; } .gate-name { grid-area: 1 / 2; } .gate-price { grid-area: 1 / 3; font-size: var(--text-2xl); } .gate-what { grid-area: 2 / 2 / auto / span 2; } .gate-after { grid-area: 3 / 2 / auto / span 2; text-align: start; } }
+@media (max-width: 640px) { .hands ul { grid-template-columns: minmax(0, 1fr); } .hands .print { aspect-ratio: 4 / 3; } }`
+}
+
+const PAGES = { shop, event, ...COVERS }
+
+return Object.assign(e, { PAGES }) })();
+m[8] = (() => { const e = {};
 const t = (id, name, state, says, good, bad, why) => ({ id, name, state, says, good, bad, why })
 
 const COPY = [
@@ -1040,7 +1637,7 @@ const COPY = [
 ]
 
 return Object.assign(e, { COPY }) })();
-m[5] = (() => { const e = {};
+m[9] = (() => { const e = {};
 const FONTS = {
   Alegreya: { kind: 'serif', axes: 'wght 400..900' },
   'Alegreya Sans': { kind: 'humanist', axes: '400 500 700 800' },
@@ -1781,9 +2378,9 @@ const PAIRINGS = [
 ]
 
 return Object.assign(e, { FONTS, FALLBACK, PAIRINGS }) })();
-m[6] = (() => { const e = {};
-const { COPY } = m[4];
-const { FONTS } = m[5];
+m[10] = (() => { const e = {};
+const { COPY } = m[8];
+const { FONTS } = m[9];
 const { ROLES } = m[1];
 const q = JSON.stringify
 const rows = (head, list) => [`| ${head.join(' | ')} |`, `|${head.map(() => ' --- |').join('')}`, ...list.map((r) => `| ${r.join(' | ')} |`)].join('\n')
@@ -1979,23 +2576,237 @@ ${s.style.dont.map((d) => `- Don't: ${d.replace(/^(Do not|No) /, (_, w) => (w ==
 }
 
 return Object.assign(e, { designMd }) })();
-m[7] = (() => { const e = {};
-const HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;' }
-const esc = (text) => String(text).replace(/[&<>]/g, (c) => HTML[c])
-const attr = (text) => esc(text).replace(/"/g, '&quot;')
-const css = (text) => `'${String(text).replace(/[^\p{L}\p{N} _-]/gu, '')}'`
-const slug = (text) =>
-  String(text)
-    .toLowerCase()
-    .replace(/ł/g, 'l')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+m[11] = (() => { const e = {};
+const { esc } = m[4];
+const LAYOUTS = {
+  health: {
+    rows: ['form', 'cards+table'],
+    cards: 'people',
+    table: 'table',
+    aside: [
+      ['When', 'Tuesday 12 January, 9:40'],
+      ['With', 'Anna Wolska, family doctor'],
+      ['Where', 'Lipowa 6, room 4, ground floor'],
+      ['To pay', '0 zł with insurance']
+    ]
+  },
+  shop: { rows: ['cards', 'form+table'], cards: 'facts', table: 'table' },
+  dashboard: { rows: ['cards+form', 'table'], cards: 'alerts', table: 'table' },
+  trading: { rows: ['table', 'cards+form'], cards: 'alerts', table: 'table' },
+  docs: { rows: ['table', 'cards+form'], cards: 'list', table: 'table' },
+  launch: {
+    rows: ['cards', 'table', 'form'],
+    cards: 'steps',
+    table: 'plans',
+    aside: [
+      ['First rota', 'in about ten minutes'],
+      ['Import', 'from Excel or by hand'],
+      ['Leave', 'whenever you like, with your data']
+    ]
+  },
+  stay: {
+    rows: ['table', 'cards', 'form'],
+    cards: 'facts',
+    table: 'plans',
+    aside: [
+      ['Arrival', 'from 15:00, the key is in the blue box'],
+      ['Train', 'Dynów, 11 km, we can collect you'],
+      ['Dogs', 'yes, no extra cost']
+    ]
+  },
+  editorial: { rows: ['cards', 'table+form'], cards: 'stories', table: 'table' },
+  admin: { rows: ['cards', 'table+form'], cards: 'facts', table: 'table' },
+  portfolio: {
+    rows: ['cards', 'table', 'form'],
+    cards: 'steps',
+    table: 'table',
+    aside: [
+      ['Next free month', 'March 2027'],
+      ['Works', 'in Polish and English'],
+      ['Studio', 'Zielona 8, Rzeszów']
+    ]
+  },
+  restaurant: { rows: ['form+table', 'cards'], cards: 'list', table: 'table' },
+  course: {
+    rows: ['cards', 'table', 'form'],
+    cards: 'cards',
+    table: 'table',
+    aside: [
+      ['One lesson', 'about ten minutes'],
+      ['Price', 'free for one child'],
+      ['You see', 'what was right and what to repeat']
+    ]
+  },
+  language: {
+    rows: ['table', 'cards', 'form'],
+    cards: 'steps',
+    table: 'table',
+    aside: [
+      ['Group', 'up to 6 people'],
+      ['Tuesday and Thursday', '18:30, 45 minutes'],
+      ['First lesson', 'free, without a card']
+    ]
+  },
+  money: { rows: ['cards', 'table+form'], cards: 'goals', table: 'table' },
+  cause: { rows: ['cards', 'table+form'], cards: 'people', table: 'table' },
+  event: { rows: ['table', 'cards+form'], cards: 'list', table: 'plans' },
+  civic: {
+    rows: ['form', 'table', 'cards'],
+    cards: 'list',
+    table: 'table',
+    aside: [
+      ['Your answers', 'are kept for 7 days'],
+      ['Help', '17 000 00 00, until 15:30'],
+      ['In person', 'Rynek 1, room 3']
+    ]
+  },
+  freight: { rows: ['cards+form', 'table'], cards: 'alerts', table: 'table' },
+  devtool: {
+    rows: ['table', 'cards', 'form'],
+    cards: 'facts',
+    table: 'table',
+    aside: [
+      ['Works with', 'Node.js, Python, Go'],
+      ['Licence', 'MIT'],
+      ['Size', '9 MB, one file']
+    ]
+  },
+  property: { rows: ['table+form', 'cards'], cards: 'list', table: 'table' },
+  sale: { rows: ['cards', 'table+form'], cards: 'facts', table: 'table' },
+  sport: { rows: ['cards', 'table+form'], cards: 'facts', table: 'table' },
+  media: {
+    rows: ['table+cards', 'form'],
+    cards: 'list',
+    table: 'table',
+    aside: [
+      ['We take', 'cassettes, reels, MiniDisc'],
+      ['It takes', 'about three weeks'],
+      ['You get', 'the tape and a file']
+    ]
+  }
+}
 
-return Object.assign(e, { esc, attr, css, slug }) })();
-m[8] = (() => { const e = {};
-const { attr, esc } = m[7];
+const number = (text) => Number(text.replace(/[^\d]/g, ''))
+const share = (text) => {
+  const [have, whole] = text.split(' of ')
+  return whole ? Math.round((number(have) / number(whole)) * 100) : 100
+}
+
+const each = (kind, items, one, tag = 'ul') => `<${tag} class="${kind}">
+${items.map((item) => `<li>${one(item.map(esc), item)}</li>`).join('\n')}
+</${tag}>`
+
+const VIEWS = {
+  cards: (items) =>
+    `<div class="cards">
+${items.map(([title, meta, text]) => `<article class="card"><h3>${esc(title)}</h3><p class="card-meta">${esc(meta)}</p><p>${esc(text)}</p></article>`).join('\n')}
+</div>`,
+  people: (items) => each('people', items, ([name, role, text]) => `<h3>${name}</h3><p class="lead-in">${role}</p><p>${text}</p>`),
+  facts: (items) => each('big-facts', items, ([title, meta, text]) => `<h3>${title}</h3><p class="lead-in">${meta}</p><p>${text}</p>`),
+  steps: (items) => each('steps', items, ([when, what, text]) => `<p class="step-when">${when}</p><h3>${what}</h3><p>${text}</p>`, 'ol'),
+  list: (items) => each('rows', items, ([title, meta, text]) => `<h3><a href="#main">${title}</a></h3><p class="lead-in">${meta}</p><p>${text}</p>`),
+  alerts: (items) => each('alerts', items, ([title, meta, text]) => `<h3><a href="#main">${title}</a></h3><p class="lead-in">${meta}</p><p>${text}</p>`),
+  stories: (items) => each('stories', items, ([title, meta, text]) => `<p class="lead-in">${meta}</p><h3><a href="#main">${title}</a></h3><p>${text}</p>`),
+  goals: (items) =>
+    each(
+      'goals',
+      items,
+      ([title, meta, text], raw) =>
+        `<h3>${title}</h3><p class="lead-in">${meta}</p><span class="goal-bar" style="--size:${share(raw[1])}%" aria-hidden="true"></span><p>${text}</p>`
+    )
+}
+
+const plans = (t) => {
+  const price = t.price ?? t.num.at(-1)
+  return `<ul class="plans">
+${t.rows
+  .map(
+    (row) => `<li><h3>${esc(row[0])}</h3><p class="figure">${esc(row[price])}</p><p class="muted">${esc(t.head[price])}</p>
+<dl class="facts">${row.map((v, i) => (i && i !== price && v ? `<div><dt>${esc(t.head[i])}</dt><dd>${esc(v)}</dd></div>` : '')).join('')}</dl></li>`
+  )
+  .join('\n')}
+</ul>`
+}
+
+function sections(scene, product, { table, form, rows = LAYOUTS[product].rows }) {
+  const layout = LAYOUTS[product]
+  const parts = {
+    cards: () => VIEWS[layout.cards](scene.cards.items),
+    table: () => (layout.table === 'plans' ? plans(scene.table) : table(scene.table)),
+    form: () => `<p class="form-note">${esc(scene.form.note)}</p>${form(scene.form)}`
+  }
+  const part = (id) =>
+    `<section class="part part-${id}" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${esc(scene[id].title)}</h2>${parts[id]()}</section>`
+  const alone =
+    () => `<section class="ask" id="form" aria-labelledby="form-title"><div class="ask-text"><h2 id="form-title">${esc(scene.form.title)}</h2><p>${esc(scene.form.note)}</p>
+<dl class="facts">${layout.aside.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+${form(scene.form)}</section>`
+  return rows
+    .map((row) => {
+      const ids = row.split('+')
+      const inside = ids.length === 1 && ids[0] === 'form' ? alone() : ids.map(part).join('\n')
+      return `<div class="row row-${ids.length === 2 ? 'two' : ids[0]}"><div class="wrap">${inside}</div></div>`
+    })
+    .join('\n')
+}
+
+const sectionsCss = (app) => `.row { padding-block: ${app ? '0' : 'var(--space-7)'}; }
+${app ? '' : '.row + .row:not(.row-form) { padding-block-start: 0; }\n.row-form { background: var(--sunken); }\n.row-form + .row.row { padding-block-start: var(--space-7); }'}
+.part h2, .ask h2 { font-size: ${app ? 'var(--text-xl)' : 'var(--text-2xl)'}; margin: 0 0 ${app ? 'var(--space-3)' : 'var(--space-5)'}; }
+.part h3 { font-size: var(--text-lg); line-height: 1.25; margin: 0; }
+.part li p { margin: 0; max-inline-size: 52ch; }
+.part h3 a { color: inherit; text-decoration: none; }
+.part h3 a:hover { text-decoration: underline; }
+.part ul, .part ol { list-style: none; margin: 0; padding: 0; }
+.lead-in { font-weight: var(--weight-bold); }
+.row-two > .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-${app ? '5' : '7'}); align-items: start; }
+.row-two .part-form { background: var(--${app ? 'surface' : 'sunken'}); border-radius: var(--radius); padding: var(--space-5); }
+.row-two .part-form h2 { margin-block-end: var(--space-2); font-size: var(--text-xl); }
+.row-two .part-form:first-child { background: none; padding: 0; }
+.row-two .part-form:first-child h2 { font-size: var(--text-2xl); }
+.part-form form .field:last-of-type, .ask form .field:last-of-type { margin-block-end: var(--space-6); }
+.form-note { margin: 0 0 var(--space-5); }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-5) var(--space-7); align-items: start; }
+.ask h2 { margin-block-end: var(--space-3); }
+.ask-text > p { margin: 0 0 var(--space-5); max-inline-size: 42ch; }
+.ask form { background: var(--surface); border: var(--border) solid var(--line); border-radius: var(--radius); padding: var(--space-6) var(--space-5); }
+.people > li, .rows > li { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-block-start: 1px solid var(--line); }
+.row-cards .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.row-cards .rows > li { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); align-items: baseline; }
+.big-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.big-facts > li { display: grid; align-content: start; gap: var(--space-1); }
+.big-facts h3 { font: var(--weight-bold) var(--text-base)/1.3 var(--font-body); letter-spacing: 0; text-transform: none; font-stretch: normal; }
+.big-facts .lead-in { font: var(--weight-heading) var(--text-xl)/1.15 var(--font-heading); letter-spacing: var(--tracking-heading); color: var(--accent-ink); }
+.big-facts li > :last-child { margin-block-start: var(--space-1); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.steps > li { position: relative; display: grid; align-content: start; gap: var(--space-1); padding-block-start: var(--space-5); border-block-start: 2px solid var(--ink); }
+.steps > li::before { content: ""; position: absolute; inset: 0 auto auto 0; translate: 0 -55%; inline-size: 0.75rem; block-size: 0.75rem; border-radius: 50%; background: var(--ink); }
+.step-when { font-weight: var(--weight-bold); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.alerts > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-4); padding-block: var(--space-3); border-block-end: 1px solid var(--line); }
+.alerts > li:first-child { border-block-start: 1px solid var(--line); }
+.part .alerts h3 { font-size: var(--text-base); }
+.alerts .lead-in { color: var(--danger); text-align: end; }
+.alerts li > :last-child { grid-column: 1 / -1; color: var(--muted); }
+.stories { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 var(--space-7); }
+.stories > li { display: grid; align-content: start; gap: var(--space-2); padding-block: var(--space-4); border-block-start: 1px solid var(--ink); }
+.stories > li:first-child { grid-row: span 2; }
+.stories > li:first-child h3 { font-size: var(--text-3xl); line-height: 1.08; }
+.stories .lead-in { color: var(--accent-ink); }
+.goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.goals > li { display: grid; align-content: start; gap: var(--space-2); }
+.goal-bar { --size: 0%; block-size: 0.75rem; border-radius: var(--control-small); background: linear-gradient(90deg, var(--data-1) var(--size), var(--sunken) 0); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-5); }
+.plans > li { display: grid; align-content: start; gap: var(--space-1); padding: var(--space-5); background: var(--surface); border: var(--border) solid var(--line); border-radius: var(--radius); }
+.plans h3 { margin-block-end: var(--space-4); }
+.plans .figure { font-variant-numeric: normal; }
+.plans .facts { margin-block-start: var(--space-4); }
+.plans .facts div:last-child { border-block-end: 0; }
+@media (max-width: 860px) { .row-two > .wrap, .ask, .people, .row-cards .people, .big-facts, .steps, .stories, .goals, .row-cards .rows > li { grid-template-columns: minmax(0, 1fr); } .row-cards .rows > li, .row-cards .people { gap: var(--space-1); } .big-facts, .goals { gap: var(--space-5); } .row-two > .wrap { gap: var(--space-7); } }
+@media (max-width: 480px) { .ask form, .row-two .part-form:not(:first-child) { padding: var(--space-4); } }`
+
+return Object.assign(e, { LAYOUTS, sections, sectionsCss }) })();
+m[12] = (() => { const e = {};
+const { attr, esc } = m[4];
 const range = (n) => Array.from({ length: n }, (_, i) => i)
 
 const slots = () => {
@@ -2017,31 +2828,6 @@ ${times.map((t, i) => (t ? `<label><input type="radio" name="slot" value="${d}-$
   )
   .join('\n')}
 </div></fieldset></form>`
-}
-
-const GOODS = {
-  bowl: '<path d="M22 58h76c0 24-15 38-38 38S22 82 22 58Z" fill="var(--data-1)"/><path d="M22 58h76l-3 9H25Z" fill="var(--ink)" opacity=".18"/><path d="M48 96h24v5H48Z" fill="var(--data-1)"/>',
-  stool:
-    '<path d="M24 36h72v10H24Z" fill="var(--data-2)"/><path d="m32 46-8 56h7l9-56Zm56 0 8 56h-7l-9-56Z" fill="var(--data-2)"/><path d="M33 76h54v5H33Z" fill="var(--ink)" opacity=".35"/>',
-  lamp: '<path d="M44 20h32l16 34H28Z" fill="var(--data-3)"/><path d="M57 54h6v42h-6Z" fill="var(--ink)"/><path d="M40 96h40v6H40Z" fill="var(--ink)"/>',
-  jug: '<path d="M44 26h30l-4 16c14 8 18 20 18 32 0 18-11 28-28 28S32 92 32 74c0-13 5-24 16-32Z" fill="var(--data-4)"/><path d="M82 52c18-2 20 26 4 30" fill="none" stroke="var(--data-4)" stroke-width="6"/>',
-  board:
-    '<path d="M46 16h28v22h12v66H34V38h12Z" fill="var(--data-2)"/><circle cx="60" cy="27" r="4" fill="var(--surface)"/><path d="M42 48h36M42 62h36M42 78h36" stroke="var(--ink)" stroke-width="1.5" opacity=".3"/>',
-  vase: '<path d="M50 18h20v14c0 10 18 18 18 40 0 18-10 30-28 30S32 90 32 72c0-22 18-30 18-40Z" fill="var(--data-5)"/><path d="M34 62h52M33 72h54" stroke="var(--surface)" stroke-width="3"/>'
-}
-
-const shelf = () => {
-  const goods = [
-    ['bowl', 'Bowl, 14 cm', 'Grey glaze, for soup', '59 zł', 'three left'],
-    ['stool', 'Stool', 'Oak, 46 cm, takes 140 kg', '340 zł', ''],
-    ['lamp', 'Table lamp', 'Linen shade, E27', '280 zł', ''],
-    ['jug', 'Jug, 1.2 l', 'Pours without a drip', '96 zł', 'new'],
-    ['board', 'Bread board', 'Ash, oiled with linseed', '78 zł', ''],
-    ['vase', 'Vase, 22 cm', 'Seconds: a mark on the rim', '64 zł', '−40%']
-  ]
-  return `<ul class="shelf">
-${goods.map(([art, name, about, price, note]) => `<li><a href="#main"><span class="shelf-art"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">${GOODS[art]}</svg>${note ? `<span class="tag tag-spark">${note}</span>` : ''}</span><span class="shelf-line"><strong>${name}</strong><span>${price}</span></span></a><span class="shelf-about">${about}</span></li>`).join('\n')}
-</ul>`
 }
 
 const chart = (values, w, hgt, low, high) => {
@@ -2126,16 +2912,6 @@ ${cells
 <dl class="sum"><div><dt>Fri 14 to Tue 18 May</dt><dd>4 nights</dd></div><div><dt>By the willow, for two</dt><dd>340 zł × 4</dd></div><div><dt>Wood, linen, cleaning</dt><dd>0 zł</dd></div><div class="sum-total"><dt>Together</dt><dd>1,360 zł</dd></div></dl></div>`
 }
 
-const front = () => {
-  const level = chart([246, 248, 251, 260, 271, 280, 286, 285], 520, 120, 240, 290)
-  return `<div class="front">
-<figure class="front-figure"><svg viewBox="-6 -22 640 176" role="img" aria-label="Water level at Przemyśl from 18:00 to 8:00: 246 cm at first, 286 cm at 6:00.">
-<path d="${level.line}L520 150L0 150Z" fill="var(--soft)"/><path d="${level.line}" fill="none" stroke="var(--data-1)" stroke-width="4"/>
-<text x="0" y="${level.y(246) - 14}">246 cm at 18:00</text><circle cx="${level.x(6)}" cy="${level.y(286)}" r="6" fill="var(--spark)"/><text x="${level.x(6) + 14}" y="${level.y(286) - 6}" class="strong">286 cm at 6:00</text></svg>
-<figcaption>The gauge at Przemyśl, night from Monday to Tuesday. The warning starts at 380 cm.</figcaption></figure>
-<div class="front-text"><p>At four in the morning the water stood one hand under the bridge in Bolestraszyce. Zofia Dec, who has kept the pump house for thirty years, saw it because the dog would not sleep.</p><p>“The machine knew,” she says. “It wrote to a desk where nobody sits.” The office moved in April. The address in the system did not.</p></div></div>`
-}
-
 const queue = () => {
   const items = [
     ['Lamp flickers after an hour', 'Ewa Nowak', 'yesterday 8:12', 'wait'],
@@ -2148,20 +2924,6 @@ ${items.map(([t, who, when, late], i) => `<li><a href="#main"${i === 0 ? ' aria-
 </ul><article class="queue-item"><h2>Lamp flickers after an hour</h2><dl class="facts"><div><dt>From</dt><dd>Ewa Nowak, order 4702</dd></div><div><dt>Bought</dt><dd>12 December, 280 zł</dd></div><div><dt>Under warranty</dt><dd>until December 2028</dd></div></dl>
 <blockquote><p>It starts after about an hour. I tried another bulb and another room. Can I bring it to you on Saturday?</p></blockquote>
 <p class="actions"><button type="button" class="button">Answer</button> <button type="button" class="button button-quiet">Book a repair</button> <button type="button" class="button button-quiet">Give to somebody</button></p></article></div>`
-}
-
-const index = () => {
-  const work = [
-    ['2026', 'Signs for the bus station', 'Rzeszów', 'signs, map'],
-    ['2025', 'Forty walks around the reservoir', 'Solina', 'book, 192 pages'],
-    ['2025', 'Numbers for a hospital', 'Krosno', 'signs'],
-    ['2024', 'A map without roads', 'own work', 'print, 70 × 100 cm'],
-    ['2023', 'Library card', 'Łańcut', 'system'],
-    ['2021', 'Labels for a mill', 'Dynów', 'packaging']
-  ]
-  return `<ol class="works">
-${work.map(([y, t, where, what]) => `<li><a href="#main"><span class="num">${y}</span><strong>${t}</strong><span>${where}</span><span class="muted">${what}</span></a></li>`).join('\n')}
-</ol>`
 }
 
 const menu = () => {
@@ -2259,25 +3021,6 @@ const give = () => {
 <fieldset><legend>I give, once</legend>${sums.map(([s, what], i) => `<label class="choice"><input type="radio" name="sum"${i === 1 ? ' checked' : ''}><span><strong>${s}</strong> ${what}</span></label>`).join('')}<label class="choice"><input type="radio" name="sum"><span><strong>Another sum</strong></span></label></fieldset></div>`
 }
 
-const programme = () => {
-  const talks = [
-    ['Hall', 1, 1, 2, 'Why chairs break', 'Lena Brzoza', ''],
-    ['Hall', 1, 3, 2, 'Forty years of one bridge', 'Tomasz Gil', 'on'],
-    ['Hall', 1, 5, 2, 'What the mender knows', 'Panel', ''],
-    ['Tracks', 2, 1, 3, 'Repair a coat', 'Workshop, full', 'full'],
-    ['Tracks', 2, 4, 3, 'Mend a radio', 'Workshop, 6 places', ''],
-    ['Yard', 3, 2, 2, 'Bricks, by hand', 'Marek Pych', ''],
-    ['Yard', 3, 4, 1, 'Coffee', '', 'break'],
-    ['Yard', 3, 5, 2, 'Paint that lasts', 'Ida Lem', '']
-  ]
-  const hours = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00']
-  return `<div class="scroll" tabindex="0" role="region" aria-label="Programme for Friday"><div class="programme"><h2>Friday 14 May</h2>
-<div class="programme-grid"><p class="room" style="--col:1">Hall</p><p class="room" style="--col:2">Tracks</p><p class="room" style="--col:3">Yard</p>
-${hours.map((t, i) => `<p class="hour num" style="--row:${i + 1}">${t}</p>`).join('')}
-${talks.map(([room, col, row, len, title, who, kind]) => `<article class="talk${kind ? ` talk-${kind}` : ''}" style="--col:${col};--row:${row};--len:${len}"><h3>${title}</h3><p>${who}${kind === 'on' ? ' <strong>On now</strong>' : ''}<span class="visually-hidden">, ${room}, ${hours[row - 1]}</span></p></article>`).join('\n')}
-</div></div></div>`
-}
-
 const service =
   () => `<div class="service"><section><h2>You can use it if</h2><ul class="ticks"><li>you are registered in the town</li><li>the car is yours, or you have a paper that you may use it</li><li>you have no unpaid parking fines</li></ul></section>
 <section><h2>Have at hand</h2><ul class="ticks"><li>number of the registration document</li><li>a bank card, or 60 zł in cash at the office</li></ul></section>
@@ -2312,16 +3055,6 @@ ${spans.map(([who, from, len, what, deep]) => `<tr${len === 1012 ? ' class="trac
 </tbody></table><p class="trace-why"><strong>82% of the time is one query.</strong> prices has no index on product_id.</p></div>`
 }
 
-const plan =
-  () => `<div class="plan"><figure><svg viewBox="0 0 536 366" role="img" aria-label="Floor plan. Hall in the middle; living room 24 square metres to the left, bedroom 14 to the right, kitchen 11 and bathroom 5 at the back.">
-<g fill="var(--surface)" stroke="var(--ink)" stroke-width="6"><path d="M40 40H480V320H40Z"/></g>
-<g fill="none" stroke="var(--ink)" stroke-width="4"><path d="M250 40V150M250 200V320M250 150H40M370 40V150H330M290 150H250M250 200H300M345 200H480M370 150H480"/></g>
-<g fill="none" stroke="var(--accent-ink)" stroke-width="2"><path d="M300 200a45 45 0 0 1 45 45M330 150a40 40 0 0 0-40-40M250 200a50 50 0 0 0-50-50"/></g>
-<g stroke="var(--spark)" stroke-width="7"><path d="M90 320h100M330 320h90M100 40h80M290 40h50"/></g>
-<g class="plan-names"><text x="145" y="225">Living room</text><text x="145" y="247" class="num">24 m²</text><text x="145" y="90">Kitchen</text><text x="145" y="112" class="num">11 m²</text><text x="365" y="268">Bedroom</text><text x="365" y="290" class="num">14 m²</text><text x="425" y="90">Bath</text><text x="425" y="112" class="num">5 m²</text><text x="310" y="180">Hall 4 m²</text></g>
-<g stroke="var(--muted)" fill="none"><path d="M40 344H480M40 338v12M480 338v12M504 40V320M498 40h12M498 320h12"/></g><g class="plan-size num"><text x="260" y="358">10.4 m</text><text x="504" y="30">5.6 m</text></g></svg></figure>
-<dl class="facts"><div><dt>Area</dt><dd>58 m²</dd></div><div><dt>Floor</dt><dd>3 of 3, with a lift</dd></div><div><dt>Windows</dt><dd>north, to the yard</dd></div><div><dt>Energy class</dt><dd>C, new windows in 2021</dd></div><div><dt>Pets</dt><dd>yes</dd></div><div><dt>Rent</dt><dd>2,600 zł a month</dd></div></dl></div>`
-
 const week = () => {
   const days = [
     ['Mon', 0, 0, 'rest'],
@@ -2349,6 +3082,65 @@ const episodes = () => {
 <ol class="tracks">${list.map(([t, date, len, note], i) => `<li${i === 0 ? ' aria-current="true"' : ''}><a href="#main"><strong>${t}</strong>${note ? `<span class="muted">${note}</span>` : ''}</a><span class="num">${date}</span><span class="num">${len}</span></li>`).join('')}</ol></div>`
 }
 
+const market = () => {
+  const names = [
+    ['Bieszczady Wood', '84.20', '+1.8%'],
+    ['San Energy', '21.45', '−6.3%'],
+    ['Kolej Galicja', '318.40', '+0.4%'],
+    ['Huta Nowa', '8.02', '0.0%'],
+    ['Solina Water', '56.10', '−0.9%']
+  ]
+  const [low, high] = [81, 86]
+  const y = (v) => Number((220 - ((v - low) / (high - low)) * 220).toFixed(1))
+  let last = 82.4
+  const days = range(36).map((i) => {
+    const open = last
+    const close = Number((open + Math.sin(i * 1.7) * 0.42 + Math.cos(i * 0.6) * 0.16 + 0.05).toFixed(2))
+    last = i === 35 ? 84.2 : close
+    return [open, last, Math.max(open, last) + 0.12 + Math.abs(Math.sin(i * 2.3)) * 0.2, Math.min(open, last) - 0.1 - Math.abs(Math.cos(i * 1.9)) * 0.2]
+  })
+  return `<div class="market"><ul class="watch" aria-label="Names you follow">${names.map(([n, p, c], i) => `<li><a href="#main"${i ? '' : ' aria-current="true"'}><strong>${n}</strong><span class="num">${p}</span><span class="num ${c[0] === '+' ? 'up' : c[0] === '−' ? 'down' : 'muted'}">${c}</span></a></li>`).join('')}</ul>
+<figure><figcaption><strong>Bieszczady Wood</strong> <span class="figure">84.20</span> <span class="up num">+1.49 today</span></figcaption>
+<svg viewBox="0 -6 640 254" role="img" aria-label="Price of Bieszczady Wood today from 9:00 to 14:05, between 81.60 and 85.40 zł, now 84.20. Your order to sell waits at 85.00.">
+${[82, 83, 84, 85].map((v) => `<path d="M0 ${y(v)}H588" stroke="var(--line)"/><text x="598" y="${y(v) + 4}">${v}.00</text>`).join('')}
+${days.map(([o, c, h, l], i) => `<path d="M${i * 16 + 12} ${y(h)}V${y(l)}" stroke="var(--${c >= o ? 'success' : 'danger'})"/><path d="M${i * 16 + 7} ${y(Math.max(o, c))}h10V${Math.max(y(Math.min(o, c)), y(Math.max(o, c)) + 1.5)}h-10Z" fill="var(--${c >= o ? 'paper' : 'danger'})" stroke="var(--${c >= o ? 'success' : 'danger'})" stroke-width="1.5"/>`).join('')}
+<path d="M0 ${y(85)}H588" stroke="var(--spark)" stroke-width="2" stroke-dasharray="6 4"/><text x="4" y="${y(85) - 7}" class="strong">Sell 40 at 85.00</text>
+${['9:00', '10:00', '11:00', '12:00', '13:00', '14:00'].map((t, i) => `<text x="${i * 112 + 4}" y="244">${t}</text>`).join('')}</svg></figure>
+<form class="ticket"><fieldset><legend class="visually-hidden">Kind of order</legend><label><input type="radio" name="side" value="buy"><span>Buy</span></label><label><input type="radio" name="side" value="sell" checked><span>Sell</span></label></fieldset>
+<div class="field"><label for="pieces">Pieces</label><input class="input num" id="pieces" name="pieces" type="number" value="40"></div>
+<div class="field"><label for="at">At least, zł</label><input class="input num" id="at" name="at" type="number" step="0.01" value="85.00"></div>
+<dl><div><dt>You get</dt><dd class="num">3,400.00 zł</dd></div><div><dt>Fee</dt><dd class="num">6.80 zł</dd></div></dl><button type="submit" class="button">Check the order</button></form></div>`
+}
+
+const talk = () => `<form class="talk"><p class="talk-where"><strong>At the bar in Bologna</strong> <span class="muted">sentence 4 of 12</span></p>
+<div class="talk-say" lang="it"><p>Buongiorno! Cosa prende?</p><small lang="en">Good morning! What will you have?</small></div>
+<div class="talk-say talk-you" lang="it"><p>Un caffè, <span class="talk-gap">per favore</span>.</p><small lang="en">A coffee, please.</small></div>
+<fieldset><legend>Which word fits the gap?</legend><div class="talk-words">${['per favore', 'prego', 'scusi']
+  .map((w, i) => `<label lang="it"><input type="radio" name="word" value="${w}"${i ? '' : ' checked'}><span>${w}</span></label>`)
+  .join('')}</div></fieldset>
+<p class="talk-note"><strong>Right.</strong> “Prego” is what the barista says back.</p></form>`
+
+const facade = () => {
+  const flats = [
+    [10, 78, '819,000', 'sold'],
+    [11, 52, '572,000', 'sold'],
+    [12, 64, '694,000', 'free'],
+    [7, 78, '804,000', 'free'],
+    [8, 52, '561,000', 'sold'],
+    [9, 64, '679,000', 'now'],
+    [4, 78, '789,000', 'sold'],
+    [5, 52, '549,000', 'kept'],
+    [6, 64, '664,000', 'free'],
+    [1, 78, '815,000', 'sold'],
+    [2, 52, '538,000', 'free'],
+    [3, 64, '688,000', 'sold']
+  ]
+  const word = { sold: 'sold', kept: 'reserved', free: 'free', now: 'free' }
+  return `<div class="facade"><div class="house" role="group" aria-label="Choose a flat"><span class="roof" aria-hidden="true"></span>
+${flats.map(([n, m, , state]) => `<button type="button" class="flat flat-${state}"${state === 'sold' ? ' disabled' : ''}${state === 'now' ? ' aria-pressed="true"' : ''}><b><span class="visually-hidden">Flat </span>${n}</b> <span>${m} m²</span> <small>${word[state]}</small></button>`).join('\n')}</div>
+<dl class="facts"><div><dt>Flat 9</dt><dd>second floor, three rooms, 64 m²</dd></div><div><dt>Outside</dt><dd>balcony 8 m², to the garden</dd></div><div><dt>Price</dt><dd>679,000 zł, 10,609 zł per m²</dd></div></dl></div>`
+}
+
 const FIELDSET = 'fieldset{border:0;margin:0;padding:0;min-inline-size:0}legend{font-weight:600;padding:0;margin-block-end:var(--space-3)}'
 const CODE =
   '.code pre,.trace pre{background:var(--sunken);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-4);margin:0;overflow-x:auto;font-size:var(--text-sm);line-height:1.6}.c-name{color:var(--accent-ink);font-weight:600}.c-text{color:var(--success)}'
@@ -2373,19 +3165,6 @@ const SIGNATURES = {
 .slots input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 @media (max-width:480px){.slots{padding:var(--space-4)}.slots-week{gap:var(--space-1)}.slots-day{font-size:var(--text-sm)}}`
   },
-  shelf: {
-    html: shelf(),
-    css: `.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:var(--space-6) var(--space-5)}
-@media (min-width:70rem){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.shelf a{color:var(--ink);text-decoration:none;display:block}
-.shelf-art{display:grid;place-items:center;position:relative;background:var(--soft);border-radius:var(--radius);aspect-ratio:4/3;overflow:hidden}
-.shelf li:nth-child(3n+2) .shelf-art{background:var(--sunken)}
-.shelf-art svg{inline-size:52%}
-.shelf-art .tag{position:absolute;inset-block-end:var(--space-3);inset-inline-start:var(--space-3)}
-.shelf-line{display:flex;justify-content:space-between;gap:var(--space-3);margin-block-start:var(--space-3)}
-.shelf a:hover strong{text-decoration:underline;text-underline-offset:.2em}
-.shelf-about{color:var(--muted);font-size:var(--text-sm)}`
-  },
   trend: {
     html: trend(),
     css: `.trend{display:grid;grid-template-columns:minmax(15rem,1fr) minmax(0,2.4fr);gap:var(--space-6);align-items:end}
@@ -2404,7 +3183,7 @@ const SIGNATURES = {
   code: {
     html: code(),
     css: `${CODE}
-.code-pair{display:grid;gap:var(--space-5)}
+.code-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
 .code .label{margin:0 0 var(--space-2)}`
   },
   roster: {
@@ -2433,18 +3212,6 @@ const SIGNATURES = {
 .sum dd{margin:0;font-variant-numeric:tabular-nums}
 .sum-total{border-block-start:2px solid var(--ink);padding-block-start:var(--space-3);font-weight:700;font-size:var(--text-lg)}`
   },
-  front: {
-    html: front(),
-    css: `.front{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-6)}
-.front-figure{margin:0}
-.front-figure svg{inline-size:100%;block-size:auto;display:block}
-.front text{font-size:0.9375rem;fill:var(--ink);font-family:var(--font-body)}
-.front .strong{font-weight:700}
-.front figcaption{font-size:var(--text-sm);color:var(--muted);border-block-start:1px solid var(--line);padding-block-start:var(--space-2);margin-block-start:var(--space-2)}
-.front-text p{margin:0 0 var(--space-4)}
-.front-text p:first-child::first-letter{font-family:var(--font-heading);font-size:3.4em;line-height:.8;float:left;padding-inline-end:.08em;color:var(--spark)}
-@media (max-width:760px){.front{grid-template-columns:minmax(0,1fr)}}`
-  },
   queue: {
     html: queue(),
     css: `.queue{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,1.7fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
@@ -2457,14 +3224,6 @@ const SIGNATURES = {
 .queue blockquote{margin:var(--space-4) 0;padding:var(--space-4);background:var(--sunken);border-radius:var(--control-small)}
 .queue blockquote p{margin:0}
 @media (max-width:760px){.queue{grid-template-columns:minmax(0,1fr)}.queue-list{border-inline-end:0}}`
-  },
-  index: {
-    html: index(),
-    css: `.works{list-style:none;margin:0;padding:0;border-block-start:2px solid var(--ink)}
-.works a{display:grid;grid-template-columns:5rem minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:baseline;padding-block:var(--space-4);border-block-end:1px solid var(--line);color:var(--ink);text-decoration:none}
-.works strong{font-family:var(--font-heading);font-weight:var(--weight-heading);font-size:var(--text-xl);line-height:1.15}
-.works a:hover strong{color:var(--accent-ink);text-decoration:underline;text-underline-offset:.15em}
-@media (max-width:760px){.works a{grid-template-columns:4rem minmax(0,1fr)}.works span:nth-of-type(n+2){grid-column:2}}`
   },
   menu: {
     html: menu(),
@@ -2526,20 +3285,6 @@ const SIGNATURES = {
 .choice:has(:checked){background:var(--soft);color:var(--on-soft);border-color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent-ink)}
 .choice input{accent-color:var(--accent);inline-size:1.2rem;block-size:1.2rem;flex:none}`
   },
-  programme: {
-    html: programme(),
-    css: `.programme{inline-size:max(100%,44rem)}
-.programme h2{font-size:var(--text-xl);margin:0 0 var(--space-3)}
-.programme-grid{display:grid;grid-template-columns:4rem repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(6,4.25rem);gap:var(--space-2)}
-.room{grid-row:1;grid-column:calc(var(--col) + 1);margin:0;font-weight:700}
-.hour{grid-column:1;grid-row:calc(var(--row) + 1);margin:0;border-block-start:1px solid var(--line);font-size:var(--text-sm)}
-.talk{grid-column:calc(var(--col) + 1);grid-row:calc(var(--row) + 1)/span var(--len);background:var(--surface);border:var(--border-strong) solid var(--ink);border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
-.talk h3{margin:0;font-size:var(--text-lg);line-height:1.15}
-.talk p{margin:var(--space-1) 0 0;font-size:var(--text-sm)}
-.talk-on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.talk-full{border-style:dashed;background:none}
-.talk-break{border-color:transparent;background:var(--sunken)}`
-  },
   service: {
     html: service(),
     css: `.service{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5) var(--space-7)}
@@ -2561,7 +3306,7 @@ const SIGNATURES = {
 .trace{display:grid;gap:var(--space-4)}
 .trace table{font-size:var(--text-sm);background:var(--surface)}
 .trace caption{font-family:var(--font-mono)}
-.trace th[scope=row]{font-family:var(--font-mono);font-weight:500;padding-inline-start:calc(var(--space-3) + var(--deep)*1rem);inline-size:9rem}
+.trace th[scope=row]{font-family:var(--font-mono);font-weight:500;padding-inline-start:calc(var(--space-3) + var(--deep)*1rem);inline-size:9rem;overflow-wrap:anywhere}
 .trace td:nth-child(2){position:relative}
 .span{display:block;block-size:.7rem;margin-inline-start:var(--from);inline-size:max(var(--size),3px);background:var(--data-1);border-radius:1px}
 .span-what{display:block;color:var(--muted);font-size:var(--text-xs);margin-inline-start:min(var(--from),55%)}
@@ -2570,14 +3315,6 @@ const SIGNATURES = {
 .trace-slow .num{font-weight:700}
 .trace-why{margin:0}
 @media (max-width:480px){.trace th[scope=row]{inline-size:6rem}}`
-  },
-  plan: {
-    html: plan(),
-    css: `.plan{display:grid;gap:var(--space-5)}
-.plan figure{margin:0}
-.plan svg{inline-size:100%;block-size:auto;display:block}
-.plan text{text-anchor:middle;font-size:0.9375rem;fill:var(--ink);font-family:var(--font-body)}
-.plan .num{fill:var(--muted);font-family:var(--font-mono);font-size:0.8125rem}`
   },
   week: {
     html: week(),
@@ -2607,14 +3344,81 @@ const SIGNATURES = {
 .tracks a{color:var(--ink);text-decoration:none;display:grid}
 .tracks a:hover strong{text-decoration:underline}
 .tracks .num{text-align:end;font-size:var(--text-sm)}`
+  },
+  market: {
+    html: market(),
+    css: `${FIELDSET}
+.market{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr) minmax(12rem,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.market figure{margin:0;padding:var(--space-4);border-inline:1px solid var(--line)}
+.market figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4);margin-block-end:var(--space-4)}
+.market svg{display:block;inline-size:100%;block-size:auto}
+.market text{font-size:.75rem;fill:var(--muted);font-family:var(--font-body)}
+.market .strong{fill:var(--ink);font-weight:700}
+.up{color:var(--success)}.down{color:var(--danger)}
+.watch{list-style:none;margin:0;padding:0}
+.watch a{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:var(--space-3) var(--space-4);border-block-end:1px solid var(--line);color:var(--ink);text-decoration:none}
+.watch strong{grid-column:1/-1}
+.watch a:hover{background:var(--sunken)}
+.watch [aria-current]{background:var(--soft);color:var(--on-soft)}
+.watch [aria-current] .num{color:inherit}
+.ticket{display:grid;align-content:start;gap:var(--space-4);padding:var(--space-4)}
+.ticket .field{margin:0}
+.ticket fieldset{display:grid;grid-template-columns:1fr 1fr}
+.ticket fieldset label{position:relative}
+.ticket fieldset input{position:absolute;opacity:0}
+.ticket fieldset span{display:grid;place-items:center;min-block-size:var(--target);border:1px solid var(--edge);cursor:pointer}
+.ticket input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:var(--weight-bold)}
+.ticket input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.ticket dl{display:grid;gap:var(--space-1);margin:0}
+.ticket dl div{display:flex;justify-content:space-between}
+.ticket dd{margin:0;font-weight:var(--weight-bold)}
+@media (max-width:1100px){.market{grid-template-columns:minmax(0,1fr)}.market figure{border-inline:0;border-block-end:1px solid var(--line)}.market text{font-size:1rem}}`
+  },
+  talk: {
+    html: talk(),
+    css: `${FIELDSET}
+.talk{display:grid;gap:var(--space-4);background:var(--surface);color:var(--ink);border:var(--border) solid var(--line);border-radius:var(--radius);padding:var(--space-5)}
+.talk p{margin:0}
+.talk-where{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-4);padding-block-end:var(--space-3);border-block-end:1px solid var(--line)}
+.talk-say{justify-self:start;max-inline-size:85%;padding:var(--space-3) var(--space-4);background:var(--sunken);border-radius:var(--radius)}
+.talk-say p{font-size:var(--text-lg)}
+.talk-say small{font-size:var(--text-sm)}
+.talk-you{justify-self:end;background:var(--soft);color:var(--on-soft)}
+.talk-gap{border-block-end:2px solid;font-weight:var(--weight-bold)}
+.talk-words{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.talk-words label{position:relative}
+.talk-words input{position:absolute;opacity:0}
+.talk-words span{display:grid;place-items:center;min-block-size:var(--target);padding-inline:var(--space-4);border:1px solid var(--edge);border-radius:var(--control);cursor:pointer}
+.talk-words span:hover{background:var(--sunken)}
+.talk-words input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:var(--weight-bold)}
+.talk-words input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.talk-note strong{color:var(--success)}`
+  },
+  facade: {
+    html: facade(),
+    css: `.facade{display:grid;gap:var(--space-5)}
+.house{display:grid;grid-template-columns:1.2fr .85fr 1fr;gap:3px;padding:3px;background:var(--ink);border-block-end:6px solid var(--ink)}
+.roof{grid-column:1/-1;block-size:.75rem;margin:-3px -12px 0;background:var(--ink)}
+.flat{display:grid;grid-template-columns:auto 1fr;gap:0 var(--space-3);align-items:baseline;justify-items:start;min-block-size:5.25rem;align-content:center;padding:var(--space-3);border:0;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.flat b{font:var(--weight-heading) var(--text-xl)/1 var(--font-heading)}
+.flat small{grid-column:1/-1;font-size:var(--text-sm)}
+.flat-free:hover{background:var(--soft);color:var(--on-soft)}
+.flat-sold{background:var(--sunken);color:var(--muted);cursor:default}
+.flat-kept{background:repeating-linear-gradient(135deg,var(--surface) 0 8px,var(--sunken) 8px 12px)}
+.flat-now{background:var(--accent);color:var(--on-accent)}
+.flat:focus-visible{outline-offset:-6px;outline-color:currentColor}
+@media (max-width:480px){.flat{padding:var(--space-2);grid-template-columns:minmax(0,1fr)}}`
   }
 }
 
 return Object.assign(e, { SIGNATURES }) })();
-m[9] = (() => { const e = {};
-const { FONTS } = m[5];
-const { SIGNATURES } = m[8];
-const { attr, esc } = m[7];
+m[13] = (() => { const e = {};
+const { FONTS } = m[9];
+const { PAGES } = m[7];
+const { PHOTOS } = m[5];
+const { sections, sectionsCss } = m[11];
+const { SIGNATURES } = m[12];
+const { attr, esc } = m[4];
 function fontsUrl(s) {
   const families = new Map([
     [s.type.heading.family, [s.type.heading.weight]],
@@ -2668,17 +3472,14 @@ ${
 .site-nav a { display: flex; padding-inline: var(--space-3); border-radius: var(--control-small); }
 .site-nav a[aria-current] { background: var(--paper); color: var(--ink); text-decoration: none; }
 .site-head :focus-visible { outline-color: ${shape.nav === 'band' || s.palette.page !== 'dark' ? 'var(--band-focus)' : 'var(--focus)'}; }
-.app main { padding: var(--space-6) var(--gutter) var(--space-7); display: grid; gap: var(--space-6); }
+.app main { padding: var(--space-6) var(--gutter) var(--space-7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .app main .wrap { inline-size: 100%; }
-.hero { display: grid; gap: var(--space-5); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); }
 .hero h1 { font-size: var(--text-3xl); margin: 0 0 var(--space-1); }
 .hero p { margin: 0; }
-.lower { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); gap: var(--space-6); align-items: start; }
-.section h2, .lower h2 { font-size: var(--text-xl); margin: 0 0 var(--space-4); }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .foot { grid-column: 1 / -1; }
-@media (max-width: 860px) { .app, .lower { grid-template-columns: minmax(0, 1fr); } .site-nav ul { display: flex; flex-wrap: wrap; } .site-head .brand { margin-block-end: var(--space-2); } .site-head { padding-block: var(--space-3); } }`
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .site-nav ul { display: flex; flex-wrap: wrap; } .site-head .brand { margin-block-end: var(--space-2); } .site-head { padding-block: var(--space-3); } }`
     : `${
         shape.nav === 'masthead'
           ? `.site-head .wrap { padding-block: var(--space-5) 0; text-align: center; }
@@ -2694,24 +3495,17 @@ ${shape.motif === 'stripe' ? '.site-head { border-block-end: 8px solid var(--spa
 ${HERO[shape.hero]}
 ${shape.hero === 'split' && shape.card === 'fill' ? BANDED : ''}
 ${center && shape.hero !== 'index' ? '.hero-text { text-align: center; display: grid; justify-items: center; }\n.hero-text .actions { justify-content: center; }' : ''}
-${shape.motif === 'grid' ? '.hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; background-position: center top; }\n.hero-text { background: var(--paper); padding: var(--space-5); margin: calc(var(--space-5) * -1); }' : ''}
+${shape.motif === 'grid' ? '.hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; background-position: center top; }\n.hero-text { background: var(--paper); padding: var(--space-5); margin: calc(var(--space-5) * -1) max(var(--space-5) * -1, var(--gutter) * -1); }' : ''}
 ${shape.motif === 'ticks' ? '.signature { border-block-start: 3px dashed var(--edge); padding-block-start: var(--space-6); }' : ''}
-.section { padding-block: var(--space-7); }
-.section h2 { font-size: var(--text-3xl); margin: 0 0 var(--space-5); }
-${shape.motif === 'numbers' ? 'main { counter-reset: part; }\n.section h2 { counter-increment: part; }\n.section h2::before { content: counter(part) " "; color: var(--muted); font-weight: 400; }' : ''}
-${shape.hero === 'index' || shape.hero === 'stack' ? `.section > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-6); border-block-start: ${shape.card === 'rule' ? '1px solid var(--ink)' : '1px solid var(--line)'}; padding-block-start: var(--space-5); }\n.section { padding-block: var(--space-6); }\n.section h2 { font-size: var(--text-2xl); }\n@media (max-width: 760px) { .section > .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } }` : ''}
-${CARDS[shape.card]}
-.table-foot { margin-block-start: var(--space-5); }
-.form-wrap { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-.after p { margin: 0 0 var(--space-5); max-inline-size: 42ch; }
-.after h3 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
-.section-form { background: var(--${s.palette.page === 'coloured' ? 'surface' : 'sunken'}); }`
+${shape.motif === 'numbers' ? 'main { counter-reset: part; }\n.part h2, .ask h2 { counter-increment: part; }\n.part h2::before, .ask h2::before { content: counter(part) " "; color: var(--muted); font-weight: 400; }' : ''}`
 }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+${sectionsCss(flat)}
 .foot { background: var(--band); color: var(--on-band); padding-block: var(--space-6); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4) var(--space-7); }
 .foot p { margin: 0; }
 .foot .muted { color: var(--band-muted); }
-@media (max-width: 760px) { .cards, .form-wrap { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr) !important; } }
 
 .system { padding-block: var(--space-7); border-block-start: 1px solid var(--line); }
 .system h2 { font-size: var(--text-2xl); margin: 0 0 var(--space-4); }
@@ -2768,24 +3562,6 @@ const HERO = {
 .lead { max-inline-size: 58ch; margin-block: var(--space-3) var(--space-4); }`
 }
 
-const CARDS = {
-  outline: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
-  rule: `.cards { display: grid; }
-.card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: var(--space-2) var(--space-6); border-block-start: 1px solid var(--line); padding-block: var(--space-4); }
-.card h3 { margin: 0; grid-row: span 2; }
-.card-meta { margin: 0; }
-@media (max-width: 760px) { .card { grid-template-columns: minmax(0, 1fr); } }`,
-  fill: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
-  lift: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
-  tab: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
-  divided:
-    '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }\n@media (max-width: 760px) { .cards { gap: var(--space-6); } }'
-}
-
-const cards = ({ items }) => `<div class="cards">
-${items.map(([title, meta, text]) => `<article class="card"><h3>${esc(title)}</h3><p class="card-meta">${esc(meta)}</p><p>${esc(text)}</p></article>`).join('\n')}
-</div>`
-
 function table(t) {
   const klass = (i) => (t.num.includes(i) ? ' class="num"' : '')
   const cell = (value, i) => {
@@ -2793,7 +3569,7 @@ function table(t) {
     return t.code?.includes(i) ? `<code>${esc(value)}</code>` : esc(value)
   }
   const row = (r) => `<tr>${r.map((v, i) => (i ? `<td${klass(i)}>${cell(v, i)}</td>` : `<th scope="row"${klass(i)}>${cell(v, i)}</th>`)).join('')}</tr>`
-  return `<div class="scroll" tabindex="0" role="region" aria-label="${attr(t.title)}"><table>
+  return `<div class="scroll" tabindex="0" role="group" aria-label="${attr(t.title)}"><table>
 <thead><tr>${t.head.map((h, i) => `<th scope="col"${klass(i)}>${esc(h)}</th>`).join('')}</tr></thead>
 <tbody>
 ${t.rows.map(row).join('\n')}
@@ -2816,7 +3592,7 @@ function field([id, label, type, autocomplete, hint, value, error]) {
 }
 
 const form = (f) => `<form novalidate>
-${f.fields.map(field).join('\n')}
+${f.fields.map((x) => field(x[6] ? [...x.slice(0, 5), ''] : x)).join('\n')}
 <button type="submit" class="button">${esc(f.submit)}</button>
 </form>`
 
@@ -2827,33 +3603,29 @@ const dialog = (
 ) => `<dialog class="dialog" id="${id}" aria-labelledby="${id}-title"${more}><h2 id="${id}-title">${esc(d.title)}</h2><p>${esc(d.text)}</p>
 <form method="dialog" class="actions"><button type="submit" class="button button-danger">${esc(d.yes)}</button><button type="submit" class="button button-quiet">${esc(d.no)}</button></form></dialog>`
 
-function page(s, app) {
+const credits = (ids) => [...new Set(ids.map((id) => PHOTOS[id].by))].join(', ')
+
+function page(s, app, url) {
   const { scene } = s
+  const own = PAGES[s.reading.product]
   const nav = `<header class="site-head"><div class="wrap"><p class="brand">${esc(s.name)}</p>
 <nav class="site-nav" aria-label="Main"><ul>${scene.nav.map((n, i) => `<li><a href="#main"${i === 0 ? ' aria-current="page"' : ''}>${esc(n)}</a></li>`).join('')}</ul></nav></div></header>`
   const actions = `<p class="actions"><a class="button" href="#form">${esc(scene.action)}</a> <a class="button button-quiet" href="#table">${esc(scene.second)}</a></p>`
+  const block = SIGNATURES[scene.signature]?.html
   const hero = app
     ? `<section class="hero"><div class="hero-head"><div><h1>${esc(scene.title)}</h1><p class="muted">${esc(scene.lead)}</p></div>${actions}</div>
-<div class="signature">${SIGNATURES[scene.signature].html}</div></section>`
+<div class="signature">${block}</div></section>`
     : `<section class="hero"><div class="wrap"><div class="hero-text"><h1>${esc(scene.title)}</h1>
 <div class="hero-more"><p class="lead">${esc(scene.lead)}</p>
 ${actions}</div></div>
-<div class="signature">${SIGNATURES[scene.signature].html}</div></div></section>`
-  const open = `<button type="button" class="button button-quiet" data-open="ask">${esc(scene.dialog.open)}</button>`
-  const foot = `<footer class="foot"><div class="wrap"><p class="brand">${esc(s.name)}</p><p class="muted">Sample content. Names, prices and numbers are invented.</p></div></footer>`
-  if (app)
-    return `<div class="app">${nav}
-<main id="main" tabindex="-1">${hero}
-<section class="section" aria-labelledby="cards-title"><h2 id="cards-title">${esc(scene.cards.title)}</h2>${cards(scene.cards)}</section>
-<div class="lower"><section id="table" aria-labelledby="table-title"><h2 id="table-title">${esc(scene.table.title)}</h2>${table(scene.table)}<p class="actions" style="margin-block-start:var(--space-4)">${open}</p></section>
-<section id="form" aria-labelledby="form-title"><h2 id="form-title">${esc(scene.form.title)}</h2><p class="muted">${esc(scene.form.note)}</p>${form(scene.form)}</section></div></main>
-${foot}</div>`
-  return `${nav}
-<main id="main" tabindex="-1">${hero}
-<section class="section" aria-labelledby="cards-title"><div class="wrap"><h2 id="cards-title">${esc(scene.cards.title)}</h2>${cards(scene.cards)}</div></section>
-<section class="section" id="table" aria-labelledby="table-title"><div class="wrap"><h2 id="table-title">${esc(scene.table.title)}</h2><div>${table(scene.table)}<p class="actions table-foot">${open}</p></div></div></section>
-<section class="section section-form" id="form" aria-labelledby="form-title"><div class="wrap"><h2 id="form-title">${esc(scene.form.title)}</h2><div class="form-wrap">${form(scene.form)}<div class="after"><p>${esc(scene.form.note)}</p><h3>And then</h3><p class="notice notice-success">${esc(scene.success)}</p></div></div></div></section></main>
-${foot}`
+<div class="signature">${block}</div></div></section>`
+  const foot = `<footer class="foot"><div class="wrap"><p class="brand">${esc(s.name)}</p><p class="muted">Sample content. Names, prices and numbers are invented.${own ? ` Photographs: ${credits(own.photos)}, from Unsplash.` : ''}</p></div></footer>`
+  const inside = own
+    ? own.html(s, url, { signature: block, rows: (rows) => sections(scene, s.reading.product, { table, form, rows }) }).replace('@form', () => form(scene.form))
+    : `${hero}
+${sections(scene, s.reading.product, { table, form })}`
+  const main = `<main id="main" tabindex="-1">${inside}</main>`
+  return app ? `<div class="app">${nav}\n${main}\n${foot}</div>` : `${nav}\n${main}\n${foot}`
 }
 
 const SHOWN = [
@@ -2881,9 +3653,10 @@ function system(s) {
 <div><h3 class="small">Nothing yet</h3><div class="empty"><h3>${esc(scene.empty[0])}</h3><p>${esc(scene.empty[1])}</p><a class="button" href="#main">${esc(scene.empty[2])}</a></div></div>
 <div><h3 class="small">An error</h3><div class="notice notice-danger"><h3>${esc(scene.error[0])}</h3><p>${esc(scene.error[1])}</p><p><button type="button" class="button button-quiet">${esc(scene.error[2])}</button></p></div></div>
 <div><h3 class="small">Loading</h3><p class="muted" style="margin-block-start:0">${esc(scene.loading)}</p><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<div><h3 class="small">A field with a mistake</h3>${field(['wrong', ...scene.form.fields.find((x) => x[6]).slice(1)])}</div>
 <div><h3 class="small">Done</h3><p class="notice notice-success" style="margin:0">${esc(scene.success)}</p></div>
-</div>
-<div class="dialog-shown" style="margin-block-start:var(--space-6)">${dialog(scene.dialog, 'shown', ' open')}</div></section>
+<div><h3 class="small">Before something is lost</h3><div class="dialog-shown">${dialog(scene.dialog, 'shown', ' open')}</div><p class="actions" style="margin-block-start:var(--space-4)"><button type="button" class="button button-quiet" data-open="ask">Open it as a window</button></p></div>
+</div></section>
 <section aria-labelledby="colour-title"><h2 id="colour-title">Colours: ${esc(s.palette.name)}</h2>
 <ul class="swatches">${SHOWN.map(([back, text]) => {
     const [l, d] = [ratio('light', text, back), ratio('dark', text, back)]
@@ -2903,12 +3676,19 @@ function system(s) {
 </div></div>`
 }
 
-function previewHtml(s, { tokens, components, webFonts = false }) {
+function pageCss(s) {
+  const own = PAGES[s.reading.product]
+  const block = SIGNATURES[s.scene.signature]?.css
+  if (!own) return block
+  return own.keeps ? `${block}\n${own.css(s)}` : own.css(s)
+}
+
+function previewHtml(s, { tokens, components, webFonts = false, photos = (id) => `photos/${id}.avif` }) {
   const app = s.scene.kind === 'app'
   const fonts = fontsUrl(s)
   const start = s.scheme
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${s.reading.scheme ? ` data-theme="${start}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2919,14 +3699,14 @@ ${webFonts ? `<link rel="stylesheet" href="${attr(fonts)}">\n` : ''}<style>
 ${tokens}
 ${components}
 ${layoutCss(s, { app })}
-${SIGNATURES[s.scene.signature].css}
+${pageCss(s)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <aside class="strip" aria-label="Preview controls"><p>Preview: ${esc(s.brief)}</p>
 <button type="button" data-theme-to="light" aria-pressed="${start === 'light'}">Light</button><button type="button" data-theme-to="dark" aria-pressed="${start === 'dark'}">Dark</button>${webFonts ? '' : '<button type="button" data-fonts>Load the web fonts</button>'}</aside>
-${page(s, app)}
+${page(s, app, photos)}
 ${system(s)}
 ${dialog(s.scene.dialog, 'ask')}
 <script>
@@ -2937,7 +3717,7 @@ const show = (theme) => {
   for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.themeTo === theme))
 }
 for (const b of buttons) b.addEventListener('click', () => show(b.dataset.themeTo))
-if (matchMedia('(prefers-color-scheme: ${start === 'dark' ? 'light' : 'dark'})').matches) show('${start === 'dark' ? 'light' : 'dark'}')
+if (!root.dataset.theme && matchMedia('(prefers-color-scheme: ${start === 'dark' ? 'light' : 'dark'})').matches) show('${start === 'dark' ? 'light' : 'dark'}')
 document.querySelector('[data-fonts]')?.addEventListener('click', (event) => {
   const link = document.createElement('link')
   link.rel = 'stylesheet'
@@ -2954,7 +3734,7 @@ for (const f of document.querySelectorAll('form:not([method])')) f.addEventListe
 }
 
 return Object.assign(e, { fontsUrl, previewHtml }) })();
-m[10] = (() => { const e = {};
+m[14] = (() => { const e = {};
 const REACT = `/* Components of the design system for React 19. Import "./components.css" once, next to "./tokens.css". */
 import { type ComponentProps, type ReactNode, useEffect, useId, useRef } from 'react'
 
@@ -3121,7 +3901,7 @@ function stackFiles(stack) {
 }
 
 return Object.assign(e, { STACKS, stackFiles }) })();
-m[11] = (() => { const e = {};
+m[15] = (() => { const e = {};
 const c = (id, name, question, use, limit, label, instead, words) => ({ id, name, question, use, limit, label, instead, words })
 
 const CHARTS = [
@@ -3328,7 +4108,7 @@ const CHARTS = [
 ]
 
 return Object.assign(e, { CHARTS }) })();
-m[12] = (() => { const e = {};
+m[16] = (() => { const e = {};
 const PALETTES = [
   {
     id: 'linden',
@@ -3763,7 +4543,7 @@ const PALETTES = [
     id: 'cinder-rose',
     name: 'Cinder rose',
     page: 'tinted',
-    light: ['0.9 0.035 24', '0.25 0.025 10', '0.31 0.05 12', '0.79 0.07 22', '0.5 0.09 200'],
+    light: ['0.962 0.012 24', '0.25 0.025 10', '0.31 0.05 12', '0.79 0.07 22', '0.5 0.09 200'],
     dark: ['0.22 0.01 10', '0.85 0.05 18', '0.3 0.02 12'],
     tags: 'warm handmade elegant calm',
     fits: 'shop portfolio stay health',
@@ -3994,7 +4774,7 @@ const PALETTES = [
 ]
 
 return Object.assign(e, { PALETTES }) })();
-m[13] = (() => { const e = {};
+m[17] = (() => { const e = {};
 const p = (id, name, kind, fits, parts, why, avoid, check, rules) => ({ id, name, kind, fits, parts, why, avoid, check, rules })
 
 const PATTERNS = [
@@ -4515,7 +5295,7 @@ const PATTERNS = [
 ]
 
 return Object.assign(e, { PATTERNS }) })();
-m[14] = (() => { const e = {};
+m[18] = (() => { const e = {};
 const s = (radius, control, border, shadow, density, nav, hero, card, button, label, table, motif, align = 'start') => ({
   radius,
   control,
@@ -4852,7 +5632,7 @@ const STYLES = [
 ]
 
 return Object.assign(e, { STYLES }) })();
-m[15] = (() => { const e = {};
+m[19] = (() => { const e = {};
 const SCENES = {
   health: {
     kind: 'site',
@@ -4909,12 +5689,11 @@ const SCENES = {
   shop: {
     kind: 'site',
     brand: 'Glina & Dąb',
-    nav: ['Kitchen', 'Lamps', 'Furniture', 'Delivery', 'Basket (2)'],
-    title: 'Things for a table that gets used',
-    lead: 'Six makers, small series. Everything shown is in the workshop and leaves within two days.',
-    action: 'See all 48 things',
-    second: 'What arrived today',
-    signature: 'shelf',
+    nav: ['Shelf', 'Seconds', 'Workshop', 'Delivery', 'Basket (3)'],
+    title: 'Stoneware for every day',
+    lead: 'Thrown by hand in Rzeszów, in small firings. What you see is on the shelf and leaves within two days.',
+    action: 'See the shelf',
+    second: 'See the seconds',
     patterns: ['product-shelf', 'product-page', 'basket', 'checkout'],
     charts: ['bar', 'column', 'number'],
     cards: {
@@ -4930,19 +5709,19 @@ const SCENES = {
       head: ['Thing', 'Maker', 'Quantity', 'Price'],
       rows: [
         ['Bowl, 14 cm, grey', 'Pracownia Ruda', '2', '118 zł'],
-        ['Stool, oak', 'Stolarnia Bór', '1', '340 zł'],
+        ['Table lamp', 'Pracownia Ruda', '1', '280 zł'],
         ['Delivery', '', '', '0 zł']
       ],
-      sum: ['Together, with tax', '', '3', '458 zł'],
+      sum: ['Together, with tax', '', '3', '398 zł'],
       num: [2, 3]
     },
     form: {
       title: 'Where should it go?',
       note: 'No account needed.',
       fields: [
-        ['email', 'Email', 'email', 'email', 'For the parcel number', 'ola@example'],
+        ['email', 'Email', 'email', 'email', 'For the parcel number', 'ola@example.com'],
         ['postcode', 'Postcode', 'text', 'postal-code', '', '35-01', 'Enter the postcode as 5 digits, like 35-001'],
-        ['delivery', 'Delivery', 'select', '', '', 'Parcel locker, 14 zł|Courier, 19 zł|Pick up in Rzeszów, free']
+        ['delivery', 'Delivery', 'select', '', '', 'Parcel locker|Courier, 19 zł|Pick up in Rzeszów, free']
       ],
       submit: 'Go to payment'
     },
@@ -4956,7 +5735,7 @@ const SCENES = {
     empty: ['Your basket is empty', 'Things you add stay here for a week, also without an account.', 'See what arrived today'],
     error: ['The payment was refused', 'Nothing was charged. The basket is kept; try another card or pay by transfer.', 'Choose another way to pay'],
     loading: 'Loading the shelf',
-    success: 'Bowl added. Two things in the basket, 458 zł.'
+    success: 'Bowl added. Three things in the basket, 260 zł.'
   },
   dashboard: {
     kind: 'app',
@@ -5090,6 +5869,7 @@ const SCENES = {
         ['Up to 15 people', '79 zł', '3', '1 year'],
         ['Up to 40 people', '149 zł', '10', 'All of it']
       ],
+      price: 1,
       num: [1, 2]
     },
     form: {
@@ -5172,7 +5952,6 @@ const SCENES = {
     lead: 'The gauge at Przemyśl worked. The message went to an office that had moved in spring.',
     action: 'Read the story',
     second: 'Listen, 14 minutes',
-    signature: 'front',
     patterns: ['lead-story', 'long-read', 'site-footer'],
     charts: ['line', 'small-multiples', 'map-points', 'table'],
     cards: {
@@ -5276,7 +6055,6 @@ const SCENES = {
     lead: 'Graphic designer in Rzeszów. Free from March.',
     action: 'Write to me',
     second: 'All work since 2016',
-    signature: 'index',
     patterns: ['project-index', 'case-page'],
     charts: ['timeline', 'table'],
     cards: {
@@ -5492,7 +6270,7 @@ const SCENES = {
       items: [
         ['Figa', '9 years, 12 kg', 'Likes the sofa and one short walk.'],
         ['Baron', '3 years, 34 kg', 'Needs a garden and somebody at home.'],
-        ['Mysza and Kreda', '5 years, together', 'Sisters. We do not part them.']
+        ['Mysza', '5 years, 18 kg', 'Shy for an hour, then your shadow.']
       ]
     },
     table: {
@@ -5533,19 +6311,18 @@ const SCENES = {
     kind: 'site',
     brand: 'Styk 27',
     nav: ['Programme', 'Tickets', 'Getting there', 'Archive'],
-    title: 'Three days about making things that last',
-    lead: '14–16 May 2027, old tram depot, Rzeszów. 38 talks, 9 workshops, one very long table.',
+    title: 'Bring it broken',
+    lead: 'Three days of repair in the old tram depot, Rzeszów, 14–16 May 2027. Talks, workshops and one very long table.',
     action: 'Buy a ticket, 240 zł',
     second: 'See the programme',
-    signature: 'programme',
     patterns: ['programme', 'ticket-choice', 'live-cover', 'questions'],
     charts: ['timeline', 'heatmap', 'column'],
     cards: {
       title: 'Workshops with free places',
       items: [
-        ['Mend a radio', 'Fri 14:00, 6 places', 'Bring your own or take one of ours.'],
-        ['Letters from linoleum', 'Sat 10:00, 2 places', 'You keep the block and ten prints.'],
-        ['Read a circuit', 'Sun 11:00, 11 places', 'For people who never held a meter.']
+        ['True a wheel', 'Fri 14:00, 6 places', 'Bring your own or take one of ours.'],
+        ['Open a phone', 'Sat 10:00, 2 places', 'We have the small screwdrivers.'],
+        ['Sharpen a plane', 'Sun 11:00, 11 places', 'For people who never held one.']
       ]
     },
     table: {
@@ -5556,6 +6333,7 @@ const SCENES = {
         ['One day', 'Talks', '110 zł', '140 zł'],
         ['Student', 'Three days, card at the door', '90 zł', '90 zł']
       ],
+      price: 2,
       num: [2, 3]
     },
     form: {
@@ -5578,7 +6356,7 @@ const SCENES = {
     empty: ['Nothing in your plan', 'Mark talks in the programme and they line up here by hour.', 'Open the programme'],
     error: ['The workshop is full', 'The last place went a minute ago. Two similar ones have room.', 'Show both'],
     loading: 'Loading the programme',
-    success: 'In your plan: Friday 14:00, Mend a radio.'
+    success: 'In your plan: Friday 14:00, True a wheel.'
   },
   civic: {
     kind: 'site',
@@ -5739,18 +6517,17 @@ const SCENES = {
     brand: 'Kamienica Zielona',
     nav: ['Flats', 'The house', 'Costs', 'Visit'],
     title: 'Flat 7: two rooms under the roof',
-    lead: 'Third floor, windows to the yard. 58 m², free from 1 April.',
+    lead: 'Third floor, windows to the yard. 58 m², free from 1 April.',
     action: 'Book a visit',
     second: 'Download the plan',
-    signature: 'plan',
     patterns: ['plan-and-facts', 'place-page', 'slot-picker', 'site-footer'],
     charts: ['share-bar', 'bar', 'map-points', 'table'],
     cards: {
       title: 'Other flats in the house',
       items: [
-        ['Flat 2', '41 m², ground floor', 'One room and a kitchen with a window. 2,100 zł.'],
-        ['Flat 5', '72 m², second floor', 'Three rooms, balcony to the street. Free in June.'],
-        ['Workshop', '35 m², yard', 'Own entrance, water, three-phase power. 1,500 zł.']
+        ['Flat 2', '41 m², ground floor', 'One room and a kitchen with a window. 2,100 zł.'],
+        ['Flat 5', '72 m², second floor', 'Three rooms, balcony to the street. Free in June.'],
+        ['Workshop', '35 m², yard', 'Own entrance, water, three-phase power. 1,500 zł.']
       ]
     },
     table: {
@@ -5843,7 +6620,7 @@ const SCENES = {
     brand: 'Radio Podwórko',
     nav: ['Listen', 'Programmes', 'Schedule', 'Support us'],
     title: 'The lift that knows everybody',
-    lead: 'A block of flats in Mielec, eleven floors, one lift operator. Documentary, 28 minutes.',
+    lead: 'A block of flats in Mielec, five floors, one lift operator. Documentary, 28 minutes.',
     action: 'Play, 28 min',
     second: 'Read the transcript',
     signature: 'episodes',
@@ -5889,28 +6666,186 @@ const SCENES = {
     error: ['The stream stopped', 'The connection is too slow for live radio. Recorded programmes still play.', 'Play the last episode'],
     loading: 'Loading episodes',
     success: 'Downloaded. 28 minutes, 31 MB.'
+  },
+  trading: {
+    kind: 'app',
+    brand: 'Notowania',
+    nav: ['Market', 'Wallet', 'Orders', 'History', 'Alerts', 'Settings'],
+    title: 'Market, Thursday 14 January',
+    lead: 'Open until 17:00. Prices from 14:05:20.',
+    action: 'New order',
+    second: 'Pause all orders',
+    signature: 'market',
+    patterns: ['overview-dashboard', 'kpi-with-reason', 'filter-table', 'check-answers'],
+    charts: ['line', 'number', 'small-multiples', 'table'],
+    cards: {
+      title: 'Worth a look',
+      items: [
+        ['Bieszczady Wood near your limit', '84.20 of 85.00', 'Your order to sell 40 starts at 85.00.'],
+        ['San Energy moved a lot', '−6.3% since 9:00', 'It reported before the market opened.'],
+        ['Margin is getting thin', '18% left', 'Below 15% we stop new orders and write to you.']
+      ]
+    },
+    table: {
+      title: 'Your wallet',
+      head: ['Name', 'Pieces', 'Bought at', 'Now', 'Value', 'Result'],
+      rows: [
+        ['Bieszczady Wood', '40', '71.50', '84.20', '3,368.00 zł', '+508.00 zł'],
+        ['San Energy', '120', '23.10', '21.45', '2,574.00 zł', '−198.00 zł'],
+        ['Kolej Galicja', '15', '310.00', '318.40', '4,776.00 zł', '+126.00 zł'],
+        ['Huta Nowa', '200', '8.02', '8.02', '1,604.00 zł', '0.00 zł']
+      ],
+      sum: ['Together', '', '', '', '12,322.00 zł', '+436.00 zł'],
+      num: [1, 2, 3, 4, 5]
+    },
+    form: {
+      title: 'Tell me at a price',
+      note: 'A message to your phone, no order is placed.',
+      fields: [
+        ['paper', 'Name', 'select', '', '', 'Bieszczady Wood|San Energy|Kolej Galicja|Huta Nowa'],
+        ['price', 'When it reaches', 'number', '', 'Now 84.20 zł', '-3', 'Enter a price above 0'],
+        ['until', 'Until', 'select', '', '', 'End of today|End of January|I switch it off']
+      ],
+      submit: 'Save the alert'
+    },
+    dialog: {
+      open: 'Cancel all orders',
+      title: 'Cancel 3 waiting orders?',
+      text: 'None of them has started. What you already bought stays in the wallet.',
+      yes: 'Cancel 3 orders',
+      no: 'Keep them'
+    },
+    empty: ['No waiting orders', 'An order that waits for its price is shown here until it starts or ends.', 'Write an order'],
+    error: ['The order was not placed', 'The price moved from 84.20 to 84.95 while you were typing. Nothing was bought.', 'Look at the new price'],
+    loading: 'Loading prices',
+    success: 'Order placed: sell 40 Bieszczady Wood at 85.00 zł or more, until Friday.'
+  },
+  language: {
+    kind: 'site',
+    brand: 'Mówię',
+    nav: ['Courses', 'Teachers', 'Prices', 'Sign in'],
+    title: 'Order a coffee in Italian this Friday',
+    lead: 'Small evening groups for adults. You speak from the first lesson, and nobody asks for the past tense.',
+    action: 'Try one lesson',
+    second: 'Find your level',
+    signature: 'talk',
+    patterns: ['lesson', 'course-path', 'live-cover', 'questions'],
+    charts: ['bar', 'share-bar', 'number'],
+    cards: {
+      title: 'How a week goes',
+      items: [
+        ['Tuesday, 18:30', 'You learn one scene', 'At the bar, at the doctor, on the phone. Twelve sentences.'],
+        ['In between', 'Ten minutes a day', 'You answer a recorded voice. The teacher listens and writes back.'],
+        ['Thursday, 18:30', 'You play the scene', 'Without notes, in pairs, until it is easy.']
+      ]
+    },
+    table: {
+      title: 'Groups that start in February',
+      head: ['Language', 'Level', 'When', 'Places', 'A month'],
+      rows: [
+        ['Italian', 'From zero', 'Tue and Thu, 18:30', '3', '260 zł'],
+        ['Spanish', 'A little', 'Mon and Wed, 19:00', '1', '260 zł'],
+        ['English', 'For work calls', 'Tue and Fri, 7:30', '4', '290 zł'],
+        ['Czech', 'From zero', 'Sat, 10:00', '5', '180 zł']
+      ],
+      num: [3, 4]
+    },
+    form: {
+      title: 'Come to one lesson',
+      note: 'Sit in, say three sentences, decide afterwards.',
+      fields: [
+        ['name', 'First name', 'text', 'given-name', '', 'Marek'],
+        ['group', 'Group', 'select', '', '', 'Italian, Tuesday 2 February|Spanish, Monday 1 February|English, Tuesday 2 February'],
+        ['email', 'Email', 'email', 'email', 'We send the address and the way in', 'marek@example', 'Enter the whole address, like name@example.com']
+      ],
+      submit: 'Keep a chair for me'
+    },
+    dialog: {
+      open: 'Leave the group',
+      title: 'Leave the Italian group?',
+      text: 'Your place goes to the next person. Your recordings stay with you for a year.',
+      yes: 'Leave the group',
+      no: 'Stay'
+    },
+    empty: ['No recordings yet', 'After the first lesson you find your twelve sentences here, read by the teacher.', 'Hear an example'],
+    error: ['We did not hear you', 'The microphone is switched off for this page. Nothing was lost.', 'Switch it on'],
+    loading: 'Getting your sentences',
+    success: 'A chair is waiting: Tuesday 2 February, 18:30, Mickiewicza 4, second floor.'
+  },
+  sale: {
+    kind: 'site',
+    brand: 'Ogrodowa 14',
+    nav: ['Flats', 'The house', 'Costs', 'Progress', 'Visit'],
+    title: 'Twelve flats above a garden',
+    lead: 'A small house on a side street, ready in October 2027. Five flats are still free.',
+    action: 'Visit the building',
+    second: 'All plans',
+    signature: 'facade',
+    patterns: ['plan-and-facts', 'place-page', 'slot-picker', 'questions'],
+    charts: ['share-bar', 'map-points', 'table'],
+    cards: {
+      title: 'Ten minutes on foot',
+      items: [
+        ['Primary school no. 8', '6 min', 'Through the park, one crossing with lights.'],
+        ['Tram 4 and 9', '4 min', 'Every eight minutes, to the station in eleven.'],
+        ['Shop and pharmacy', '2 min', 'On the corner, open until 22:00.']
+      ]
+    },
+    table: {
+      title: 'The whole cost of flat 9',
+      head: ['For', 'Sum', 'When'],
+      rows: [
+        ['Flat, 64 m²', '679,000 zł', 'In five parts, as the house grows'],
+        ['Place in the garage', '42,000 zł', 'With the keys'],
+        ['Notary and court', '6,200 zł', 'On the day of the deed']
+      ],
+      sum: ['Together', '727,200 zł', 'Kitchen and floors are yours to choose'],
+      num: [1]
+    },
+    form: {
+      title: 'Come up with us',
+      note: 'Boots and a helmet are waiting. About 40 minutes.',
+      fields: [
+        ['name', 'Your name', 'text', 'name', '', 'Karolina'],
+        ['phone', 'Phone', 'tel', 'tel', 'Only if the weather changes the plan', '512', 'Enter a phone number with 9 digits'],
+        ['when', 'When?', 'select', '', '', 'Sat 16 Jan, 10:00|Sat 16 Jan, 11:30|Wed 20 Jan, 15:00']
+      ],
+      submit: 'Book the visit'
+    },
+    dialog: {
+      open: 'Give up the reservation',
+      title: 'Give up flat 9?',
+      text: 'It is free for others at once. We return the 2,000 zł within three days.',
+      yes: 'Give it up',
+      no: 'Keep the reservation'
+    },
+    empty: ['No flats above 80 m²', 'The largest has 78 m². Two next to each other can be joined until March.', 'Ask about joining'],
+    error: ['The flat was not reserved', 'Somebody reserved flat 9 a minute ago. Flat 12 has the same plan, one floor up.', 'See flat 12'],
+    loading: 'Loading plans',
+    success: 'Visit booked: Saturday 16 January, 10:00, gate from Ogrodowa.'
   }
 }
 
 return Object.assign(e, { SCENES }) })();
-m[16] = (() => { const e = {};
+m[20] = (() => { const e = {};
 const { parseColour, toHex } = m[0];
 const { readBrief, weigh } = m[3];
-const { CHARTS } = m[11];
-const { COPY } = m[4];
-const { PALETTES } = m[12];
-const { PATTERNS } = m[13];
-const { STYLES } = m[14];
-const { FALLBACK, FONTS, PAIRINGS } = m[5];
+const { CHARTS } = m[15];
+const { COPY } = m[8];
+const { PALETTES } = m[16];
+const { PATTERNS } = m[17];
+const { STYLES } = m[18];
+const { FALLBACK, FONTS, PAIRINGS } = m[9];
 const { hueWord, measure, paletteFromBrand, resolvePalette, supports } = m[1];
-const { SCENES } = m[15];
-const { css } = m[7];
+const { SCENES } = m[19];
+const { css } = m[4];
 const LIBRARY = { palette: PALETTES, type: PAIRINGS, style: STYLES, pattern: PATTERNS, chart: CHARTS, copy: COPY }
 
 const PRODUCT_NAMES = {
   health: 'a clinic or a practice',
   shop: 'a shop',
   dashboard: 'a dashboard',
+  trading: 'trading',
   docs: 'documentation',
   launch: 'a product page',
   stay: 'a place to stay',
@@ -5919,6 +6854,7 @@ const PRODUCT_NAMES = {
   portfolio: 'a portfolio',
   restaurant: 'a restaurant',
   course: 'a course',
+  language: 'a language course',
   money: 'money and accounts',
   cause: 'a charity',
   event: 'an event',
@@ -5926,6 +6862,7 @@ const PRODUCT_NAMES = {
   freight: 'transport',
   devtool: 'a developer tool',
   property: 'property',
+  sale: 'homes for sale',
   sport: 'sport',
   media: 'audio and film'
 }
@@ -5935,7 +6872,11 @@ const jitter = (text) => {
   for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619)
   return ((h >>> 0) % 1000) / 1000
 }
+const KIN = { trading: 'dashboard', language: 'course', sale: 'property' }
+const LOUD = ['loud', 'bold', 'playful', 'festive', 'young', 'retro']
 const has = (list, word) => list.split(' ').includes(word)
+
+const suits = (fits, product) => has(fits, product) || has(fits, KIN[product])
 
 const coloursOf = (p) => {
   const [paper, , accent, band, spark] = p.light
@@ -5947,7 +6888,7 @@ function scoreStyle(s, r) {
   return {
     score:
       score +
-      (has(s.fits, r.product) ? 3 : 0) +
+      (suits(s.fits, r.product) ? 3 : 0) +
       (r.scheme === 'dark' && has(s.pages, 'dark') ? 1.5 : 0) +
       (r.density === 'compact' ? (1 - s.shape.density) * 8 : 0),
     matched
@@ -5958,9 +6899,10 @@ function scorePalette(p, r, style) {
   if (p.onRequest && !r.colours.includes(p.onRequest)) return null
   const { score, matched } = weigh(p.tags, r)
   const { strong, weak } = coloursOf(p)
-  let total = score + (has(p.fits, r.product) ? 2.5 : 0) + (has(style.pages, p.page) ? 1.5 : -1)
+  let total = score + (suits(p.fits, r.product) ? 2.5 : 0) + (has(style.pages, p.page) ? 1.5 : -1)
   if (r.scheme === 'dark') total += p.page === 'dark' ? 5 : -2
   if (r.scheme !== 'dark' && p.page === 'dark' && !has(style.pages, 'dark')) total -= 3
+  if (p.page === 'coloured' && !r.colours.length && !LOUD.some((m) => r.asked.includes(m))) total -= 6
   for (const c of r.colours) total += strong.includes(c) ? 7 : weak.includes(c) ? 3 : 0
   for (const c of r.notColours) total -= strong.includes(c) || weak.includes(c) ? 10 : 0
   return { score: total, matched, asked: r.colours.filter((c) => strong.includes(c) || weak.includes(c)) }
@@ -5968,7 +6910,7 @@ function scorePalette(p, r, style) {
 
 function scoreType(t, r, style) {
   const { score, matched } = weigh(t.tags, r)
-  return { score: score + (has(t.fits, r.product) ? 2.5 : 0) + (has(style.type, FONTS[t.heading.family].kind) ? 2 : -1), matched }
+  return { score: score + (suits(t.fits, r.product) ? 2.5 : 0) + (has(style.type, FONTS[t.heading.family].kind) ? 2 : -1), matched }
 }
 
 const rank = (list, score, text) =>
@@ -6123,8 +7065,8 @@ function buildSystem(brief, options = {}) {
 }
 
 return Object.assign(e, { LIBRARY, choose, buildSystem }) })();
-m[17] = (() => { const e = {};
-const { FALLBACK, FONTS } = m[5];
+m[21] = (() => { const e = {};
+const { FALLBACK, FONTS } = m[9];
 const { ROLES } = m[1];
 const family = (name) => [name, ...FALLBACK[FONTS[name].kind].split(',').map((f) => f.trim().replace(/^'|'$/g, ''))]
 const px = (value) => ({ $value: { value, unit: 'px' } })
@@ -6157,14 +7099,15 @@ function tokensJson(s) {
 }
 
 return Object.assign(e, { tokensJson }) })();
-m[18] = (() => { const e = {};
+m[22] = (() => { const e = {};
 const { componentsCss, themeCss, tokensCss } = m[2];
 const { readBrief } = m[3];
-const { designMd } = m[6];
-const { previewHtml } = m[9];
-const { stackFiles } = m[10];
-const { buildSystem, choose } = m[16];
-const { tokensJson } = m[17];
+const { PAGES } = m[7];
+const { designMd } = m[10];
+const { previewHtml } = m[13];
+const { stackFiles } = m[14];
+const { buildSystem, choose } = m[20];
+const { tokensJson } = m[21];
 function designFiles(brief, options = {}) {
   const system = buildSystem(brief, options)
   const [tokens, components] = [tokensCss(system), componentsCss(system)]
@@ -6176,20 +7119,21 @@ function designFiles(brief, options = {}) {
       'components.css': components,
       'theme.css': themeCss(system),
       'tokens.json': tokensJson(system),
-      'preview.html': previewHtml(system, { tokens, components, webFonts: options.webFonts }),
+      'preview.html': previewHtml(system, { tokens, components, webFonts: options.webFonts, photos: options.photos }),
       ...stackFiles(options.stack || 'css')
-    }
+    },
+    photos: PAGES[system.reading.product]?.photos ?? []
   }
 }
 
 const directions = (brief, options = {}, count = 3) => choose(readBrief(brief), options, count)
 
 return Object.assign(e, { designFiles, directions }) })();
-m[19] = (() => { const e = {};
+m[23] = (() => { const e = {};
 const { parseColour, toHex } = m[0];
 const { measure, resolvePalette } = m[1];
-const { LIBRARY } = m[16];
-const { FONTS } = m[5];
+const { LIBRARY } = m[20];
+const { FONTS } = m[9];
 const ABOUT = {
   palette: (p) => [p.why, `${p.tags} ${p.fits} ${p.page}`],
   type: (t) => [t.why, `${t.tags} ${t.fits} ${t.heading.family} ${t.body.family} ${t.mono} ${FONTS[t.heading.family].kind} font`],
@@ -6281,10 +7225,10 @@ const DETAILS = {
 const details = ({ kind, item }) => DETAILS[kind](item)
 
 return Object.assign(e, { ENTRIES, entry, details }) })();
-const { designFiles, directions } = m[18];
-const { details, ENTRIES } = m[19];
+const { designFiles, directions } = m[22];
+const { details, ENTRIES } = m[23];
 const { resolvePalette, paletteFromBrand } = m[1];
-const { LIBRARY } = m[16];
-const { STACKS } = m[10];
+const { LIBRARY } = m[20];
+const { STACKS } = m[14];
 self.frontendDesign = { version: "1.1.0", designFiles, directions, details, ENTRIES, resolvePalette, paletteFromBrand, LIBRARY, STACKS };
 })();

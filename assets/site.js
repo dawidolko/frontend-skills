@@ -139,6 +139,48 @@
     syncPlays();
   }
 
+  /* The frame of a worked example is as tall as what is in it. */
+  document.querySelectorAll("iframe[data-specimen]").forEach(function (frame) {
+    function fit() {
+      var inner = frame.contentDocument;
+      if (!inner || !inner.body || !frame.clientWidth) return;
+      var tall = Math.ceil(inner.body.getBoundingClientRect().height);
+      if (tall > 40 && Math.abs(tall - frame.height) > 1) frame.height = tall;
+    }
+    function loaded() {
+      if (!frame.contentDocument || !frame.contentDocument.body) return;
+      fit();
+      if (frame.contentDocument.fonts) frame.contentDocument.fonts.ready.then(fit);
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(frame.contentDocument.body);
+    }
+    frame.addEventListener("load", loaded);
+  });
+
+  /* The list of pages beside the text opens where the visitor left it, and always with the current page in view. */
+  var pages = document.getElementById("docs-nav");
+  if (pages) {
+    var KEEP = "fs-nav:" + location.pathname.replace(/^\/pl\//, "/").split("/")[1];
+    var here = pages.querySelector("[aria-current='page']");
+    var reveal = function () {
+      if (!here || !pages.clientHeight) return;
+      var box = pages.getBoundingClientRect();
+      var item = here.getBoundingClientRect();
+      if (item.top < box.top + 56 || item.bottom > box.bottom - 24) pages.scrollTop += item.top - box.top - box.height / 3;
+    };
+    try {
+      pages.scrollTop = Number(sessionStorage.getItem(KEEP)) || 0;
+      window.addEventListener("pagehide", function () {
+        sessionStorage.setItem(KEEP, String(Math.round(pages.scrollTop)));
+      });
+    } catch (e) {
+      /* Without storage the list starts at the current page. */
+    }
+    reveal();
+    pages.addEventListener("toggle", function (event) {
+      if (event.target === pages) reveal();
+    });
+  }
+
   /* The chapter drawer closes when a link in it is followed. */
   var drawer = document.getElementById("docs-nav");
   if (drawer && typeof drawer.hidePopover === "function") {

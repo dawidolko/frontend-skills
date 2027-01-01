@@ -58,6 +58,9 @@
     fit();
     new ResizeObserver(fit).observe(stage);
   }
+  function photos(id) {
+    return origin + "/assets/studio/photos/" + id + ".avif";
+  }
   function paint(d, i) {
     var system = window.frontendDesign.designFiles(state.brief, { stack: "css", pick: d }).system;
     var colours = system.hex[system.scheme];
@@ -68,7 +71,7 @@
     picks[i].querySelector("span").textContent = system.palette.name;
   }
   function show(tell) {
-    made = window.frontendDesign.designFiles(state.brief, { stack: "css", pick: three[state.pick] });
+    made = window.frontendDesign.designFiles(state.brief, { stack: "css", pick: three[state.pick], photos: photos });
     picks.forEach(function (node, i) {
       node.setAttribute("aria-pressed", String(i === state.pick));
     });

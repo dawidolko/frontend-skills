@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour system: Show the state of each parcel, also in dark mode.</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="/assets/studio/fonts.css">
+<style>*{box-sizing:border-box}body{margin:0;padding:1.25rem;background:#fff}</style>
+</head>
+<body>
+<style>
+  .parcels { color-scheme: light; --paper: #ffffff; --ink: #1a2230; --quiet: #566075; --line: #dde1e8; --ok: #0f5c3a; --ok-paper: #e0f2e7; --wait: #6b4700; --wait-paper: #fbedc8; --late: #9b1c1c; --late-paper: #fde4e1; }
+  .parcels.night { color-scheme: dark; --paper: #1c2330; --ink: #eceff5; --quiet: #a9b3c4; --line: #364053; --ok: #9be0b9; --ok-paper: #173a2a; --wait: #f3d48a; --wait-paper: #3d3013; --late: #ffb9b0; --late-paper: #4a1f1f; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); max-width: 46rem; }
+  .parcels { padding: 1.25rem; background: var(--paper); color: var(--ink); font: 1rem/1.4 "IBM Plex Sans", system-ui, sans-serif; }
+  .parcels h3 { margin: 0 0 0.5rem; font-size: 1.125rem; }
+  .parcels ul { margin: 0; padding: 0; list-style: none; }
+  .parcels li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+  .parcels small { display: block; color: var(--quiet); font-size: 0.875rem; }
+  .state { padding: 0.1875rem 0.5rem; border-radius: 0.1875rem; font-size: 0.875rem; font-weight: 600; }
+  .ok { background: var(--ok-paper); color: var(--ok); }
+  .wait { background: var(--wait-paper); color: var(--wait); }
+  .late { background: var(--late-paper); color: var(--late); }
+</style>
+<div class="pair">
+  <section class="parcels"><h3>Parcels, by day</h3>
+    <ul><li><span>Lublin <small>PL-4471</small></span><b class="state ok">Delivered 9:12</b></li><li><span>Kraków <small>PL-4472</small></span><b class="state wait">At the locker</b></li><li><span>Mielec <small>PL-4475</small></span><b class="state late">A day late</b></li></ul></section>
+  <section class="parcels night"><h3>Parcels, at night</h3>
+    <ul><li><span>Lublin <small>PL-4471</small></span><b class="state ok">Delivered 9:12</b></li><li><span>Kraków <small>PL-4472</small></span><b class="state wait">At the locker</b></li><li><span>Mielec <small>PL-4475</small></span><b class="state late">A day late</b></li></ul></section>
+</div>
+</body>
+</html>

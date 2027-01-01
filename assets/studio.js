@@ -50,7 +50,12 @@
     });
   }
   function options(pick) {
-    var o = { stack: stack.value };
+    var o = {
+      stack: stack.value,
+      photos: function (id) {
+        return window.location.origin + "/assets/studio/photos/" + id + ".avif";
+      }
+    };
     if (branded.checked) o.brand = colour.value;
     KINDS.forEach(function (k) {
       if (state[k] && !(k === "palette" && o.brand)) o[k] = state[k];
