@@ -9,7 +9,7 @@ Designs dashboards that lead to a decision - few key figures with a comparison, 
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 76 always, 678 when used, 969 and 526 for the reference |
+| Size (estimated tokens) | 76 always, 678 when used, 969 and 1838 for the reference |
 | Source | [SKILL.md](../../skills/design/fe-dashboards/SKILL.md), [dashboards.md](../../skills/design/fe-dashboards/references/dashboards.md), [example.md](../../skills/design/fe-dashboards/references/example.md) |
 
 ## What it tells the agent

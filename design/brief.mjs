@@ -5,6 +5,7 @@
  * PRODUCTS, MOODS, AUDIENCES: id to the beginnings of words that mean it. "a-b" is a phrase, "a=" only the whole word, and
  * "~a" a weak sign that loses against any other product word ("studio" in "yoga studio"). A word after "for" or "dla" names
  * the people more often than the product ("planning app for cafes"), so it counts less there.
+ * SELLS: Words that turn property to rent into property to buy.
  * readBrief: { product, moods, against, audience, colours, notColours, scheme, density, size, words, unknown }.
  * weigh: How well a list of tags fits a reading, with the tags that counted.
  */
@@ -18,8 +19,9 @@ export const PRODUCTS = {
     'property real-estate estate realtor flat ~apartment ~house mortgage-broker developer-homes nieruchomos mieszkani ~dom osiedl deweloper ~rent ~wynaj',
   money:
     'bank finance financial budget invoice accounting insurance invest payment loan tax wallet expense ksiegow finans budzet faktur ubezpiecz podat kredyt wydatk portfel',
+  language: 'language english spanish italian german french polish-course jezyk angielsk hiszpansk niemieck wlosk francusk ~speaking ~conversation',
   course:
-    'course school learn education ~student teacher lesson tutor university ~training-platform quiz language kurs szkol nauk edukac uczni ~student nauczyciel lekcj uczelni korepetyc',
+    'course school learn education ~student teacher lesson tutor university ~training-platform quiz kurs szkol nauk edukac uczni ~student nauczyciel lekcj uczelni korepetyc',
   civic:
     'government council municipal city-hall public-service citizen permit ministry civic register-office urzad gmin miejsk obywatel wniosek ministerstw samorzad',
   cause: 'charity nonprofit non-profit ngo foundation volunteer donation fundrais shelter community fundacj stowarzyszeni wolontari darowizn zbiork schronisk',
@@ -30,9 +32,10 @@ export const PRODUCTS = {
   portfolio: 'portfolio ~studio agency architect photographer designer freelancer personal-site artist ~studio agencj architekt fotograf projektant artyst',
   docs: 'documentation docs manual reference handbook knowledge-base wiki guide-for-developers dokumentac podrecznik instrukc baza-wiedzy',
   devtool:
-    'developer programmer tracing debugg profiler devtool ~api sdk cli terminal deploy monitoring log observability database hosting open-source programist narzedzi-dla-programist baza-danych',
+    '~developer programmer tracing debugg profiler devtool ~api sdk cli terminal deploy monitoring log observability database hosting open-source programist narzedzi-dla-programist baza-danych',
+  trading: 'trading stocks brokerage crypto investor-panel order-book ~trader gield akcji kryptowalut makler notowan',
   dashboard:
-    'dashboard analytics ~metric ~report ~statistic insight kpi monitoring-panel pulpit analityk statystyk raport wskaznik ~panel ~sprzedaz ~sales ~trading ~kokpit',
+    'dashboard analytics ~metric ~report ~statistic insight kpi monitoring-panel pulpit analityk statystyk raport wskaznik ~panel ~sprzedaz ~sales ~kokpit',
   admin: 'admin back-office crm erp inventory internal-tool backoffice ~staff ticketing helpdesk hr magazyn-towar zaplecz panel-administ kadr zgloszeni',
   freight:
     'logistics freight shipping transport delivery courier warehouse fleet truck ~tracking spedyc logistyk transport dostaw kurier flot ciezarow przesylk ~dispatch',
@@ -83,10 +86,13 @@ const AUDIENCES = {
   everyone: ['everyone everybody citizens public general-public wszystk mieszkanc', { readable: 1.5, trust: 1 }]
 }
 
+const SELLS = ['sale', 'sell', 'buy', 'new build', 'development', 'developer', 'sprzeda', 'kup', 'zakup', 'dewelop']
+
 const DEFAULT_MOODS = {
   health: ['calm', 'trust'],
   shop: ['friendly', 'fresh'],
   dashboard: ['precise', 'dense'],
+  trading: ['precise', 'dense'],
   docs: ['readable', 'precise'],
   launch: ['fresh', 'bold'],
   stay: ['calm', 'natural'],
@@ -95,6 +101,7 @@ const DEFAULT_MOODS = {
   portfolio: ['bold', 'minimal'],
   restaurant: ['warm', 'cosy'],
   course: ['friendly', 'readable'],
+  language: ['friendly', 'fresh'],
   money: ['trust', 'precise'],
   cause: ['friendly', 'trust'],
   event: ['bold', 'festive'],
@@ -102,6 +109,7 @@ const DEFAULT_MOODS = {
   freight: ['industrial', 'precise'],
   devtool: ['technical', 'precise'],
   property: ['trust', 'premium'],
+  sale: ['trust', 'premium'],
   sport: ['fast', 'bold'],
   media: ['bold', 'editorial']
 }
@@ -194,12 +202,13 @@ export function readBrief(text) {
     return [...totals].sort((a, b) => b[1] - a[1]).map(([id]) => id)
   }
   const products = find(PRODUCTS)
-  const product = count(products.filter((p) => !p.against))[0] || 'launch'
   const moodHits = find(MOODS)
   const audience = count(find(AUDIENCES, (v) => v[0]).filter((a) => !a.against))
   const colourHits = find(COLOURS)
   const says = (...list) => spans.some((s) => !s.against && list.some((w) => means(s.word, s.next, { text: w })) && known.add(s.index))
   const refuses = (...list) => spans.some((s) => s.against && list.some((w) => means(s.word, s.next, { text: w })) && known.add(s.index))
+  const first = count(products.filter((p) => !p.against))[0] || 'launch'
+  const product = first === 'property' && says(...SELLS) ? 'sale' : first
   const moods = {}
   const add = (id, n) => {
     moods[id] = (moods[id] || 0) + n

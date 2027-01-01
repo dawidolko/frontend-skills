@@ -29,28 +29,57 @@ ${times.map((t, i) => (t ? `<label><input type="radio" name="slot" value="${d}-$
 </div></fieldset></form>`
 }
 
+const thing = (glaze, body, { inside = '', more = '', behind = '', foot = 62, base = 104 } = {}) =>
+  `<ellipse cx="82" cy="${base}" rx="${foot}" ry="5" fill="url(#ground)"/>${behind}<path d="${body}" fill="${glaze}"/><path d="${body}" fill="url(#turn)"/>${inside}${more}`
+
 const GOODS = {
-  bowl: '<path d="M22 58h76c0 24-15 38-38 38S22 82 22 58Z" fill="var(--data-1)"/><path d="M22 58h76l-3 9H25Z" fill="var(--ink)" opacity=".18"/><path d="M48 96h24v5H48Z" fill="var(--data-1)"/>',
-  stool:
-    '<path d="M24 36h72v10H24Z" fill="var(--data-2)"/><path d="m32 46-8 56h7l9-56Zm56 0 8 56h-7l-9-56Z" fill="var(--data-2)"/><path d="M33 76h54v5H33Z" fill="var(--ink)" opacity=".35"/>',
-  lamp: '<path d="M44 20h32l16 34H28Z" fill="var(--data-3)"/><path d="M57 54h6v42h-6Z" fill="var(--ink)"/><path d="M40 96h40v6H40Z" fill="var(--ink)"/>',
-  jug: '<path d="M44 26h30l-4 16c14 8 18 20 18 32 0 18-11 28-28 28S32 92 32 74c0-13 5-24 16-32Z" fill="var(--data-4)"/><path d="M82 52c18-2 20 26 4 30" fill="none" stroke="var(--data-4)" stroke-width="6"/>',
-  board:
-    '<path d="M46 16h28v22h12v66H34V38h12Z" fill="var(--data-2)"/><circle cx="60" cy="27" r="4" fill="var(--surface)"/><path d="M42 48h36M42 62h36M42 78h36" stroke="var(--ink)" stroke-width="1.5" opacity=".3"/>',
-  vase: '<path d="M50 18h20v14c0 10 18 18 18 40 0 18-10 30-28 30S32 90 32 72c0-22 18-30 18-40Z" fill="var(--data-5)"/><path d="M34 62h52M33 72h54" stroke="var(--surface)" stroke-width="3"/>'
+  bowl: thing('#7d8f8a', 'M26 50C27 78 44 96 62 100L62 104H98L98 100C116 96 133 78 134 50Z', {
+    inside:
+      '<ellipse cx="80" cy="50" rx="54" ry="11" fill="#dfe5df"/><path d="M26 50a54 11 0 0 1 108 0c-8-5-28-8-54-8s-46 3-54 8Z" fill="#5d6d69" opacity=".55"/>',
+    more: '<path d="M26 50a54 11 0 0 0 108 0" fill="none" stroke="#a4703f" stroke-width="2"/>'
+  }),
+  mug: thing('#34507a', 'M48 34C47 60 48 84 52 102Q80 107 108 102C112 84 113 60 112 34Z', {
+    behind: '<path d="M110 48c26-4 28 38-3 36" fill="none" stroke="#2b4367" stroke-width="8"/>',
+    inside: '<ellipse cx="80" cy="34" rx="32" ry="7" fill="#1f304b"/><ellipse cx="80" cy="36" rx="28" ry="5" fill="#4a2c1a"/>',
+    more: '<path d="M52 102Q80 107 108 102L109 92Q80 97 51 92Z" fill="#c9b393"/>',
+    foot: 50
+  }),
+  vase: thing('#b9c4b1', 'M68 12C70 28 66 36 54 48C38 64 40 92 60 104H100C120 92 122 64 106 48C94 36 90 28 92 12Z', {
+    inside: '<ellipse cx="80" cy="12" rx="12" ry="3" fill="#5f6b5a"/>',
+    more: '<path d="M44 66q36 9 72 0M43 74q37 9 74 0" fill="none" stroke="#7c8a75" stroke-width="1.5"/>',
+    foot: 48
+  }),
+  jug: thing('#e3ded4', 'M58 18L50 22C60 30 60 40 52 52C40 70 44 94 60 104H100C116 94 120 70 108 52C101 41 101 30 104 18Z', {
+    behind: '<path d="M102 28c34-6 36 42 8 48" fill="none" stroke="#cbc4b6" stroke-width="8"/>',
+    inside: '<path d="M50 22q26-10 54-4q-4 6-24 6-18 0-30-2Z" fill="#8d8678"/>',
+    more: '<path d="M52 104h56c4-4 8-10 9-18q-36 8-74 0c1 8 5 14 9 18Z" fill="#5b3a29"/>',
+    foot: 50
+  }),
+  plates: thing('#c3a27a', 'M20 92Q80 110 140 92L112 102Q80 108 48 102Z', {
+    more:
+      [92, 84, 76].map((y, i) => `<ellipse cx="80" cy="${y}" rx="60" ry="9" fill="${['#ab8a62', '#c3a27a', '#dcc3a0'][i]}"/>`).join('') +
+      '<ellipse cx="80" cy="76" rx="40" ry="5.5" fill="#cdb08a"/>',
+    foot: 64
+  }),
+  lamp: thing('#934a34', 'M66 62C64 72 48 76 48 90C48 98 56 104 64 104H96C104 104 112 98 112 90C112 76 96 72 94 62Z', {
+    behind: '<path d="M76 50h8v14h-8Z" fill="#b08d4a"/>',
+    more: '<path d="M58 12h44l22 42H36Z" fill="#efe9dc"/><path d="M58 12h44l22 42H36Z" fill="url(#turn)" opacity=".5"/>',
+    foot: 46
+  })
 }
 
 const shelf = () => {
   const goods = [
     ['bowl', 'Bowl, 14 cm', 'Grey glaze, for soup', '59 zł', 'three left'],
-    ['stool', 'Stool', 'Oak, 46 cm, takes 140 kg', '340 zł', ''],
-    ['lamp', 'Table lamp', 'Linen shade, E27', '280 zł', ''],
+    ['mug', 'Mug, 0.3 l', 'Cobalt, bare clay at the foot', '48 zł', ''],
+    ['vase', 'Vase, 22 cm', 'Seconds: a mark on the rim', '64 zł', '−40%'],
     ['jug', 'Jug, 1.2 l', 'Pours without a drip', '96 zł', 'new'],
-    ['board', 'Bread board', 'Ash, oiled with linseed', '78 zł', ''],
-    ['vase', 'Vase, 22 cm', 'Seconds: a mark on the rim', '64 zł', '−40%']
+    ['plates', 'Plate, 26 cm', 'Oat glaze, stacks without a wobble', '72 zł', ''],
+    ['lamp', 'Table lamp', 'Turned foot, linen shade, E27', '280 zł', '']
   ]
-  return `<ul class="shelf">
-${goods.map(([art, name, about, price, note]) => `<li><a href="#main"><span class="shelf-art"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">${GOODS[art]}</svg>${note ? `<span class="tag tag-spark">${note}</span>` : ''}</span><span class="shelf-line"><strong>${name}</strong><span>${price}</span></span></a><span class="shelf-about">${about}</span></li>`).join('\n')}
+  return `<svg class="shelf-light" aria-hidden="true" focusable="false"><defs><linearGradient id="turn"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".28" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><radialGradient id="ground"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs></svg>
+<ul class="shelf">
+${goods.map(([art, name, about, price, note]) => `<li><a href="#main"><span class="shelf-art"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">${GOODS[art]}</svg>${note ? `<span class="tag tag-spark">${note}</span>` : ''}</span><span class="shelf-line"><strong>${name}</strong><span>${price}</span></span></a><span class="shelf-about">${about}</span></li>`).join('\n')}
 </ul>`
 }
 
@@ -359,6 +388,65 @@ const episodes = () => {
 <ol class="tracks">${list.map(([t, date, len, note], i) => `<li${i === 0 ? ' aria-current="true"' : ''}><a href="#main"><strong>${t}</strong>${note ? `<span class="muted">${note}</span>` : ''}</a><span class="num">${date}</span><span class="num">${len}</span></li>`).join('')}</ol></div>`
 }
 
+const market = () => {
+  const names = [
+    ['Bieszczady Wood', '84.20', '+1.8%'],
+    ['San Energy', '21.45', '−6.3%'],
+    ['Kolej Galicja', '318.40', '+0.4%'],
+    ['Huta Nowa', '8.02', '0.0%'],
+    ['Solina Water', '56.10', '−0.9%']
+  ]
+  const [low, high] = [81, 86]
+  const y = (v) => Number((220 - ((v - low) / (high - low)) * 220).toFixed(1))
+  let last = 82.4
+  const days = range(36).map((i) => {
+    const open = last
+    const close = Number((open + Math.sin(i * 1.7) * 0.42 + Math.cos(i * 0.6) * 0.16 + 0.05).toFixed(2))
+    last = i === 35 ? 84.2 : close
+    return [open, last, Math.max(open, last) + 0.12 + Math.abs(Math.sin(i * 2.3)) * 0.2, Math.min(open, last) - 0.1 - Math.abs(Math.cos(i * 1.9)) * 0.2]
+  })
+  return `<div class="market"><ul class="watch" aria-label="Names you follow">${names.map(([n, p, c], i) => `<li><a href="#main"${i ? '' : ' aria-current="true"'}><strong>${n}</strong><span class="num">${p}</span><span class="num ${c[0] === '+' ? 'up' : c[0] === '−' ? 'down' : 'muted'}">${c}</span></a></li>`).join('')}</ul>
+<figure><figcaption><strong>Bieszczady Wood</strong> <span class="figure">84.20</span> <span class="up num">+1.49 today</span></figcaption>
+<svg viewBox="0 -6 640 254" role="img" aria-label="Price of Bieszczady Wood today from 9:00 to 14:05, between 81.60 and 85.40 zł, now 84.20. Your order to sell waits at 85.00.">
+${[82, 83, 84, 85].map((v) => `<path d="M0 ${y(v)}H588" stroke="var(--line)"/><text x="598" y="${y(v) + 4}">${v}.00</text>`).join('')}
+${days.map(([o, c, h, l], i) => `<path d="M${i * 16 + 12} ${y(h)}V${y(l)}" stroke="var(--${c >= o ? 'success' : 'danger'})"/><path d="M${i * 16 + 7} ${y(Math.max(o, c))}h10V${Math.max(y(Math.min(o, c)), y(Math.max(o, c)) + 1.5)}h-10Z" fill="var(--${c >= o ? 'paper' : 'danger'})" stroke="var(--${c >= o ? 'success' : 'danger'})" stroke-width="1.5"/>`).join('')}
+<path d="M0 ${y(85)}H588" stroke="var(--spark)" stroke-width="2" stroke-dasharray="6 4"/><text x="4" y="${y(85) - 7}" class="strong">Sell 40 at 85.00</text>
+${['9:00', '10:00', '11:00', '12:00', '13:00', '14:00'].map((t, i) => `<text x="${i * 112 + 4}" y="244">${t}</text>`).join('')}</svg></figure>
+<form class="ticket"><fieldset><legend class="visually-hidden">Kind of order</legend><label><input type="radio" name="side" value="buy"><span>Buy</span></label><label><input type="radio" name="side" value="sell" checked><span>Sell</span></label></fieldset>
+<div class="field"><label for="pieces">Pieces</label><input class="input num" id="pieces" name="pieces" type="number" value="40"></div>
+<div class="field"><label for="at">At least, zł</label><input class="input num" id="at" name="at" type="number" step="0.01" value="85.00"></div>
+<dl><div><dt>You get</dt><dd class="num">3,400.00 zł</dd></div><div><dt>Fee</dt><dd class="num">6.80 zł</dd></div></dl><button type="submit" class="button">Check the order</button></form></div>`
+}
+
+const talk = () => `<form class="talk"><p class="talk-where"><strong>At the bar in Bologna</strong> <span class="muted">sentence 4 of 12</span></p>
+<div class="talk-say" lang="it"><p>Buongiorno! Cosa prende?</p><small lang="en">Good morning! What will you have?</small></div>
+<div class="talk-say talk-you" lang="it"><p>Un caffè, <span class="talk-gap">per favore</span>.</p><small lang="en">A coffee, please.</small></div>
+<fieldset><legend>Which word fits the gap?</legend><div class="talk-words">${['per favore', 'prego', 'scusi']
+  .map((w, i) => `<label lang="it"><input type="radio" name="word" value="${w}"${i ? '' : ' checked'}><span>${w}</span></label>`)
+  .join('')}</div></fieldset>
+<p class="talk-note"><strong>Right.</strong> “Prego” is what the barista says back.</p></form>`
+
+const facade = () => {
+  const flats = [
+    [10, 78, '819,000', 'sold'],
+    [11, 52, '572,000', 'sold'],
+    [12, 64, '694,000', 'free'],
+    [7, 78, '804,000', 'free'],
+    [8, 52, '561,000', 'sold'],
+    [9, 64, '679,000', 'now'],
+    [4, 78, '789,000', 'sold'],
+    [5, 52, '549,000', 'kept'],
+    [6, 64, '664,000', 'free'],
+    [1, 78, '815,000', 'sold'],
+    [2, 52, '538,000', 'free'],
+    [3, 64, '688,000', 'sold']
+  ]
+  const word = { sold: 'sold', kept: 'reserved', free: 'free', now: 'free' }
+  return `<div class="facade"><div class="house" role="group" aria-label="Choose a flat"><span class="roof" aria-hidden="true"></span>
+${flats.map(([n, m, , state]) => `<button type="button" class="flat flat-${state}"${state === 'sold' ? ' disabled' : ''}${state === 'now' ? ' aria-pressed="true"' : ''} aria-label="Flat ${n}, ${m} square metres, ${word[state]}"><b>${n}</b><span>${m} m²</span><small>${word[state]}</small></button>`).join('\n')}</div>
+<dl class="facts"><div><dt>Flat 9</dt><dd>second floor, three rooms, 64 m²</dd></div><div><dt>Outside</dt><dd>balcony 8 m², to the garden</dd></div><div><dt>Price</dt><dd>679,000 zł, 10,609 zł per m²</dd></div></dl></div>`
+}
+
 const FIELDSET = 'fieldset{border:0;margin:0;padding:0;min-inline-size:0}legend{font-weight:600;padding:0;margin-block-end:var(--space-3)}'
 const CODE =
   '.code pre,.trace pre{background:var(--sunken);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-4);margin:0;overflow-x:auto;font-size:var(--text-sm);line-height:1.6}.c-name{color:var(--accent-ink);font-weight:600}.c-text{color:var(--success)}'
@@ -388,9 +476,9 @@ export const SIGNATURES = {
     css: `.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:var(--space-6) var(--space-5)}
 @media (min-width:70rem){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .shelf a{color:var(--ink);text-decoration:none;display:block}
-.shelf-art{display:grid;place-items:center;position:relative;background:var(--soft);border-radius:var(--radius);aspect-ratio:4/3;overflow:hidden}
-.shelf li:nth-child(3n+2) .shelf-art{background:var(--sunken)}
-.shelf-art svg{inline-size:52%}
+.shelf-art{display:grid;place-items:center;position:relative;background:linear-gradient(var(--sunken) 74%,var(--soft) 0);border-radius:var(--radius);aspect-ratio:4/3;overflow:hidden}
+.shelf-art svg{inline-size:78%}
+.shelf-light{position:absolute;inline-size:0;block-size:0}
 .shelf-art .tag{position:absolute;inset-block-end:var(--space-3);inset-inline-start:var(--space-3)}
 .shelf-line{display:flex;justify-content:space-between;gap:var(--space-3);margin-block-start:var(--space-3)}
 .shelf a:hover strong{text-decoration:underline;text-underline-offset:.2em}
@@ -414,7 +502,7 @@ export const SIGNATURES = {
   code: {
     html: code(),
     css: `${CODE}
-.code-pair{display:grid;gap:var(--space-5)}
+.code-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
 .code .label{margin:0 0 var(--space-2)}`
   },
   roster: {
@@ -571,7 +659,7 @@ export const SIGNATURES = {
 .trace{display:grid;gap:var(--space-4)}
 .trace table{font-size:var(--text-sm);background:var(--surface)}
 .trace caption{font-family:var(--font-mono)}
-.trace th[scope=row]{font-family:var(--font-mono);font-weight:500;padding-inline-start:calc(var(--space-3) + var(--deep)*1rem);inline-size:9rem}
+.trace th[scope=row]{font-family:var(--font-mono);font-weight:500;padding-inline-start:calc(var(--space-3) + var(--deep)*1rem);inline-size:9rem;overflow-wrap:anywhere}
 .trace td:nth-child(2){position:relative}
 .span{display:block;block-size:.7rem;margin-inline-start:var(--from);inline-size:max(var(--size),3px);background:var(--data-1);border-radius:1px}
 .span-what{display:block;color:var(--muted);font-size:var(--text-xs);margin-inline-start:min(var(--from),55%)}
@@ -617,5 +705,69 @@ export const SIGNATURES = {
 .tracks a{color:var(--ink);text-decoration:none;display:grid}
 .tracks a:hover strong{text-decoration:underline}
 .tracks .num{text-align:end;font-size:var(--text-sm)}`
+  },
+  market: {
+    html: market(),
+    css: `${FIELDSET}
+.market{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr) minmax(12rem,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.market figure{margin:0;padding:var(--space-4);border-inline:1px solid var(--line)}
+.market figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4);margin-block-end:var(--space-4)}
+.market svg{display:block;inline-size:100%;block-size:auto}
+.market text{font-size:.75rem;fill:var(--muted);font-family:var(--font-body)}
+.market .strong{fill:var(--ink);font-weight:700}
+.up{color:var(--success)}.down{color:var(--danger)}
+.watch{list-style:none;margin:0;padding:0}
+.watch a{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:var(--space-3) var(--space-4);border-block-end:1px solid var(--line);color:var(--ink);text-decoration:none}
+.watch strong{grid-column:1/-1}
+.watch a:hover{background:var(--sunken)}
+.watch [aria-current]{background:var(--soft);color:var(--on-soft)}
+.watch [aria-current] .num{color:inherit}
+.ticket{display:grid;align-content:start;gap:var(--space-4);padding:var(--space-4)}
+.ticket .field{margin:0}
+.ticket fieldset{display:grid;grid-template-columns:1fr 1fr}
+.ticket fieldset label{position:relative}
+.ticket fieldset input{position:absolute;opacity:0}
+.ticket fieldset span{display:grid;place-items:center;min-block-size:var(--target);border:1px solid var(--edge);cursor:pointer}
+.ticket input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:var(--weight-bold)}
+.ticket input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.ticket dl{display:grid;gap:var(--space-1);margin:0}
+.ticket dl div{display:flex;justify-content:space-between}
+.ticket dd{margin:0;font-weight:var(--weight-bold)}
+@media (max-width:1100px){.market{grid-template-columns:minmax(0,1fr)}.market figure{border-inline:0;border-block-end:1px solid var(--line)}.market text{font-size:1rem}}`
+  },
+  talk: {
+    html: talk(),
+    css: `${FIELDSET}
+.talk{display:grid;gap:var(--space-4);background:var(--surface);color:var(--ink);border:var(--border) solid var(--line);border-radius:var(--radius);padding:var(--space-5)}
+.talk p{margin:0}
+.talk-where{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-4);padding-block-end:var(--space-3);border-block-end:1px solid var(--line)}
+.talk-say{justify-self:start;max-inline-size:85%;padding:var(--space-3) var(--space-4);background:var(--sunken);border-radius:var(--radius)}
+.talk-say p{font-size:var(--text-lg)}
+.talk-say small{font-size:var(--text-sm)}
+.talk-you{justify-self:end;background:var(--soft);color:var(--on-soft)}
+.talk-gap{border-block-end:2px solid;font-weight:var(--weight-bold)}
+.talk-words{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.talk-words label{position:relative}
+.talk-words input{position:absolute;opacity:0}
+.talk-words span{display:grid;place-items:center;min-block-size:var(--target);padding-inline:var(--space-4);border:1px solid var(--edge);border-radius:var(--control);cursor:pointer}
+.talk-words span:hover{background:var(--sunken)}
+.talk-words input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:var(--weight-bold)}
+.talk-words input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.talk-note strong{color:var(--success)}`
+  },
+  facade: {
+    html: facade(),
+    css: `.facade{display:grid;gap:var(--space-5)}
+.house{display:grid;grid-template-columns:1.2fr .85fr 1fr;gap:3px;padding:3px;background:var(--ink);border-block-end:6px solid var(--ink)}
+.roof{grid-column:1/-1;block-size:.75rem;margin:-3px -12px 0;background:var(--ink)}
+.flat{display:grid;grid-template-columns:auto 1fr;gap:0 var(--space-3);align-items:baseline;justify-items:start;min-block-size:5.25rem;align-content:center;padding:var(--space-3);border:0;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.flat b{font:var(--weight-heading) var(--text-xl)/1 var(--font-heading)}
+.flat small{grid-column:1/-1;font-size:var(--text-sm)}
+.flat-free:hover{background:var(--soft);color:var(--on-soft)}
+.flat-sold{background:var(--sunken);color:var(--muted);cursor:default}
+.flat-kept{background:repeating-linear-gradient(135deg,var(--surface) 0 8px,var(--sunken) 8px 12px)}
+.flat-now{background:var(--accent);color:var(--on-accent)}
+.flat:focus-visible{outline-offset:-6px;outline-color:currentColor}
+@media (max-width:480px){.flat{padding:var(--space-2);grid-template-columns:minmax(0,1fr)}}`
   }
 }

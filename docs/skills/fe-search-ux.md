@@ -9,7 +9,7 @@ Designs and builds search that finds things - the search field, suggestions whil
 | Area | Design and UX |
 | Installed when the project has | any front end |
 | Loaded for files like | `**/*.html` `**/*.jsx` `**/*.tsx` `**/*.vue` `**/*.svelte` `**/*.astro` |
-| Size (estimated tokens) | 70 always, 714 when used, 593 and 1312 for the reference |
+| Size (estimated tokens) | 70 always, 714 when used, 1657 and 1312 for the reference |
 | Source | [SKILL.md](../../skills/design/fe-search-ux/SKILL.md), [example.md](../../skills/design/fe-search-ux/references/example.md), [search.md](../../skills/design/fe-search-ux/references/search.md) |
 
 ## What it tells the agent

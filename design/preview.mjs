@@ -1,11 +1,12 @@
 /*
  * preview.html: one real page of the product the brief names, made only of the tokens and components of the system, with
- * the parts a design has to survive: navigation, form with an error, table, blocks, a dialog, an empty state, an error,
- * loading and success, in light and dark. Below the page stands the system itself: colours with their measured ratios,
+ * the sections that product needs (design/sections.mjs), in light and dark. Below it the same page when things go
+ * differently: an empty state, an error, a wrong field, loading, success and a dialog. Below the page stands the system itself: colours with their measured ratios,
  * type, spacing and controls. The file is complete: no script, font, picture or style is loaded, unless webFonts is set or
  * the reader presses "Load the web fonts".
  */
 import { FONTS } from './data/type.mjs'
+import { sections, sectionsCss } from './sections.mjs'
 import { SIGNATURES } from './signatures.mjs'
 import { attr, esc } from './text.mjs'
 
@@ -62,17 +63,14 @@ ${
 .site-nav a { display: flex; padding-inline: var(--space-3); border-radius: var(--control-small); }
 .site-nav a[aria-current] { background: var(--paper); color: var(--ink); text-decoration: none; }
 .site-head :focus-visible { outline-color: ${shape.nav === 'band' || s.palette.page !== 'dark' ? 'var(--band-focus)' : 'var(--focus)'}; }
-.app main { padding: var(--space-6) var(--gutter) var(--space-7); display: grid; gap: var(--space-6); }
+.app main { padding: var(--space-6) var(--gutter) var(--space-7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .app main .wrap { inline-size: 100%; }
-.hero { display: grid; gap: var(--space-5); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); }
 .hero h1 { font-size: var(--text-3xl); margin: 0 0 var(--space-1); }
 .hero p { margin: 0; }
-.lower { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); gap: var(--space-6); align-items: start; }
-.section h2, .lower h2 { font-size: var(--text-xl); margin: 0 0 var(--space-4); }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .foot { grid-column: 1 / -1; }
-@media (max-width: 860px) { .app, .lower { grid-template-columns: minmax(0, 1fr); } .site-nav ul { display: flex; flex-wrap: wrap; } .site-head .brand { margin-block-end: var(--space-2); } .site-head { padding-block: var(--space-3); } }`
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .site-nav ul { display: flex; flex-wrap: wrap; } .site-head .brand { margin-block-end: var(--space-2); } .site-head { padding-block: var(--space-3); } }`
     : `${
         shape.nav === 'masthead'
           ? `.site-head .wrap { padding-block: var(--space-5) 0; text-align: center; }
@@ -88,24 +86,17 @@ ${shape.motif === 'stripe' ? '.site-head { border-block-end: 8px solid var(--spa
 ${HERO[shape.hero]}
 ${shape.hero === 'split' && shape.card === 'fill' ? BANDED : ''}
 ${center && shape.hero !== 'index' ? '.hero-text { text-align: center; display: grid; justify-items: center; }\n.hero-text .actions { justify-content: center; }' : ''}
-${shape.motif === 'grid' ? '.hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; background-position: center top; }\n.hero-text { background: var(--paper); padding: var(--space-5); margin: calc(var(--space-5) * -1); }' : ''}
+${shape.motif === 'grid' ? '.hero { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; background-position: center top; }\n.hero-text { background: var(--paper); padding: var(--space-5); margin: calc(var(--space-5) * -1) max(var(--space-5) * -1, var(--gutter) * -1); }' : ''}
 ${shape.motif === 'ticks' ? '.signature { border-block-start: 3px dashed var(--edge); padding-block-start: var(--space-6); }' : ''}
-.section { padding-block: var(--space-7); }
-.section h2 { font-size: var(--text-3xl); margin: 0 0 var(--space-5); }
-${shape.motif === 'numbers' ? 'main { counter-reset: part; }\n.section h2 { counter-increment: part; }\n.section h2::before { content: counter(part) " "; color: var(--muted); font-weight: 400; }' : ''}
-${shape.hero === 'index' || shape.hero === 'stack' ? `.section > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-6); border-block-start: ${shape.card === 'rule' ? '1px solid var(--ink)' : '1px solid var(--line)'}; padding-block-start: var(--space-5); }\n.section { padding-block: var(--space-6); }\n.section h2 { font-size: var(--text-2xl); }\n@media (max-width: 760px) { .section > .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } }` : ''}
-${CARDS[shape.card]}
-.table-foot { margin-block-start: var(--space-5); }
-.form-wrap { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-.after p { margin: 0 0 var(--space-5); max-inline-size: 42ch; }
-.after h3 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
-.section-form { background: var(--${s.palette.page === 'coloured' ? 'surface' : 'sunken'}); }`
+${shape.motif === 'numbers' ? 'main { counter-reset: part; }\n.part h2, .ask h2 { counter-increment: part; }\n.part h2::before, .ask h2::before { content: counter(part) " "; color: var(--muted); font-weight: 400; }' : ''}`
 }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+${sectionsCss(flat)}
 .foot { background: var(--band); color: var(--on-band); padding-block: var(--space-6); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4) var(--space-7); }
 .foot p { margin: 0; }
 .foot .muted { color: var(--band-muted); }
-@media (max-width: 760px) { .cards, .form-wrap { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr) !important; } }
 
 .system { padding-block: var(--space-7); border-block-start: 1px solid var(--line); }
 .system h2 { font-size: var(--text-2xl); margin: 0 0 var(--space-4); }
@@ -162,24 +153,6 @@ const HERO = {
 .lead { max-inline-size: 58ch; margin-block: var(--space-3) var(--space-4); }`
 }
 
-const CARDS = {
-  outline: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
-  rule: `.cards { display: grid; }
-.card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: var(--space-2) var(--space-6); border-block-start: 1px solid var(--line); padding-block: var(--space-4); }
-.card h3 { margin: 0; grid-row: span 2; }
-.card-meta { margin: 0; }
-@media (max-width: 760px) { .card { grid-template-columns: minmax(0, 1fr); } }`,
-  fill: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
-  lift: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
-  tab: '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }',
-  divided:
-    '.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }\n@media (max-width: 760px) { .cards { gap: var(--space-6); } }'
-}
-
-const cards = ({ items }) => `<div class="cards">
-${items.map(([title, meta, text]) => `<article class="card"><h3>${esc(title)}</h3><p class="card-meta">${esc(meta)}</p><p>${esc(text)}</p></article>`).join('\n')}
-</div>`
-
 function table(t) {
   const klass = (i) => (t.num.includes(i) ? ' class="num"' : '')
   const cell = (value, i) => {
@@ -210,7 +183,7 @@ function field([id, label, type, autocomplete, hint, value, error]) {
 }
 
 const form = (f) => `<form novalidate>
-${f.fields.map(field).join('\n')}
+${f.fields.map((x) => field(x[6] ? [...x.slice(0, 5), ''] : x)).join('\n')}
 <button type="submit" class="button">${esc(f.submit)}</button>
 </form>`
 
@@ -233,21 +206,10 @@ function page(s, app) {
 <div class="hero-more"><p class="lead">${esc(scene.lead)}</p>
 ${actions}</div></div>
 <div class="signature">${SIGNATURES[scene.signature].html}</div></div></section>`
-  const open = `<button type="button" class="button button-quiet" data-open="ask">${esc(scene.dialog.open)}</button>`
   const foot = `<footer class="foot"><div class="wrap"><p class="brand">${esc(s.name)}</p><p class="muted">Sample content. Names, prices and numbers are invented.</p></div></footer>`
-  if (app)
-    return `<div class="app">${nav}
-<main id="main" tabindex="-1">${hero}
-<section class="section" aria-labelledby="cards-title"><h2 id="cards-title">${esc(scene.cards.title)}</h2>${cards(scene.cards)}</section>
-<div class="lower"><section id="table" aria-labelledby="table-title"><h2 id="table-title">${esc(scene.table.title)}</h2>${table(scene.table)}<p class="actions" style="margin-block-start:var(--space-4)">${open}</p></section>
-<section id="form" aria-labelledby="form-title"><h2 id="form-title">${esc(scene.form.title)}</h2><p class="muted">${esc(scene.form.note)}</p>${form(scene.form)}</section></div></main>
-${foot}</div>`
-  return `${nav}
-<main id="main" tabindex="-1">${hero}
-<section class="section" aria-labelledby="cards-title"><div class="wrap"><h2 id="cards-title">${esc(scene.cards.title)}</h2>${cards(scene.cards)}</div></section>
-<section class="section" id="table" aria-labelledby="table-title"><div class="wrap"><h2 id="table-title">${esc(scene.table.title)}</h2><div>${table(scene.table)}<p class="actions table-foot">${open}</p></div></div></section>
-<section class="section section-form" id="form" aria-labelledby="form-title"><div class="wrap"><h2 id="form-title">${esc(scene.form.title)}</h2><div class="form-wrap">${form(scene.form)}<div class="after"><p>${esc(scene.form.note)}</p><h3>And then</h3><p class="notice notice-success">${esc(scene.success)}</p></div></div></div></section></main>
-${foot}`
+  const main = `<main id="main" tabindex="-1">${hero}
+${sections(scene, s.reading.product, { table, form })}</main>`
+  return app ? `<div class="app">${nav}\n${main}\n${foot}</div>` : `${nav}\n${main}\n${foot}`
 }
 
 const SHOWN = [
@@ -275,9 +237,10 @@ function system(s) {
 <div><h3 class="small">Nothing yet</h3><div class="empty"><h3>${esc(scene.empty[0])}</h3><p>${esc(scene.empty[1])}</p><a class="button" href="#main">${esc(scene.empty[2])}</a></div></div>
 <div><h3 class="small">An error</h3><div class="notice notice-danger"><h3>${esc(scene.error[0])}</h3><p>${esc(scene.error[1])}</p><p><button type="button" class="button button-quiet">${esc(scene.error[2])}</button></p></div></div>
 <div><h3 class="small">Loading</h3><p class="muted" style="margin-block-start:0">${esc(scene.loading)}</p><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<div><h3 class="small">A field with a mistake</h3>${field(['wrong', ...scene.form.fields.find((x) => x[6]).slice(1)])}</div>
 <div><h3 class="small">Done</h3><p class="notice notice-success" style="margin:0">${esc(scene.success)}</p></div>
-</div>
-<div class="dialog-shown" style="margin-block-start:var(--space-6)">${dialog(scene.dialog, 'shown', ' open')}</div></section>
+<div><h3 class="small">Before something is lost</h3><div class="dialog-shown">${dialog(scene.dialog, 'shown', ' open')}</div><p class="actions" style="margin-block-start:var(--space-4)"><button type="button" class="button button-quiet" data-open="ask">Open it as a window</button></p></div>
+</div></section>
 <section aria-labelledby="colour-title"><h2 id="colour-title">Colours: ${esc(s.palette.name)}</h2>
 <ul class="swatches">${SHOWN.map(([back, text]) => {
     const [l, d] = [ratio('light', text, back), ratio('dark', text, back)]
@@ -302,7 +265,7 @@ export function previewHtml(s, { tokens, components, webFonts = false }) {
   const fonts = fontsUrl(s)
   const start = s.scheme
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${s.reading.scheme ? ` data-theme="${start}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -331,7 +294,7 @@ const show = (theme) => {
   for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.themeTo === theme))
 }
 for (const b of buttons) b.addEventListener('click', () => show(b.dataset.themeTo))
-if (matchMedia('(prefers-color-scheme: ${start === 'dark' ? 'light' : 'dark'})').matches) show('${start === 'dark' ? 'light' : 'dark'}')
+if (!root.dataset.theme && matchMedia('(prefers-color-scheme: ${start === 'dark' ? 'light' : 'dark'})').matches) show('${start === 'dark' ? 'light' : 'dark'}')
 document.querySelector('[data-fonts]')?.addEventListener('click', (event) => {
   const link = document.createElement('link')
   link.rel = 'stylesheet'

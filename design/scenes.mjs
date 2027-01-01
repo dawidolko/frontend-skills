@@ -4,7 +4,7 @@
  * kind: site (a page with a cover) or app (a screen for daily work). signature: The block of design/signatures.mjs that
  * makes this product what it is. patterns: The patterns of design/data/patterns.mjs that the page follows.
  * charts: The chart choices worth knowing for it. table.num: Columns with figures. table.state: The column with a state
- * and the meaning of each word (ok, wait, bad).
+ * and the meaning of each word (ok, wait, bad). table.price: The column shown large when the rows are drawn as offers.
  */
 export const SCENES = {
   health: {
@@ -83,10 +83,10 @@ export const SCENES = {
       head: ['Thing', 'Maker', 'Quantity', 'Price'],
       rows: [
         ['Bowl, 14 cm, grey', 'Pracownia Ruda', '2', '118 zł'],
-        ['Stool, oak', 'Stolarnia Bór', '1', '340 zł'],
+        ['Table lamp', 'Pracownia Ruda', '1', '280 zł'],
         ['Delivery', '', '', '0 zł']
       ],
-      sum: ['Together, with tax', '', '3', '458 zł'],
+      sum: ['Together, with tax', '', '3', '398 zł'],
       num: [2, 3]
     },
     form: {
@@ -109,7 +109,7 @@ export const SCENES = {
     empty: ['Your basket is empty', 'Things you add stay here for a week, also without an account.', 'See what arrived today'],
     error: ['The payment was refused', 'Nothing was charged. The basket is kept; try another card or pay by transfer.', 'Choose another way to pay'],
     loading: 'Loading the shelf',
-    success: 'Bowl added. Two things in the basket, 458 zł.'
+    success: 'Bowl added. Two things in the basket, 398 zł.'
   },
   dashboard: {
     kind: 'app',
@@ -243,6 +243,7 @@ export const SCENES = {
         ['Up to 15 people', '79 zł', '3', '1 year'],
         ['Up to 40 people', '149 zł', '10', 'All of it']
       ],
+      price: 1,
       num: [1, 2]
     },
     form: {
@@ -709,6 +710,7 @@ export const SCENES = {
         ['One day', 'Talks', '110 zł', '140 zł'],
         ['Student', 'Three days, card at the door', '90 zł', '90 zł']
       ],
+      price: 2,
       num: [2, 3]
     },
     form: {
@@ -1042,5 +1044,162 @@ export const SCENES = {
     error: ['The stream stopped', 'The connection is too slow for live radio. Recorded programmes still play.', 'Play the last episode'],
     loading: 'Loading episodes',
     success: 'Downloaded. 28 minutes, 31 MB.'
+  },
+  trading: {
+    kind: 'app',
+    brand: 'Notowania',
+    nav: ['Market', 'Wallet', 'Orders', 'History', 'Alerts', 'Settings'],
+    title: 'Market, Thursday 14 January',
+    lead: 'Open until 17:00. Prices from 14:05:20.',
+    action: 'New order',
+    second: 'Pause all orders',
+    signature: 'market',
+    patterns: ['overview-dashboard', 'kpi-with-reason', 'filter-table', 'check-answers'],
+    charts: ['line', 'number', 'small-multiples', 'table'],
+    cards: {
+      title: 'Worth a look',
+      items: [
+        ['Bieszczady Wood near your limit', '84.20 of 85.00', 'Your order to sell 40 starts at 85.00.'],
+        ['San Energy moved a lot', '−6.3% since 9:00', 'It reported before the market opened.'],
+        ['Margin is getting thin', '18% left', 'Below 15% we stop new orders and write to you.']
+      ]
+    },
+    table: {
+      title: 'Your wallet',
+      head: ['Name', 'Pieces', 'Bought at', 'Now', 'Value', 'Result'],
+      rows: [
+        ['Bieszczady Wood', '40', '71.50', '84.20', '3,368.00 zł', '+508.00 zł'],
+        ['San Energy', '120', '23.10', '21.45', '2,574.00 zł', '−198.00 zł'],
+        ['Kolej Galicja', '15', '310.00', '318.40', '4,776.00 zł', '+126.00 zł'],
+        ['Huta Nowa', '200', '8.02', '8.02', '1,604.00 zł', '0.00 zł']
+      ],
+      sum: ['Together', '', '', '', '12,322.00 zł', '+436.00 zł'],
+      num: [1, 2, 3, 4, 5]
+    },
+    form: {
+      title: 'Tell me at a price',
+      note: 'A message to your phone, no order is placed.',
+      fields: [
+        ['paper', 'Name', 'select', '', '', 'Bieszczady Wood|San Energy|Kolej Galicja|Huta Nowa'],
+        ['price', 'When it reaches', 'number', '', 'Now 84.20 zł', '-3', 'Enter a price above 0'],
+        ['until', 'Until', 'select', '', '', 'End of today|End of January|I switch it off']
+      ],
+      submit: 'Save the alert'
+    },
+    dialog: {
+      open: 'Cancel all orders',
+      title: 'Cancel 3 waiting orders?',
+      text: 'None of them has started. What you already bought stays in the wallet.',
+      yes: 'Cancel 3 orders',
+      no: 'Keep them'
+    },
+    empty: ['No waiting orders', 'An order that waits for its price is shown here until it starts or ends.', 'Write an order'],
+    error: ['The order was not placed', 'The price moved from 84.20 to 84.95 while you were typing. Nothing was bought.', 'Look at the new price'],
+    loading: 'Loading prices',
+    success: 'Order placed: sell 40 Bieszczady Wood at 85.00 zł or more, until Friday.'
+  },
+  language: {
+    kind: 'site',
+    brand: 'Mówię',
+    nav: ['Courses', 'Teachers', 'Prices', 'Sign in'],
+    title: 'Order a coffee in Italian this Friday',
+    lead: 'Small evening groups for adults. You speak from the first lesson, and nobody asks for the past tense.',
+    action: 'Try one lesson',
+    second: 'Find your level',
+    signature: 'talk',
+    patterns: ['lesson', 'course-path', 'live-cover', 'questions'],
+    charts: ['bar', 'share-bar', 'number'],
+    cards: {
+      title: 'How a week goes',
+      items: [
+        ['Tuesday, 18:30', 'You learn one scene', 'At the bar, at the doctor, on the phone. Twelve sentences.'],
+        ['In between', 'Ten minutes a day', 'You answer a recorded voice. The teacher listens and writes back.'],
+        ['Thursday, 18:30', 'You play the scene', 'Without notes, in pairs, until it is easy.']
+      ]
+    },
+    table: {
+      title: 'Groups that start in February',
+      head: ['Language', 'Level', 'When', 'Places', 'A month'],
+      rows: [
+        ['Italian', 'From zero', 'Tue and Thu, 18:30', '3', '260 zł'],
+        ['Spanish', 'A little', 'Mon and Wed, 19:00', '1', '260 zł'],
+        ['English', 'For work calls', 'Tue and Fri, 7:30', '4', '290 zł'],
+        ['Czech', 'From zero', 'Sat, 10:00', '5', '180 zł']
+      ],
+      num: [3, 4]
+    },
+    form: {
+      title: 'Come to one lesson',
+      note: 'Sit in, say three sentences, decide afterwards.',
+      fields: [
+        ['name', 'First name', 'text', 'given-name', '', 'Marek'],
+        ['group', 'Group', 'select', '', '', 'Italian, Tuesday 2 February|Spanish, Monday 1 February|English, Tuesday 2 February'],
+        ['email', 'Email', 'email', 'email', 'We send the address and the way in', 'marek@example', 'Enter the whole address, like name@example.com']
+      ],
+      submit: 'Keep a chair for me'
+    },
+    dialog: {
+      open: 'Leave the group',
+      title: 'Leave the Italian group?',
+      text: 'Your place goes to the next person. Your recordings stay with you for a year.',
+      yes: 'Leave the group',
+      no: 'Stay'
+    },
+    empty: ['No recordings yet', 'After the first lesson you find your twelve sentences here, read by the teacher.', 'Hear an example'],
+    error: ['We did not hear you', 'The microphone is switched off for this page. Nothing was lost.', 'Switch it on'],
+    loading: 'Getting your sentences',
+    success: 'A chair is waiting: Tuesday 2 February, 18:30, Mickiewicza 4, second floor.'
+  },
+  sale: {
+    kind: 'site',
+    brand: 'Ogrodowa 14',
+    nav: ['Flats', 'The house', 'Costs', 'Progress', 'Visit'],
+    title: 'Twelve flats above a garden',
+    lead: 'A small house on a side street, ready in October 2027. Five flats are still free.',
+    action: 'Visit the building',
+    second: 'All plans',
+    signature: 'facade',
+    patterns: ['plan-and-facts', 'place-page', 'slot-picker', 'questions'],
+    charts: ['share-bar', 'map-points', 'table'],
+    cards: {
+      title: 'Ten minutes on foot',
+      items: [
+        ['Primary school no. 8', '6 min', 'Through the park, one crossing with lights.'],
+        ['Tram 4 and 9', '4 min', 'Every eight minutes, to the station in eleven.'],
+        ['Shop and pharmacy', '2 min', 'On the corner, open until 22:00.']
+      ]
+    },
+    table: {
+      title: 'The whole cost of flat 9',
+      head: ['For', 'Sum', 'When'],
+      rows: [
+        ['Flat, 64 m²', '679,000 zł', 'In five parts, as the house grows'],
+        ['Place in the garage', '42,000 zł', 'With the keys'],
+        ['Notary and court', '6,200 zł', 'On the day of the deed']
+      ],
+      sum: ['Together', '727,200 zł', 'Kitchen and floors are yours to choose'],
+      num: [1]
+    },
+    form: {
+      title: 'Come up with us',
+      note: 'Boots and a helmet are waiting. About 40 minutes.',
+      fields: [
+        ['name', 'Your name', 'text', 'name', '', 'Karolina'],
+        ['phone', 'Phone', 'tel', 'tel', 'Only if the weather changes the plan', '512', 'Enter a phone number with 9 digits'],
+        ['when', 'When?', 'select', '', '', 'Sat 16 Jan, 10:00|Sat 16 Jan, 11:30|Wed 20 Jan, 15:00']
+      ],
+      submit: 'Book the visit'
+    },
+    dialog: {
+      open: 'Give up the reservation',
+      title: 'Give up flat 9?',
+      text: 'It is free for others at once. We return the 2,000 zł within three days.',
+      yes: 'Give it up',
+      no: 'Keep the reservation'
+    },
+    empty: ['No flats above 80 m²', 'The largest has 78 m². Two next to each other can be joined until March.', 'Ask about joining'],
+    error: ['The flat was not reserved', 'Somebody reserved flat 9 a minute ago. Flat 12 has the same plan, one floor up.', 'See flat 12'],
+    loading: 'Loading plans',
+    success: 'Visit booked: Saturday 16 January, 10:00, gate from Ogrodowa.'
   }
 }

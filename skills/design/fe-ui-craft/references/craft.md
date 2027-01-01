@@ -44,6 +44,21 @@ A label is less important than its value: make the label small and quiet, the va
 - Put space on the parent with `gap`; the last item then needs no exception.
 - A heading stands closer to the text it introduces than to the text before it.
 
+## Composition: what the content is decides how it stands
+
+Ask what people do with the items, then pick the form. Two neighbouring sections with the same form is a reason to ask again.
+
+| People come to | Form | Not |
+| --- | --- | --- |
+| compare | table, numbers aligned to the end | cards |
+| choose one by its picture | grid of pictures with name and price | cards with an icon and a sentence |
+| find a known thing | list by name, search first | a slider |
+| follow an order | numbered steps | three equal boxes |
+| learn what needs them now | short list, most urgent first | four totals in tiles |
+| read | one column of 60 to 75 characters | text in two boxes |
+
+Give the one thing that only this product has (the timetable, the menu, the map, the meter) the largest place on the page.
+
 ## Alignment and shape
 
 - Choose two or three vertical edges for the page and put everything on them.
