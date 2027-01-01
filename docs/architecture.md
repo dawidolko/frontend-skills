@@ -46,7 +46,9 @@ design/
   data/*.mjs             the library: palettes, type, styles, patterns, charts, copy
   library.mjs            the library as entries for `search` and `explain`
   components.mjs, tokens-json.mjs, guide.mjs, stacks.mjs, preview.mjs   one writer per kind of file
-  scenes.mjs, signatures.mjs   sample content and the one typical picture per kind of product
+  scenes.mjs, sections.mjs, signatures.mjs   sample content, the order of sections and the one typical block per kind of product
+  pages.mjs, covers.mjs  the pages that open with photographs
+  photos.mjs, photos/    the photographs, each with its author and address; the command copies the ones a page shows
 rules/<area>/<name>/
   rule.md                the dictionary entry (front matter + Why, Fix, Examples)
   check.mjs              the static check (only when check: static)

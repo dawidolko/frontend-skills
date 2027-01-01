@@ -33,7 +33,7 @@ Words the command did not understand are listed, so you see what had no effect. 
 | `theme.css` | Tailwind CSS 4: `bg-paper`, `text-ink`, `rounded-block` and so on |
 | `components.css` | button, field, card, table, notice, empty state, dialog on these variables |
 | `components.tsx` or `Base*.vue`, `EmptyState.vue`, `ErrorNotice.vue` | the same parts for React or Vue, with labels, errors and focus done |
-| `preview.html` | you |
+| `preview.html` and, for a page that shows pictures, `photos/` | you |
 | `design.json` | the command: the brief, the choices and a checksum per file |
 
 Every pair of text and background is measured with the engine behind [`contrast`](contrast.md), in both themes, before a file is written. A brief for older or low-vision readers gets larger type, larger controls and 7:1 instead of 4.5:1.

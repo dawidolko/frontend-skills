@@ -1,8 +1,8 @@
 /*
- * The one block that makes a product recognisable: free times for a clinic, a shelf for a shop, a trace for a developer
+ * The one block that makes a product recognisable: free times for a clinic, a menu for a restaurant, a trace for a developer
  * tool. Each is real markup (radio buttons, tables, lists, a named SVG), so the preview can be used with a keyboard and
  * read aloud, and each brings only the CSS it needs. Colours, sizes and fonts come from the tokens.
- * SIGNATURES: id to { html, css }.
+ * SIGNATURES: id to { html, css }. A product whose page is made of photographs and sections alone has none.
  */
 import { attr, esc } from './text.mjs'
 
@@ -27,60 +27,6 @@ ${times.map((t, i) => (t ? `<label><input type="radio" name="slot" value="${d}-$
   )
   .join('\n')}
 </div></fieldset></form>`
-}
-
-const thing = (glaze, body, { inside = '', more = '', behind = '', foot = 62, base = 104 } = {}) =>
-  `<ellipse cx="82" cy="${base}" rx="${foot}" ry="5" fill="url(#ground)"/>${behind}<path d="${body}" fill="${glaze}"/><path d="${body}" fill="url(#turn)"/>${inside}${more}`
-
-const GOODS = {
-  bowl: thing('#7d8f8a', 'M26 50C27 78 44 96 62 100L62 104H98L98 100C116 96 133 78 134 50Z', {
-    inside:
-      '<ellipse cx="80" cy="50" rx="54" ry="11" fill="#dfe5df"/><path d="M26 50a54 11 0 0 1 108 0c-8-5-28-8-54-8s-46 3-54 8Z" fill="#5d6d69" opacity=".55"/>',
-    more: '<path d="M26 50a54 11 0 0 0 108 0" fill="none" stroke="#a4703f" stroke-width="2"/>'
-  }),
-  mug: thing('#34507a', 'M48 34C47 60 48 84 52 102Q80 107 108 102C112 84 113 60 112 34Z', {
-    behind: '<path d="M110 48c26-4 28 38-3 36" fill="none" stroke="#2b4367" stroke-width="8"/>',
-    inside: '<ellipse cx="80" cy="34" rx="32" ry="7" fill="#1f304b"/><ellipse cx="80" cy="36" rx="28" ry="5" fill="#4a2c1a"/>',
-    more: '<path d="M52 102Q80 107 108 102L109 92Q80 97 51 92Z" fill="#c9b393"/>',
-    foot: 50
-  }),
-  vase: thing('#b9c4b1', 'M68 12C70 28 66 36 54 48C38 64 40 92 60 104H100C120 92 122 64 106 48C94 36 90 28 92 12Z', {
-    inside: '<ellipse cx="80" cy="12" rx="12" ry="3" fill="#5f6b5a"/>',
-    more: '<path d="M44 66q36 9 72 0M43 74q37 9 74 0" fill="none" stroke="#7c8a75" stroke-width="1.5"/>',
-    foot: 48
-  }),
-  jug: thing('#e3ded4', 'M58 18L50 22C60 30 60 40 52 52C40 70 44 94 60 104H100C116 94 120 70 108 52C101 41 101 30 104 18Z', {
-    behind: '<path d="M102 28c34-6 36 42 8 48" fill="none" stroke="#cbc4b6" stroke-width="8"/>',
-    inside: '<path d="M50 22q26-10 54-4q-4 6-24 6-18 0-30-2Z" fill="#8d8678"/>',
-    more: '<path d="M52 104h56c4-4 8-10 9-18q-36 8-74 0c1 8 5 14 9 18Z" fill="#5b3a29"/>',
-    foot: 50
-  }),
-  plates: thing('#c3a27a', 'M20 92Q80 110 140 92L112 102Q80 108 48 102Z', {
-    more:
-      [92, 84, 76].map((y, i) => `<ellipse cx="80" cy="${y}" rx="60" ry="9" fill="${['#ab8a62', '#c3a27a', '#dcc3a0'][i]}"/>`).join('') +
-      '<ellipse cx="80" cy="76" rx="40" ry="5.5" fill="#cdb08a"/>',
-    foot: 64
-  }),
-  lamp: thing('#934a34', 'M66 62C64 72 48 76 48 90C48 98 56 104 64 104H96C104 104 112 98 112 90C112 76 96 72 94 62Z', {
-    behind: '<path d="M76 50h8v14h-8Z" fill="#b08d4a"/>',
-    more: '<path d="M58 12h44l22 42H36Z" fill="#efe9dc"/><path d="M58 12h44l22 42H36Z" fill="url(#turn)" opacity=".5"/>',
-    foot: 46
-  })
-}
-
-const shelf = () => {
-  const goods = [
-    ['bowl', 'Bowl, 14 cm', 'Grey glaze, for soup', '59 zł', 'three left'],
-    ['mug', 'Mug, 0.3 l', 'Cobalt, bare clay at the foot', '48 zł', ''],
-    ['vase', 'Vase, 22 cm', 'Seconds: a mark on the rim', '64 zł', '−40%'],
-    ['jug', 'Jug, 1.2 l', 'Pours without a drip', '96 zł', 'new'],
-    ['plates', 'Plate, 26 cm', 'Oat glaze, stacks without a wobble', '72 zł', ''],
-    ['lamp', 'Table lamp', 'Turned foot, linen shade, E27', '280 zł', '']
-  ]
-  return `<svg class="shelf-light" aria-hidden="true" focusable="false"><defs><linearGradient id="turn"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".28" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><radialGradient id="ground"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs></svg>
-<ul class="shelf">
-${goods.map(([art, name, about, price, note]) => `<li><a href="#main"><span class="shelf-art"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">${GOODS[art]}</svg>${note ? `<span class="tag tag-spark">${note}</span>` : ''}</span><span class="shelf-line"><strong>${name}</strong><span>${price}</span></span></a><span class="shelf-about">${about}</span></li>`).join('\n')}
-</ul>`
 }
 
 const chart = (values, w, hgt, low, high) => {
@@ -165,16 +111,6 @@ ${cells
 <dl class="sum"><div><dt>Fri 14 to Tue 18 May</dt><dd>4 nights</dd></div><div><dt>By the willow, for two</dt><dd>340 zł × 4</dd></div><div><dt>Wood, linen, cleaning</dt><dd>0 zł</dd></div><div class="sum-total"><dt>Together</dt><dd>1,360 zł</dd></div></dl></div>`
 }
 
-const front = () => {
-  const level = chart([246, 248, 251, 260, 271, 280, 286, 285], 520, 120, 240, 290)
-  return `<div class="front">
-<figure class="front-figure"><svg viewBox="-6 -22 640 176" role="img" aria-label="Water level at Przemyśl from 18:00 to 8:00: 246 cm at first, 286 cm at 6:00.">
-<path d="${level.line}L520 150L0 150Z" fill="var(--soft)"/><path d="${level.line}" fill="none" stroke="var(--data-1)" stroke-width="4"/>
-<text x="0" y="${level.y(246) - 14}">246 cm at 18:00</text><circle cx="${level.x(6)}" cy="${level.y(286)}" r="6" fill="var(--spark)"/><text x="${level.x(6) + 14}" y="${level.y(286) - 6}" class="strong">286 cm at 6:00</text></svg>
-<figcaption>The gauge at Przemyśl, night from Monday to Tuesday. The warning starts at 380 cm.</figcaption></figure>
-<div class="front-text"><p>At four in the morning the water stood one hand under the bridge in Bolestraszyce. Zofia Dec, who has kept the pump house for thirty years, saw it because the dog would not sleep.</p><p>“The machine knew,” she says. “It wrote to a desk where nobody sits.” The office moved in April. The address in the system did not.</p></div></div>`
-}
-
 const queue = () => {
   const items = [
     ['Lamp flickers after an hour', 'Ewa Nowak', 'yesterday 8:12', 'wait'],
@@ -187,20 +123,6 @@ ${items.map(([t, who, when, late], i) => `<li><a href="#main"${i === 0 ? ' aria-
 </ul><article class="queue-item"><h2>Lamp flickers after an hour</h2><dl class="facts"><div><dt>From</dt><dd>Ewa Nowak, order 4702</dd></div><div><dt>Bought</dt><dd>12 December, 280 zł</dd></div><div><dt>Under warranty</dt><dd>until December 2028</dd></div></dl>
 <blockquote><p>It starts after about an hour. I tried another bulb and another room. Can I bring it to you on Saturday?</p></blockquote>
 <p class="actions"><button type="button" class="button">Answer</button> <button type="button" class="button button-quiet">Book a repair</button> <button type="button" class="button button-quiet">Give to somebody</button></p></article></div>`
-}
-
-const index = () => {
-  const work = [
-    ['2026', 'Signs for the bus station', 'Rzeszów', 'signs, map'],
-    ['2025', 'Forty walks around the reservoir', 'Solina', 'book, 192 pages'],
-    ['2025', 'Numbers for a hospital', 'Krosno', 'signs'],
-    ['2024', 'A map without roads', 'own work', 'print, 70 × 100 cm'],
-    ['2023', 'Library card', 'Łańcut', 'system'],
-    ['2021', 'Labels for a mill', 'Dynów', 'packaging']
-  ]
-  return `<ol class="works">
-${work.map(([y, t, where, what]) => `<li><a href="#main"><span class="num">${y}</span><strong>${t}</strong><span>${where}</span><span class="muted">${what}</span></a></li>`).join('\n')}
-</ol>`
 }
 
 const menu = () => {
@@ -298,25 +220,6 @@ const give = () => {
 <fieldset><legend>I give, once</legend>${sums.map(([s, what], i) => `<label class="choice"><input type="radio" name="sum"${i === 1 ? ' checked' : ''}><span><strong>${s}</strong> ${what}</span></label>`).join('')}<label class="choice"><input type="radio" name="sum"><span><strong>Another sum</strong></span></label></fieldset></div>`
 }
 
-const programme = () => {
-  const talks = [
-    ['Hall', 1, 1, 2, 'Why chairs break', 'Lena Brzoza', ''],
-    ['Hall', 1, 3, 2, 'Forty years of one bridge', 'Tomasz Gil', 'on'],
-    ['Hall', 1, 5, 2, 'What the mender knows', 'Panel', ''],
-    ['Tracks', 2, 1, 3, 'Repair a coat', 'Workshop, full', 'full'],
-    ['Tracks', 2, 4, 3, 'Mend a radio', 'Workshop, 6 places', ''],
-    ['Yard', 3, 2, 2, 'Bricks, by hand', 'Marek Pych', ''],
-    ['Yard', 3, 4, 1, 'Coffee', '', 'break'],
-    ['Yard', 3, 5, 2, 'Paint that lasts', 'Ida Lem', '']
-  ]
-  const hours = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00']
-  return `<div class="scroll" tabindex="0" role="region" aria-label="Programme for Friday"><div class="programme"><h2>Friday 14 May</h2>
-<div class="programme-grid"><p class="room" style="--col:1">Hall</p><p class="room" style="--col:2">Tracks</p><p class="room" style="--col:3">Yard</p>
-${hours.map((t, i) => `<p class="hour num" style="--row:${i + 1}">${t}</p>`).join('')}
-${talks.map(([room, col, row, len, title, who, kind]) => `<article class="talk${kind ? ` talk-${kind}` : ''}" style="--col:${col};--row:${row};--len:${len}"><h3>${title}</h3><p>${who}${kind === 'on' ? ' <strong>On now</strong>' : ''}<span class="visually-hidden">, ${room}, ${hours[row - 1]}</span></p></article>`).join('\n')}
-</div></div></div>`
-}
-
 const service =
   () => `<div class="service"><section><h2>You can use it if</h2><ul class="ticks"><li>you are registered in the town</li><li>the car is yours, or you have a paper that you may use it</li><li>you have no unpaid parking fines</li></ul></section>
 <section><h2>Have at hand</h2><ul class="ticks"><li>number of the registration document</li><li>a bank card, or 60 zł in cash at the office</li></ul></section>
@@ -350,16 +253,6 @@ const trace = () => {
 ${spans.map(([who, from, len, what, deep]) => `<tr${len === 1012 ? ' class="trace-slow"' : ''}><th scope="row" style="--deep:${deep}">${who}</th><td><span class="span" style="--from:${((from / 1240) * 100).toFixed(1)}%;--size:${((len / 1240) * 100).toFixed(1)}%"></span><span class="span-what">${esc(what)}</span></td><td class="num">${len.toLocaleString('en')} ms</td></tr>`).join('\n')}
 </tbody></table><p class="trace-why"><strong>82% of the time is one query.</strong> prices has no index on product_id.</p></div>`
 }
-
-const plan =
-  () => `<div class="plan"><figure><svg viewBox="0 0 536 366" role="img" aria-label="Floor plan. Hall in the middle; living room 24 square metres to the left, bedroom 14 to the right, kitchen 11 and bathroom 5 at the back.">
-<g fill="var(--surface)" stroke="var(--ink)" stroke-width="6"><path d="M40 40H480V320H40Z"/></g>
-<g fill="none" stroke="var(--ink)" stroke-width="4"><path d="M250 40V150M250 200V320M250 150H40M370 40V150H330M290 150H250M250 200H300M345 200H480M370 150H480"/></g>
-<g fill="none" stroke="var(--accent-ink)" stroke-width="2"><path d="M300 200a45 45 0 0 1 45 45M330 150a40 40 0 0 0-40-40M250 200a50 50 0 0 0-50-50"/></g>
-<g stroke="var(--spark)" stroke-width="7"><path d="M90 320h100M330 320h90M100 40h80M290 40h50"/></g>
-<g class="plan-names"><text x="145" y="225">Living room</text><text x="145" y="247" class="num">24 m²</text><text x="145" y="90">Kitchen</text><text x="145" y="112" class="num">11 m²</text><text x="365" y="268">Bedroom</text><text x="365" y="290" class="num">14 m²</text><text x="425" y="90">Bath</text><text x="425" y="112" class="num">5 m²</text><text x="310" y="180">Hall 4 m²</text></g>
-<g stroke="var(--muted)" fill="none"><path d="M40 344H480M40 338v12M480 338v12M504 40V320M498 40h12M498 320h12"/></g><g class="plan-size num"><text x="260" y="358">10.4 m</text><text x="504" y="30">5.6 m</text></g></svg></figure>
-<dl class="facts"><div><dt>Area</dt><dd>58 m²</dd></div><div><dt>Floor</dt><dd>3 of 3, with a lift</dd></div><div><dt>Windows</dt><dd>north, to the yard</dd></div><div><dt>Energy class</dt><dd>C, new windows in 2021</dd></div><div><dt>Pets</dt><dd>yes</dd></div><div><dt>Rent</dt><dd>2,600 zł a month</dd></div></dl></div>`
 
 const week = () => {
   const days = [
@@ -443,7 +336,7 @@ const facade = () => {
   ]
   const word = { sold: 'sold', kept: 'reserved', free: 'free', now: 'free' }
   return `<div class="facade"><div class="house" role="group" aria-label="Choose a flat"><span class="roof" aria-hidden="true"></span>
-${flats.map(([n, m, , state]) => `<button type="button" class="flat flat-${state}"${state === 'sold' ? ' disabled' : ''}${state === 'now' ? ' aria-pressed="true"' : ''} aria-label="Flat ${n}, ${m} square metres, ${word[state]}"><b>${n}</b><span>${m} m²</span><small>${word[state]}</small></button>`).join('\n')}</div>
+${flats.map(([n, m, , state]) => `<button type="button" class="flat flat-${state}"${state === 'sold' ? ' disabled' : ''}${state === 'now' ? ' aria-pressed="true"' : ''}><b><span class="visually-hidden">Flat </span>${n}</b> <span>${m} m²</span> <small>${word[state]}</small></button>`).join('\n')}</div>
 <dl class="facts"><div><dt>Flat 9</dt><dd>second floor, three rooms, 64 m²</dd></div><div><dt>Outside</dt><dd>balcony 8 m², to the garden</dd></div><div><dt>Price</dt><dd>679,000 zł, 10,609 zł per m²</dd></div></dl></div>`
 }
 
@@ -470,19 +363,6 @@ export const SIGNATURES = {
 .slots input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .slots input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 @media (max-width:480px){.slots{padding:var(--space-4)}.slots-week{gap:var(--space-1)}.slots-day{font-size:var(--text-sm)}}`
-  },
-  shelf: {
-    html: shelf(),
-    css: `.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:var(--space-6) var(--space-5)}
-@media (min-width:70rem){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.shelf a{color:var(--ink);text-decoration:none;display:block}
-.shelf-art{display:grid;place-items:center;position:relative;background:linear-gradient(var(--sunken) 74%,var(--soft) 0);border-radius:var(--radius);aspect-ratio:4/3;overflow:hidden}
-.shelf-art svg{inline-size:78%}
-.shelf-light{position:absolute;inline-size:0;block-size:0}
-.shelf-art .tag{position:absolute;inset-block-end:var(--space-3);inset-inline-start:var(--space-3)}
-.shelf-line{display:flex;justify-content:space-between;gap:var(--space-3);margin-block-start:var(--space-3)}
-.shelf a:hover strong{text-decoration:underline;text-underline-offset:.2em}
-.shelf-about{color:var(--muted);font-size:var(--text-sm)}`
   },
   trend: {
     html: trend(),
@@ -531,18 +411,6 @@ export const SIGNATURES = {
 .sum dd{margin:0;font-variant-numeric:tabular-nums}
 .sum-total{border-block-start:2px solid var(--ink);padding-block-start:var(--space-3);font-weight:700;font-size:var(--text-lg)}`
   },
-  front: {
-    html: front(),
-    css: `.front{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-6)}
-.front-figure{margin:0}
-.front-figure svg{inline-size:100%;block-size:auto;display:block}
-.front text{font-size:0.9375rem;fill:var(--ink);font-family:var(--font-body)}
-.front .strong{font-weight:700}
-.front figcaption{font-size:var(--text-sm);color:var(--muted);border-block-start:1px solid var(--line);padding-block-start:var(--space-2);margin-block-start:var(--space-2)}
-.front-text p{margin:0 0 var(--space-4)}
-.front-text p:first-child::first-letter{font-family:var(--font-heading);font-size:3.4em;line-height:.8;float:left;padding-inline-end:.08em;color:var(--spark)}
-@media (max-width:760px){.front{grid-template-columns:minmax(0,1fr)}}`
-  },
   queue: {
     html: queue(),
     css: `.queue{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,1.7fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
@@ -555,14 +423,6 @@ export const SIGNATURES = {
 .queue blockquote{margin:var(--space-4) 0;padding:var(--space-4);background:var(--sunken);border-radius:var(--control-small)}
 .queue blockquote p{margin:0}
 @media (max-width:760px){.queue{grid-template-columns:minmax(0,1fr)}.queue-list{border-inline-end:0}}`
-  },
-  index: {
-    html: index(),
-    css: `.works{list-style:none;margin:0;padding:0;border-block-start:2px solid var(--ink)}
-.works a{display:grid;grid-template-columns:5rem minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:baseline;padding-block:var(--space-4);border-block-end:1px solid var(--line);color:var(--ink);text-decoration:none}
-.works strong{font-family:var(--font-heading);font-weight:var(--weight-heading);font-size:var(--text-xl);line-height:1.15}
-.works a:hover strong{color:var(--accent-ink);text-decoration:underline;text-underline-offset:.15em}
-@media (max-width:760px){.works a{grid-template-columns:4rem minmax(0,1fr)}.works span:nth-of-type(n+2){grid-column:2}}`
   },
   menu: {
     html: menu(),
@@ -624,20 +484,6 @@ export const SIGNATURES = {
 .choice:has(:checked){background:var(--soft);color:var(--on-soft);border-color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent-ink)}
 .choice input{accent-color:var(--accent);inline-size:1.2rem;block-size:1.2rem;flex:none}`
   },
-  programme: {
-    html: programme(),
-    css: `.programme{inline-size:max(100%,44rem)}
-.programme h2{font-size:var(--text-xl);margin:0 0 var(--space-3)}
-.programme-grid{display:grid;grid-template-columns:4rem repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(6,4.25rem);gap:var(--space-2)}
-.room{grid-row:1;grid-column:calc(var(--col) + 1);margin:0;font-weight:700}
-.hour{grid-column:1;grid-row:calc(var(--row) + 1);margin:0;border-block-start:1px solid var(--line);font-size:var(--text-sm)}
-.talk{grid-column:calc(var(--col) + 1);grid-row:calc(var(--row) + 1)/span var(--len);background:var(--surface);border:var(--border-strong) solid var(--ink);border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
-.talk h3{margin:0;font-size:var(--text-lg);line-height:1.15}
-.talk p{margin:var(--space-1) 0 0;font-size:var(--text-sm)}
-.talk-on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.talk-full{border-style:dashed;background:none}
-.talk-break{border-color:transparent;background:var(--sunken)}`
-  },
   service: {
     html: service(),
     css: `.service{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5) var(--space-7)}
@@ -668,14 +514,6 @@ export const SIGNATURES = {
 .trace-slow .num{font-weight:700}
 .trace-why{margin:0}
 @media (max-width:480px){.trace th[scope=row]{inline-size:6rem}}`
-  },
-  plan: {
-    html: plan(),
-    css: `.plan{display:grid;gap:var(--space-5)}
-.plan figure{margin:0}
-.plan svg{inline-size:100%;block-size:auto;display:block}
-.plan text{text-anchor:middle;font-size:0.9375rem;fill:var(--ink);font-family:var(--font-body)}
-.plan .num{fill:var(--muted);font-family:var(--font-mono);font-size:0.8125rem}`
   },
   week: {
     html: week(),

@@ -157,7 +157,7 @@ ${t.rows
 </ul>`
 }
 
-export function sections(scene, product, { table, form }) {
+export function sections(scene, product, { table, form, rows = LAYOUTS[product].rows }) {
   const layout = LAYOUTS[product]
   const parts = {
     cards: () => VIEWS[layout.cards](scene.cards.items),
@@ -170,7 +170,7 @@ export function sections(scene, product, { table, form }) {
     () => `<section class="ask" id="form" aria-labelledby="form-title"><div class="ask-text"><h2 id="form-title">${esc(scene.form.title)}</h2><p>${esc(scene.form.note)}</p>
 <dl class="facts">${layout.aside.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
 ${form(scene.form)}</section>`
-  return layout.rows
+  return rows
     .map((row) => {
       const ids = row.split('+')
       const inside = ids.length === 1 && ids[0] === 'form' ? alone() : ids.map(part).join('\n')

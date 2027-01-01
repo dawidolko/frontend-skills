@@ -31,13 +31,13 @@
 <table>
 <tr>
 <td width="33%"><a href="https://skills.dawidolko.pl/studio/#brief=clinic%20booking%2C%20calm%2C%20for%20older%20people"><img src="docs/media/brief-clinic.webp" alt="a clinic page in teal with the free times of the week" width="100%"></a><br><sub>clinic booking, calm, for older people</sub></td>
-<td width="33%"><a href="https://skills.dawidolko.pl/studio/#brief=ceramics%20shop%2C%20warm%2C%20handmade"><img src="docs/media/brief-shop.webp" alt="a shop page on pale pink with a bowl, a mug and a vase" width="100%"></a><br><sub>ceramics shop, warm, handmade</sub></td>
+<td width="33%"><a href="https://skills.dawidolko.pl/studio/#brief=ceramics%20shop%2C%20warm%2C%20handmade"><img src="docs/media/brief-shop.webp" alt="a shop page on pale pink with a large photograph of bowls" width="100%"></a><br><sub>ceramics shop, warm, handmade</sub></td>
 <td width="33%"><a href="https://skills.dawidolko.pl/studio/#brief=repair%20festival%2C%20loud%2C%20yellow"><img src="docs/media/brief-event.webp" alt="a yellow festival page with very large type" width="100%"></a><br><sub>repair festival, loud, yellow</sub></td>
 </tr>
 <tr>
 <td width="33%"><a href="https://skills.dawidolko.pl/studio/#brief=dispatch%20board%20for%20a%20transport%20company%2C%20dark%2C%20dense"><img src="docs/media/brief-freight.webp" alt="a dark departure board with a table" width="100%"></a><br><sub>dispatch board for a transport company, dark, dense</sub></td>
 <td width="33%"><a href="https://skills.dawidolko.pl/studio/#brief=shift%20planning%20app%20for%20caf%C3%A9s%2C%20friendly"><img src="docs/media/brief-launch.webp" alt="a peach app page with a weekly rota" width="100%"></a><br><sub>shift planning app for cafés, friendly</sub></td>
-<td width="33%"><a href="https://skills.dawidolko.pl/studio/#brief=flat%20for%20rent%2C%20premium"><img src="docs/media/brief-property.webp" alt="a page of a flat with its floor plan" width="100%"></a><br><sub>flat for rent, premium</sub></td>
+<td width="33%"><a href="https://skills.dawidolko.pl/studio/#brief=flat%20for%20rent%2C%20premium"><img src="docs/media/brief-property.webp" alt="a page of a flat with photographs of three rooms" width="100%"></a><br><sub>flat for rent, premium</sub></td>
 </tr>
 </table>
 

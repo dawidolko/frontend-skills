@@ -1,7 +1,7 @@
 /*
  * `design "<brief>" [options]`: from a short brief to a design system. Reads the brief, takes a style, a colour system and a
  * type pairing from the library in design/, says why, and writes the files for the project and its agent: DESIGN.md, CSS
- * variables, design tokens as JSON, a Tailwind CSS 4 theme, component styles and preview.html. No model, no network:
+ * variables, design tokens as JSON, a Tailwind CSS 4 theme, component styles and preview.html with its photographs. No model, no network:
  * the same brief gives the same files. Without a brief it asks three questions on a terminal.
  * design.json keeps the brief, the choices and a SHA-256 of every file, so a later run (also without a brief) replaces
  * only what nobody has changed. One changed file stops the whole run: half of two systems is no system.
@@ -10,6 +10,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { designFiles, directions } from '../../design/index.mjs'
 import { STACKS } from '../../design/stacks.mjs'
 import { detectStack } from '../lib/detect.mjs'
@@ -17,6 +18,7 @@ import { projectFile, sha256 } from '../lib/install.mjs'
 import { ask, interactive, parseArgs, rootOf, UsageError } from '../lib/io.mjs'
 import { complain, json, printable, say } from '../lib/text.mjs'
 
+const PHOTOS = fileURLToPath(new URL('../../design/photos/', import.meta.url))
 const RECORD = 'design.json'
 const CHOICES = ['style', 'palette', 'type', 'brand', 'name', 'scheme', 'stack', 'web-fonts']
 const HELP = `Usage: frontend-skills design "<brief>" [options]
@@ -105,8 +107,8 @@ function plan(root, dir, files, record, force) {
   for (const [name, text] of Object.entries(files)) {
     const rel = inside(dir, name)
     const file = projectFile(root, rel)
-    const now = quietly(() => readFileSync(file, 'utf8').replace(/\r\n/g, '\n'))
-    if (now === text) res.unchanged.push(rel)
+    const now = quietly(() => (Buffer.isBuffer(text) ? readFileSync(file) : readFileSync(file, 'utf8').replace(/\r\n/g, '\n')))
+    if (now !== null && sha256(now) === sha256(text)) res.unchanged.push(rel)
     else if (now !== null && !force && sha256(now) !== known[name]) res.changed.push(rel)
     else res.write.push({ rel, file, text })
   }
@@ -136,7 +138,8 @@ export default async function design(argv) {
   if (given.scheme && !['light', 'dark'].includes(given.scheme)) throw new UsageError('--scheme must be light or dark')
   const pick = Number(args.pick ?? 1)
   if (![1, 2, 3].includes(pick)) throw new UsageError('--pick must be 1, 2 or 3')
-  const { system, files, picks } = make(brief, { ...given, stack, webFonts: Boolean(given['web-fonts']) }, pick)
+  const { system, files: texts, photos, picks } = make(brief, { ...given, stack, webFonts: Boolean(given['web-fonts']) }, pick)
+  const files = { ...texts, ...Object.fromEntries(photos.map((id) => [`photos/${id}.avif`, readFileSync(path.join(PHOTOS, `${id}.avif`))])) }
   const chosen = picks[pick - 1]
   const res = plan(root, dir, files, record, args.force)
   const stopped = res.changed.length > 0
