@@ -162,7 +162,7 @@ function table(t) {
     return t.code?.includes(i) ? `<code>${esc(value)}</code>` : esc(value)
   }
   const row = (r) => `<tr>${r.map((v, i) => (i ? `<td${klass(i)}>${cell(v, i)}</td>` : `<th scope="row"${klass(i)}>${cell(v, i)}</th>`)).join('')}</tr>`
-  return `<div class="scroll" tabindex="0" role="region" aria-label="${attr(t.title)}"><table>
+  return `<div class="scroll" tabindex="0" role="group" aria-label="${attr(t.title)}"><table>
 <thead><tr>${t.head.map((h, i) => `<th scope="col"${klass(i)}>${esc(h)}</th>`).join('')}</tr></thead>
 <tbody>
 ${t.rows.map(row).join('\n')}
@@ -204,15 +204,18 @@ function page(s, app, url) {
   const nav = `<header class="site-head"><div class="wrap"><p class="brand">${esc(s.name)}</p>
 <nav class="site-nav" aria-label="Main"><ul>${scene.nav.map((n, i) => `<li><a href="#main"${i === 0 ? ' aria-current="page"' : ''}>${esc(n)}</a></li>`).join('')}</ul></nav></div></header>`
   const actions = `<p class="actions"><a class="button" href="#form">${esc(scene.action)}</a> <a class="button button-quiet" href="#table">${esc(scene.second)}</a></p>`
+  const block = SIGNATURES[scene.signature]?.html
   const hero = app
     ? `<section class="hero"><div class="hero-head"><div><h1>${esc(scene.title)}</h1><p class="muted">${esc(scene.lead)}</p></div>${actions}</div>
-<div class="signature">${SIGNATURES[scene.signature].html}</div></section>`
+<div class="signature">${block}</div></section>`
     : `<section class="hero"><div class="wrap"><div class="hero-text"><h1>${esc(scene.title)}</h1>
 <div class="hero-more"><p class="lead">${esc(scene.lead)}</p>
 ${actions}</div></div>
-<div class="signature">${SIGNATURES[scene.signature].html}</div></div></section>`
+<div class="signature">${block}</div></div></section>`
   const foot = `<footer class="foot"><div class="wrap"><p class="brand">${esc(s.name)}</p><p class="muted">Sample content. Names, prices and numbers are invented.${own ? ` Photographs: ${credits(own.photos)}, from Unsplash.` : ''}</p></div></footer>`
-  const inside = own ? own.html(s, url).replace('@form', () => form(scene.form)) : `${hero}
+  const inside = own
+    ? own.html(s, url, { signature: block, rows: (rows) => sections(scene, s.reading.product, { table, form, rows }) }).replace('@form', () => form(scene.form))
+    : `${hero}
 ${sections(scene, s.reading.product, { table, form })}`
   const main = `<main id="main" tabindex="-1">${inside}</main>`
   return app ? `<div class="app">${nav}\n${main}\n${foot}</div>` : `${nav}\n${main}\n${foot}`
@@ -266,6 +269,13 @@ function system(s) {
 </div></div>`
 }
 
+function pageCss(s) {
+  const own = PAGES[s.reading.product]
+  const block = SIGNATURES[s.scene.signature]?.css
+  if (!own) return block
+  return own.keeps ? `${block}\n${own.css(s)}` : own.css(s)
+}
+
 export function previewHtml(s, { tokens, components, webFonts = false, photos = (id) => `photos/${id}.avif` }) {
   const app = s.scene.kind === 'app'
   const fonts = fontsUrl(s)
@@ -282,7 +292,7 @@ ${webFonts ? `<link rel="stylesheet" href="${attr(fonts)}">\n` : ''}<style>
 ${tokens}
 ${components}
 ${layoutCss(s, { app })}
-${PAGES[s.reading.product]?.css(s) ?? SIGNATURES[s.scene.signature].css}
+${pageCss(s)}
 </style>
 </head>
 <body>

@@ -1,8 +1,9 @@
 /*
  * Whole pages for the products that live from pictures. Here the photographs come first and the layout follows them, so
  * these products do not use the sections of design/sections.mjs. Colours, type and spacing still come from the tokens.
- * PAGES: product to { html(system, url), css(system), photos }. html: Everything inside <main>. url: See design/photos.mjs.
+ * PAGES: product to { html(system, url, parts), css(system), photos }. html: Everything inside <main>. url: See design/photos.mjs.
  */
+import { COVERS } from './covers.mjs'
 import { photo } from './photos.mjs'
 import { esc } from './text.mjs'
 
@@ -93,7 +94,10 @@ const event = {
 <ul>${SHOPS.map(([id, title, time, left]) => `<li><div class="print">${photo(id, url)}</div><h3><a href="#main">${title}</a></h3><p>${time}<br>${left}</p></li>`).join('\n')}</ul></section>
 <section class="gate" id="form" aria-labelledby="gate-title"><div class="wrap"><h2 id="gate-title">${esc(scene.table.title)}</h2>
 <form novalidate><fieldset><legend class="visually-hidden">Which ticket?</legend>${scene.table.rows
-    .map(([name, what, price, after], i) => `<label><input type="radio" name="ticket" value="${i}"${i ? '' : ' checked'}><span class="gate-name">${esc(name)}</span><span class="gate-what">${esc(what)}</span><span class="gate-price">${esc(price)}</span><span class="gate-after">${price === after ? 'the same price in May' : `${esc(after)} after 31 March`}</span></label>`)
+    .map(
+      ([name, what, price, after], i) =>
+        `<label><input type="radio" name="ticket" value="${i}"${i ? '' : ' checked'}><span class="gate-name">${esc(name)}</span><span class="gate-what">${esc(what)}</span><span class="gate-price">${esc(price)}</span><span class="gate-after">${price === after ? 'the same price in May' : `${esc(after)} after 31 March`}</span></label>`
+    )
     .join('\n')}</fieldset>
 <p class="gate-go"><button type="submit" class="button">${esc(scene.form.submit)}</button><span>${esc(scene.form.note)}</span></p></form></div></section>`,
   css: ({ hex, palette }) => `.bill .wrap { padding-block: var(--space-6) var(--space-6); }
@@ -140,4 +144,4 @@ const event = {
 @media (max-width: 640px) { .hands ul { grid-template-columns: minmax(0, 1fr); } .hands .print { aspect-ratio: 4 / 3; } }`
 }
 
-export const PAGES = { shop, event }
+export const PAGES = { shop, event, ...COVERS }

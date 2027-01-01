@@ -67,7 +67,6 @@ export const SCENES = {
     lead: 'Thrown by hand in Rzeszów, in small firings. What you see is on the shelf and leaves within two days.',
     action: 'See the shelf',
     second: 'See the seconds',
-    signature: 'shelf',
     patterns: ['product-shelf', 'product-page', 'basket', 'checkout'],
     charts: ['bar', 'column', 'number'],
     cards: {
@@ -326,7 +325,6 @@ export const SCENES = {
     lead: 'The gauge at Przemyśl worked. The message went to an office that had moved in spring.',
     action: 'Read the story',
     second: 'Listen, 14 minutes',
-    signature: 'front',
     patterns: ['lead-story', 'long-read', 'site-footer'],
     charts: ['line', 'small-multiples', 'map-points', 'table'],
     cards: {
@@ -430,7 +428,6 @@ export const SCENES = {
     lead: 'Graphic designer in Rzeszów. Free from March.',
     action: 'Write to me',
     second: 'All work since 2016',
-    signature: 'index',
     patterns: ['project-index', 'case-page'],
     charts: ['timeline', 'table'],
     cards: {
@@ -646,7 +643,7 @@ export const SCENES = {
       items: [
         ['Figa', '9 years, 12 kg', 'Likes the sofa and one short walk.'],
         ['Baron', '3 years, 34 kg', 'Needs a garden and somebody at home.'],
-        ['Mysza and Kreda', '5 years, together', 'Sisters. We do not part them.']
+        ['Mysza', '5 years, 18 kg', 'Shy for an hour, then your shadow.']
       ]
     },
     table: {
@@ -691,7 +688,6 @@ export const SCENES = {
     lead: 'Three days of repair in the old tram depot, Rzeszów, 14–16 May 2027. Talks, workshops and one very long table.',
     action: 'Buy a ticket, 240 zł',
     second: 'See the programme',
-    signature: 'programme',
     patterns: ['programme', 'ticket-choice', 'live-cover', 'questions'],
     charts: ['timeline', 'heatmap', 'column'],
     cards: {
@@ -894,18 +890,17 @@ export const SCENES = {
     brand: 'Kamienica Zielona',
     nav: ['Flats', 'The house', 'Costs', 'Visit'],
     title: 'Flat 7: two rooms under the roof',
-    lead: 'Third floor, windows to the yard. 58 m², free from 1 April.',
+    lead: 'Third floor, windows to the yard. 58 m², free from 1 April.',
     action: 'Book a visit',
     second: 'Download the plan',
-    signature: 'plan',
     patterns: ['plan-and-facts', 'place-page', 'slot-picker', 'site-footer'],
     charts: ['share-bar', 'bar', 'map-points', 'table'],
     cards: {
       title: 'Other flats in the house',
       items: [
-        ['Flat 2', '41 m², ground floor', 'One room and a kitchen with a window. 2,100 zł.'],
-        ['Flat 5', '72 m², second floor', 'Three rooms, balcony to the street. Free in June.'],
-        ['Workshop', '35 m², yard', 'Own entrance, water, three-phase power. 1,500 zł.']
+        ['Flat 2', '41 m², ground floor', 'One room and a kitchen with a window. 2,100 zł.'],
+        ['Flat 5', '72 m², second floor', 'Three rooms, balcony to the street. Free in June.'],
+        ['Workshop', '35 m², yard', 'Own entrance, water, three-phase power. 1,500 zł.']
       ]
     },
     table: {
@@ -998,7 +993,7 @@ export const SCENES = {
     brand: 'Radio Podwórko',
     nav: ['Listen', 'Programmes', 'Schedule', 'Support us'],
     title: 'The lift that knows everybody',
-    lead: 'A block of flats in Mielec, eleven floors, one lift operator. Documentary, 28 minutes.',
+    lead: 'A block of flats in Mielec, five floors, one lift operator. Documentary, 28 minutes.',
     action: 'Play, 28 min',
     second: 'Read the transcript',
     signature: 'episodes',
@@ -1173,7 +1168,7 @@ export const SCENES = {
       title: 'The whole cost of flat 9',
       head: ['For', 'Sum', 'When'],
       rows: [
-        ['Flat, 64 m²', '679,000 zł', 'In five parts, as the house grows'],
+        ['Flat, 64 m²', '679,000 zł', 'In five parts, as the house grows'],
         ['Place in the garage', '42,000 zł', 'With the keys'],
         ['Notary and court', '6,200 zł', 'On the day of the deed']
       ],
@@ -1197,7 +1192,7 @@ export const SCENES = {
       yes: 'Give it up',
       no: 'Keep the reservation'
     },
-    empty: ['No flats above 80 m²', 'The largest has 78 m². Two next to each other can be joined until March.', 'Ask about joining'],
+    empty: ['No flats above 80 m²', 'The largest has 78 m². Two next to each other can be joined until March.', 'Ask about joining'],
     error: ['The flat was not reserved', 'Somebody reserved flat 9 a minute ago. Flat 12 has the same plan, one floor up.', 'See flat 12'],
     loading: 'Loading plans',
     success: 'Visit booked: Saturday 16 January, 10:00, gate from Ogrodowa.'

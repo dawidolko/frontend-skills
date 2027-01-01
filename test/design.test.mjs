@@ -13,6 +13,8 @@ import { FONTS, PAIRINGS } from '../design/data/type.mjs'
 import { designFiles, directions } from '../design/index.mjs'
 import { details, ENTRIES } from '../design/library.mjs'
 import { measure, paletteFromBrand, resolvePalette, supports } from '../design/palette.mjs'
+import { PAGES } from '../design/pages.mjs'
+import { PHOTOS } from '../design/photos.mjs'
 import { fontsUrl } from '../design/preview.mjs'
 import { SCENES } from '../design/scenes.mjs'
 import { SIGNATURES } from '../design/signatures.mjs'
@@ -62,7 +64,7 @@ test('the parts of the library point at things that exist', () => {
   const has = (kind, id) => LIBRARY[kind].some((x) => x.id === id)
   for (const product of Object.keys(PRODUCTS)) {
     const scene = SCENES[product]
-    assert.ok(SIGNATURES[scene.signature], product)
+    assert.ok(scene.signature ? SIGNATURES[scene.signature] : PAGES[product], product)
     for (const id of scene.patterns) assert.ok(has('pattern', id), id)
     for (const id of scene.charts) assert.ok(has('chart', id), id)
   }
@@ -131,6 +133,19 @@ test('every file is complete for every product and stack', () => {
   assert.ok(designFiles('a shop', { stack: 'vue' }).files['BaseField.vue'])
 })
 
+test('every photograph of a page is listed, credited and there', () => {
+  for (const [product, page] of Object.entries(PAGES)) {
+    const { files, photos } = designFiles(product === 'sale' ? 'flats for sale' : PRODUCTS[product].split(' ').find((w) => !/[~=-]/.test(w)))
+    const shown = new Set([...files['preview.html'].matchAll(/src="photos\/([\w-]+)\.avif"/g)].map((m) => m[1]))
+    assert.deepEqual([...shown].sort(), [...photos].sort(), product)
+    assert.deepEqual(photos, page.photos)
+    for (const id of photos) assert.ok(files['preview.html'].includes(PHOTOS[id].by) && existsSync(path.join(REPO, `design/photos/${id}.avif`)), id)
+  }
+  const used = new Set(Object.values(PAGES).flatMap((p) => p.photos))
+  assert.deepEqual(readdirSync(path.join(REPO, 'design/photos')).sort(), [...used].map((id) => `${id}.avif`).sort())
+  assert.deepEqual(Object.keys(PHOTOS).sort(), [...used].sort())
+})
+
 test('a hostile brief or name stays text', () => {
   const evil = '</style><script>alert(1)</script>*/ } body { x: url(//e.test) } `![p](http://e.test)`\n# Head\n"---'
   const { files } = designFiles(`clinic ${evil}`, { name: evil })
@@ -180,7 +195,7 @@ test('a second run changes nothing, and a file changed by hand stops the run', (
   run(['design', 'ceramics shop, warm', '--pick', '2', ...at])
   const before = read('DESIGN.md')
   const again = JSON.parse(run(['design', '--json', ...at]).stdout)
-  assert.deepEqual([again.written, again.unchanged.length], [[], 6])
+  assert.deepEqual([again.written, again.unchanged.length], [[], 6 + PAGES.shop.photos.length])
   assert.equal(read('DESIGN.md'), before)
   writeFileSync(path.join(root, 'design-system', 'tokens.css'), 'mine')
   const stopped = run(['design', 'running club, fast', ...at])

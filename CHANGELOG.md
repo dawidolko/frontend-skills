@@ -7,13 +7,14 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ### Added
 
 - **`design` knows more products**: a trading screen, a language course and a home for sale have their own content, first screen and sections.
+- **The example pages of `design` show real photographs.** A shop, a festival, a house to rent, a restaurant, a shelter, a flat, a new building, a portfolio, a magazine, a running club, a radio and a language school open with pictures that are free to use, and each page names their authors. The command writes the pictures to `photos/` next to `preview.html`.
 - **The reference of `fe-ui-craft` has a table for composition**: what people come to do decides between a table, pictures, a list, steps or text.
 
 ### Changed
 
-- **The pages `design` makes are no longer one template in other colours.** Each product has its own order of sections and its own forms, from rows with prices to a board or a plan. Errors appear only in the part that shows states, objects are drawn with shade, and a dark brief opens dark.
+- **The pages `design` makes are no longer one template in other colours.** Each product has its own order of sections and its own forms, from rows with prices to a board or a plan. Nothing that a page sells or shows is drawn any more. Errors appear only in the part that shows states, and a dark brief opens dark.
 - **The worked examples of 13 design skills are complete pieces of interface** with their own styles, so the bad and the good version can be opened, compared and measured.
-- **The website has a new look.** The worked examples are shown live, side by side, on the home page and on the page of each skill. The list of pages beside the text uses the full height of the window, keeps its place between pages and always shows the current page.
+- **The website shows the worked examples live**, the bad and the good version side by side, on the page of each skill. The list of pages beside the text uses the full height of the window, has a thin scrollbar, opens one group at a time and keeps its place between pages.
 
 ### Fixed
 
